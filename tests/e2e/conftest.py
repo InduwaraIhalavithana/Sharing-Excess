@@ -1,0 +1,64 @@
+"""Browser tests (Playwright) against a running site. Run with:  docker compose --profile e2e run --rm e2e
+They need no Django: they drive the site like a person, and read emailed codes from Mailpit's API."""
+
+import json
+import os
+import re
+import time
+import urllib.request
+
+import pytest
+from playwright.sync_api import Page
+
+BASE_URL = os.environ.get("BASE_URL", "http://localhost:8004").rstrip("/")
+MAILPIT_URL = os.environ.get("MAILPIT_URL", "http://localhost:8026").rstrip("/")
+WIDTHS = [390, 1280, 1536, 1745, 1920]
+LANGS = ["en", "si", "ta"]
+THEMES = ["light", "dark"]
+
+
+@pytest.fixture(scope="session")
+def base_url() -> str:
+    return BASE_URL
+
+
+@pytest.fixture
+def browser_context_args(browser_context_args):
+    # Reduced motion keeps colour checks and screenshots steady (lesson from ConferenceHub).
+    return {**browser_context_args, "reduced_motion": "reduce", "locale": "en-GB"}
+
+
+@pytest.fixture
+def console_errors(page: Page) -> list[str]:
+    errors: list[str] = []
+    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    return errors
+
+
+def set_theme(page: Page, theme: str) -> None:
+    page.context.add_cookies([{"name": "theme", "value": theme, "url": BASE_URL}])
+
+
+def horizontal_overflow(page: Page) -> int:
+    return page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+
+def latest_code(to: str, timeout: float = 15) -> str:
+    """The 6-digit code from the newest email to this address in Mailpit."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        url = f"{MAILPIT_URL}/api/v1/search?query=" + urllib.parse.quote(f"to:{to}") + "&limit=1"
+        with urllib.request.urlopen(url, timeout=5) as resp:  # noqa: S310  local test inbox
+            found = json.load(resp)["messages"]
+        if found:
+            with urllib.request.urlopen(f"{MAILPIT_URL}/api/v1/message/{found[0]['ID']}", timeout=5) as resp:  # noqa: S310
+                body = json.load(resp)["Text"]
+            match = re.search(r"\b(\d{6})\b", body)
+            if match:
+                return match.group(1)
+        time.sleep(0.5)
+    raise AssertionError(f"no code emailed to {to}")
+
+
+import urllib.parse  # noqa: E402  (used above; kept at the end to group test helpers)

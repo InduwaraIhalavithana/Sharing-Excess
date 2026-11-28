@@ -1,0 +1,42 @@
+{% load static %}
+<header class="top">
+  <div class="wrap top__row">
+    <a class="brand" href="{% url 'pages:home' %}"><img src="{% static 'img/logo.png' %}" alt="" width="38" height="38"> {% translate "Sharing Excess" %}</a>
+    <nav class="nav" aria-label="{% translate 'Main' %}">
+      {% url 'pages:home' as home_url %}
+      <a href="{{ home_url }}"{% if request.path == home_url %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
+    </nav>
+    <div class="top__tools">
+      <nav class="seg" aria-label="{% translate 'Language' %}" data-lang-switch>
+        {% for lang in ui_languages %}
+        <a href="{{ lang.url }}" lang="{{ lang.code }}" hreflang="{{ lang.code }}" title="{{ lang.native }}"
+           class="seg__item"{% if lang.current %} aria-current="true"{% endif %} data-lang-link>{{ lang.short }}</a>
+        {% endfor %}
+      </nav>
+      <form class="seg" method="post" action="{% url 'set_theme' %}" aria-label="{% translate 'Theme' %}">
+        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" name="theme" value="light" aria-pressed="{% if theme == 'light' %}true{% else %}false{% endif %}">{% translate "Light" %}</button>
+        <button type="submit" name="theme" value="dark" aria-pressed="{% if theme == 'dark' %}true{% else %}false{% endif %}">{% translate "Dark" %}</button>
+        <button type="submit" name="theme" value="system" aria-pressed="{% if theme == 'system' %}true{% else %}false{% endif %}" title="{% translate 'Follow my device' %}">{% translate "Auto" %}</button>
+      </form>
+      {% if user.is_authenticated %}
+      <details class="menu" data-menu>
+        <summary class="avatar" aria-label="{% translate 'Account menu' %}">{{ user.name|default:user.email|slice:":1"|upper }}</summary>
+        <div class="menu__panel">
+          <p class="px-3 py-2 text-sm"><b>{{ user.name|default:user.email }}</b><br><span class="muted">{{ user.email }}</span></p>
+          <hr>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin panel" %}</a>{% endif %}
+          <a href="{% url 'account_change_password' %}">{% translate "Change password" %}</a>
+          <a href="{% url 'mfa_index' %}">{% translate "Two-step sign-in" %}</a>
+          <a href="{% url 'account_email' %}">{% translate "Email address" %}</a>
+          <hr>
+          <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button type="submit">{% translate "Sign out" %}</button></form>
+        </div>
+      </details>
+      {% else %}
+      <a class="btn btn--ghost btn--sm" href="{% url 'account_login' %}?next={{ request.get_full_path|urlencode }}">{% translate "Sign in" %}</a>
+      <a class="btn btn--leaf btn--sm" href="{% url 'account_signup' %}">{% translate "Sign up" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>

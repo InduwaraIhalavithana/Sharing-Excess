@@ -1,0 +1,5 @@
+{% load allauth %}
+<form class="form" method="{{ attrs.method }}"{% if attrs.action %} action="{{ attrs.action }}"{% endif %} data-keep-form>
+  {% slot body %}{% endslot %}
+  <div class="row">{% slot actions %}{% endslot %}</div>
+</form>

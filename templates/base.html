@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}"{% if theme != "system" %} data-theme="{{ theme }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "selfRequestsOnly": true}'>
+  <title>{% block title %}{% translate "Sharing Excess" %}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% translate "Share surplus food in Sri Lanka, nearest first." %}{% endblock %}">
+  {% for lang in ui_languages %}<link rel="alternate" hreflang="{{ lang.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ lang.url }}">
+  {% endfor %}<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+  <link rel="icon" href="{% static 'img/icon-192.png' %}" type="image/png">
+  <link rel="preload" href="{% static 'fonts/noto-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+  <script src="{% static 'js/vendor/alpine-csp.min.js' %}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
+<div class="shell">
+  {% include "partials/header.html" %}
+  <main id="main" tabindex="-1">{% block main %}{% endblock main %}</main>
+  {% include "partials/footer.html" %}
+</div>
+{% if messages %}
+<div class="messages" role="status" aria-live="polite">
+  {% for message in messages %}<div class="toast{% if message.tags %} toast--{{ message.tags }}{% endif %}">{{ message }}</div>{% endfor %}
+</div>
+{% endif %}
+</body>
+</html>

@@ -53,3 +53,11 @@ backups/
 # v3 spikes and design review
 spikes/**/.pytest_cache/
 docs/design/**/*.png
+
+# v3 generated files (setup.bat, the Docker build and CI create them)
+static/css/app.css
+locale/*/LC_MESSAGES/*.mo
+staticfiles/
+media/
+.coverage
+htmlcov/

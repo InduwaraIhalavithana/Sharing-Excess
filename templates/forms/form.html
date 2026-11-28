@@ -1,0 +1,3 @@
+{% if errors %}<div class="alert alert--error" role="alert">{% for e in errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+{% for field, errors in fields %}{{ field.as_field_group }}{% endfor %}
+{% for field in hidden_fields %}{{ field }}{% endfor %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Sharing Excess · Good food, nearest first" %}{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--hero">
+    <div class="stack" style="gap: 20px">
+      <p class="row muted font-semibold"><span class="live-dot" aria-hidden="true"></span> <span>{% translate "The new Sharing Excess is being built. Accounts work today; food listings come next." %}</span></p>
+      <h1>{% translate "Good food, nearest first." %}</h1>
+      <p style="font-size: var(--t-lg); max-width: 56ch">{% translate "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask." %}</p>
+      <div class="row">
+        {% if user.is_authenticated %}
+        <span class="chip">{% blocktranslate with name=user.name|default:user.email %}Signed in as {{ name }}{% endblocktranslate %}</span>
+        {% else %}
+        <a class="btn btn--leaf" href="{% url 'account_signup' %}">{% translate "Create an account" %}</a>
+        <a class="btn btn--turmeric" href="{% url 'account_login' %}">{% translate "Sign in" %}</a>
+        {% endif %}
+      </div>
+      <ol class="timeline panel">
+        <li data-done><div><b>{% translate "A donor posts food" %}</b><p class="muted">{% translate "Photo, quantity and when it expires. Takes under a minute." %}</p></div></li>
+        <li data-done><div><b>{% translate "You request what you need" %}</b><p class="muted">{% translate "It is held for you at once; nobody else can take it." %}</p></div></li>
+        <li data-done><div><b>{% translate "The donor accepts" %}</b><p class="muted">{% translate "Only then do you see the address and phone number." %}</p></div></li>
+        <li data-now><div><b>{% translate "Pick it up, then rate each other" %}</b><p class="muted">{% translate "Ratings help reliable people stand out." %}</p></div></li>
+      </ol>
+    </div>
+    <div class="panel lk-map" style="padding: 20px">
+      {% include "partials/map.svg" %}
+      <div class="stack text-sm" style="gap: 8px">
+        <b>{% translate "All 25 districts" %}</b>
+        <p class="muted">{% blocktranslate count n=districts|length %}{{ n }} district loaded{% plural %}{{ n }} districts loaded{% endblocktranslate %}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock main %}

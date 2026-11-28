@@ -1,91 +1,87 @@
 @echo off
-setlocal
-title Sharing Excess Launcher
+title Sharing Excess ^| Start
 cls
-
+setlocal EnableExtensions
 set "ROOT=%~dp0"
-set "QUIET=0"
-if /i "%~1"=="/q" set "QUIET=1"
+cd /d "%ROOT%"
 
 echo.
 echo  ============================================================
-echo    Sharing Excess ^| Starting All Services
+echo    Sharing Excess v3 ^| Starting
 echo  ============================================================
 echo.
 
-REM -- 1. Is everything installed?
-if not exist "%ROOT%frontend\node_modules" (
-    echo  [!] Frontend packages are not installed.
-    echo      Run:  cd frontend ^&^& npm install
-    echo.
-    if "%QUIET%"=="0" pause
-    exit /b 1
+call :find_docker || goto :fail
+if not exist "%ROOT%.env" (
+    echo  [!] .env is missing. Double-click setup.bat first.
+    goto :fail
 )
-if not exist "%ROOT%backend\.venv\Scripts\uvicorn.exe" (
-    echo  [!] backend\.venv was not found - falling back to a global uvicorn.
-    echo      Recommended setup is in README.md ^(Quick start^).
-    echo.
-)
+call :ensure_docker_running || goto :fail
 
-REM -- 2. Is PostgreSQL up? (only a warning: the database in backend\.env may live on another machine)
-netstat -ano 2>nul | findstr /L ":5432 " | findstr /L "LISTENING" >nul
+REM -- Port 8004 must be free, unless it is already this project's site.
+docker compose ps --status running --services 2>nul | findstr /x "web" >nul
 if errorlevel 1 (
-    echo  [!] Nothing is listening on PostgreSQL port 5432 - the backend will not start without its database.
-    echo      Start PostgreSQL first ^(ignore this if backend\.env points to a remote database^).
-    echo.
-)
-
-REM -- 3. Are the ports free?
-for %%P in (8003 5175) do (
-    netstat -ano 2>nul | findstr /L ":%%P " | findstr /L "LISTENING" >nul
+    netstat -ano 2>nul | findstr /L ":8004 " | findstr /L "LISTENING" >nul
     if not errorlevel 1 (
-        echo  [!] Port %%P is already in use.
-        echo      Run stop-services.bat first, then try again.
-        echo.
-        if "%QUIET%"=="0" pause
-        exit /b 1
+        echo  [!] Port 8004 is used by another program. Close it, then try again.
+        goto :fail
     )
 )
 
-REM -- 4. Backend, then wait until it really answers
-echo  [1/2] Starting Backend API   ^| port 8003
-REM cmd /c (not start's default /K): the window closes when the service ends instead of lingering at a prompt
-start "Sharing Excess - Backend :8003" cmd /c ""%ROOT%_run_backend.bat""
-call :wait_for "http://127.0.0.1:8003/api/health" 40 BACKEND_UP
-
-REM -- 5. Frontend, then wait until it really answers
-echo  [2/2] Starting Frontend      ^| port 5175
-start "Sharing Excess - Frontend :5175" cmd /c ""%ROOT%_run_frontend.bat""
-call :wait_for "http://localhost:5175/" 40 FRONTEND_UP
+echo  Starting the site, database, Redis, styles and mail inbox ^(Docker^)...
+docker compose up -d --wait db redis mailpit web css
+if errorlevel 1 (
+    echo.
+    echo  [!] Something did not start. To see why, run in this folder:
+    echo        docker compose logs web
+    goto :fail
+)
 
 echo.
 echo  ============================================================
-if "%BACKEND_UP%"=="1" (echo    Backend API  :  http://localhost:8003   [running]) else (echo    Backend API  :  NOT ANSWERING - read the Backend window for the error)
-if "%FRONTEND_UP%"=="1" (echo    Frontend     :  http://localhost:5175   [running]) else (echo    Frontend     :  NOT ANSWERING - read the Frontend window for the error)
-echo    API Docs     :  http://localhost:8003/docs
+echo    Sharing Excess is running.
 echo.
-echo    Services run in their own windows. Run stop-services.bat to shut them down.
+echo    Website      :  http://localhost:8004
+echo    Mail inbox   :  http://localhost:8026   ^(sign-up codes land here^)
+echo    Health       :  http://localhost:8004/health/
+echo.
+echo    Double-click stop-services.bat to stop everything.
 echo  ============================================================
 echo.
-if "%QUIET%"=="0" pause
-if "%BACKEND_UP%"=="1" if "%FRONTEND_UP%"=="1" exit /b 0
+if /i "%~1"=="/q" exit /b 0
+start "" "http://localhost:8004/"
+pause
+exit /b 0
+
+:fail
+echo.
+if /i not "%~1"=="/q" pause
 exit /b 1
 
-
-REM ---------------------------------------------------------------------------
-REM  :wait_for <url> <max seconds> <result variable>
-REM  Sets the variable to 1 as soon as the URL answers, or 0 after the time is up.
-REM  (ping is used as the sleep because "timeout" refuses to run without a keyboard)
-REM ---------------------------------------------------------------------------
-:wait_for
-set "%~3=0"
-for /l %%S in (1,1,%~2) do (
-    curl.exe -s -f -o nul --max-time 2 "%~1" >nul 2>&1
-    if not errorlevel 1 (
-        set "%~3=1"
-        goto :wait_for_done
-    )
-    ping -n 2 127.0.0.1 >nul
+:find_docker
+where docker >nul 2>&1 && exit /b 0
+if exist "%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin\docker.exe" (
+    set "PATH=%LOCALAPPDATA%\Programs\DockerDesktop\resources\bin;%PATH%"
+    exit /b 0
 )
-:wait_for_done
-exit /b 0
+if exist "%ProgramFiles%\Docker\Docker\resources\bin\docker.exe" (
+    set "PATH=%ProgramFiles%\Docker\Docker\resources\bin;%PATH%"
+    exit /b 0
+)
+echo  [!] Docker Desktop was not found. Install it from https://www.docker.com/products/docker-desktop/
+exit /b 1
+
+:ensure_docker_running
+docker info >nul 2>&1 && exit /b 0
+echo  Docker Desktop is not running. Starting it...
+if exist "%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe" (
+    start "" "%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe"
+) else (
+    start "" "%ProgramFiles%\Docker\Docker\Docker Desktop.exe"
+)
+for /l %%i in (1,1,60) do (
+    ping -n 3 127.0.0.1 >nul
+    docker info >nul 2>&1 && exit /b 0
+)
+echo  [!] Docker Desktop did not start within two minutes. Start it by hand, then try again.
+exit /b 1

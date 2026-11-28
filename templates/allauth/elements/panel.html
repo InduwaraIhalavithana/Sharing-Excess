@@ -1,0 +1,6 @@
+{% load allauth %}
+<section class="stack" style="padding: 16px; border-radius: 18px; background: var(--paddy-2)">
+  <h2 class="text-xl">{% slot title %}{% endslot %}</h2>
+  {% slot body %}{% endslot %}
+  {% if slots.actions %}<div class="row">{% for action in slots.actions %}{{ action }}{% endfor %}</div>{% endif %}
+</section>

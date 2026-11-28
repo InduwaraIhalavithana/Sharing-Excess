@@ -2,6 +2,27 @@
 
 > **v3 in progress (branch `v3`).** Sharing Excess is being rebuilt as a website on Django, PostgreSQL/PostGIS, HTMX, Celery and Channels. Plans, decisions and design are in [`docs/`](docs/README.md). The app described below is v2, which stays at the [`v2-final`](../../tree/v2-final) tag and on `master` until v3 is ready.
 
+### Run v3 on Windows (Docker only)
+
+Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/); nothing else is installed on your PC.
+
+1. Double-click **`setup.bat`** once. It creates `.env` with random secrets, asks for the admin email and password
+   (saved only in your local `.env`), builds the app and fills the database (25 districts, translations, styles).
+2. Double-click **`start-services.bat`**: the site opens at <http://localhost:8004>. Emails (sign-up and sign-in codes)
+   go to the local inbox at <http://localhost:8026>, never to real addresses.
+3. Double-click **`stop-services.bat`** to stop. Your data is kept.
+
+Ports: site 8004, PostGIS 5433, Redis 6380, mail inbox 8026, so v3 runs beside the other projects.
+
+Developer commands (run in this folder):
+
+```bash
+docker compose exec web python -m pytest tests/unit          # unit tests (real PostGIS)
+docker compose --profile e2e run --rm e2e                    # browser tests (Playwright)
+docker compose exec web python scripts/build_translations.py # refresh Sinhala/Tamil catalogues
+```
+
+
 **Donors · Recipients · NGOs · Admin** | Nearest-first matching | Stock-tracked requests | Events | Live notifications | Trilingual
 
 Full-stack web application for sharing surplus food in Sri Lanka. Donors post food and people nearby see it first; recipients request all or part of it and the donor accepts or declines (with a reason). On acceptance the two share contact details and arrange pickup or delivery. NGOs post events, and one admin account handles NGO approvals and moderation. It does not check food quality or supervise handovers. Built as a personal project.
