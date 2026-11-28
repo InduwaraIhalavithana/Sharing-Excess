@@ -49,3 +49,7 @@ backend/uploads/*
 
 # DB backups
 backups/
+
+# v3 spikes and design review
+spikes/**/.pytest_cache/
+docs/design/**/*.png

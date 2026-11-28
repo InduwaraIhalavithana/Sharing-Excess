@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listing · Sharing Excess v3 mock-up</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/mockup.css">
+<script src="assets/mockup.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top__row">
+  <a class="brand" href="home.html"><img src="assets/logo.png" alt=""> Sharing Excess</a>
+  <nav class="nav" aria-label="Main">
+    <a href="find-food.html" aria-current="page" data-i18n="nav_find">Find food</a>
+    <a href="#" data-i18n="nav_events">Events</a>
+    <a href="#" data-i18n="nav_ngos">NGOs</a>
+    <a href="#" data-i18n="nav_impact">Impact</a>
+  </nav>
+  <div class="top__tools">
+    <span class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="si" lang="si">සිං</button><button type="button" data-lang-btn="ta" lang="ta">தமி</button>
+    </span>
+    <span class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light">Light</button><button type="button" data-theme-btn="dark">Dark</button>
+    </span>
+    <a class="btn btn--leaf btn--sm" href="donor.html" data-i18n="nav_post">Post food</a>
+  </div>
+</div></header>
+<main class="band"><div class="wrap split split--detail">
+  <section class="stack">
+    <div class="food__media" style="background:#F7D58A;border-radius:var(--r-panel);aspect-ratio:16/9;display:grid;place-items:center;font-size:8rem" aria-hidden="true">🍛</div>
+    <div class="row"><span class="chip">Cooked meals</span><span class="chip chip--outline">Pickup</span><span class="chip chip--outline">Prepared at 4:30 pm</span></div>
+    <h1 style="font-size:var(--t-2xl)">Rice and curry, 5 vegetable curries</h1>
+    <p class="muted">Peradeniya, Kandy · 1.2 km from you · shared by <a href="#">Hilltop Guest House</a> ★ 4.8 (31)</p>
+    <p style="max-width:70ch">Cooked for a tour group that cancelled. Rice, dhal, potato, beans, pumpkin and papadam, packed in lunch boxes. Bring a bag; we can't deliver tonight.</p>
+    <p class="muted" style="font-size:var(--t-sm)">The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted.</p>
+  </section>
+
+  <aside class="stack" data-expires-in="100" data-window="360">
+    <div class="panel stack">
+      <p class="stock" style="font-size:1.1rem"><b class="num" style="font-size:2.4rem" data-live-stock>12</b> portions <span data-i18n="left">left</span> <span class="muted">of 20</span></p>
+      <div class="fresh" style="height:12px"></div>
+      <p class="row" style="justify-content:space-between"><span data-i18n="expires_in">Expires in</span> <span class="countdown" style="font-size:1.3rem"></span></p>
+      <div class="field"><label for="want">How many do you need?</label><input id="want" class="input" type="number" value="6" min="1" max="12"><span class="hint">Held for you as soon as you ask. Cancel any time before pickup.</span></div>
+      <div class="field"><label for="msg">Message to the donor (optional)</label><textarea id="msg" class="input" rows="2">Feeding 6 at home, can come by 7 pm.</textarea></div>
+      <button class="btn btn--leaf" data-i18n="request">Request food</button>
+      <p class="mock-note">Live: stock drops here when other people request (simulated every 6 seconds).</p>
+    </div>
+    <div class="panel stack"><h3>Pickup area</h3><p class="muted">Within about 1 km of Peradeniya junction. The exact point is shared after acceptance.</p></div>
+    <button class="btn btn--ghost btn--sm" style="justify-self:start">Report this listing</button>
+  </aside>
+</div></main><footer class="band band--leaf"><div class="wrap row" style="justify-content:space-between">
+  <p>Sharing Excess · surplus food, shared nearest first · Sri Lanka</p>
+  <p class="mock-note" style="color:#A9C2B3">Mock-up for design approval. Map: geoBoundaries (OpenStreetMap contributors), ODbL 1.0.</p>
+</div></footer>
+</body></html>
