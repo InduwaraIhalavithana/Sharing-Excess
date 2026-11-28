@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Donor dashboard · Sharing Excess v3 mock-up</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="assets/mockup.css">
+<script src="assets/mockup.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap top__row">
+  <a class="brand" href="home.html"><img src="assets/logo.png" alt=""> Sharing Excess</a>
+  <nav class="nav" aria-label="Main">
+    <a href="find-food.html" data-i18n="nav_find">Find food</a>
+    <a href="#" data-i18n="nav_events">Events</a>
+    <a href="#" data-i18n="nav_ngos">NGOs</a>
+    <a href="#" data-i18n="nav_impact">Impact</a>
+  </nav>
+  <div class="top__tools">
+    <span class="seg" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en">EN</button><button type="button" data-lang-btn="si" lang="si">සිං</button><button type="button" data-lang-btn="ta" lang="ta">தமி</button>
+    </span>
+    <span class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light">Light</button><button type="button" data-theme-btn="dark">Dark</button>
+    </span>
+    <a class="btn btn--leaf btn--sm" href="donor.html" data-i18n="nav_post">Post food</a>
+  </div>
+</div></header>
+<main>
+<section class="band band--alt"><div class="wrap stack">
+  <h1 style="font-size:var(--t-2xl)">Good evening, Hilltop Guest House</h1>
+  <div class="stats">
+    <div class="stat"><span class="stat__num num">2</span><span class="muted">listings live</span></div>
+    <div class="stat stat--warm"><span class="stat__num num" data-pending-count>2</span><span class="muted">requests waiting</span></div>
+    <div class="stat"><span class="stat__num num">412</span><span class="muted">meals shared so far</span></div>
+    <div class="stat stat--soon"><span class="stat__num num">★ 4.8</span><span class="muted">from 31 ratings</span></div>
+  </div>
+</div></section>
+<section class="band"><div class="wrap split split--dash">
+  <div class="stack">
+    <h2 class="row"><span class="live-dot" aria-hidden="true"></span> Requests waiting for you</h2>
+    <ul class="stack" style="list-style:none;margin:0;padding:0" data-live-incoming><li class="panel" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px">
+  <span style="width:42px;height:42px;border-radius:50%;background:var(--leaf-soft);display:grid;place-items:center;font-weight:800">KP</span>
+  <span><b>Kumari P. ★ 4.9</b> asks for <b class="num">6</b> of <i>Rice and curry</i><br><span class="muted" style="font-size:var(--t-sm)">Feeding 6 at home, can come by 7 pm.</span></span>
+  <span class="row"><button class="btn btn--leaf btn--sm" data-i18n="accept">Accept</button><button class="btn btn--danger btn--sm" data-i18n="decline">Decline</button></span>
+</li><li class="panel" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px">
+  <span style="width:42px;height:42px;border-radius:50%;background:var(--leaf-soft);display:grid;place-items:center;font-weight:800">HC</span>
+  <span><b>Hill Country Community Kitchen (NGO)</b> asks for <b class="num">20</b> of <i>Bread loaves</i><br><span class="muted" style="font-size:var(--t-sm)">For tonight's kitchen at Kandy Lake.</span></span>
+  <span class="row"><button class="btn btn--leaf btn--sm" data-i18n="accept">Accept</button><button class="btn btn--danger btn--sm" data-i18n="decline">Decline</button></span>
+</li></ul>
+    <template id="tpl-incoming"><li class="panel" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px">
+  <span style="width:42px;height:42px;border-radius:50%;background:var(--leaf-soft);display:grid;place-items:center;font-weight:800">RS</span>
+  <span><b>Ravi S. ★ 4.6</b> asks for <b class="num">4</b> of <i>Rice and curry</i><br><span class="muted" style="font-size:var(--t-sm)">Just now · 2.3 km away</span></span>
+  <span class="row"><button class="btn btn--leaf btn--sm" data-i18n="accept">Accept</button><button class="btn btn--danger btn--sm" data-i18n="decline">Decline</button></span>
+</li></template>
+    <p class="mock-note">Live: a new request arrives after 4 seconds (simulated).</p>
+    <h2 style="margin-top:12px">Your listings</h2>
+    <div class="grid-food"><article class="food" data-expires-in="100" data-window="360">
+  <div class="food__media" style="background:#F7D58A">
+    <div style="display:grid;place-items:center;height:100%;font-size:4.2rem" aria-hidden="true">🍛</div>
+    <span class="chip chip--outline" style="background:var(--card)">Cooked meals</span>
+    <span class="food__dist">1.2 km</span>
+  </div>
+  <div class="food__body">
+    <h3 class="food__title"><a href="listing.html" style="text-decoration:none">Rice and curry, 5 vegetable curries</a></h3>
+    <p class="food__meta"><span>Peradeniya, Kandy</span><span>Hilltop Guest House</span></p>
+    <div class="fresh" role="presentation"></div>
+    <div class="food__foot">
+      <span class="stock"><b class="num">12</b> portions <span data-i18n="left">left</span></span>
+      <span class="countdown" aria-label="Time until expiry"></span>
+    </div>
+  </div>
+</article><article class="food" data-expires-in="340" data-window="720">
+  <div class="food__media" style="background:#EFD3A7">
+    <div style="display:grid;place-items:center;height:100%;font-size:4.2rem" aria-hidden="true">🍞</div>
+    <span class="chip chip--outline" style="background:var(--card)">Bakery</span>
+    <span class="food__dist">2.1 km</span>
+  </div>
+  <div class="food__body">
+    <h3 class="food__title"><a href="listing.html" style="text-decoration:none">Fresh bread loaves and buns</a></h3>
+    <p class="food__meta"><span>Kandy town, Kandy</span><span>Sunrise Bakery</span></p>
+    <div class="fresh" role="presentation"></div>
+    <div class="food__foot">
+      <span class="stock"><b class="num">20</b> loaves <span data-i18n="left">left</span></span>
+      <span class="countdown" aria-label="Time until expiry"></span>
+    </div>
+  </div>
+</article></div>
+  </div>
+  <aside class="stack">
+    <div class="panel stack" style="border-top:6px solid var(--turmeric)">
+      <h3 data-i18n="share">Share surplus food</h3>
+      <div class="field"><label for="t">What is it?</label><input id="t" class="input" placeholder="e.g. Rice and curry, 5 curries"></div>
+      <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="field"><label for="n">Quantity</label><input id="n" class="input" value="10"></div><div class="field"><label for="un">Unit</label><select id="un" class="select"><option>portions</option><option>kg</option><option>loaves</option></select></div></div>
+      <div class="field"><label for="x">Expires</label><input id="x" class="input" value="Today, 9:00 pm"></div>
+      <label class="row" style="font-size:var(--t-sm)"><input type="checkbox"> It is safe to eat and not expired</label>
+      <button class="btn btn--leaf">Post food</button>
+      <p class="hint">Photos, pickup point and address come next. Address and phone stay private until you accept a request.</p>
+    </div>
+  </aside>
+</div></section>
+</main><footer class="band band--leaf"><div class="wrap row" style="justify-content:space-between">
+  <p>Sharing Excess · surplus food, shared nearest first · Sri Lanka</p>
+  <p class="mock-note" style="color:#A9C2B3">Mock-up for design approval. Map: geoBoundaries (OpenStreetMap contributors), ODbL 1.0.</p>
+</div></footer>
+</body></html>

@@ -1,5 +1,7 @@
 # Sharing Excess — Food Redistribution Platform for Sri Lanka
 
+> **v3 in progress (branch `v3`).** Sharing Excess is being rebuilt as a website on Django, PostgreSQL/PostGIS, HTMX, Celery and Channels. Plans, decisions and design are in [`docs/`](docs/README.md). The app described below is v2, which stays at the [`v2-final`](../../tree/v2-final) tag and on `master` until v3 is ready.
+
 **Donors · Recipients · NGOs · Admin** | Nearest-first matching | Stock-tracked requests | Events | Live notifications | Trilingual
 
 Full-stack web application for sharing surplus food in Sri Lanka. Donors post food and people nearby see it first; recipients request all or part of it and the donor accepts or declines (with a reason). On acceptance the two share contact details and arrange pickup or delivery. NGOs post events, and one admin account handles NGO approvals and moderation. It does not check food quality or supervise handovers. Built as a personal project.

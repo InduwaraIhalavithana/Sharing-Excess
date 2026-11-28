@@ -4,7 +4,7 @@ name: CI
 # then make sure the Docker images still build.
 on:
   push:
-    branches: [master, main]
+    branches: [master, main, v3]
   pull_request:
   workflow_dispatch:
 
@@ -84,3 +84,21 @@ jobs:
         run: docker compose config -q
       - name: Build backend and frontend images
         run: docker compose build
+
+  spikes:
+    name: v3 Phase 0 spikes (GeoDjango, live updates, CSP)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: spikes
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the spike image
+        run: docker compose build
+      - name: Start PostGIS and Redis
+        run: docker compose up -d --wait db redis
+      - name: Tests (districts, distance order, stock constraint, WebSocket push, CSP)
+        run: docker compose run --rm web python -m pytest
+      - name: Stop
+        if: always()
+        run: docker compose down -v

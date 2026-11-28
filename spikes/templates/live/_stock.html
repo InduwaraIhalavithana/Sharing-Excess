@@ -1,0 +1,3 @@
+<p id="stock" {% if oob %}hx-swap-oob="true"{% endif %} class="mt-4 text-xl" aria-live="polite">
+  <strong data-testid="available">{{ listing.quantity_available }}</strong> of {{ listing.quantity_total }} portions left
+</p>
