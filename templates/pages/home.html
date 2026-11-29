@@ -3,10 +3,10 @@
 {% block main %}
 <section class="band">
   <div class="wrap split split--hero">
-    <div class="stack" style="gap: 20px">
+    <div class="stack stack--roomy">
       <p class="row muted font-semibold"><span class="live-dot" aria-hidden="true"></span> <span>{% translate "The new Sharing Excess is being built. Accounts work today; food listings come next." %}</span></p>
       <h1>{% translate "Good food, nearest first." %}</h1>
-      <p style="font-size: var(--t-lg); max-width: 56ch">{% translate "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask." %}</p>
+      <p class="lede">{% translate "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask." %}</p>
       <div class="row">
         {% if user.is_authenticated %}
         <span class="chip">{% blocktranslate with name=user.name|default:user.email %}Signed in as {{ name }}{% endblocktranslate %}</span>
@@ -22,9 +22,9 @@
         <li data-now><div><b>{% translate "Pick it up, then rate each other" %}</b><p class="muted">{% translate "Ratings help reliable people stand out." %}</p></div></li>
       </ol>
     </div>
-    <div class="panel lk-map" style="padding: 20px">
+    <div class="panel panel--snug lk-map">
       {% include "partials/map.svg" %}
-      <div class="stack text-sm" style="gap: 8px">
+      <div class="stack stack--tight text-sm">
         <b>{% translate "All 25 districts" %}</b>
         <p class="muted">{% blocktranslate count n=districts|length %}{{ n }} district loaded{% plural %}{{ n }} districts loaded{% endblocktranslate %}</p>
       </div>

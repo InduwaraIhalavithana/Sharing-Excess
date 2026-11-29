@@ -326,5 +326,17 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .seg a { color: var(--muted); font: 600 var(--t-sm)/1 var(--font-body); padding: 7px 10px; border-radius: var(--r-chip); text-decoration: none; }
 .seg a[aria-current="true"] { background: var(--leaf); color: var(--on-leaf); }
 .seg a:hover:not([aria-current="true"]) { background: var(--leaf-soft); color: var(--ink); }
+/* Small modifiers instead of style="" attributes: the strict CSP (style-src 'self') drops inline styles. */
+.stack--roomy { gap: 20px; }
+.stack--tight { gap: 8px; }
+.lede { font-size: var(--t-lg); max-width: 56ch; }
+.panel--snug { padding: 20px; }
+.row--spread { justify-content: space-between; }
+.on-leaf-muted { color: #A9C2B3; }
+.inset-panel { padding: 16px; border-radius: 18px; background: var(--paddy-2); }
+.auth__card--wide { max-width: 760px; }
+.ticker--on-leaf { max-width: 420px; }
+.ticker--on-leaf li { background: rgb(255 255 255 / .07); }
+.fresh--sample { --life: .35; }
 [hidden] { display: none !important; }
 }

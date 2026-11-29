@@ -47,9 +47,11 @@ COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
 COPY . .
 COPY --from=css /app/static/css/app.css ./static/css/app.css
+# The Tailwind source is only for the css stage; collectstatic's manifest can't resolve its @import.
+RUN rm -rf static/src
 ENV DJANGO_SETTINGS_MODULE=config.settings.prod
-RUN SECRET_KEY=build-only-not-secret-0123456789abcdef0123456789 DATABASE_URL=postgis://x:x@localhost/x \
-    python manage.py collectstatic --noinput && python manage.py compilemessages -v0 \
+RUN export SECRET_KEY=build-only-not-secret-0123456789abcdef0123456789-xyz DATABASE_URL=postgis://x:x@localhost/x \
+ && python manage.py collectstatic --noinput && python manage.py compilemessages -v0 \
  && useradd --create-home app && chown -R app /app
 USER app
 EXPOSE 8004

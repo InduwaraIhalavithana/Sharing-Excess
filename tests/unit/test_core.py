@@ -77,3 +77,11 @@ def test_root_opens_in_the_last_language_used(client):
 def test_root_redirects_to_a_language(client):
     response = client.get("/")
     assert response.status_code == 302 and response["Location"] in {"/en/", "/si/", "/ta/"}
+
+
+def test_templates_have_no_inline_styles():
+    """The CSP is style-src 'self', so browsers drop style="" attributes; use a CSS class instead."""
+    from pathlib import Path
+
+    offenders = [str(p) for p in Path("templates").rglob("*.html") if 'style="' in p.read_text(encoding="utf-8")]
+    assert offenders == []
