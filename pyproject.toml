@@ -107,8 +107,7 @@ forbidden_modules = [
 ]
 
 [[tool.importlinter.contracts]]
-name = "Listings never depend on requests (requests depend on listings)"
+name = "Listing domain code never depends on requests (requests depend on listings; pages may combine both)"
 type = "forbidden"
-source_modules = ["apps.listings"]
+source_modules = ["apps.listings.models", "apps.listings.services", "apps.listings.selectors"]
 forbidden_modules = ["apps.requests", "apps.ratings", "apps.feedback", "apps.notifications"]
-ignore_imports = ["apps.listings.admin -> apps.requests.services"]
