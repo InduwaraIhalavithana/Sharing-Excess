@@ -397,7 +397,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .food:hover { box-shadow: var(--shadow), 0 0 0 2px color-mix(in oklab, var(--leaf) 40%, transparent); }
 .food__emoji { display: grid; place-items: center; height: 100%; font-size: 4.2rem; }
 .chip--on-media { background: var(--card); }
-.food__dist--near { background: color-mix(in oklab, var(--leaf) 85%, black); }
+.food__dist--near { background: #0F5C40; } /* fixed in both themes: the light text keeps 7:1 on any photo colour */
 .food__media--cooked_meals { background: #F7D58A; }
 .food__media--rice_grains { background: #F3E7C4; }
 .food__media--vegetables_fruits { background: #C9E7B9; }
