@@ -1,0 +1,112 @@
+from decimal import Decimal
+
+from django.conf import settings
+from django.contrib.gis.db import models
+from django.db.models import F, Q
+from django.utils.translation import gettext_lazy as _
+
+MAX_DAYS_AHEAD = 30
+MAX_IMAGES = 3
+MAX_QUANTITY = Decimal("100000")
+
+
+class Category(models.TextChoices):
+    COOKED_MEALS = "cooked_meals", _("Cooked meals")
+    RICE_GRAINS = "rice_grains", _("Rice and grains")
+    VEGETABLES_FRUITS = "vegetables_fruits", _("Vegetables and fruit")
+    BAKERY = "bakery", _("Bakery")
+    DAIRY_EGGS = "dairy_eggs", _("Dairy and eggs")
+    PACKAGED = "packaged", _("Packaged food")
+    BEVERAGES = "beverages", _("Drinks")
+    OTHER = "other", _("Other")
+
+
+class Unit(models.TextChoices):
+    KG = "kg", "kg"
+    G = "g", "g"
+    L = "l", "l"
+    ML = "ml", "ml"
+    PACKS = "packs", _("packs")
+    PACKETS = "packets", _("packets")
+    PORTIONS = "portions", _("portions")
+    PIECES = "pieces", _("pieces")
+    BOXES = "boxes", _("boxes")
+    LOAVES = "loaves", _("loaves")
+    MEALS = "meals", _("meals")
+
+
+class Fulfilment(models.TextChoices):
+    PICKUP = "pickup", _("Pickup")
+    DELIVERY = "delivery", _("Delivery")
+    BOTH = "both", _("Pickup or delivery")
+
+
+class Listing(models.Model):
+    """One post of surplus food. `quantity_available` is what nobody holds yet; requests hold the rest."""
+
+    class Status(models.TextChoices):
+        ACTIVE = "active", _("Available")
+        SOLD_OUT = "sold_out", _("All requested")
+        EXPIRED = "expired", _("Expired")
+        CLOSED = "closed", _("Closed")
+
+    donor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, verbose_name=_("donor"), on_delete=models.CASCADE, related_name="listings"
+    )
+    title = models.CharField(_("food"), max_length=120)
+    description = models.TextField(_("description"), blank=True, max_length=2000)
+    category = models.CharField(_("category"), max_length=20, choices=Category.choices)
+    unit = models.CharField(_("unit"), max_length=10, choices=Unit.choices)
+    quantity_total = models.DecimalField(_("total quantity"), max_digits=10, decimal_places=2)
+    quantity_available = models.DecimalField(_("quantity left"), max_digits=10, decimal_places=2)
+    district = models.ForeignKey(
+        "geo.District", verbose_name=_("district"), on_delete=models.PROTECT, related_name="listings"
+    )
+    area = models.CharField(_("town or area"), max_length=120)
+    # Private: the exact pickup point, address and phone are shown only to the donor and the accepted recipient.
+    pickup_point = models.PointField(_("pickup point"), srid=4326, null=True, blank=True)
+    pickup_address = models.TextField(_("pickup address"), blank=True, max_length=500)
+    contact_phone = models.CharField(_("contact phone"), max_length=20, blank=True)
+    # Public: the pickup point snapped to a grid of about 1 km, safe to put on a map.
+    public_point = models.PointField(srid=4326, null=True, blank=True)
+    prepared_at = models.DateTimeField(_("prepared at"), null=True, blank=True)
+    expires_at = models.DateTimeField(_("expires at"))
+    fulfilment = models.CharField(_("pickup or delivery"), max_length=10, choices=Fulfilment.choices)
+    safety_confirmed = models.BooleanField(_("safe and not expired"), default=False)
+    status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.ACTIVE)
+    created_at = models.DateTimeField(_("posted"), auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = _("food listing")
+        verbose_name_plural = _("food listings")
+        indexes = [models.Index(fields=["status", "expires_at"])]
+        constraints = [
+            # The last line of defence: no code path can promise more food than there is.
+            models.CheckConstraint(
+                condition=Q(quantity_available__gte=0) & Q(quantity_available__lte=F("quantity_total")),
+                name="listing_stock_in_range",
+            ),
+            models.CheckConstraint(condition=Q(quantity_total__gt=0), name="listing_total_positive"),
+        ]
+
+    def __str__(self) -> str:
+        return self.title
+
+    @property
+    def quantity_held(self) -> Decimal:
+        return self.quantity_total - self.quantity_available
+
+
+class ListingImage(models.Model):
+    listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="images")
+    image = models.ImageField(_("photo"), upload_to="listings/%Y/%m/")
+    position = models.PositiveSmallIntegerField(default=1)
+
+    class Meta:
+        ordering = ["position"]
+        constraints = [models.UniqueConstraint(fields=["listing", "position"], name="listing_image_position")]
+
+    def __str__(self) -> str:
+        return f"{self.listing} #{self.position}"

@@ -37,6 +37,13 @@ INSTALLED_APPS = [
     "apps.geo",
     "apps.accounts",
     "apps.organisations",
+    "apps.listings",
+    "apps.requests",
+    "apps.ratings",
+    "apps.reports",
+    "apps.events",
+    "apps.feedback",
+    "apps.notifications",
     "apps.pages",
 ]
 

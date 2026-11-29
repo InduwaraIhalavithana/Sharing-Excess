@@ -90,7 +90,10 @@ root_packages = ["apps"]
 [[tool.importlinter.contracts]]
 name = "Layers inside each app: views -> services/selectors -> models"
 type = "layers"
-containers = ["apps.accounts", "apps.geo", "apps.pages"]
+containers = [
+    "apps.accounts", "apps.geo", "apps.pages", "apps.organisations", "apps.listings", "apps.requests",
+    "apps.ratings", "apps.reports", "apps.events", "apps.feedback", "apps.notifications",
+]
 layers = ["(views)", "(services) | (selectors)", "(models)"]
 exhaustive = false
 
@@ -98,4 +101,14 @@ exhaustive = false
 name = "core does not depend on feature apps"
 type = "forbidden"
 source_modules = ["apps.core"]
-forbidden_modules = ["apps.accounts", "apps.geo", "apps.pages"]
+forbidden_modules = [
+    "apps.accounts", "apps.geo", "apps.pages", "apps.organisations", "apps.listings", "apps.requests",
+    "apps.ratings", "apps.reports", "apps.events", "apps.feedback", "apps.notifications",
+]
+
+[[tool.importlinter.contracts]]
+name = "Listings never depend on requests (requests depend on listings)"
+type = "forbidden"
+source_modules = ["apps.listings"]
+forbidden_modules = ["apps.requests", "apps.ratings", "apps.feedback", "apps.notifications"]
+ignore_imports = ["apps.listings.admin -> apps.requests.services"]

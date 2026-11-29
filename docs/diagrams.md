@@ -164,8 +164,9 @@ stateDiagram-v2
   accepted --> collected: picked up
   accepted --> cancelled: either side cancels / stock returned
   accepted --> no_show: donor reports no-show / stock returned
-  accepted --> expired: listing expires before pickup / stock returned
+  accepted --> completed: donor confirms the handover
   collected --> completed: handover confirmed
+  note right of accepted: an agreed handover is not expired when the listing expires (as in v2)
   completed --> [*]: both sides may rate once
   declined --> [*]
   cancelled --> [*]

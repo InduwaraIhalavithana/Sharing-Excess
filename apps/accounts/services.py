@@ -1,7 +1,10 @@
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import User
+from apps.core.errors import NotAllowed, NotFound
+from apps.core.services import audit
 from apps.geo.models import District
 from apps.organisations.models import NgoProfile
 
@@ -39,3 +42,20 @@ def ensure_admin(email: str, password: str) -> tuple[User, bool]:
 
     EmailAddress.objects.update_or_create(user=user, email=email, defaults={"verified": True, "primary": True})
     return user, created
+
+
+@transaction.atomic
+def set_suspended(admin: User, user_id: int, suspended: bool) -> User:
+    """Suspend or restore an account. A suspended person cannot sign in or act; the admin account is protected."""
+    if not admin.is_admin:
+        raise NotAllowed(_("Only the admin can do this."))
+    user = User.objects.select_for_update().filter(pk=user_id).first()
+    if user is None:
+        raise NotFound(_("Account not found."))
+    if user.is_admin:
+        raise NotAllowed(_("The admin account cannot be changed here."))
+    user.is_suspended = suspended
+    user.is_active = not suspended
+    user.save(update_fields=["is_suspended", "is_active"])
+    audit(admin, "user.suspend" if suspended else "user.restore", user)
+    return user

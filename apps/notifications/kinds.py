@@ -1,0 +1,57 @@
+"""Every notification kind and its text (Factory method: `render` builds the text for one notification).
+
+Texts are translated when they are read, so a person who switches to Sinhala sees old notifications in Sinhala too.
+Parameters hold only names, numbers and codes: food = listing title, qty + unit, who = person or organisation,
+reason = what the other person typed, event = event title.
+"""
+
+from dataclasses import dataclass
+from typing import Any
+
+from django.utils.functional import Promise
+from django.utils.translation import gettext_lazy as _
+
+from apps.listings.models import Unit
+
+
+@dataclass(frozen=True)
+class Text:
+    title: str
+    body: str
+
+
+KINDS: dict[str, tuple[Promise, Promise]] = {
+    "request_created": (
+        _("%(who)s requested your food"),
+        _("%(qty)s %(unit)s of %(food)s. It is held for them until you answer."),
+    ),
+    "request_accepted": (
+        _("Your request was accepted"),
+        _("%(qty)s %(unit)s of %(food)s is yours. You can now see the pickup details."),
+    ),
+    "request_declined": (_("Your request was declined"), _("%(food)s. Reason: %(reason)s")),
+    "request_expired": (_("Your request expired"), _("%(food)s expired before the donor answered.")),
+    "request_cancelled": (_("%(who)s cancelled the request"), _("%(qty)s %(unit)s of %(food)s is back on offer.")),
+    "request_collected": (_("%(who)s marked the food as collected"), _("%(food)s")),
+    "request_completed": (_("Handover completed"), _("%(food)s. Please rate how it went.")),
+    "request_no_show": (
+        _("You were marked as not collecting the food"),
+        _("%(food)s. If this is a mistake, contact the donor."),
+    ),
+    "listing_removed": (_("Your food listing was removed by the admin"), _("%(food)s. Reason: %(reason)s")),
+    "ngo_approved": (_("Your organisation is approved"), _("You can now request food and publish events.")),
+    "ngo_rejected": (_("Your organisation was not approved"), _("Reason: %(reason)s")),
+    "event_cancelled": (_("An event you joined was cancelled"), _("%(event)s")),
+    "rating_received": (_("You received a rating"), _("%(stars)s stars for %(food)s.")),
+    "feedback_replied": (_("The admin replied to your feedback"), _("Open it to read the reply.")),
+}
+
+
+def render(kind: str, params: dict[str, Any]) -> Text:
+    title, body = KINDS[kind]
+    values = dict(params)
+    if "unit" in values and values["unit"] in Unit.values:
+        values["unit"] = Unit(values["unit"]).label
+    if not values.get("reason"):
+        values["reason"] = "-"
+    return Text(str(title) % values, str(body) % values)
