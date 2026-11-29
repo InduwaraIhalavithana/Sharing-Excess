@@ -5,7 +5,7 @@ from django.core.paginator import Paginator
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
@@ -17,6 +17,7 @@ from apps.geo.models import District
 from apps.organisations.selectors import is_approved_ngo
 
 
+@require_safe
 def event_list(request: HttpRequest) -> HttpResponse:
     qs = selectors.upcoming()
     district = District.objects.filter(slug=request.GET.get("district", "")).first()
@@ -40,6 +41,7 @@ def event_list(request: HttpRequest) -> HttpResponse:
     )
 
 
+@require_safe
 def event_detail(request: HttpRequest, pk: int) -> HttpResponse:
     event = (
         CommunityEvent.objects.select_related("district", "owner__ngo_profile")
@@ -168,11 +170,13 @@ def cancel(request: AuthedRequest, pk: int) -> HttpResponse:
 
 
 @login_required
+@require_safe
 def attendees(request: AuthedRequest, pk: int) -> HttpResponse:
     event = _own_event(request, pk)
     return render(request, "events/attendees.html", {"event": event, "signups": selectors.attendees(event)})
 
 
+@require_safe
 def unsubscribe(request: HttpRequest) -> HttpResponse:
     """The link at the bottom of every event email. Signed, so nobody can unsubscribe someone else."""
     try:

@@ -1,6 +1,7 @@
 from django.db.models import Q
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import render
+from django.views.decorators.http import require_safe
 
 from apps.events.selectors import upcoming
 from apps.geo.models import District
@@ -9,6 +10,7 @@ from apps.organisations.models import NgoProfile
 from apps.ratings.selectors import recent_for, summary_for
 
 
+@require_safe
 def ngo_list(request: HttpRequest) -> HttpResponse:
     district = District.objects.filter(slug=request.GET.get("district", "")).first()
     qs = selectors.ngo_directory(district.pk if district else None)
@@ -27,6 +29,7 @@ def ngo_list(request: HttpRequest) -> HttpResponse:
     )
 
 
+@require_safe
 def ngo_detail(request: HttpRequest, pk: int) -> HttpResponse:
     profile = selectors.ngo_directory().filter(pk=pk).first()
     if profile is None or profile.status != NgoProfile.Status.APPROVED:

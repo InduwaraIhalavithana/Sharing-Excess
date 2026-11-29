@@ -18,6 +18,8 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
   `/.well-known/security.txt`.
 - CI: OWASP ZAP baseline (fails on High or unaccepted Medium), pip-audit, CodeQL, Dependabot (7-day cooldown) and
   SonarCloud (runs once a `SONAR_TOKEN` secret is added).
+- SonarCloud findings fixed: read-only pages answer only GET/HEAD, theme and language cookies are secure on HTTPS,
+  form help text is escaped, two unhandled promises in `app.js`. Badges for CI, quality gate, coverage and security.
 
 ### Added (Phase 5: background jobs and live updates)
 

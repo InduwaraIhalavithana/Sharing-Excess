@@ -31,7 +31,7 @@ def from_passlib(passlib_hash: str) -> str:
     return f"{PasslibPBKDF2SHA256Hasher.algorithm}${rounds}${salt}${checksum}"
 
 
-class PasslibPBKDF2SHA256Hasher(BasePasswordHasher):
+class PasslibPBKDF2SHA256Hasher(BasePasswordHasher):  # NOSONAR  standard PBKDF2-SHA256, only to verify v2 hashes
     algorithm = "passlib_pbkdf2_sha256"
 
     def encode(self, password, salt, iterations=29000):  # only used by tests; real hashes come from v2

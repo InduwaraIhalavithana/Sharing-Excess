@@ -5,13 +5,14 @@ from django.shortcuts import render
 from django.template import loader
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 THEMES = {"light", "dark", "system"}
 THEME_COOKIE = "theme"
 
 
 @never_cache
+@require_safe
 def health(request: HttpRequest) -> JsonResponse:
     """Liveness and dependencies: the database and the cache must both answer."""
     checks = {}
@@ -39,7 +40,9 @@ def set_theme(request: HttpRequest) -> HttpResponse:
         nxt = "/"
     response = HttpResponse(status=204) if request.headers.get("HX-Request") else HttpResponseRedirect(nxt)
     if theme in THEMES:
-        response.set_cookie(THEME_COOKIE, theme, max_age=60 * 60 * 24 * 365, samesite="Lax", httponly=True)
+        response.set_cookie(
+            THEME_COOKIE, theme, max_age=60 * 60 * 24 * 365, samesite="Lax", httponly=True, secure=request.is_secure()
+        )
     return response
 
 
@@ -52,6 +55,7 @@ def server_error(request: HttpRequest) -> HttpResponse:
     return HttpResponse(loader.get_template("500.html").render(), status=500)
 
 
+@require_safe
 def security_txt(request: HttpRequest) -> HttpResponse:
     """RFC 9116: how to report a security problem."""
     from datetime import timedelta
@@ -70,6 +74,7 @@ def security_txt(request: HttpRequest) -> HttpResponse:
     return HttpResponse("".join(line + chr(10) for line in lines), content_type="text/plain")
 
 
+@require_safe
 def metrics(request: HttpRequest) -> HttpResponse:
     """Prometheus scrape endpoint. Hidden (404) unless METRICS_TOKEN is set and sent as a bearer token."""
     import hmac

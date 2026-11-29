@@ -346,3 +346,14 @@ def test_too_many_files_in_one_form_are_refused(client, donor, kandy):
     client.force_login(donor)
     response = client.post("/en/food/new/", {"title": "x", "photos": [photo(f"{i}.png") for i in range(6)]})
     assert response.status_code == 400
+
+
+@pytest.mark.parametrize("path", ["/en/", "/en/food/", "/en/events/", "/en/ngos/", "/en/about/", "/health/"])
+def test_read_only_pages_refuse_other_methods(client, path):
+    assert client.post(path).status_code == 405
+    assert client.head(path).status_code in (200, 302)
+
+
+def test_cookies_are_secure_on_https(client):
+    response = client.post("/set-theme/", {"theme": "dark"}, secure=True)
+    assert response.cookies["theme"]["secure"]

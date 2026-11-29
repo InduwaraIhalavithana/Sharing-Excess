@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.notifications import services
@@ -14,6 +14,7 @@ from apps.privacy.services import set_consent
 
 
 @login_required
+@require_safe
 def notification_list(request: AuthedRequest) -> HttpResponse:
     page = Paginator(Notification.objects.filter(user=request.user), 25).get_page(request.GET.get("page"))
     items = [{"n": n, "text": render_kind(n.kind, n.params)} for n in page]
@@ -21,6 +22,7 @@ def notification_list(request: AuthedRequest) -> HttpResponse:
 
 
 @login_required
+@require_safe
 def bell(request: AuthedRequest) -> HttpResponse:
     """The unread count in the header, polled every minute (Phase 5 pushes it instead)."""
     return render(request, "notifications/_bell.html", {"unread": services.unread_count(request.user)})
@@ -83,6 +85,7 @@ def push_unsubscribe(request: AuthedRequest) -> HttpResponse:
     return JsonResponse({"ok": True})
 
 
+@require_safe
 def service_worker(request: HttpRequest) -> HttpResponse:
     """Served from the site root so it may handle pushes for every page."""
     response = render(request, "notifications/sw.js", content_type="application/javascript")

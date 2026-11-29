@@ -7,7 +7,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
@@ -40,6 +40,7 @@ def timeline(request: FoodRequest) -> list[dict]:
 
 
 @login_required
+@require_safe
 def request_list(request: AuthedRequest) -> HttpResponse:
     tab = request.GET.get("tab", "open") if request.GET.get("tab") in TABS else "open"
     qs = requests_for(request.user).filter(status__in=TABS[tab]).select_related("listing__district")
@@ -65,6 +66,7 @@ def _visible(request: HttpRequest, pk: int) -> FoodRequest:
 
 
 @login_required
+@require_safe
 def request_detail(request: AuthedRequest, pk: int) -> HttpResponse:
     req = _visible(request, pk)
     mine = req.recipient_id == request.user.pk

@@ -18,7 +18,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
@@ -83,6 +83,7 @@ class Filters:
         return bool(self.categories or self.fulfilment or self.query or self.radius)
 
 
+@require_safe
 def find_food(request: HttpRequest) -> HttpResponse:
     filters = Filters.from_request(request)
     location_allowed = True
@@ -152,6 +153,7 @@ def _panel_context(request: HttpRequest, listing: Listing, error: str = "") -> d
     }
 
 
+@require_safe
 def listing_detail(request: HttpRequest, pk: int) -> HttpResponse:
     listing = selectors.public_listing(pk, request.user if request.user.is_authenticated else None)
     if listing is None:

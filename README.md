@@ -1,5 +1,7 @@
 # Sharing Excess — Food Redistribution Platform for Sri Lanka
 
+[![CI](https://github.com/InduwaraIhalavithana/Sharing-Excess/actions/workflows/ci.yml/badge.svg?branch=v3)](https://github.com/InduwaraIhalavithana/Sharing-Excess/actions/workflows/ci.yml?query=branch%3Av3) [![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=coverage)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess) [![Security](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess)
+
 > **v3 in progress (branch `v3`).** Sharing Excess is being rebuilt as a website on Django, PostgreSQL/PostGIS, HTMX, Celery and Channels. Plans, decisions and design are in [`docs/`](docs/README.md). The app described below is v2, which stays at the [`v2-final`](../../tree/v2-final) tag and on `master` until v3 is ready.
 
 ### Run v3 on Windows (Docker only)
