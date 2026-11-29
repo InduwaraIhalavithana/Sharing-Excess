@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Contact" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "Contact the Sharing Excess admin." %}{% endblock %}
+{% block og_title %}{% translate "Contact" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--detail">
+    <div class="stack">
+      <h1>{% translate "Contact us" %}</h1>
+      <p class="lede">{% translate "Questions, problems or ideas: write to the admin. To report a listing, person or event, use the report link on its page instead." %}</p>
+      {% for message in messages %}<p class="notice notice--{{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+      <form class="form panel" method="post" novalidate data-keep-form>
+        {% csrf_token %}
+        <div class="field"{% if errors.name %} data-invalid{% endif %}>
+          <label for="c-name">{% translate "Your name" %}</label>
+          <input id="c-name" name="name" type="text" value="{{ data.name }}" maxlength="120" autocomplete="name" required{% if errors.name %} aria-describedby="c-name-err" aria-invalid="true"{% endif %}>
+          {% if errors.name %}<ul class="errors" id="c-name-err"><li>{{ errors.name }}</li></ul>{% endif %}
+        </div>
+        <div class="field"{% if errors.email %} data-invalid{% endif %}>
+          <label for="c-email">{% translate "Email address" %}</label>
+          <input id="c-email" name="email" type="email" value="{{ data.email }}" autocomplete="email" required{% if errors.email %} aria-describedby="c-email-err" aria-invalid="true"{% endif %}>
+          {% if errors.email %}<ul class="errors" id="c-email-err"><li>{{ errors.email }}</li></ul>{% endif %}
+        </div>
+        <div class="field"{% if errors.message %} data-invalid{% endif %}>
+          <label for="c-message">{% translate "Message" %}</label>
+          <textarea id="c-message" name="message" rows="6" maxlength="3000" required{% if errors.message %} aria-describedby="c-message-err" aria-invalid="true"{% endif %}>{{ data.message }}</textarea>
+          {% if errors.message %}<ul class="errors" id="c-message-err"><li>{{ errors.message }}</li></ul>{% endif %}
+        </div>
+        <label class="hp" aria-hidden="true">{% translate "Leave this empty" %}<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" class="btn btn--leaf">{% translate "Send message" %}</button>
+      </form>
+    </div>
+    <aside class="stack">
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Email" %}</h2>
+        {% if admin_email %}<p><a href="mailto:{{ admin_email }}">{{ admin_email }}</a></p>{% endif %}
+        <p class="muted text-sm">{% translate "The admin usually replies within two days." %}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ ngo.org_name }} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% if ngo.description %}{{ ngo.description|truncatechars:150 }}{% else %}{% blocktranslate with org=ngo.org_name %}{{ org }} on Sharing Excess.{% endblocktranslate %}{% endif %}{% endblock %}
+{% block og_title %}{{ ngo.org_name }}{% endblock %}
+{% block head %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context": "https://schema.org", "@type": "NGO", "name": "{{ ngo.org_name|escapejs }}"{% if ngo.user.district %}, "areaServed": "{{ ngo.user.district.name|escapejs }}, Sri Lanka"{% endif %}, "description": "{{ ngo.description|truncatechars:300|escapejs }}"}</script>{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <div class="stack">
+      <div class="row">
+        <span class="org-card__mark org-card__mark--big" aria-hidden="true">{{ ngo.org_name|slice:":1"|upper }}</span>
+        <div class="stack stack--tight">
+          <h1 class="detail__title">{{ ngo.org_name }}</h1>
+          <p class="muted">{% translate "Approved organisation" %}{% if ngo.user.district %} · {{ ngo.user.district.label }}{% endif %}{% if rating.count %} · ★ {{ rating.average }} ({{ rating.count }}){% endif %}</p>
+        </div>
+      </div>
+      {% if ngo.description %}<p class="prose">{{ ngo.description|linebreaksbr }}</p>{% endif %}
+      <h2>{% translate "Upcoming events" %}</h2>
+      {% if events %}
+        <div class="grid-cards">{% for event in events %}{% include "events/_card.html" %}{% endfor %}</div>
+      {% else %}
+        <p class="muted">{% translate "No upcoming events right now." %}</p>
+      {% endif %}
+    </div>
+    <aside class="stack">
+      {% include "accounts/_ratings.html" %}
+    </aside>
+  </div>
+</section>
+{% endblock main %}

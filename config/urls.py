@@ -7,6 +7,7 @@ from django.urls import URLPattern, URLResolver, include, path
 from django.views.generic import RedirectView
 
 from apps.core import views as core_views
+from apps.pages import views as page_views
 
 admin.site.site_header = "Sharing Excess"
 admin.site.site_title = "Sharing Excess admin"
@@ -16,15 +17,24 @@ admin.site.login = secure_admin_login(admin.site.login)  # type: ignore[method-a
 urlpatterns: list[URLPattern | URLResolver] = [
     path("health/", core_views.health, name="health"),
     path("set-theme/", core_views.set_theme, name="set_theme"),
+    path("sitemap.xml", page_views.sitemap, name="sitemap"),
+    path("robots.txt", page_views.robots, name="robots"),
     path("favicon.ico", RedirectView.as_view(url=settings.STATIC_URL + "img/favicon.ico", permanent=True)),
 ]
 
 urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),
     path("accounts/", include("allauth.urls")),
+    path("food/", include("apps.listings.urls")),
+    path("events/", include("apps.events.urls")),
+    path("ngos/", include("apps.organisations.urls")),
+    path("people/", include("apps.accounts.urls")),
     path("", include("apps.pages.urls")),
     prefix_default_language=True,
 )
+
+handler404 = "apps.core.views.not_found"
+handler500 = "apps.core.views.server_error"
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

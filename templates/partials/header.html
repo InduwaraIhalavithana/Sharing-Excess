@@ -2,10 +2,11 @@
 <header class="top">
   <div class="wrap top__row">
     <a class="brand" href="{% url 'pages:home' %}"><img src="{% static 'img/logo.png' %}" alt="" width="38" height="38"> {% translate "Sharing Excess" %}</a>
-    <nav class="nav" aria-label="{% translate 'Main' %}">
-      {% url 'pages:home' as home_url %}
-      <a href="{{ home_url }}"{% if request.path == home_url %} aria-current="page"{% endif %}>{% translate "Home" %}</a>
-    </nav>
+    <nav class="nav" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
+    <details class="menu menu--nav" data-menu>
+      <summary class="btn btn--ghost btn--sm" aria-label="{% translate 'Menu' %}">☰ <span>{% translate "Menu" %}</span></summary>
+      <nav class="menu__panel" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
+    </details>
     <div class="top__tools">
       <nav class="seg" aria-label="{% translate 'Language' %}" data-lang-switch>
         {% for lang in ui_languages %}

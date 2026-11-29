@@ -5,13 +5,15 @@
 Within each group the food that expires first comes first. Expired, closed and fully requested food never shows.
 """
 
+import unicodedata
 from datetime import datetime
 from typing import Protocol
 
 from django.contrib.gis.db.models.functions import Distance
 from django.contrib.gis.geos import Point
 from django.contrib.gis.measure import D
-from django.db.models import Case, IntegerField, QuerySet, Value, When
+from django.contrib.postgres.search import SearchQuery
+from django.db.models import Case, Count, IntegerField, QuerySet, Value, When
 from django.utils import timezone
 
 from apps.geo.models import District
@@ -62,14 +64,20 @@ def available(now: datetime | None = None) -> QuerySet[Listing]:
 def feed(
     ranking: Ranking,
     *,
-    category: str | None = None,
+    category: str | list[str] | None = None,
+    query: str = "",
     fulfilment: str | None = None,
     district: District | None = None,
     now: datetime | None = None,
 ) -> QuerySet[Listing]:
     qs = available(now).select_related("district", "donor").prefetch_related("images")
     if category:
-        qs = qs.filter(category=category)
+        qs = qs.filter(category__in=[category] if isinstance(category, str) else category)
+    if query.strip():
+        # Whole words and prefixes ("bre" finds "bread"), in any of the three languages.
+        terms = " & ".join(f"{word}:*" for word in _words(query))
+        if terms:
+            qs = qs.filter(search_vector=SearchQuery(terms, search_type="raw", config="simple"))
     if fulfilment:
         qs = qs.filter(fulfilment__in=[fulfilment, "both"] if fulfilment != "both" else ["both"])
     if district:
@@ -79,3 +87,32 @@ def feed(
 
 def ranking_for(*, point: Point | None, district: District | None, radius_km: float | None = None) -> Ranking:
     return DistanceRanking(point, radius_km) if point is not None else DistrictRanking(district)
+
+
+def _words(text: str) -> list[str]:
+    """Search words with tsquery syntax characters removed, so typed text can never break the query."""
+    # Keep letters, digits and combining marks (Sinhala and Tamil vowel signs are marks, not letters).
+    cleaned = "".join(ch if unicodedata.category(ch)[0] in "LMN" else " " for ch in text)
+    return [w for w in cleaned.split() if w][:8]
+
+
+def public_listing(pk: int, viewer=None) -> Listing | None:
+    """A listing as anyone may see it. Closed listings are only for their donor and the admin."""
+    listing = Listing.objects.select_related("district", "donor").prefetch_related("images").filter(pk=pk).first()
+    if listing is None:
+        return None
+    if listing.status == Listing.Status.CLOSED:
+        owner = viewer is not None and getattr(viewer, "pk", None) == listing.donor_id
+        if not (owner or getattr(viewer, "is_admin", False)):
+            return None
+    return listing
+
+
+def just_shared(limit: int = 5) -> QuerySet[Listing]:
+    return available().select_related("district").order_by("-created_at")[:limit]
+
+
+def available_by_district() -> dict[str, int]:
+    """How many listings are available now in each district, keyed by district slug (for the home map)."""
+    rows = available().values("district__slug").annotate(n=Count("pk"))
+    return {row["district__slug"]: row["n"] for row in rows}

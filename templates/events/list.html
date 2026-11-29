@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{% translate "Events" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "Food drives, distributions and volunteering days run by approved NGOs across Sri Lanka." %}{% endblock %}
+{% block og_title %}{% translate "Events" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <div class="stack">
+      <h1>{% translate "Community events" %}</h1>
+      <p class="lede">{% translate "Food drives, distributions and volunteering days run by approved NGOs. Join one, or get an email when a new one is published." %}</p>
+      <form class="row filters-inline" method="get" hx-get="{% url 'events:list' %}" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change">
+        <label class="sr-only" for="ev-district">{% translate "District" %}</label>
+        <select id="ev-district" name="district" class="select select--auto">
+          <option value="">{% translate "All districts" %}</option>
+          {% for d in districts %}<option value="{{ d.slug }}"{% if district and district.pk == d.pk %} selected{% endif %}>{{ d.label }}</option>{% endfor %}
+        </select>
+        <label class="sr-only" for="ev-type">{% translate "Type" %}</label>
+        <select id="ev-type" name="type" class="select select--auto">
+          <option value="">{% translate "All types" %}</option>
+          {% for value, label in types %}<option value="{{ value }}"{% if kind == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <button type="submit" class="btn btn--ghost btn--sm" data-no-js-only>{% translate "Show" %}</button>
+      </form>
+      {% if happening %}
+      <div class="stack stack--tight">
+        {% for event in happening %}
+        <a class="happening" href="{% url 'events:detail' event.pk %}"><span class="chip chip--warm"><span class="live-dot" aria-hidden="true"></span> {% translate "Happening now" %}</span> <b>{{ event.title }}</b> <span class="muted">{{ event.location }}</span></a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {% if page.object_list %}
+        <div class="grid-cards">{% for event in page %}{% include "events/_card.html" %}{% endfor %}</div>
+        {% if page.has_other_pages %}
+        <nav class="row" aria-label="{% translate 'Pages' %}">
+          {% if page.has_previous %}<a class="btn btn--ghost btn--sm" href="{% query page=page.previous_page_number %}">{% translate "Previous" %}</a>{% endif %}
+          {% if page.has_next %}<a class="btn btn--ghost btn--sm" href="{% query page=page.next_page_number %}">{% translate "Next" %}</a>{% endif %}
+        </nav>
+        {% endif %}
+      {% else %}
+        <div class="empty"><b>{% translate "No upcoming events here yet." %}</b><p class="muted">{% translate "Subscribe and we will email you when an NGO publishes one." %}</p></div>
+      {% endif %}
+    </div>
+    <aside class="stack">
+      <form class="panel stack panel--warm" method="post" action="{% url 'events:subscribe' %}">
+        {% csrf_token %}
+        <h2 class="h3">{% translate "Get event emails" %}</h2>
+        <p class="muted text-sm">{% translate "One email when an NGO publishes a new event. Unsubscribe any time." %}</p>
+        <label class="sr-only" for="sub-email">{% translate "Email address" %}</label>
+        <input id="sub-email" class="input" type="email" name="email" required autocomplete="email" placeholder="{% translate 'you@example.com' %}">
+        <label class="hp" aria-hidden="true">{% translate "Leave this empty" %}<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <button type="submit" class="btn btn--turmeric btn--sm">{% translate "Subscribe" %}</button>
+      </form>
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Run an organisation?" %}</h2>
+        <p class="muted text-sm">{% translate "Approved NGOs publish events here and can request food for the people they serve." %}</p>
+        <a class="btn btn--ghost btn--sm" href="{% url 'account_signup' %}">{% translate "Register your NGO" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

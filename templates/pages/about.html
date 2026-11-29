@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{% translate "About" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "Why Sharing Excess exists and how it works: surplus food in Sri Lanka, shared nearest first." %}{% endblock %}
+{% block og_title %}{% translate "About" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--detail">
+    <article class="stack prose-page">
+      <h1>{% translate "About Sharing Excess" %}</h1>
+      <p class="lede">{% translate "Good food is thrown away every day in Sri Lanka while people nearby go without. Sharing Excess connects the two, nearest first, before the food spoils." %}</p>
+      <h2>{% translate "How it works" %}</h2>
+      <p>{% translate "Restaurants, hotels, bakeries, temples and homes post surplus food with a photo, how much there is and when it expires. People nearby see it first: in their own district, then neighbouring districts. When someone requests food it is held for them at once, so nobody is promised the same portion twice." %}</p>
+      <p>{% translate "The donor accepts or declines. Only after acceptance do the two see each other's phone number and the pickup address, and arrange pickup or delivery. Afterwards each rates the other, so reliable people stand out." %}</p>
+      <h2>{% translate "Organisations" %}</h2>
+      <p>{% translate "NGOs register like everyone else; the admin checks each one before it can request food or publish community events such as food drives and distributions." %}</p>
+      <h2>{% translate "What Sharing Excess does not do" %}</h2>
+      <p>{% translate "It does not inspect food, transport it or take part in handovers. Donors confirm their food is safe; recipients use their own judgement. Anyone can report a listing, person or event that looks wrong." %}</p>
+      <h2>{% translate "In three languages" %}</h2>
+      <p>{% translate "Everything works in English, Sinhala and Tamil, on phones and computers, in light and dark themes." %}</p>
+    </article>
+    <aside class="stack">
+      <div class="stats stats--column">
+        <div class="stat"><span class="stat__num num" data-count-up="{{ numbers.listings_now }}">{{ numbers.listings_now }}</span><span class="muted">{% translate "listings on offer now" %}</span></div>
+        <div class="stat stat--warm"><span class="stat__num num" data-count-up="{{ numbers.meals_shared }}">{{ numbers.meals_shared }}</span><span class="muted">{% translate "meals shared" %}</span></div>
+        <div class="stat stat--soon"><span class="stat__num num" data-count-up="{{ numbers.ngos }}">{{ numbers.ngos }}</span><span class="muted">{% translate "approved NGOs" %}</span></div>
+      </div>
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Questions or ideas?" %}</h2>
+        <a class="btn btn--ghost btn--sm" href="{% url 'pages:contact' %}">{% translate "Contact us" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

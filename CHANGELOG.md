@@ -5,6 +5,23 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Added (Phase 3: public website)
+
+- Find food: search (works in Sinhala and Tamil), district or "use my location" (never stored), distance, food type
+  and pickup/delivery filters that update only the results and keep the address in sync; list or map view
+  (Leaflet + OpenStreetMap, ~1 km points only); more results load as you scroll.
+- Listing page: photos, live stock, countdown and freshness band; request and cancel in place; guests sign in or
+  sign up and come straight back to the same listing; contact details only after acceptance.
+- Events (list, filters, details, join/leave, email subscription), NGO directory and profiles, public profiles with
+  ratings, home page with live numbers and a district map, about, contact, privacy and terms, 404 and 500 pages.
+- SEO: sitemap in three languages with hreflang, robots.txt, canonical and Open Graph tags, schema.org data.
+- Phone menu; dates and countdowns in Sinhala and Tamil; `seed_demo` command for local demo data.
+
+### Fixed (Phase 3)
+
+- Tamil pages scrolled sideways at 1280 px (the footer credit could not wrap).
+- Listings past their expiry time offered the request form until the expiry sweep ran.
+
 ### Added (Phase 2: core domain)
 
 - Food listings with photos, private pickup details and a public map point snapped to a ~1 km grid.

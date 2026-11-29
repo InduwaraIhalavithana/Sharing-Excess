@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{% translate "NGOs" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "Approved organisations that collect and share surplus food across Sri Lanka." %}{% endblock %}
+{% block og_title %}{% translate "NGOs" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+  <div class="stack">
+    <h1>{% translate "Organisations" %}</h1>
+    <p class="lede">{% translate "NGOs approved by the admin. They request food for the people they serve and run community events." %}</p>
+    <form class="row filters-inline" method="get" hx-get="{% url 'organisations:list' %}" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true"
+          hx-trigger="change, input changed delay:450ms from:find input[name=q]">
+      <label class="sr-only" for="ngo-q">{% translate "Search" %}</label>
+      <input id="ngo-q" class="input input--auto" type="search" name="q" value="{{ query }}" placeholder="{% translate 'Search organisations' %}" maxlength="80">
+      <label class="sr-only" for="ngo-district">{% translate "District" %}</label>
+      <select id="ngo-district" name="district" class="select select--auto">
+        <option value="">{% translate "All districts" %}</option>
+        {% for d in districts %}<option value="{{ d.slug }}"{% if district and district.pk == d.pk %} selected{% endif %}>{{ d.label }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="btn btn--ghost btn--sm" data-no-js-only>{% translate "Show" %}</button>
+    </form>
+    {% if ngos %}
+    <div class="grid-cards">
+      {% for ngo in ngos %}
+      <article class="org-card">
+        <span class="org-card__mark" aria-hidden="true">{{ ngo.org_name|slice:":1"|upper }}</span>
+        <div class="stack stack--tight">
+          <h2 class="h3"><a href="{% url 'organisations:detail' ngo.pk %}" class="stretched">{{ ngo.org_name }}</a></h2>
+          {% if ngo.user.district %}<p class="muted text-sm">{{ ngo.user.district.label }}</p>{% endif %}
+          {% if ngo.description %}<p class="text-sm clamp-3">{{ ngo.description }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty"><b>{% translate "No organisations here yet." %}</b><p class="muted">{% translate "Try another district, or register your own organisation." %}</p>
+      <a class="btn btn--ghost btn--sm" href="{% url 'account_signup' %}">{% translate "Register your NGO" %}</a></div>
+    {% endif %}
+  </div>
+  <aside class="stack">
+    <div class="stat"><span class="stat__num num" data-count-up="{{ ngos|length }}">{{ ngos|length }}</span><span class="muted">{% translate "approved organisations" %}</span></div>
+    <div class="panel stack stack--tight panel--warm">
+      <h2 class="h3">{% translate "Run an organisation?" %}</h2>
+      <p class="muted text-sm">{% translate "Register as an NGO. Once the admin approves you, you can request food for the people you serve and publish events." %}</p>
+      <a class="btn btn--turmeric btn--sm" href="{% url 'account_signup' %}">{% translate "Register your NGO" %}</a>
+    </div>
+    <div class="panel stack stack--tight">
+      <h2 class="h3">{% translate "Community events" %}</h2>
+      <p class="muted text-sm">{% translate "Food drives, distributions and volunteering days run by these organisations." %}</p>
+      <a class="btn btn--ghost btn--sm" href="{% url 'events:list' %}">{% translate "See events" %}</a>
+    </div>
+  </aside>
+  </div>
+</section>
+{% endblock main %}

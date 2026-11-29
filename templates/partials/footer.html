@@ -1,6 +1,18 @@
 <footer class="band band--leaf foot">
-  <div class="wrap row row--spread">
-    <p>{% translate "Sharing Excess · surplus food, shared nearest first · Sri Lanka" %}</p>
+  <div class="wrap foot__grid">
+    <div class="stack stack--tight">
+      <p class="foot__brand">{% translate "Sharing Excess" %}</p>
+      <p class="on-leaf-muted">{% translate "Surplus food, shared nearest first, across Sri Lanka." %}</p>
+    </div>
+    <nav class="foot__links" aria-label="{% translate 'Site' %}">
+      <a href="{% url 'listings:find' %}">{% translate "Find food" %}</a>
+      <a href="{% url 'events:list' %}">{% translate "Events" %}</a>
+      <a href="{% url 'organisations:list' %}">{% translate "NGOs" %}</a>
+      <a href="{% url 'pages:about' %}">{% translate "About" %}</a>
+      <a href="{% url 'pages:contact' %}">{% translate "Contact" %}</a>
+      <a href="{% url 'pages:privacy' %}">{% translate "Privacy" %}</a>
+      <a href="{% url 'pages:terms' %}">{% translate "Terms" %}</a>
+    </nav>
     <p class="text-sm on-leaf-muted">{% translate "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL." %}</p>
   </div>
 </footer>

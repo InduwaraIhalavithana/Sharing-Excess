@@ -1,0 +1,15 @@
+<div class="panel stack">
+  <h2 class="h3">{% translate "Ratings" %}</h2>
+  {% if rating.count %}
+    <p class="rating-big"><b class="num">{{ rating.average }}</b> <span aria-hidden="true">★</span>
+      <span class="muted">{% blocktranslate count n=rating.count %}from {{ n }} handover{% plural %}from {{ n }} handovers{% endblocktranslate %}</span></p>
+    <ul class="reviews">
+      {% for r in ratings %}
+      <li><span class="stars" aria-label="{% blocktranslate with n=r.score %}{{ n }} of 5 stars{% endblocktranslate %}">{% for i in "12345" %}{% if forloop.counter <= r.score %}★{% else %}☆{% endif %}{% endfor %}</span>
+        {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}<span class="muted text-sm">{{ r.created_at|when:"day" }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">{% translate "No ratings yet. Ratings appear after completed handovers." %}</p>
+  {% endif %}
+</div>

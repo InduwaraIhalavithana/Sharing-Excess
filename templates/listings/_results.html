@@ -1,0 +1,24 @@
+<div id="results" class="stack" aria-live="polite">
+  <div class="row row--spread">
+    <h1 class="results__title">{% blocktranslate count n=total %}{{ n }} listing{% plural %}{{ n }} listings{% endblocktranslate %}{% if filters.radius %} · {% blocktranslate with km=filters.radius %}within {{ km }} km{% endblocktranslate %}{% endif %}</h1>
+    <nav class="seg" aria-label="{% translate 'View' %}">
+      <a class="seg__item" href="{% query view="list" page=None %}"{% if filters.view == "list" %} aria-current="true"{% endif %}>{% translate "List" %}</a>
+      <a class="seg__item" href="{% query view="map" page=None %}"{% if filters.view == "map" %} aria-current="true"{% endif %}>{% translate "Map" %}</a>
+    </nav>
+  </div>
+  <p class="muted">{% if filters.point %}{% translate "Closest first, then whatever expires soonest." %}{% elif filters.near %}{% blocktranslate with district=filters.near.label %}{{ district }} first, then neighbouring districts, then the rest. Within each, whatever expires soonest.{% endblocktranslate %}{% else %}{% translate "Whatever expires soonest comes first. Choose a district or share your location to see the nearest food first." %}{% endif %}</p>
+  {% if filters.view == "map" %}
+    {{ map_points|json_script:"map-points" }}
+    <div id="food-map" class="food-map" data-food-map data-label-left="{% translate 'left' %}" role="region" aria-label="{% translate 'Map of food listings' %}"></div>
+    <p class="hint">{% translate "Points show the area within about 1 km, never the exact pickup place." %} {% translate "Map data: © OpenStreetMap contributors." %}</p>
+  {% endif %}
+  {% if total %}
+    <div class="grid-food" data-list>{% include "listings/_cards.html" %}</div>
+  {% else %}
+    <div class="empty">
+      <b>{% translate "No food matches right now." %}</b>
+      <p class="muted">{% translate "Try another district, a wider distance or fewer filters. New food is shared through the day." %}</p>
+      <a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% translate "Clear filters" %}</a>
+    </div>
+  {% endif %}
+</div>

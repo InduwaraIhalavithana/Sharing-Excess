@@ -2,7 +2,10 @@ from decimal import Decimal
 
 from django.conf import settings
 from django.contrib.gis.db import models
+from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.db.models import F, Q
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 MAX_DAYS_AHEAD = 30
@@ -19,6 +22,19 @@ class Category(models.TextChoices):
     PACKAGED = "packaged", _("Packaged food")
     BEVERAGES = "beverages", _("Drinks")
     OTHER = "other", _("Other")
+
+
+# Shown on a card when the donor's photo is still loading or missing.
+CATEGORY_EMOJI: dict[str, str] = {
+    Category.COOKED_MEALS: "🍛",
+    Category.RICE_GRAINS: "🍚",
+    Category.VEGETABLES_FRUITS: "🥬",
+    Category.BAKERY: "🍞",
+    Category.DAIRY_EGGS: "🥚",
+    Category.PACKAGED: "📦",
+    Category.BEVERAGES: "🥤",
+    Category.OTHER: "🍽️",
+}
 
 
 class Unit(models.TextChoices):
@@ -76,12 +92,18 @@ class Listing(models.Model):
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.ACTIVE)
     created_at = models.DateTimeField(_("posted"), auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+    # Kept up to date by PostgreSQL itself. "simple" (no stemming) works for English, Sinhala and Tamil alike.
+    search_vector = models.GeneratedField(
+        expression=SearchVector("title", "description", "area", config="simple"),
+        output_field=SearchVectorField(),
+        db_persist=True,
+    )
 
     class Meta:
         ordering = ["-created_at"]
         verbose_name = _("food listing")
         verbose_name_plural = _("food listings")
-        indexes = [models.Index(fields=["status", "expires_at"])]
+        indexes = [models.Index(fields=["status", "expires_at"]), GinIndex(fields=["search_vector"])]
         constraints = [
             # The last line of defence: no code path can promise more food than there is.
             models.CheckConstraint(
@@ -97,6 +119,24 @@ class Listing(models.Model):
     @property
     def quantity_held(self) -> Decimal:
         return self.quantity_total - self.quantity_available
+
+    @property
+    def effective_status(self) -> str:
+        """The status as people should see it now: past its expiry time counts as expired even before the
+        scheduled sweep has marked it."""
+        if self.status in (self.Status.ACTIVE, self.Status.SOLD_OUT) and self.expires_at <= timezone.now():
+            return self.Status.EXPIRED
+        return self.status
+
+    @property
+    def emoji(self) -> str:
+        return CATEGORY_EMOJI.get(self.category, "🍽️")
+
+    @property
+    def shelf_minutes(self) -> int:
+        """Minutes from posting to expiry: the full length of the freshness band."""
+        start = self.created_at or self.expires_at
+        return max(1, int((self.expires_at - start).total_seconds() // 60))
 
 
 class ListingImage(models.Model):
