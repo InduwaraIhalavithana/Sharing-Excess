@@ -1,0 +1,16 @@
+{% extends "allauth/layouts/base.html" %}
+{% block body %}
+<div class="wrap auth">
+  <aside class="auth__side" aria-hidden="true">
+    <h2 class="text-3xl">{% translate "Good food, nearest first." %}</h2>
+    <p class="on-leaf-muted">{% translate "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask." %}</p>
+    <ul class="ticker ticker--on-leaf">
+      <li><span>🍛</span><span>{% translate "Rice and curry, 12 portions" %}</span><span class="on-leaf-muted">1.2 km</span></li>
+      <li><span>🍞</span><span>{% translate "Fresh bread loaves" %}</span><span class="on-leaf-muted">2.1 km</span></li>
+      <li><span>🥬</span><span>{% translate "Vegetable box, 8 kg" %}</span><span class="on-leaf-muted">38 km</span></li>
+    </ul>
+    <div class="auth__map" aria-hidden="true">{% include "partials/map.svg" %}</div>
+  </aside>
+  <section class="panel auth__card prose-auth">{% block content %}{% endblock content %}</section>
+</div>
+{% endblock body %}

@@ -1,0 +1,104 @@
+# Sharing Excess v3 — local development. Ports: app 8004, PostGIS 5433, Redis 6380, Mailpit 8026 (inbox) / 1026 (SMTP).
+# Start and stop with start-services.bat / stop-services.bat; first run setup.bat.
+name: sharing-excess-v3
+
+x-app: &app
+  image: sharing-excess-v3-dev
+  build:
+    context: .
+    target: dev
+  env_file: .env
+  environment:
+    DATABASE_URL: postgis://sharing:${POSTGRES_PASSWORD:-sharing-local}@db:5432/sharing_excess
+    REDIS_URL: redis://redis:6379/0
+    EMAIL_URL: smtp://mailpit:1025
+  volumes:
+    - .:/app
+    - media:/app/media
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgis/postgis:18-3.6
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sharing_excess
+      POSTGRES_USER: sharing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sharing-local}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sharing -d sharing_excess"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  mailpit:
+    image: axllent/mailpit:v1.34.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8026:8025"
+      - "127.0.0.1:1026:1025"
+
+  web:
+    <<: *app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8004:8004"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health/', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  css:
+    <<: *app
+    restart: unless-stopped
+    depends_on: []
+    command: ["tailwindcss", "-i", "static/src/app.css", "-o", "static/css/app.css", "--watch=always", "--poll"]
+
+  # Browser tests: docker compose --profile e2e run --rm e2e
+  e2e:
+    profiles: ["e2e"]
+    image: mcr.microsoft.com/playwright/python:v1.65.2-noble
+    working_dir: /app
+    environment:
+      BASE_URL: http://web:8004
+      MAILPIT_URL: http://mailpit:8025
+      UV_PROJECT_ENVIRONMENT: /opt/e2e-venv
+      UV_CACHE_DIR: /opt/uv-cache
+    volumes:
+      - .:/app
+      - e2e-venv:/opt/e2e-venv
+      - uv-cache:/opt/uv-cache
+    depends_on:
+      web:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    # Only the test tools are needed here (no Django, no GDAL): the browser drives the running site.
+    command: ["sh", "-c", "pip install -q --root-user-action=ignore uv==0.13.9 && uv venv -q --allow-existing /opt/e2e-venv && uv pip install -q --python /opt/e2e-venv pytest==9.0.3 pytest-playwright==0.10.0 playwright==1.65.2 && /opt/e2e-venv/bin/pytest tests/e2e -m e2e -p no:cacheprovider -p no:django -o addopts='' --rootdir . ${E2E_ARGS:-}"]
+
+volumes:
+  pgdata:
+  media:
+  e2e-venv:
+  uv-cache:

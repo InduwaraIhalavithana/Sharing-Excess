@@ -1,7 +1,7 @@
 name: CI
 
-# Every push and pull request: lint, type-check, test and build both halves,
-# then make sure the Docker images still build.
+# v3 (Django + PostGIS + HTMX). Every push to v3/master and every pull request: code checks, unit tests on a real
+# PostGIS, browser tests against the Docker stack, and a production image build.
 on:
   push:
     branches: [master, main, v3]
@@ -12,93 +12,102 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
+env:
+  UV_VERSION: "0.13.9"
+
 jobs:
-  backend:
-    name: Backend (lint, migrations, tests)
+  checks:
+    name: Code checks (Ruff, mypy, layers, templates)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.13"
+          enable-cache: true
+      - name: GeoDjango libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin libgdal-dev gettext
+      - run: uv sync --frozen --all-groups
+      - name: Ruff
+        run: uv run ruff check . && uv run ruff format --check .
+      - name: Types (mypy)
+        env:
+          SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
+          DATABASE_URL: postgis://x:x@localhost:5432/x
+        run: uv run mypy apps config
+      - name: Layer rules (import-linter)
+        run: uv run lint-imports
+      - name: Templates (djLint)
+        run: uv run djlint templates --lint
+
+  tests:
+    name: Unit tests (PostGIS)
     runs-on: ubuntu-latest
     services:
-      postgres:
-        image: postgres:16-alpine
+      postgis:
+        image: postgis/postgis:18-3.6
         env:
-          POSTGRES_PASSWORD: ci-password
           POSTGRES_DB: sharing_excess
+          POSTGRES_USER: sharing
+          POSTGRES_PASSWORD: ci-only
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U postgres"
-          --health-interval 5s --health-timeout 3s --health-retries 10
+          --health-cmd "pg_isready -U sharing -d sharing_excess"
+          --health-interval 3s --health-timeout 3s --health-retries 40
     env:
-      DATABASE_URL: postgresql://postgres:ci-password@localhost:5432/sharing_excess
-      SECRET_KEY: ci-only-secret-key-not-used-anywhere-else-0123456789
-      CORS_ORIGIN: http://localhost:5175
-    defaults:
-      run:
-        working-directory: backend
+      SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
+      DATABASE_URL: postgis://sharing:ci-only@localhost:5432/sharing_excess
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.11"
-          cache: pip
-          cache-dependency-path: backend/requirements-dev.txt
-      - run: pip install -r requirements-dev.txt
-      - name: Lint (ruff)
-        run: ruff check .
-      - name: Migrations apply cleanly to an empty database
-        run: alembic upgrade head
-      - name: Models and migrations agree (no un-migrated changes)
-        run: alembic check
-      - name: Tests
-        run: python -m pytest -q
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.13"
+          enable-cache: true
+      - name: GeoDjango libraries
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin libgdal-dev gettext
+      - run: uv sync --frozen --all-groups
+      - name: Translations compile
+        run: uv run python manage.py compilemessages -v0
+      - name: Migrations are complete
+        run: uv run python manage.py makemigrations --check --dry-run --settings=config.settings.test
+      - name: Production settings pass Django's deployment checks
+        run: uv run python manage.py check --deploy --fail-level WARNING --settings=config.settings.prod
+      - name: Tests with coverage
+        run: uv run pytest tests/unit --cov=apps --cov-report=term-missing:skip-covered --cov-fail-under=85
 
-  frontend:
-    name: Frontend (lint, types, tests, build)
+  browser:
+    name: Browser tests (Playwright, Docker stack)
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
+    needs: [checks]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - run: npm ci
-      - name: Lint (eslint)
-        run: npm run lint
-      - name: Unit and component tests
-        run: npm test
-      - name: Type-check and production build
-        run: npm run build
+      - name: Settings for CI
+        run: |
+          cp .env.example .env
+          sed -i "s/^SECRET_KEY=$/SECRET_KEY=ci-only-not-a-secret-$(openssl rand -hex 16)/" .env
+          sed -i "s/^POSTGRES_PASSWORD=$/POSTGRES_PASSWORD=ci-only/" .env
+      - name: Build and start
+        run: |
+          docker compose build web
+          docker compose up -d --wait db redis mailpit
+          docker compose run --rm web sh -c "python manage.py migrate --noinput && python manage.py load_districts && python manage.py compilemessages -v0 && tailwindcss -i static/src/app.css -o static/css/app.css --minify"
+          docker compose up -d --wait web
+      - name: Browser tests
+        run: docker compose --profile e2e run --rm e2e
+      - name: Site log on failure
+        if: failure()
+        run: docker compose logs web --tail 200
 
-  docker:
-    name: Docker images build
+  image:
+    name: Production image builds
     runs-on: ubuntu-latest
-    needs: [backend, frontend]
-    env:
-      POSTGRES_PASSWORD: ci-password
-      SECRET_KEY: ci-only-secret-key-not-used-anywhere-else-0123456789
+    needs: [checks, tests]
     steps:
       - uses: actions/checkout@v4
-      - name: Validate compose file
-        run: docker compose config -q
-      - name: Build backend and frontend images
-        run: docker compose build
-
-  spikes:
-    name: v3 Phase 0 spikes (GeoDjango, live updates, CSP)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: spikes
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build the spike image
-        run: docker compose build
-      - name: Start PostGIS and Redis
-        run: docker compose up -d --wait db redis
-      - name: Tests (districts, distance order, stock constraint, WebSocket push, CSP)
-        run: docker compose run --rm web python -m pytest
-      - name: Stop
-        if: always()
-        run: docker compose down -v
+      - name: Build the production image
+        run: docker build --target prod -t sharing-excess:ci .

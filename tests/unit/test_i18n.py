@@ -1,0 +1,83 @@
+"""Translations are a feature: every site string exists in Sinhala and Tamil, and no English is left on the pages."""
+
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+import polib
+import pytest
+from django.conf import settings
+
+LOCALE = Path(settings.BASE_DIR) / "locale"
+PAGES = [
+    "/{lang}/",
+    "/{lang}/accounts/login/",
+    "/{lang}/accounts/signup/",
+    "/{lang}/accounts/login/code/",
+    "/{lang}/accounts/password/reset/",
+]
+# Text that is the same in every language: brand, numbers, units, map credits, language names in the switcher.
+ALLOWED = {"Sharing Excess", "EN", "km", "ODbL", "geoBoundaries", "OpenStreetMap", "©", "·", "kg"}
+LATIN_WORD = re.compile(r"[A-Za-z]{3,}")
+
+
+@pytest.mark.parametrize("lang", ["si", "ta"])
+def test_every_site_string_is_translated(lang):
+    po = polib.pofile(str(LOCALE / lang / "LC_MESSAGES" / "django.po"))
+    own = [e for e in po if "allauth" not in [o[0] for o in e.occurrences]]
+    untranslated = [e.msgid for e in own if not e.translated()]
+    assert not untranslated, untranslated
+    assert not [e.msgid for e in po if "fuzzy" in e.flags]
+
+
+@pytest.mark.parametrize("lang", ["si", "ta"])
+def test_placeholders_survive_translation(lang):
+    po = polib.pofile(str(LOCALE / lang / "LC_MESSAGES" / "django.po"))
+    pattern = re.compile(r"%\(\w+\)[sd]|%[sd]|\{\w+\}")
+    for e in po:
+        if not e.translated():
+            continue
+        targets = list(e.msgstr_plural.values()) if e.msgid_plural else [e.msgstr]
+        for target in targets:
+            assert sorted(pattern.findall(target)) == sorted(pattern.findall(e.msgid)), e.msgid
+
+
+class VisibleText(HTMLParser):
+    SKIP = {"script", "style", "title", "svg"}
+
+    def __init__(self):
+        super().__init__()
+        self.depth = 0
+        self.texts: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.depth += 1
+        for name, value in attrs:
+            if name in {"placeholder", "aria-label", "title", "alt"} and value and tag != "a":
+                self.texts.append(value)
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            self.depth -= 1
+
+    def handle_data(self, data):
+        if not self.depth and data.strip():
+            self.texts.append(data.strip())
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("lang", ["si", "ta"])
+@pytest.mark.parametrize("page", PAGES)
+def test_no_english_left_on_the_page(client, lang, page):
+    html = client.get(page.format(lang=lang)).content.decode()
+    parser = VisibleText()
+    parser.feed(html)
+    leftovers = []
+    for text in parser.texts:
+        rest = text
+        for allowed in ALLOWED:
+            rest = rest.replace(allowed, " ")
+        if LATIN_WORD.search(rest):
+            leftovers.append(text)
+    assert not leftovers, leftovers

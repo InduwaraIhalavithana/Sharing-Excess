@@ -3,6 +3,7 @@
 Run from the repository root:  python docs/design/build_mockups.py
 Open docs/design/index.html in a browser. Phase 1 turns these into Django templates.
 """
+
 from html import escape
 from pathlib import Path
 
@@ -20,26 +21,147 @@ PAGES = [
 
 # Realistic sample data. Minutes until expiry; window = shelf life the freshness band measures against.
 FOOD = [
-    dict(t="Rice and curry, 5 vegetable curries", e="🍛", bg="#F7D58A", q=12, u="portions", d="Kandy", a="Peradeniya",
-         km="1.2", by="Hilltop Guest House", cat="Cooked meals", ful="Pickup", exp=100, win=360),
-    dict(t="Kiribath and lunu miris from a temple dana", e="🍚", bg="#F3E7C4", q=30, u="portions", d="Kandy", a="Katugastota",
-         km="4.8", by="Sri Bodhi Temple dana group", cat="Cooked meals", ful="Pickup", exp=42, win=240),
-    dict(t="Wedding buffet surplus: fried rice, chicken, dhal", e="🍲", bg="#F6C59A", q=60, u="portions", d="Matale", a="Ukuwela",
-         km="11", by="Green Garden Reception Hall", cat="Cooked meals", ful="Pickup or delivery", exp=150, win=300),
-    dict(t="Fresh bread loaves and buns", e="🍞", bg="#EFD3A7", q=20, u="loaves", d="Kandy", a="Kandy town",
-         km="2.1", by="Sunrise Bakery", cat="Bakery", ful="Pickup", exp=340, win=720),
-    dict(t="Vegetable box: beans, carrots, leeks", e="🥬", bg="#C9E7B9", q=8, u="kg", d="Nuwara Eliya", a="Welimada road",
-         km="38", by="Upcountry Farm Co-op", cat="Vegetables and fruit", ful="Delivery", exp=1500, win=4320),
-    dict(t="Ambul bananas", e="🍌", bg="#F6E58F", q=6, u="kg", d="Kegalle", a="Mawanella",
-         km="26", by="Nimal's grocery", cat="Vegetables and fruit", ful="Pickup", exp=2600, win=5760),
-    dict(t="Curd pots, sealed", e="🥣", bg="#E6EEF5", q=24, u="pieces", d="Kurunegala", a="Wariyapola",
-         km="44", by="Lakeside Dairy", cat="Dairy and eggs", ful="Pickup", exp=4100, win=10080),
-    dict(t="Thosai and sambar", e="🥞", bg="#F2CF9E", q=15, u="portions", d="Matale", a="Dambulla",
-         km="57", by="Amma's Kitchen", cat="Cooked meals", ful="Pickup", exp=210, win=360),
+    dict(
+        t="Rice and curry, 5 vegetable curries",
+        e="🍛",
+        bg="#F7D58A",
+        q=12,
+        u="portions",
+        d="Kandy",
+        a="Peradeniya",
+        km="1.2",
+        by="Hilltop Guest House",
+        cat="Cooked meals",
+        ful="Pickup",
+        exp=100,
+        win=360,
+    ),
+    dict(
+        t="Kiribath and lunu miris from a temple dana",
+        e="🍚",
+        bg="#F3E7C4",
+        q=30,
+        u="portions",
+        d="Kandy",
+        a="Katugastota",
+        km="4.8",
+        by="Sri Bodhi Temple dana group",
+        cat="Cooked meals",
+        ful="Pickup",
+        exp=42,
+        win=240,
+    ),
+    dict(
+        t="Wedding buffet surplus: fried rice, chicken, dhal",
+        e="🍲",
+        bg="#F6C59A",
+        q=60,
+        u="portions",
+        d="Matale",
+        a="Ukuwela",
+        km="11",
+        by="Green Garden Reception Hall",
+        cat="Cooked meals",
+        ful="Pickup or delivery",
+        exp=150,
+        win=300,
+    ),
+    dict(
+        t="Fresh bread loaves and buns",
+        e="🍞",
+        bg="#EFD3A7",
+        q=20,
+        u="loaves",
+        d="Kandy",
+        a="Kandy town",
+        km="2.1",
+        by="Sunrise Bakery",
+        cat="Bakery",
+        ful="Pickup",
+        exp=340,
+        win=720,
+    ),
+    dict(
+        t="Vegetable box: beans, carrots, leeks",
+        e="🥬",
+        bg="#C9E7B9",
+        q=8,
+        u="kg",
+        d="Nuwara Eliya",
+        a="Welimada road",
+        km="38",
+        by="Upcountry Farm Co-op",
+        cat="Vegetables and fruit",
+        ful="Delivery",
+        exp=1500,
+        win=4320,
+    ),
+    dict(
+        t="Ambul bananas",
+        e="🍌",
+        bg="#F6E58F",
+        q=6,
+        u="kg",
+        d="Kegalle",
+        a="Mawanella",
+        km="26",
+        by="Nimal's grocery",
+        cat="Vegetables and fruit",
+        ful="Pickup",
+        exp=2600,
+        win=5760,
+    ),
+    dict(
+        t="Curd pots, sealed",
+        e="🥣",
+        bg="#E6EEF5",
+        q=24,
+        u="pieces",
+        d="Kurunegala",
+        a="Wariyapola",
+        km="44",
+        by="Lakeside Dairy",
+        cat="Dairy and eggs",
+        ful="Pickup",
+        exp=4100,
+        win=10080,
+    ),
+    dict(
+        t="Thosai and sambar",
+        e="🥞",
+        bg="#F2CF9E",
+        q=15,
+        u="portions",
+        d="Matale",
+        a="Dambulla",
+        km="57",
+        by="Amma's Kitchen",
+        cat="Cooked meals",
+        ful="Pickup",
+        exp=210,
+        win=360,
+    ),
 ]
-FOOD_BY_DISTRICT = {"kandy": 14, "matale": 6, "colombo": 22, "gampaha": 12, "kurunegala": 7, "nuwara-eliya": 4,
-                    "kegalle": 5, "galle": 9, "matara": 3, "jaffna": 6, "batticaloa": 2, "anuradhapura": 4,
-                    "badulla": 3, "ratnapura": 2, "kalutara": 5, "puttalam": 1, "trincomalee": 2, "hambantota": 1}
+FOOD_BY_DISTRICT = {
+    "kandy": 14,
+    "matale": 6,
+    "colombo": 22,
+    "gampaha": 12,
+    "kurunegala": 7,
+    "nuwara-eliya": 4,
+    "kegalle": 5,
+    "galle": 9,
+    "matara": 3,
+    "jaffna": 6,
+    "batticaloa": 2,
+    "anuradhapura": 4,
+    "badulla": 3,
+    "ratnapura": 2,
+    "kalutara": 5,
+    "puttalam": 1,
+    "trincomalee": 2,
+    "hambantota": 1,
+}
 
 
 def head(title: str) -> str:
@@ -91,18 +213,18 @@ FOOT = """<footer class="band band--leaf"><div class="wrap row" style="justify-c
 
 
 def card(f: dict, extra: str = "") -> str:
-    return f"""<article class="food" data-expires-in="{f['exp']}" data-window="{f['win']}"{extra}>
-  <div class="food__media" style="background:{f['bg']}">
-    <div style="display:grid;place-items:center;height:100%;font-size:4.2rem" aria-hidden="true">{f['e']}</div>
-    <span class="chip chip--outline" style="background:var(--card)">{escape(f['cat'])}</span>
-    <span class="food__dist">{f['km']} km</span>
+    return f"""<article class="food" data-expires-in="{f["exp"]}" data-window="{f["win"]}"{extra}>
+  <div class="food__media" style="background:{f["bg"]}">
+    <div style="display:grid;place-items:center;height:100%;font-size:4.2rem" aria-hidden="true">{f["e"]}</div>
+    <span class="chip chip--outline" style="background:var(--card)">{escape(f["cat"])}</span>
+    <span class="food__dist">{f["km"]} km</span>
   </div>
   <div class="food__body">
-    <h3 class="food__title"><a href="listing.html" style="text-decoration:none">{escape(f['t'])}</a></h3>
-    <p class="food__meta"><span>{escape(f['a'])}, {escape(f['d'])}</span><span>{escape(f['by'])}</span></p>
+    <h3 class="food__title"><a href="listing.html" style="text-decoration:none">{escape(f["t"])}</a></h3>
+    <p class="food__meta"><span>{escape(f["a"])}, {escape(f["d"])}</span><span>{escape(f["by"])}</span></p>
     <div class="fresh" role="presentation"></div>
     <div class="food__foot">
-      <span class="stock"><b class="num">{f['q']}</b> {f['u']} <span data-i18n="left">left</span></span>
+      <span class="stock"><b class="num">{f["q"]}</b> {f["u"]} <span data-i18n="left">left</span></span>
       <span class="countdown" aria-label="Time until expiry"></span>
     </div>
   </div>
@@ -111,21 +233,39 @@ def card(f: dict, extra: str = "") -> str:
 
 def page_index() -> str:
     items = "".join(f'<li><a href="{f}">{escape(t)}</a></li>' for f, t, _ in PAGES[1:])
-    return head("Screens") + header(None) + f"""<main class="wrap band stack">
+    return (
+        head("Screens")
+        + header(None)
+        + f"""<main class="wrap band stack">
 <h1>Sharing Excess v3: design mock-ups</h1>
 <p class="muted">Phase 0, for approval. Use the language and theme switches at the top of every screen; resize the window to see phone and wide layouts. Countdowns and freshness bands are live; some screens simulate live updates.</p>
 <ul class="stack" style="font-size:1.2rem">{items}</ul>
-</main>""" + FOOT
+</main>"""
+        + FOOT
+    )
 
 
 def page_style() -> str:
-    swatches = [("Banana leaf", "--leaf", "Brand, primary actions"), ("Leaf ink", "--leaf-deep", "Text, dark bands"),
-                ("Paddy", "--paddy", "Page canvas"), ("Paddy 2", "--paddy-2", "Alternate bands"), ("Card", "--card", "Surfaces"),
-                ("Turmeric", "--turmeric", "Warmth, highlights"), ("King coconut", "--coconut", "Expires in under 3 h"),
-                ("Chilli", "--chilli", "Under 1 h, errors"), ("Sky", "--sky", "Information")]
-    sw = "".join(f"""<div class="panel" style="padding:12px"><div style="height:64px;border-radius:12px;background:var({v});box-shadow:inset 0 0 0 1px var(--line)"></div>
-<p style="margin-top:8px;font-weight:700">{n}</p><p class="muted" style="font-size:var(--t-sm)">{u}<br><code>{v}</code></p></div>""" for n, v, u in swatches)
-    return head("Style guide") + header(None) + f"""<main>
+    swatches = [
+        ("Banana leaf", "--leaf", "Brand, primary actions"),
+        ("Leaf ink", "--leaf-deep", "Text, dark bands"),
+        ("Paddy", "--paddy", "Page canvas"),
+        ("Paddy 2", "--paddy-2", "Alternate bands"),
+        ("Card", "--card", "Surfaces"),
+        ("Turmeric", "--turmeric", "Warmth, highlights"),
+        ("King coconut", "--coconut", "Expires in under 3 h"),
+        ("Chilli", "--chilli", "Under 1 h, errors"),
+        ("Sky", "--sky", "Information"),
+    ]
+    sw = "".join(
+        f"""<div class="panel" style="padding:12px"><div style="height:64px;border-radius:12px;background:var({v});box-shadow:inset 0 0 0 1px var(--line)"></div>
+<p style="margin-top:8px;font-weight:700">{n}</p><p class="muted" style="font-size:var(--t-sm)">{u}<br><code>{v}</code></p></div>"""
+        for n, v, u in swatches
+    )
+    return (
+        head("Style guide")
+        + header(None)
+        + f"""<main>
 <section class="band"><div class="wrap stack">
   <h1>Style guide</h1>
   <p class="muted" style="max-width:70ch">Colours come from Sri Lankan food: banana leaf, paddy fields, turmeric, king coconut and chilli. Pages are never plain white; the canvas is a soft paddy green. One element carries the personality: the <b>freshness band</b> on every food card, which drains from leaf green through turmeric to chilli as expiry nears.</p>
@@ -184,13 +324,19 @@ def page_style() -> str:
     <div class="toast" role="status"><span aria-hidden="true">✓</span><span><b>Held for you.</b> Hilltop Guest House has been told.</span></div>
   </div>
 </div></section>
-</main>""" + FOOT
+</main>"""
+        + FOOT
+    )
 
 
 def page_home() -> str:
     import json
+
     cards = "".join(card(f) for f in FOOD[:6])
-    return head("Home") + header("home") + f"""<main>
+    return (
+        head("Home")
+        + header("home")
+        + f"""<main>
 <section class="band"><div class="wrap split split--hero">
   <div class="stack" style="gap:20px">
     <p class="row" style="color:var(--muted);font-weight:600"><span class="live-dot" aria-hidden="true"></span> <span><b class="num" data-count-up="146">146</b> listings shared right now across 18 districts</span></p>
@@ -245,12 +391,17 @@ def page_home() -> str:
     </ol>
   </div>
 </div></section>
-</main>""" + FOOT
+</main>"""
+        + FOOT
+    )
 
 
 def page_find() -> str:
     cards = "".join(card(f) for f in FOOD)
-    return head("Find food") + header("find") + f"""<main class="band"><div class="wrap split split--rail">
+    return (
+        head("Find food")
+        + header("find")
+        + f"""<main class="band"><div class="wrap split split--rail">
   <aside class="stack" aria-label="Filters">
     <div class="panel stack">
       <h3>Near</h3>
@@ -288,22 +439,27 @@ def page_find() -> str:
       <button class="btn btn--turmeric btn--sm">Set up alerts</button>
     </div>
   </aside>
-</div></main>""" + FOOT
+</div></main>"""
+        + FOOT
+    )
 
 
 def page_listing() -> str:
     f = FOOD[0]
-    return head("Listing") + header("find") + f"""<main class="band"><div class="wrap split split--detail">
+    return (
+        head("Listing")
+        + header("find")
+        + f"""<main class="band"><div class="wrap split split--detail">
   <section class="stack">
-    <div class="food__media" style="background:{f['bg']};border-radius:var(--r-panel);aspect-ratio:16/9;display:grid;place-items:center;font-size:8rem" aria-hidden="true">{f['e']}</div>
+    <div class="food__media" style="background:{f["bg"]};border-radius:var(--r-panel);aspect-ratio:16/9;display:grid;place-items:center;font-size:8rem" aria-hidden="true">{f["e"]}</div>
     <div class="row"><span class="chip">Cooked meals</span><span class="chip chip--outline">Pickup</span><span class="chip chip--outline">Prepared at 4:30 pm</span></div>
-    <h1 style="font-size:var(--t-2xl)">{escape(f['t'])}</h1>
+    <h1 style="font-size:var(--t-2xl)">{escape(f["t"])}</h1>
     <p class="muted">Peradeniya, Kandy · 1.2 km from you · shared by <a href="#">Hilltop Guest House</a> ★ 4.8 (31)</p>
     <p style="max-width:70ch">Cooked for a tour group that cancelled. Rice, dhal, potato, beans, pumpkin and papadam, packed in lunch boxes. Bring a bag; we can't deliver tonight.</p>
     <p class="muted" style="font-size:var(--t-sm)">The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted.</p>
   </section>
 
-  <aside class="stack" data-expires-in="{f['exp']}" data-window="{f['win']}">
+  <aside class="stack" data-expires-in="{f["exp"]}" data-window="{f["win"]}">
     <div class="panel stack">
       <p class="stock" style="font-size:1.1rem"><b class="num" style="font-size:2.4rem" data-live-stock>12</b> portions <span data-i18n="left">left</span> <span class="muted">of 20</span></p>
       <div class="fresh" style="height:12px"></div>
@@ -316,7 +472,9 @@ def page_listing() -> str:
     <div class="panel stack"><h3>Pickup area</h3><p class="muted">Within about 1 km of Peradeniya junction. The exact point is shared after acceptance.</p></div>
     <button class="btn btn--ghost btn--sm" style="justify-self:start">Report this listing</button>
   </aside>
-</div></main>""" + FOOT
+</div></main>"""
+        + FOOT
+    )
 
 
 def page_donor() -> str:
@@ -325,13 +483,25 @@ def page_donor() -> str:
   <span><b>{who}</b> asks for <b class="num">{q}</b> of <i>{what}</i><br><span class="muted" style="font-size:var(--t-sm)">{msg}</span></span>
   <span class="row"><button class="btn btn--leaf btn--sm" data-i18n="accept">Accept</button><button class="btn btn--danger btn--sm" data-i18n="decline">Decline</button></span>
 </li>"""
-    rows = "".join(req.format(**r) for r in [
-        dict(i="KP", who="Kumari P. ★ 4.9", q=6, what="Rice and curry", msg="Feeding 6 at home, can come by 7 pm."),
-        dict(i="HC", who="Hill Country Community Kitchen (NGO)", q=20, what="Bread loaves", msg="For tonight's kitchen at Kandy Lake."),
-    ])
+    rows = "".join(
+        req.format(**r)
+        for r in [
+            dict(i="KP", who="Kumari P. ★ 4.9", q=6, what="Rice and curry", msg="Feeding 6 at home, can come by 7 pm."),
+            dict(
+                i="HC",
+                who="Hill Country Community Kitchen (NGO)",
+                q=20,
+                what="Bread loaves",
+                msg="For tonight's kitchen at Kandy Lake.",
+            ),
+        ]
+    )
     new = req.format(i="RS", who="Ravi S. ★ 4.6", q=4, what="Rice and curry", msg="Just now · 2.3 km away")
     mine = "".join(card(f) for f in (FOOD[0], FOOD[3]))
-    return head("Donor dashboard") + header("post") + f"""<main>
+    return (
+        head("Donor dashboard")
+        + header("post")
+        + f"""<main>
 <section class="band band--alt"><div class="wrap stack">
   <h1 style="font-size:var(--t-2xl)">Good evening, Hilltop Guest House</h1>
   <div class="stats">
@@ -362,11 +532,19 @@ def page_donor() -> str:
     </div>
   </aside>
 </div></section>
-</main>""" + FOOT
+</main>"""
+        + FOOT
+    )
 
 
-BUILDERS = {"index.html": page_index, "style-guide.html": page_style, "home.html": page_home,
-            "find-food.html": page_find, "listing.html": page_listing, "donor.html": page_donor}
+BUILDERS = {
+    "index.html": page_index,
+    "style-guide.html": page_style,
+    "home.html": page_home,
+    "find-food.html": page_find,
+    "listing.html": page_listing,
+    "donor.html": page_donor,
+}
 
 if __name__ == "__main__":
     for name, build in BUILDERS.items():

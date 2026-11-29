@@ -1,0 +1,38 @@
+# Install once:  uv run pre-commit install     (runs on every commit; CI runs the same checks)
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+        exclude: ^(static/js/vendor/|apps/geo/data/|templates/partials/map\.svg)
+      - id: trailing-whitespace
+        exclude: ^(static/js/vendor/|apps/geo/data/|locale/.*\.po$)
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: ["--maxkb=600"]
+      - id: detect-private-key
+      - id: check-merge-conflict
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+      - id: djlint
+        name: djlint
+        entry: uv run djlint --lint
+        language: system
+        files: ^templates/.*\.html$
+      - id: import-linter
+        name: layer rules
+        entry: uv run lint-imports
+        language: system
+        pass_filenames: false
+        types: [python]

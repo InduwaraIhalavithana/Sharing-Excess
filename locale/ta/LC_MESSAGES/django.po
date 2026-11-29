@@ -1,0 +1,1448 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 05:26+0530\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ta\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: apps/accounts/admin.py:22
+msgid "Profile"
+msgstr "சுயவிவரம்"
+
+#: apps/accounts/admin.py:23
+msgid "Status"
+msgstr "நிலை"
+
+#: apps/accounts/admin.py:24
+msgid "Dates"
+msgstr "தேதிகள்"
+
+#: apps/accounts/forms.py:9
+msgid "Share food (donor)"
+msgstr "உணவைப் பகிர (நன்கொடையாளர்)"
+
+#: apps/accounts/forms.py:10
+msgid "Receive food (recipient)"
+msgstr "உணவைப் பெற (பெறுநர்)"
+
+#: apps/accounts/forms.py:11
+msgid "An organisation (NGO)"
+msgstr "ஒரு நிறுவனம் (அரச சார்பற்ற நிறுவனம்)"
+
+#: apps/accounts/forms.py:23
+msgid "Your name"
+msgstr "உங்கள் பெயர்"
+
+#: apps/accounts/forms.py:24
+msgid "I want to"
+msgstr "நான் விரும்புவது"
+
+#: apps/accounts/forms.py:26
+msgid "District"
+msgstr "மாவட்டம்"
+
+#: apps/accounts/forms.py:26
+msgid "Choose a district"
+msgstr "மாவட்டத்தைத் தேர்ந்தெடுக்கவும்"
+
+#: apps/accounts/forms.py:29
+msgid "Organisation name"
+msgstr "நிறுவனத்தின் பெயர்"
+
+#: apps/accounts/forms.py:32
+msgid "Only for NGOs. The admin checks the organisation before it can request food or post events."
+msgstr "அரச சார்பற்ற நிறுவனங்களுக்கு மட்டும். உணவைக் கோரவோ நிகழ்வுகளை வெளியிடவோ முன் நிர்வாகி நிறுவனத்தைச் சரிபார்ப்பார்."
+
+#: apps/accounts/forms.py:40
+msgid "Enter the organisation's name."
+msgstr "நிறுவனத்தின் பெயரை உள்ளிடவும்."
+
+#: apps/accounts/hashers.py:53
+msgid "algorithm"
+msgstr "வழிமுறை"
+
+#: apps/accounts/hashers.py:53
+msgid "iterations"
+msgstr "மறுசெய்கைகள்"
+
+#: apps/accounts/middleware.py:23
+msgid "Set up two-step sign-in before opening the admin panel."
+msgstr "நிர்வாகப் பலகையைத் திறக்கும் முன் இரு-படி உள்நுழைவை அமைக்கவும்."
+
+#: apps/accounts/models.py:26
+msgid "Donor"
+msgstr "நன்கொடையாளர்"
+
+#: apps/accounts/models.py:27
+msgid "Recipient"
+msgstr "பெறுநர்"
+
+#: apps/accounts/models.py:28
+msgid "NGO"
+msgstr "அரச சார்பற்ற நிறுவனம்"
+
+#: apps/accounts/models.py:29
+msgid "Admin"
+msgstr "நிர்வாகி"
+
+#: apps/accounts/models.py:34
+msgid "email address"
+msgstr "மின்னஞ்சல் முகவரி"
+
+#: apps/accounts/models.py:35
+msgid "name"
+msgstr "பெயர்"
+
+#: apps/accounts/models.py:36
+msgid "role"
+msgstr "பங்கு"
+
+#: apps/accounts/models.py:38
+msgid "district"
+msgstr "மாவட்டம்"
+
+#: apps/accounts/models.py:40
+msgid "phone"
+msgstr "கைபேசி"
+
+#: apps/accounts/models.py:41
+msgid "language"
+msgstr "மொழி"
+
+#: apps/accounts/models.py:42
+msgid "suspended"
+msgstr "இடைநிறுத்தப்பட்டது"
+
+#: apps/accounts/models.py:50
+msgid "user"
+msgstr "பயனர்"
+
+#: apps/accounts/models.py:51
+msgid "users"
+msgstr "பயனர்கள்"
+
+#: apps/organisations/models.py:10
+msgid "Waiting for approval"
+msgstr "ஒப்புதலுக்குக் காத்திருக்கிறது"
+
+#: apps/organisations/models.py:11
+msgid "Approved"
+msgstr "அங்கீகரிக்கப்பட்டது"
+
+#: apps/organisations/models.py:12
+msgid "Rejected"
+msgstr "நிராகரிக்கப்பட்டது"
+
+#: apps/organisations/models.py:15
+msgid "organisation name"
+msgstr "நிறுவனத்தின் பெயர்"
+
+#: apps/organisations/models.py:16
+msgid "about the organisation"
+msgstr "நிறுவனம் பற்றி"
+
+#: apps/organisations/models.py:17
+msgid "status"
+msgstr "நிலை"
+
+#: apps/organisations/models.py:18
+msgid "reason for rejecting"
+msgstr "நிராகரிப்பதற்கான காரணம்"
+
+#: apps/organisations/models.py:23
+msgid "NGO profile"
+msgstr "அரச சார்பற்ற நிறுவனச் சுயவிவரம்"
+
+#: apps/organisations/models.py:24
+msgid "NGO profiles"
+msgstr "அரச சார்பற்ற நிறுவனச் சுயவிவரங்கள்"
+
+#: config/settings/base.py:144
+msgid "English"
+msgstr "ஆங்கிலம்"
+
+#: config/settings/base.py:144
+msgid "Sinhala"
+msgstr "சிங்களம்"
+
+#: config/settings/base.py:144
+msgid "Tamil"
+msgstr "தமிழ்"
+
+#: templates/allauth/layouts/base.html:2 templates/base.html:7 templates/partials/header.html:4
+msgid "Sharing Excess"
+msgstr "Sharing Excess"
+
+#: templates/allauth/layouts/entrance.html:5 templates/pages/home.html:8
+msgid "Good food, nearest first."
+msgstr "நல்ல உணவு, அருகிலுள்ளவை முதலில்."
+
+#: templates/allauth/layouts/entrance.html:6 templates/pages/home.html:9
+msgid "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask."
+msgstr "உணவகங்கள், வீடுகள், கோயில்கள் பயன்படுத்த முடியாத உணவைப் பகிர்கின்றன. அது கெடும் முன் நீங்கள் காண்பீர்கள்; நீங்கள் கோரியவுடன் உங்களுக்காக ஒதுக்கப்படும்."
+
+#: templates/allauth/layouts/entrance.html:8
+msgid "Rice and curry, 12 portions"
+msgstr "சோறும் கறியும், 12 பங்குகள்"
+
+#: templates/allauth/layouts/entrance.html:9
+msgid "Fresh bread loaves"
+msgstr "புதிய ரொட்டிகள்"
+
+#: templates/allauth/layouts/entrance.html:10
+msgid "Vegetable box, 8 kg"
+msgstr "காய்கறிப் பெட்டி, 8 கிலோ"
+
+#: templates/base.html:8
+msgid "Share surplus food in Sri Lanka, nearest first."
+msgstr "இலங்கையில் மிகை உணவைப் பகிருங்கள், அருகிலுள்ளவை முதலில்."
+
+#: templates/base.html:20
+msgid "Skip to content"
+msgstr "உள்ளடக்கத்திற்குச் செல்லவும்"
+
+#: templates/pages/design.html:7 templates/pages/home.html:15 templates/partials/header.html:37
+msgid "Sign in"
+msgstr "உள்நுழையவும்"
+
+#: templates/pages/design.html:7 templates/pages/home.html:14
+msgid "Create an account"
+msgstr "கணக்கை உருவாக்கவும்"
+
+#: templates/pages/design.html:7
+msgid "Cancel"
+msgstr "ரத்து செய்யவும்"
+
+#: templates/pages/design.html:7 templates/partials/header.html:33
+msgid "Sign out"
+msgstr "வெளியேறவும்"
+
+#: templates/pages/home.html:2
+msgid "Sharing Excess · Good food, nearest first"
+msgstr "Sharing Excess · நல்ல உணவு, அருகிலுள்ளவை முதலில்"
+
+#: templates/pages/home.html:7
+msgid "The new Sharing Excess is being built. Accounts work today; food listings come next."
+msgstr "புதிய Sharing Excess உருவாகிக்கொண்டிருக்கிறது. கணக்குகள் இப்போது செயல்படுகின்றன; உணவு வழங்கல்கள் அடுத்து வரும்."
+
+#: templates/pages/home.html:12
+#, python-format
+msgid "Signed in as %(name)s"
+msgstr "%(name)s ஆக உள்நுழைந்துள்ளீர்கள்"
+
+#: templates/pages/home.html:19
+msgid "A donor posts food"
+msgstr "நன்கொடையாளர் உணவைப் பகிர்கிறார்"
+
+#: templates/pages/home.html:19
+msgid "Photo, quantity and when it expires. Takes under a minute."
+msgstr "புகைப்படம், அளவு, காலாவதியாகும் நேரம். ஒரு நிமிடத்திற்குள் முடியும்."
+
+#: templates/pages/home.html:20
+msgid "You request what you need"
+msgstr "உங்களுக்குத் தேவையானதைக் கோருங்கள்"
+
+#: templates/pages/home.html:20
+msgid "It is held for you at once; nobody else can take it."
+msgstr "அது உடனே உங்களுக்காக ஒதுக்கப்படும்; வேறு யாரும் எடுக்க முடியாது."
+
+#: templates/pages/home.html:21
+msgid "The donor accepts"
+msgstr "நன்கொடையாளர் ஏற்கிறார்"
+
+#: templates/pages/home.html:21
+msgid "Only then do you see the address and phone number."
+msgstr "அதன் பிறகுதான் முகவரியும் கைபேசி எண்ணும் உங்களுக்குத் தெரியும்."
+
+#: templates/pages/home.html:22
+msgid "Pick it up, then rate each other"
+msgstr "உணவைப் பெற்று, ஒருவரையொருவர் மதிப்பிடுங்கள்"
+
+#: templates/pages/home.html:22
+msgid "Ratings help reliable people stand out."
+msgstr "மதிப்பீடுகள் நம்பகமானவர்களை அடையாளம் காட்ட உதவுகின்றன."
+
+#: templates/pages/home.html:28
+msgid "All 25 districts"
+msgstr "அனைத்து 25 மாவட்டங்களும்"
+
+#: templates/pages/home.html:29
+#, python-format
+msgid "%(n)s district loaded"
+msgid_plural "%(n)s districts loaded"
+msgstr[0] "%(n)s மாவட்டம் ஏற்றப்பட்டது"
+msgstr[1] "%(n)s மாவட்டங்கள் ஏற்றப்பட்டன"
+
+#: templates/partials/footer.html:3
+msgid "Sharing Excess · surplus food, shared nearest first · Sri Lanka"
+msgstr "Sharing Excess · மிகை உணவு, அருகிலுள்ளவர்களுக்கு முதலில் · இலங்கை"
+
+#: templates/partials/footer.html:4
+msgid "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL."
+msgstr "வரைபடத் தரவு: geoBoundaries, © OpenStreetMap பங்களிப்பாளர்கள், ODbL."
+
+#: templates/partials/header.html:5
+msgid "Main"
+msgstr "முதன்மை"
+
+#: templates/partials/header.html:7
+msgid "Home"
+msgstr "முகப்பு"
+
+#: templates/partials/header.html:10
+msgid "Language"
+msgstr "மொழி"
+
+#: templates/partials/header.html:16
+msgid "Theme"
+msgstr "தோற்றம்"
+
+#: templates/partials/header.html:18
+msgid "Light"
+msgstr "ஒளி"
+
+#: templates/partials/header.html:19
+msgid "Dark"
+msgstr "இருள்"
+
+#: templates/partials/header.html:20
+msgid "Follow my device"
+msgstr "என் சாதனத்தைப் பின்பற்றவும்"
+
+#: templates/partials/header.html:20
+msgid "Auto"
+msgstr "தானியங்கி"
+
+#: templates/partials/header.html:24
+msgid "Account menu"
+msgstr "கணக்கு மெனு"
+
+#: templates/partials/header.html:28
+msgid "Admin panel"
+msgstr "நிர்வாகப் பலகை"
+
+#: templates/partials/header.html:29
+msgid "Change password"
+msgstr "கடவுச்சொல்லை மாற்றவும்"
+
+#: templates/partials/header.html:30
+msgid "Two-step sign-in"
+msgstr "இரு-படி உள்நுழைவு"
+
+#: templates/partials/header.html:31
+msgid "Email address"
+msgstr "மின்னஞ்சல் முகவரி"
+
+#: templates/partials/header.html:38
+msgid "Sign up"
+msgstr "பதிவு செய்யவும்"
+
+#: allauth
+msgid "This account is currently inactive."
+msgstr "இந்தக் கணக்கு தற்போது செயலில் இல்லை."
+
+#: allauth
+msgid "You cannot remove your primary email address."
+msgstr "உங்கள் முதன்மை மின்னஞ்சல் முகவரியை நீக்க முடியாது."
+
+#: allauth
+msgid "This email address is already associated with this account."
+msgstr "இந்த மின்னஞ்சல் முகவரி ஏற்கனவே இந்தக் கணக்குடன் இணைக்கப்பட்டுள்ளது."
+
+#: allauth
+msgid "The email address and/or password you specified are not correct."
+msgstr "நீங்கள் உள்ளிட்ட மின்னஞ்சல் முகவரி அல்லது கடவுச்சொல் சரியில்லை."
+
+#: allauth
+msgid "The phone number and/or password you specified are not correct."
+msgstr ""
+
+#: allauth
+msgid "A user is already registered with this email address."
+msgstr "இந்த மின்னஞ்சல் முகவரியில் ஏற்கனவே ஒரு கணக்கு பதிவு செய்யப்பட்டுள்ளது."
+
+#: allauth
+msgid "Please type your current password."
+msgstr "தயவுசெய்து உங்கள் தற்போதைய கடவுச்சொல்லை உள்ளிடவும்."
+
+#: allauth
+msgid "Incorrect code."
+msgstr "குறியீடு தவறானது."
+
+#: allauth
+msgid "Incorrect password."
+msgstr "கடவுச்சொல் தவறானது."
+
+#: allauth
+msgid "Invalid or expired key."
+msgstr "திறவுகோல் செல்லாதது அல்லது காலாவதியானது."
+
+#: allauth
+msgid "Invalid login."
+msgstr "உள்நுழைவு செல்லாதது."
+
+#: allauth
+msgid "The password reset token was invalid."
+msgstr "கடவுச்சொல் மீட்டமைப்பு இணைப்பு செல்லாதது."
+
+#: allauth
+#, python-format
+msgid "You cannot add more than %d email addresses."
+msgstr "நீங்கள் %d மின்னஞ்சல் முகவரிகளுக்கு மேல் சேர்க்க முடியாது."
+
+#: allauth
+msgid "A user is already registered with this phone number."
+msgstr ""
+
+#: allauth
+msgid "Too many failed login attempts. Try again later."
+msgstr "தோல்வியுற்ற உள்நுழைவு முயற்சிகள் அதிகம். பின்னர் மீண்டும் முயற்சிக்கவும்."
+
+#: allauth
+msgid "The email address is not assigned to any user account."
+msgstr "இந்த மின்னஞ்சல் முகவரி எந்தக் கணக்கிற்கும் உரியதல்ல."
+
+#: allauth
+msgid "The phone number is not assigned to any user account."
+msgstr ""
+
+#: allauth
+msgid "Your primary email address must be verified."
+msgstr "உங்கள் முதன்மை மின்னஞ்சல் முகவரி சரிபார்க்கப்பட வேண்டும்."
+
+#: allauth
+msgid "Username can not be used. Please use other username."
+msgstr ""
+
+#: allauth
+msgid "The username and/or password you specified are not correct."
+msgstr ""
+
+#: allauth
+msgid "Please select only one."
+msgstr "தயவுசெய்து ஒன்றை மட்டும் தேர்ந்தெடுக்கவும்."
+
+#: allauth
+msgid "The new value must be different from the current one."
+msgstr "புதிய மதிப்பு தற்போதையதிலிருந்து வேறுபட வேண்டும்."
+
+#: allauth
+msgid "Be patient, you are sending too many requests."
+msgstr "சற்றுப் பொறுங்கள், நீங்கள் அதிகமான கோரிக்கைகளை அனுப்புகிறீர்கள்."
+
+#: allauth
+msgid "Use your password"
+msgstr "உங்கள் கடவுச்சொல்லைப் பயன்படுத்தவும்"
+
+#: allauth
+msgid "Send me a sign-in code"
+msgstr "எனக்கு உள்நுழைவுக் குறியீட்டை அனுப்பவும்"
+
+#: allauth
+msgid "Use authenticator app or code"
+msgstr "அங்கீகரிப்புச் செயலி அல்லது குறியீட்டைப் பயன்படுத்தவும்"
+
+#: allauth
+msgid "Use a security key"
+msgstr ""
+
+#: allauth
+#, python-brace-format
+msgid "Marked {email} as verified."
+msgstr ""
+
+#: allauth
+#, python-brace-format
+msgid "Failed to mark {email} as verified."
+msgstr ""
+
+#: allauth
+msgid "Mark selected email addresses as verified"
+msgstr ""
+
+#: allauth
+msgid "Accounts"
+msgstr "கணக்குகள்"
+
+#: allauth
+msgid "Email"
+msgstr "மின்னஞ்சல்"
+
+#: allauth
+msgid "Forgot your password?"
+msgstr "கடவுச்சொல்லை மறந்துவிட்டீர்களா?"
+
+#: allauth
+msgid "Enter a phone number including country code (e.g. +1 for the US)."
+msgstr ""
+
+#: allauth
+msgid "Phone"
+msgstr ""
+
+#: allauth
+msgid "You must type the same password each time."
+msgstr "இரண்டு முறையும் அதே கடவுச்சொல்லை உள்ளிட வேண்டும்."
+
+#: allauth
+msgid "Password"
+msgstr "கடவுச்சொல்"
+
+#: allauth
+msgid "Remember Me"
+msgstr "என்னை நினைவில் வைக்கவும்"
+
+#: allauth
+msgid "Username"
+msgstr ""
+
+#: allauth
+msgctxt "field label"
+msgid "Login"
+msgstr "உள்நுழைவு"
+
+#: allauth
+msgid "Username, email or phone"
+msgstr ""
+
+#: allauth
+msgid "Username or email"
+msgstr ""
+
+#: allauth
+msgid "Username or phone"
+msgstr ""
+
+#: allauth
+msgid "Email or phone"
+msgstr ""
+
+#: allauth
+msgid "Email (again)"
+msgstr "மின்னஞ்சல் (மீண்டும்)"
+
+#: allauth
+msgid "Email address confirmation"
+msgstr "மின்னஞ்சல் முகவரி உறுதிப்படுத்தல்"
+
+#: allauth
+msgid "Email (optional)"
+msgstr "மின்னஞ்சல் (விருப்பத்தேர்வு)"
+
+#: allauth
+msgid "Username (optional)"
+msgstr ""
+
+#: allauth
+msgid "You must type the same email each time."
+msgstr "இரண்டு முறையும் அதே மின்னஞ்சலை உள்ளிட வேண்டும்."
+
+#: allauth
+msgid "Password (again)"
+msgstr "கடவுச்சொல் (மீண்டும்)"
+
+#: allauth
+msgid "Current Password"
+msgstr "தற்போதைய கடவுச்சொல்"
+
+#: allauth
+msgid "New Password"
+msgstr "புதிய கடவுச்சொல்"
+
+#: allauth
+msgid "New Password (again)"
+msgstr "புதிய கடவுச்சொல் (மீண்டும்)"
+
+#: allauth
+msgid "Code"
+msgstr "குறியீடு"
+
+#: allauth
+msgid "verified"
+msgstr "சரிபார்க்கப்பட்டது"
+
+#: allauth
+msgid "primary"
+msgstr "முதன்மை"
+
+#: allauth
+msgid "email addresses"
+msgstr "மின்னஞ்சல் முகவரிகள்"
+
+#: allauth
+msgid "created"
+msgstr "உருவாக்கப்பட்டது"
+
+#: allauth
+msgid "sent"
+msgstr "அனுப்பப்பட்டது"
+
+#: allauth
+msgid "key"
+msgstr "திறவுகோல்"
+
+#: allauth
+msgid "email confirmation"
+msgstr "மின்னஞ்சல் உறுதிப்படுத்தல்"
+
+#: allauth
+msgid "email confirmations"
+msgstr "மின்னஞ்சல் உறுதிப்படுத்தல்கள்"
+
+#: allauth
+msgid "You cannot add an email address to an account protected by two-factor authentication."
+msgstr "இரு-படி உள்நுழைவால் பாதுகாக்கப்பட்ட கணக்கில் மின்னஞ்சல் முகவரியைச் சேர்க்க முடியாது."
+
+#: allauth
+msgid "You cannot deactivate two-factor authentication."
+msgstr "இரு-படி உள்நுழைவை நீங்கள் முடக்க முடியாது."
+
+#: allauth
+msgid "You cannot generate recovery codes without having two-factor authentication enabled."
+msgstr "இரு-படி உள்நுழைவை இயக்காமல் மீட்புக் குறியீடுகளை உருவாக்க முடியாது."
+
+#: allauth
+msgid "You cannot activate two-factor authentication until you have verified your email address."
+msgstr "உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்க்கும் வரை இரு-படி உள்நுழைவை இயக்க முடியாது."
+
+#: allauth
+msgid "Master key"
+msgstr ""
+
+#: allauth
+msgid "Backup key"
+msgstr ""
+
+#: allauth
+#, python-brace-format
+msgid "Key nr. {number}"
+msgstr ""
+
+#: allauth
+msgid "MFA"
+msgstr "இரு-படி உள்நுழைவு"
+
+#: allauth
+msgid "Recovery codes"
+msgstr "மீட்புக் குறியீடுகள்"
+
+#: allauth
+msgid "TOTP Authenticator"
+msgstr "அங்கீகரிப்புச் செயலி"
+
+#: allauth
+msgid "WebAuthn"
+msgstr ""
+
+#: allauth
+msgid "Authenticator code"
+msgstr "அங்கீகரிப்புச் செயலியின் குறியீடு"
+
+#: allauth
+msgid "Account Inactive"
+msgstr "கணக்கு செயலில் இல்லை"
+
+#: allauth
+msgid "This account is inactive."
+msgstr "இந்தக் கணக்கு செயலில் இல்லை."
+
+#: allauth
+#, python-format
+msgid "We've sent a code to %(recipient)s. The code expires shortly, so please enter it soon."
+msgstr "%(recipient)s க்கு ஒரு குறியீட்டை அனுப்பியுள்ளோம். அது விரைவில் காலாவதியாகும், எனவே உடனே உள்ளிடவும்."
+
+#: allauth
+msgid "Confirm"
+msgstr "உறுதிப்படுத்தவும்"
+
+#: allauth
+msgid "Request new code"
+msgstr "புதிய குறியீட்டைக் கோரவும்"
+
+#: allauth
+msgid "Confirm Access"
+msgstr "அணுகலை உறுதிப்படுத்தவும்"
+
+#: allauth
+msgid "Please reauthenticate to safeguard your account."
+msgstr "உங்கள் கணக்கைப் பாதுகாக்க மீண்டும் உறுதிப்படுத்தவும்."
+
+#: allauth
+msgid "Alternative options"
+msgstr "மாற்று வழிகள்"
+
+#: allauth
+msgid "Email Verification"
+msgstr "மின்னஞ்சல் சரிபார்ப்பு"
+
+#: allauth
+msgid "Enter Email Verification Code"
+msgstr "மின்னஞ்சல் சரிபார்ப்புக் குறியீட்டை உள்ளிடவும்"
+
+#: allauth
+msgid "Use a different email address"
+msgstr "வேறு மின்னஞ்சல் முகவரியைப் பயன்படுத்தவும்"
+
+#: allauth
+msgid "Sign In"
+msgstr "உள்நுழையவும்"
+
+#: allauth
+msgid "Enter Sign-In Code"
+msgstr "உள்நுழைவுக் குறியீட்டை உள்ளிடவும்"
+
+#: allauth
+msgid "Password Reset"
+msgstr "கடவுச்சொல் மீட்டமைப்பு"
+
+#: allauth
+msgid "Enter Password Reset Code"
+msgstr "கடவுச்சொல் மீட்டமைப்புக் குறியீட்டை உள்ளிடவும்"
+
+#: allauth
+msgid "Email Addresses"
+msgstr "மின்னஞ்சல் முகவரிகள்"
+
+#: allauth
+msgid "The following email addresses are associated with your account:"
+msgstr "உங்கள் கணக்குடன் இணைக்கப்பட்ட மின்னஞ்சல் முகவரிகள்:"
+
+#: allauth
+msgid "Verified"
+msgstr "சரிபார்க்கப்பட்டது"
+
+#: allauth
+msgid "Unverified"
+msgstr "சரிபார்க்கப்படவில்லை"
+
+#: allauth
+msgid "Primary"
+msgstr "முதன்மை"
+
+#: allauth
+msgid "Make Primary"
+msgstr "முதன்மையாக்கவும்"
+
+#: allauth
+msgid "Re-send Verification"
+msgstr "சரிபார்ப்பை மீண்டும் அனுப்பவும்"
+
+#: allauth
+msgid "Remove"
+msgstr "நீக்கவும்"
+
+#: allauth
+msgid "Add Email Address"
+msgstr "மின்னஞ்சல் முகவரியைச் சேர்க்கவும்"
+
+#: allauth
+msgid "Add Email"
+msgstr "மின்னஞ்சலைச் சேர்க்கவும்"
+
+#: allauth
+msgid "Do you really want to remove the selected email address?"
+msgstr "தேர்ந்தெடுத்த மின்னஞ்சல் முகவரியை உண்மையில் நீக்கவா?"
+
+#: allauth
+#, python-format
+msgid ""
+"You are receiving this email because you or someone else tried to signup for an\n"
+"account using email address:\n"
+"\n"
+"%(email)s\n"
+"\n"
+"However, an account using that email address already exists.  In case you have\n"
+"forgotten about this, please use the password forgotten procedure to recover\n"
+"your account:\n"
+"\n"
+"%(password_reset_url)s"
+msgstr ""
+"நீங்கள் அல்லது வேறொருவர் பின்வரும் மின்னஞ்சல் முகவரியில் கணக்கு உருவாக்க முயன்றதால் இந்த மின்னஞ்சல் உங்களுக்கு வருகிறது:\n"
+"\n"
+"%(email)s\n"
+"\n"
+"ஆனால் அந்த முகவரியில் ஏற்கனவே ஒரு கணக்கு உள்ளது. அதை மறந்துவிட்டிருந்தால், கடவுச்சொல்லை மீட்டமைத்து உங்கள் கணக்கிற்குத் திரும்பவும்:\n"
+"\n"
+"%(password_reset_url)s"
+
+#: allauth
+msgid "Account Already Exists"
+msgstr "கணக்கு ஏற்கனவே உள்ளது"
+
+#: allauth
+#, python-format
+msgid "Hello from %(site_name)s!"
+msgstr "%(site_name)s இலிருந்து வணக்கம்!"
+
+#: allauth
+#, python-format
+msgid ""
+"Thank you for using %(site_name)s!\n"
+"%(site_domain)s"
+msgstr ""
+"%(site_name)s ஐப் பயன்படுத்தியதற்கு நன்றி!\n"
+"%(site_domain)s"
+
+#: allauth
+msgid "You are receiving this mail because the following change was made to your account:"
+msgstr "உங்கள் கணக்கில் பின்வரும் மாற்றம் செய்யப்பட்டதால் இந்த மின்னஞ்சல் உங்களுக்கு வருகிறது:"
+
+#: allauth
+#, python-format
+msgid ""
+"If you do not recognize this change then please take proper security precautions immediately. The change to your account originates from:\n"
+"\n"
+"- IP address: %(ip)s\n"
+"- Browser: %(user_agent)s\n"
+"- Date: %(timestamp)s"
+msgstr ""
+"இந்த மாற்றத்தை நீங்கள் அறியவில்லை என்றால், உடனே பாதுகாப்பு நடவடிக்கை எடுக்கவும். மாற்றம் வந்த இடம்:\n"
+"\n"
+"- IP முகவரி: %(ip)s\n"
+"- உலாவி: %(user_agent)s\n"
+"- தேதி: %(timestamp)s"
+
+#: allauth
+#, python-format
+msgid "Your email has been changed from %(from_email)s to %(to_email)s."
+msgstr "உங்கள் மின்னஞ்சல் %(from_email)s இலிருந்து %(to_email)s ஆக மாற்றப்பட்டது."
+
+#: allauth
+msgid "Email Changed"
+msgstr "மின்னஞ்சல் மாற்றப்பட்டது"
+
+#: allauth
+msgid "Your email has been confirmed."
+msgstr "உங்கள் மின்னஞ்சல் உறுதிப்படுத்தப்பட்டது."
+
+#: allauth
+msgid "Email Confirmation"
+msgstr "மின்னஞ்சல் உறுதிப்படுத்தல்"
+
+#: allauth
+#, python-format
+msgid "You're receiving this email because user %(user_display)s has given your email address to register an account on %(site_domain)s."
+msgstr "%(user_display)s %(site_domain)s இல் கணக்கைப் பதிவு செய்ய உங்கள் மின்னஞ்சல் முகவரியைக் கொடுத்ததால் இந்த மின்னஞ்சல் உங்களுக்கு வருகிறது."
+
+#: allauth
+msgid "Your email verification code is listed below. Please enter it in your open browser window."
+msgstr "உங்கள் மின்னஞ்சல் சரிபார்ப்புக் குறியீடு கீழே உள்ளது. திறந்திருக்கும் உலாவிச் சாளரத்தில் அதை உள்ளிடவும்."
+
+#: allauth
+#, python-format
+msgid "To confirm this is correct, go to %(activate_url)s"
+msgstr "இது சரி என்று உறுதிப்படுத்த %(activate_url)s க்குச் செல்லவும்"
+
+#: allauth
+msgid "Please Confirm Your Email Address"
+msgstr "தயவுசெய்து உங்கள் மின்னஞ்சல் முகவரியை உறுதிப்படுத்தவும்"
+
+#: allauth
+#, python-format
+msgid "Email address %(deleted_email)s has been removed from your account."
+msgstr "%(deleted_email)s மின்னஞ்சல் முகவரி உங்கள் கணக்கிலிருந்து நீக்கப்பட்டது."
+
+#: allauth
+msgid "Email Removed"
+msgstr "மின்னஞ்சல் நீக்கப்பட்டது"
+
+#: allauth
+msgid "Your sign-in code is listed below. Please enter it in your open browser window."
+msgstr "உங்கள் உள்நுழைவுக் குறியீடு கீழே உள்ளது. திறந்திருக்கும் உலாவிச் சாளரத்தில் அதை உள்ளிடவும்."
+
+#: allauth
+msgid "This mail can be safely ignored if you did not initiate this action."
+msgstr "இதை நீங்கள் தொடங்கவில்லை என்றால் இந்த மின்னஞ்சலைப் புறக்கணிக்கலாம்."
+
+#: allauth
+msgid "Sign-In Code"
+msgstr "உள்நுழைவுக் குறியீடு"
+
+#: allauth
+msgid "Your password has been changed."
+msgstr "உங்கள் கடவுச்சொல் மாற்றப்பட்டது."
+
+#: allauth
+msgid "Password Changed"
+msgstr "கடவுச்சொல் மாற்றப்பட்டது"
+
+#: allauth
+msgid "Your password reset code is listed below. Please enter it in your open browser window."
+msgstr "உங்கள் கடவுச்சொல் மீட்டமைப்புக் குறியீடு கீழே உள்ளது. திறந்திருக்கும் உலாவிச் சாளரத்தில் அதை உள்ளிடவும்."
+
+#: allauth
+msgid "Password Reset Code"
+msgstr "கடவுச்சொல் மீட்டமைப்புக் குறியீடு"
+
+#: allauth
+msgid ""
+"You're receiving this email because you or someone else has requested a password reset for your user account.\n"
+"It can be safely ignored if you did not request a password reset. Click the link below to reset your password."
+msgstr ""
+"நீங்கள் அல்லது வேறொருவர் உங்கள் கணக்கின் கடவுச்சொல்லை மீட்டமைக்கக் கோரியதால் இந்த மின்னஞ்சல் வருகிறது.\n"
+"நீங்கள் கோரவில்லை என்றால் இதைப் புறக்கணிக்கலாம். கடவுச்சொல்லை மீட்டமைக்கக் கீழே உள்ள இணைப்பைக் கிளிக் செய்யவும்."
+
+#: allauth
+#, python-format
+msgid "In case you forgot, your username is %(username)s."
+msgstr ""
+
+#: allauth
+msgid "Password Reset Email"
+msgstr "கடவுச்சொல் மீட்டமைப்பு மின்னஞ்சல்"
+
+#: allauth
+msgid "Your password has been reset."
+msgstr "உங்கள் கடவுச்சொல் மீட்டமைக்கப்பட்டது."
+
+#: allauth
+msgid "Your password has been set."
+msgstr "உங்கள் கடவுச்சொல் அமைக்கப்பட்டது."
+
+#: allauth
+msgid "Password Set"
+msgstr "கடவுச்சொல் அமைக்கப்பட்டது"
+
+#: allauth
+#, python-format
+msgid "You are receiving this email because you, or someone else, tried to access an account with email %(email)s. However, we do not have any record of such an account in our database."
+msgstr "நீங்கள் அல்லது வேறொருவர் %(email)s மின்னஞ்சலில் உள்ள கணக்கை அணுக முயன்றதால் இந்த மின்னஞ்சல் வருகிறது. ஆனால் அப்படி ஒரு கணக்கு எங்கள் பதிவுகளில் இல்லை."
+
+#: allauth
+msgid "If it was you, you can sign up for an account using the link below."
+msgstr "அது நீங்கள் என்றால், கீழே உள்ள இணைப்பில் கணக்கிற்குப் பதிவு செய்யலாம்."
+
+#: allauth
+msgid "Unknown Account"
+msgstr "அறியப்படாத கணக்கு"
+
+#: allauth
+msgid "Email Address"
+msgstr "மின்னஞ்சல் முகவரி"
+
+#: allauth
+msgid "Current email"
+msgstr "தற்போதைய மின்னஞ்சல்"
+
+#: allauth
+msgid "Changing to"
+msgstr "மாற்றப்படுவது"
+
+#: allauth
+msgid "Your email address is still pending verification."
+msgstr "உங்கள் மின்னஞ்சல் முகவரி இன்னும் சரிபார்ப்புக்குக் காத்திருக்கிறது."
+
+#: allauth
+msgid "Cancel Change"
+msgstr "மாற்றத்தை ரத்து செய்யவும்"
+
+#: allauth
+msgid "Change to"
+msgstr "இதற்கு மாற்றவும்"
+
+#: allauth
+msgid "Change Email"
+msgstr "மின்னஞ்சலை மாற்றவும்"
+
+#: allauth
+msgid "Confirm Email Address"
+msgstr "மின்னஞ்சல் முகவரியை உறுதிப்படுத்தவும்"
+
+#: allauth
+#, python-format
+msgid "Please confirm that <a href=\"mailto:%(email)s\">%(email)s</a> is an email address for user %(user_display)s."
+msgstr "<a href=\"mailto:%(email)s\">%(email)s</a> என்பது %(user_display)s இன் மின்னஞ்சல் முகவரி என்று உறுதிப்படுத்தவும்."
+
+#: allauth
+#, python-format
+msgid "Unable to confirm %(email)s because it is already confirmed by a different account."
+msgstr "%(email)s ஏற்கனவே வேறொரு கணக்கால் உறுதிப்படுத்தப்பட்டுள்ளதால் அதை உறுதிப்படுத்த முடியாது."
+
+#: allauth
+#, python-format
+msgid "This email confirmation link expired or is invalid. Please <a href=\"%(email_url)s\">issue a new email confirmation request</a>."
+msgstr "இந்த உறுதிப்படுத்தல் இணைப்பு காலாவதியானது அல்லது செல்லாதது. தயவுசெய்து <a href=\"%(email_url)s\">புதிய உறுதிப்படுத்தல் கோரிக்கையை அனுப்பவும்</a>."
+
+#: allauth
+#, python-format
+msgid "If you have not created an account yet, then please %(link)ssign up%(end_link)s first."
+msgstr "இன்னும் கணக்கு இல்லையென்றால், முதலில் %(link)sபதிவு செய்யவும்%(end_link)s."
+
+#: allauth
+msgid "Sign in with a passkey"
+msgstr ""
+
+#: allauth
+msgid "Sign Out"
+msgstr "வெளியேறவும்"
+
+#: allauth
+msgid "Are you sure you want to sign out?"
+msgstr "நிச்சயமாக வெளியேற விரும்புகிறீர்களா?"
+
+#: allauth
+#, python-format
+msgid "You cannot remove your primary email address (%(email)s)."
+msgstr "உங்கள் முதன்மை மின்னஞ்சல் முகவரியை (%(email)s) நீக்க முடியாது."
+
+#: allauth
+#, python-format
+msgid "Confirmation email sent to %(email)s."
+msgstr "உறுதிப்படுத்தல் மின்னஞ்சல் %(email)s க்கு அனுப்பப்பட்டது."
+
+#: allauth
+#, python-format
+msgid "You have confirmed %(email)s."
+msgstr "நீங்கள் %(email)s ஐ உறுதிப்படுத்தினீர்கள்."
+
+#: allauth
+#, python-format
+msgid "Removed email address %(email)s."
+msgstr "%(email)s மின்னஞ்சல் முகவரி நீக்கப்பட்டது."
+
+#: allauth
+#, python-format
+msgid "Successfully signed in as %(name)s."
+msgstr "%(name)s ஆக உள்நுழைந்தீர்கள்."
+
+#: allauth
+msgid "You have signed out."
+msgstr "நீங்கள் வெளியேறினீர்கள்."
+
+#: allauth
+#, python-format
+msgid "A sign-in code has been sent to %(recipient)s."
+msgstr "உள்நுழைவுக் குறியீடு %(recipient)s க்கு அனுப்பப்பட்டது."
+
+#: allauth
+msgid "Password successfully changed."
+msgstr "கடவுச்சொல் மாற்றப்பட்டது."
+
+#: allauth
+msgid "Password successfully set."
+msgstr "கடவுச்சொல் அமைக்கப்பட்டது."
+
+#: allauth
+msgid "Primary email address set."
+msgstr "முதன்மை மின்னஞ்சல் முகவரி அமைக்கப்பட்டது."
+
+#: allauth
+msgid "Change Password"
+msgstr "கடவுச்சொல்லை மாற்றவும்"
+
+#: allauth
+msgid "Forgotten your password? Enter your email address below, and we'll send you an email allowing you to reset it."
+msgstr "கடவுச்சொல்லை மறந்துவிட்டீர்களா? உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடவும்; அதை மீட்டமைக்க ஒரு மின்னஞ்சல் அனுப்புவோம்."
+
+#: allauth
+msgid "Reset My Password"
+msgstr "என் கடவுச்சொல்லை மீட்டமைக்கவும்"
+
+#: allauth
+msgid "Please contact us if you have any trouble resetting your password."
+msgstr "கடவுச்சொல்லை மீட்டமைப்பதில் சிக்கல் இருந்தால் எங்களைத் தொடர்புகொள்ளவும்."
+
+#: allauth
+msgid "We have sent you an email. If you have not received it please check your spam folder. Otherwise contact us if you do not receive it in a few minutes."
+msgstr "உங்களுக்கு ஒரு மின்னஞ்சல் அனுப்பியுள்ளோம். கிடைக்கவில்லை என்றால் spam கோப்புறையைப் பார்க்கவும். சில நிமிடங்களில் கிடைக்கவில்லை என்றால் எங்களைத் தொடர்புகொள்ளவும்."
+
+#: allauth
+msgid "Bad Token"
+msgstr "செல்லாத இணைப்பு"
+
+#: allauth
+#, python-format
+msgid "The password reset link was invalid, possibly because it has already been used.  Please request a <a href=\"%(passwd_reset_url)s\">new password reset</a>."
+msgstr "கடவுச்சொல் மீட்டமைப்பு இணைப்பு செல்லாதது; ஏற்கனவே பயன்படுத்தப்பட்டிருக்கலாம். தயவுசெய்து <a href=\"%(passwd_reset_url)s\">புதிய இணைப்பைக் கோரவும்</a>."
+
+#: allauth
+msgid "Your password is now changed."
+msgstr "உங்கள் கடவுச்சொல் இப்போது மாற்றப்பட்டது."
+
+#: allauth
+msgid "Set Password"
+msgstr "கடவுச்சொல்லை அமைக்கவும்"
+
+#: allauth
+msgid "Enter your password:"
+msgstr "உங்கள் கடவுச்சொல்லை உள்ளிடவும்:"
+
+#: allauth
+msgid "You will receive a special code for a password-free sign-in."
+msgstr "கடவுச்சொல் இல்லாமல் உள்நுழைய உங்களுக்கு ஒரு சிறப்புக் குறியீடு கிடைக்கும்."
+
+#: allauth
+msgid "Request Code"
+msgstr "குறியீட்டைக் கோரவும்"
+
+#: allauth
+msgid "Other sign-in options"
+msgstr "பிற உள்நுழைவு வழிகள்"
+
+#: allauth
+msgid "Signup"
+msgstr "பதிவு"
+
+#: allauth
+msgid "Sign Up"
+msgstr "பதிவு செய்யவும்"
+
+#: allauth
+#, python-format
+msgid "Already have an account? Then please %(link)ssign in%(end_link)s."
+msgstr "ஏற்கனவே கணக்கு உள்ளதா? அப்படியானால் %(link)sஉள்நுழையவும்%(end_link)s."
+
+#: allauth
+msgid "Sign up using a passkey"
+msgstr ""
+
+#: allauth
+msgid "Sign Up Closed"
+msgstr "பதிவு மூடப்பட்டுள்ளது"
+
+#: allauth
+msgid "We are sorry, but the sign up is currently closed."
+msgstr "மன்னிக்கவும், பதிவு தற்போது மூடப்பட்டுள்ளது."
+
+#: allauth
+msgid "Note"
+msgstr "குறிப்பு"
+
+#: allauth
+#, python-format
+msgid "You are already logged in as %(user_display)s."
+msgstr "நீங்கள் ஏற்கனவே %(user_display)s ஆக உள்நுழைந்துள்ளீர்கள்."
+
+#: allauth
+msgid "Warning:"
+msgstr "எச்சரிக்கை:"
+
+#: allauth
+msgid "You currently do not have any email address set up. You should really add an email address so you can receive notifications, reset your password, etc."
+msgstr "உங்களிடம் தற்போது மின்னஞ்சல் முகவரி இல்லை. அறிவிப்புகளைப் பெறவும் கடவுச்சொல்லை மீட்டமைக்கவும் ஒரு மின்னஞ்சல் முகவரியைச் சேர்க்கவும்."
+
+#: allauth
+msgid "Verify Your Email Address"
+msgstr "உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்க்கவும்"
+
+#: allauth
+msgid "We have sent an email to you for verification. Follow the link provided to finalize the signup process. If you do not see the verification email in your main inbox, check your spam folder. Please contact us if you do not receive the verification email within a few minutes."
+msgstr "சரிபார்ப்புக்காக உங்களுக்கு ஒரு மின்னஞ்சல் அனுப்பியுள்ளோம். பதிவை முடிக்க அதில் உள்ள இணைப்பைப் பின்பற்றவும். முதன்மை inbox இல் இல்லை என்றால் spam கோப்புறையைப் பார்க்கவும். சில நிமிடங்களில் கிடைக்கவில்லை என்றால் எங்களைத் தொடர்புகொள்ளவும்."
+
+#: allauth
+msgid ""
+"This part of the site requires us to verify that\n"
+"you are who you claim to be. For this purpose, we require that you\n"
+"verify ownership of your email address. "
+msgstr "தளத்தின் இந்தப் பகுதிக்கு நீங்கள் யார் என்பதை உறுதிப்படுத்த வேண்டும். அதற்காக உங்கள் மின்னஞ்சல் முகவரி உங்களுடையது என்பதைச் சரிபார்க்கவும். "
+
+#: allauth
+msgid ""
+"We have sent an email to you for\n"
+"verification. Please click on the link inside that email. If you do not see the verification email in your main inbox, check your spam folder. Otherwise\n"
+"contact us if you do not receive it within a few minutes."
+msgstr "சரிபார்ப்புக்காக உங்களுக்கு ஒரு மின்னஞ்சல் அனுப்பியுள்ளோம். அதில் உள்ள இணைப்பைக் கிளிக் செய்யவும். முதன்மை inbox இல் இல்லை என்றால் spam கோப்புறையைப் பார்க்கவும். சில நிமிடங்களில் கிடைக்கவில்லை என்றால் எங்களைத் தொடர்புகொள்ளவும்."
+
+#: allauth
+#, python-format
+msgid "<strong>Note:</strong> you can still <a href=\"%(email_url)s\">change your email address</a>."
+msgstr "<strong>குறிப்பு:</strong> நீங்கள் இன்னும் <a href=\"%(email_url)s\">மின்னஞ்சல் முகவரியை மாற்றலாம்</a>."
+
+#: allauth
+msgid "Messages:"
+msgstr ""
+
+#: allauth
+msgid "Menu:"
+msgstr ""
+
+#: allauth
+msgid "Account Connections"
+msgstr ""
+
+#: allauth
+msgid "Two-Factor Authentication"
+msgstr "இரு-படி உள்நுழைவு"
+
+#: allauth
+msgid "Sessions"
+msgstr ""
+
+#: allauth
+msgid "Your account is protected by two-factor authentication. Please enter an authenticator code:"
+msgstr "உங்கள் கணக்கு இரு-படி உள்நுழைவால் பாதுகாக்கப்பட்டுள்ளது. அங்கீகரிப்புச் செயலியின் குறியீட்டை உள்ளிடவும்:"
+
+#: allauth
+msgid "A new set of Two-Factor Authentication recovery codes has been generated."
+msgstr "இரு-படி உள்நுழைவுக்கான புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன."
+
+#: allauth
+msgid "New Recovery Codes Generated"
+msgstr "புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன"
+
+#: allauth
+msgid "Authenticator app activated."
+msgstr "அங்கீகரிப்புச் செயலி இயக்கப்பட்டது."
+
+#: allauth
+msgid "Authenticator App Activated"
+msgstr "அங்கீகரிப்புச் செயலி இயக்கப்பட்டது"
+
+#: allauth
+msgid "Authenticator app deactivated."
+msgstr "அங்கீகரிப்புச் செயலி முடக்கப்பட்டது."
+
+#: allauth
+msgid "Authenticator App Deactivated"
+msgstr "அங்கீகரிப்புச் செயலி முடக்கப்பட்டது"
+
+#: allauth
+msgid "Authenticator App"
+msgstr "அங்கீகரிப்புச் செயலி"
+
+#: allauth
+msgid "Authentication using an authenticator app is active."
+msgstr "அங்கீகரிப்புச் செயலி மூலம் உள்நுழைவு இயக்கத்தில் உள்ளது."
+
+#: allauth
+msgid "An authenticator app is not active."
+msgstr "அங்கீகரிப்புச் செயலி இயக்கத்தில் இல்லை."
+
+#: allauth
+msgid "Deactivate"
+msgstr "முடக்கவும்"
+
+#: allauth
+msgid "Activate"
+msgstr "இயக்கவும்"
+
+#: allauth
+msgid "Security Keys"
+msgstr ""
+
+#: allauth
+#, python-format
+msgid "You have added %(count)s security key."
+msgid_plural "You have added %(count)s security keys."
+msgstr[0] ""
+msgstr[1] ""
+
+#: allauth
+msgid "No security keys have been added."
+msgstr ""
+
+#: allauth
+msgid "Manage"
+msgstr "நிர்வகிக்கவும்"
+
+#: allauth
+msgid "Add"
+msgstr "சேர்க்கவும்"
+
+#: allauth
+msgid "Recovery Codes"
+msgstr "மீட்புக் குறியீடுகள்"
+
+#: allauth
+#, python-format
+msgid "There is %(unused_count)s out of %(total_count)s recovery codes available."
+msgid_plural "There are %(unused_count)s out of %(total_count)s recovery codes available."
+msgstr[0] "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கிறது."
+msgstr[1] "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கின்றன."
+
+#: allauth
+msgid "No recovery codes set up."
+msgstr "மீட்புக் குறியீடுகள் அமைக்கப்படவில்லை."
+
+#: allauth
+msgid "View"
+msgstr "பார்க்கவும்"
+
+#: allauth
+msgid "Download"
+msgstr "பதிவிறக்கவும்"
+
+#: allauth
+msgid "Generate"
+msgstr "உருவாக்கவும்"
+
+#: allauth
+msgid "A new set of recovery codes has been generated."
+msgstr "புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன."
+
+#: allauth
+msgid "Save them  in a secure location now — they won't be shown again."
+msgstr ""
+
+#: allauth
+msgid "Enter an authenticator code:"
+msgstr "அங்கீகரிப்புச் செயலியின் குறியீட்டை உள்ளிடவும்:"
+
+#: allauth
+msgid "You are about to generate a new set of recovery codes for your account."
+msgstr "உங்கள் கணக்கிற்குப் புதிய மீட்புக் குறியீடுகளை உருவாக்கப் போகிறீர்கள்."
+
+#: allauth
+msgid "This action will invalidate your existing codes."
+msgstr "இது உங்கள் தற்போதைய குறியீடுகளைச் செல்லாததாக்கும்."
+
+#: allauth
+msgid "Are you sure?"
+msgstr "உறுதியாக உள்ளீர்களா?"
+
+#: allauth
+msgid "Unused codes"
+msgstr "பயன்படுத்தாத குறியீடுகள்"
+
+#: allauth
+msgid "Download codes"
+msgstr "குறியீடுகளைப் பதிவிறக்கவும்"
+
+#: allauth
+msgid "Generate new codes"
+msgstr "புதிய குறியீடுகளை உருவாக்கவும்"
+
+#: allauth
+msgid "I have saved my recovery codes"
+msgstr "என் மீட்புக் குறியீடுகளைச் சேமித்துவிட்டேன்"
+
+#: allauth
+msgid "Activate Authenticator App"
+msgstr "அங்கீகரிப்புச் செயலியை இயக்கவும்"
+
+#: allauth
+msgid "To protect your account with two-factor authentication, scan the QR code below with your authenticator app. Then, input the verification code generated by the app below."
+msgstr "இரு-படி உள்நுழைவால் உங்கள் கணக்கைப் பாதுகாக்க, கீழே உள்ள QR குறியீட்டை உங்கள் அங்கீகரிப்புச் செயலியால் ஸ்கேன் செய்யவும். பின்னர் செயலி காட்டும் குறியீட்டைக் கீழே உள்ளிடவும்."
+
+#: allauth
+msgid "Authenticator secret"
+msgstr "அங்கீகரிப்புச் செயலியின் இரகசியத் திறவுகோல்"
+
+#: allauth
+msgid "You can store this secret and use it to reinstall your authenticator app at a later time."
+msgstr "பின்னர் அங்கீகரிப்புச் செயலியை மீண்டும் நிறுவ இந்த இரகசியத் திறவுகோலைச் சேமித்து வைக்கலாம்."
+
+#: allauth
+msgid "Deactivate Authenticator App"
+msgstr "அங்கீகரிப்புச் செயலியை முடக்கவும்"
+
+#: allauth
+msgid "You are about to deactivate authenticator app based authentication. Are you sure?"
+msgstr "அங்கீகரிப்புச் செயலி மூலம் உள்நுழைவை முடக்கப் போகிறீர்கள். உறுதியாக உள்ளீர்களா?"
+
+#: allauth
+msgid "Trust this Browser?"
+msgstr "இந்த உலாவியை நம்பவா?"
+
+#: allauth
+msgid "If you choose to trust this browser, you will not be asked for a verification code the next time you sign in."
+msgstr "இந்த உலாவியை நம்பினால், அடுத்த முறை உள்நுழையும்போது சரிபார்ப்புக் குறியீடு கேட்கப்படாது."
+
+#: allauth
+#, python-format
+msgid "Trust for %(period)s"
+msgstr "%(period)s நம்பவும்"
+
+#: allauth
+msgid "Don't Trust"
+msgstr "நம்ப வேண்டாம்"
+
+#: allauth
+msgid "Enter a valid value."
+msgstr "சரியான மதிப்பை உள்ளிடவும்."
+
+#: allauth
+msgid "Enter a valid email address."
+msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
+
+#: allauth
+#, python-format
+msgid "Ensure this value has at most %(limit_value)d character (it has %(show_value)d)."
+msgid_plural "Ensure this value has at most %(limit_value)d characters (it has %(show_value)d)."
+msgstr[0] "அதிகபட்சம் %(limit_value)d எழுத்து மட்டும் (இப்போது %(show_value)d)."
+msgstr[1] "அதிகபட்சம் %(limit_value)d எழுத்துகள் மட்டும் (இப்போது %(show_value)d)."
+
+#: allauth
+msgid "Enter a number."
+msgstr "ஒரு எண்ணை உள்ளிடவும்."
+
+#: allauth
+msgid "Null characters are not allowed."
+msgstr "வெற்று எழுத்துகள் அனுமதிக்கப்படாது."
+
+#: allauth
+msgid "This field is required."
+msgstr "இந்தப் புலம் தேவை."
+
+#: allauth
+msgid "Enter a whole number."
+msgstr "முழு எண்ணை உள்ளிடவும்."
+
+#: allauth
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr "சரியான தேர்வைத் தேர்ந்தெடுக்கவும். %(value)s பட்டியலில் இல்லை."
+
+#: allauth
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr "சரியான தேர்வைத் தேர்ந்தெடுக்கவும். அந்தத் தேர்வு பட்டியலில் இல்லை."
+
+#: allauth
+msgid "The two password fields didn’t match."
+msgstr "இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை."
+
+#: allauth
+msgid "Your old password was entered incorrectly. Please enter it again."
+msgstr "உங்கள் பழைய கடவுச்சொல் தவறு. மீண்டும் உள்ளிடவும்."
+
+#: allauth
+#, python-format
+msgid "This password is too short. It must contain at least %d character."
+msgid_plural "This password is too short. It must contain at least %d characters."
+msgstr[0] "இந்தக் கடவுச்சொல் மிகவும் சிறியது. குறைந்தது %d எழுத்து இருக்க வேண்டும்."
+msgstr[1] "இந்தக் கடவுச்சொல் மிகவும் சிறியது. குறைந்தது %d எழுத்துகள் இருக்க வேண்டும்."
+
+#: allauth
+#, python-format
+msgid "Your password must contain at least %(min_length)d character."
+msgid_plural "Your password must contain at least %(min_length)d characters."
+msgstr[0] "உங்கள் கடவுச்சொல்லில் குறைந்தது %(min_length)d எழுத்து இருக்க வேண்டும்."
+msgstr[1] "உங்கள் கடவுச்சொல்லில் குறைந்தது %(min_length)d எழுத்துகள் இருக்க வேண்டும்."
+
+#: allauth
+#, python-format
+msgid "The password is too similar to the %(verbose_name)s."
+msgstr "கடவுச்சொல் %(verbose_name)s உடன் மிகவும் ஒத்திருக்கிறது."
+
+#: allauth
+msgid "Your password can’t be too similar to your other personal information."
+msgstr "உங்கள் கடவுச்சொல் உங்கள் பிற தனிப்பட்ட தகவல்களுடன் மிகவும் ஒத்திருக்கக் கூடாது."
+
+#: allauth
+msgid "This password is too common."
+msgstr "இந்தக் கடவுச்சொல் மிகவும் பொதுவானது."
+
+#: allauth
+msgid "Your password can’t be a commonly used password."
+msgstr "உங்கள் கடவுச்சொல் பொதுவாகப் பயன்படுத்தப்படுவதாக இருக்கக் கூடாது."
+
+#: allauth
+msgid "This password is entirely numeric."
+msgstr "இந்தக் கடவுச்சொல் முழுவதும் எண்களாக உள்ளது."
+
+#: allauth
+msgid "Your password can’t be entirely numeric."
+msgstr "உங்கள் கடவுச்சொல் எண்கள் மட்டுமாக இருக்கக் கூடாது."
