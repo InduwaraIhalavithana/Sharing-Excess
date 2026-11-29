@@ -19,6 +19,14 @@ dependencies = [
     "argon2-cffi>=25.1",
     "pillow>=12.2",
     "sentry-sdk>=3.0",
+    "celery[redis]>=5.5",
+    "pywebpush>=2.0",
+    "prometheus-client>=0.21",
+    "opentelemetry-sdk>=1.30",
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
+    "opentelemetry-instrumentation-django>=0.51b0",
+    "opentelemetry-instrumentation-celery>=0.51b0",
+    "opentelemetry-instrumentation-psycopg>=0.51b0",
 ]
 
 [dependency-groups]

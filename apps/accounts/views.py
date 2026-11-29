@@ -1,3 +1,4 @@
+from django.conf import settings as django_settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpRequest, HttpResponse
@@ -83,4 +84,8 @@ def settings_page(request: AuthedRequest) -> HttpResponse:
             )
             messages.success(request, _("Alert choices saved."))
             return redirect("settings")
-    return render(request, "accounts/settings.html", {"profile": profile, "alerts": alerts})
+    return render(
+        request,
+        "accounts/settings.html",
+        {"profile": profile, "alerts": alerts, "vapid_public_key": django_settings.VAPID_PUBLIC_KEY},
+    )

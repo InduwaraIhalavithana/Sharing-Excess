@@ -4,7 +4,7 @@
 {% block main %}
 <section class="band">
   <div class="wrap split split--dash">
-    <form class="form stack" method="post" data-keep-form>
+    <form class="form stack" method="post" enctype="multipart/form-data" data-keep-form>
       {% csrf_token %}
       <h1 class="detail__title">{% if event %}{% translate "Edit event" %}{% else %}{% translate "New event" %}{% endif %}</h1>
       <div class="panel stack">
@@ -15,6 +15,8 @@
         <div class="form-grid">{{ form.district.as_field_group }}{{ form.location.as_field_group }}</div>
         {{ form.description.as_field_group }}
         <div class="form-grid">{{ form.contact_phone.as_field_group }}{{ form.contact_email.as_field_group }}</div>
+        {{ form.photos.as_field_group }}
+        <div class="photo-previews" data-photo-previews aria-live="polite"></div>
         <button class="btn btn--leaf" type="submit">{% if event %}{% translate "Save changes" %}{% else %}{% translate "Publish event" %}{% endif %}</button>
       </div>
     </form>
@@ -27,6 +29,17 @@
           <li>{% translate "The contact phone and email are public; leave them empty to keep yours private." %}</li>
         </ul>
       </div>
+      {% if images %}
+      <div class="panel stack">
+        <h2 class="h3">{% translate "Photos" %}</h2>
+        <div class="photo-previews">
+          {% for img in images %}
+          <figure class="photo-thumb"><img src="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the event{% endblocktranslate %}">
+            <form method="post" action="{% url 'events:remove_photo' event.pk img.pk %}">{% csrf_token %}<button class="btn btn--danger btn--sm" type="submit">{% translate "Remove" %}</button></form></figure>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
       {% if event %}
       <form class="panel stack stack--tight panel--danger" method="post" action="{% url 'events:cancel' event.pk %}">
         {% csrf_token %}

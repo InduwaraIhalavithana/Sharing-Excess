@@ -28,8 +28,8 @@ if errorlevel 1 (
     )
 )
 
-echo  Starting the site, database, Redis, styles and mail inbox ^(Docker^)...
-docker compose up -d --wait db redis mailpit web css
+echo  Starting the site, background jobs, database, Redis, styles and mail inbox ^(Docker^)...
+docker compose up -d --wait db redis mailpit web worker beat css
 if errorlevel 1 (
     echo.
     echo  [!] Something did not start. To see why, run in this folder:

@@ -1,0 +1,7 @@
+{% extends "emails/_base.html" %}
+{% block content %}
+<h1>{% blocktranslate with name=name %}Thank you, {{ name }}{% endblocktranslate %}</h1>
+<p>{% blocktranslate %}Last week you shared {{ meals }} meals and {{ kg }} kg of food with people nearby.{% endblocktranslate %}</p>
+<p><a class="btn" href="{{ url }}">{% translate "Open your dashboard" %}</a></p>
+{% endblock %}
+{% block foot %}<a href="{{ settings_url }}">{% translate "Choose which emails you get" %}</a>{% endblock %}

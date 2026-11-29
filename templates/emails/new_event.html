@@ -1,0 +1,11 @@
+{% extends "emails/_base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+<p>{{ event.owner.ngo_profile.org_name }} · {{ event.get_type_display }}</p>
+<p>{{ event.starts_at|date:"l j F Y, g:i A" }} · {{ event.location }}, {{ event.district.name }}</p>
+<p lang="si">නව ප්‍රජා වැඩසටහනක් · {{ event.district.name_si }}</p>
+<p lang="ta">புதிய சமூக நிகழ்வு · {{ event.district.name_ta }}</p>
+<p><a class="btn" href="{{ url }}">See the event</a></p>
+{% endblock %}
+{% block foot %}You subscribed to event emails on Sharing Excess. <a href="{{ unsubscribe_url }}">Unsubscribe</a>{% endblock %}

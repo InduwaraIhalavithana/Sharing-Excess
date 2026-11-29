@@ -16,7 +16,7 @@ def home(request: AuthedRequest) -> HttpResponse:
         return redirect("admin:index")
     if request.headers.get("HX-Target") == "incoming":  # polled every 30 s (Phase 5 pushes it instead)
         return render(request, "dashboard/_incoming.html", {"waiting": selectors.donor_requests_waiting(user)})
-    context: dict = {"role": user.role}
+    context: dict = {"role": user.role, "live_page": "dashboard"}
     if user.role == User.Role.DONOR:
         context.update(selectors.donor(user))
     else:

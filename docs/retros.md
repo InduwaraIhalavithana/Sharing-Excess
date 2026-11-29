@@ -37,3 +37,13 @@ Short notes after each phase: what went well, what to change next time.
 - **Lost time:** byte escapes in test code were mangled by the shell several times. Write such code with the file tool,
   or avoid escapes (`bytes([0x89, ...])`).
 - **Change:** a typed request for signed-in views (`AuthedRequest`) instead of scattering type-ignore comments.
+
+## Phase 5: background jobs and live updates (2026-11-29)
+
+- **Went well:** keeping the domain events from Phase 2 meant jobs, emails, push and live updates plugged in as
+  handlers without touching the services.
+- **Found by watching the logs, not by tests:** redis-py 8's 5-second default socket timeout broke every idle
+  WebSocket every 5 seconds. Tests passed because they use an in-memory channel layer.
+- **Found by testing the launcher:** `start-services.bat` named its services, so the new worker would never have
+  started from a double-click.
+- **Change:** after adding a service, check the launchers and CI start it too; read server logs during manual tests.

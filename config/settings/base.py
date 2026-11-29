@@ -99,7 +99,45 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 REDIS_URL = env("REDIS_URL", default="redis://localhost:6380/0")
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}}
 SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
-CHANNEL_LAYERS = {"default": {"BACKEND": "channels_redis.core.RedisChannelLayer", "CONFIG": {"hosts": [REDIS_URL]}}}
+# redis-py 8 defaults to a 5 s socket timeout, the same as channels-redis's 5 s blocking read, so every quiet
+# connection timed out. A longer timeout keeps idle live connections healthy and still catches a dead Redis.
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {"hosts": [{"address": REDIS_URL, "socket_timeout": 15}]},
+    }
+}
+
+# ---------- Background jobs (Celery) ----------
+from celery.schedules import crontab  # noqa: E402
+
+CELERY_BROKER_URL = env("CELERY_BROKER_URL", default=REDIS_URL)
+CELERY_TASK_IGNORE_RESULT = True
+CELERY_TASK_ACKS_LATE = True  # a job is only removed once it has finished, so a crash does not lose it
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+CELERY_TASK_TIME_LIMIT = 120
+CELERY_TIMEZONE = "Asia/Colombo"
+CELERY_BEAT_SCHEDULE = {
+    "expire-listings": {"task": "apps.requests.tasks.expire_listings", "schedule": 300},
+    "pickup-reminders": {"task": "apps.requests.tasks.pickup_reminders", "schedule": 300},
+    "answer-reminders": {"task": "apps.requests.tasks.answer_reminders", "schedule": crontab(minute=10)},
+    "event-reminders": {"task": "apps.events.tasks.event_reminders", "schedule": 300},
+    "weekly-digest": {
+        "task": "apps.notifications.tasks.weekly_digest",
+        "schedule": crontab(hour=9, minute=0, day_of_week=1),
+    },
+    "daily-cleanup": {"task": "apps.accounts.tasks.daily_cleanup", "schedule": crontab(hour=3, minute=30)},
+    "stock-self-check": {"task": "apps.listings.tasks.stock_self_check", "schedule": crontab(hour=3, minute=45)},
+}
+
+# ---------- Browser push (Web Push with VAPID keys; no Firebase) ----------
+VAPID_PUBLIC_KEY = env("VAPID_PUBLIC_KEY", default="")
+VAPID_PRIVATE_KEY = env("VAPID_PRIVATE_KEY", default="")
+VAPID_SUBJECT = env("VAPID_SUBJECT", default="mailto:admin@sharingexcess.lk")
+
+# ---------- Metrics and traces ----------
+METRICS_TOKEN = env("METRICS_TOKEN", default="")  # /metrics answers only with "Authorization: Bearer <token>"
+SITE_URL = env("SITE_URL", default="http://localhost:8004")  # for links in emails and push messages
 
 # ---------- Accounts ----------
 AUTH_USER_MODEL = "accounts.User"

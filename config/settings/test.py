@@ -12,3 +12,9 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
 CHANNEL_LAYERS = {"default": {"BACKEND": "channels.layers.InMemoryChannelLayer"}}
 ACCOUNT_RATE_LIMITS = False  # type: ignore[assignment]  # allauth accepts False to turn limits off
+
+# Background jobs run inline in tests, so a test sees their effects at once.
+CELERY_TASK_ALWAYS_EAGER = True
+CELERY_TASK_EAGER_PROPAGATES = True
+VAPID_PUBLIC_KEY = ""
+VAPID_PRIVATE_KEY = ""

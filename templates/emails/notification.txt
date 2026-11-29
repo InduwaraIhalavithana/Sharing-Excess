@@ -1,0 +1,10 @@
+{% autoescape off %}{{ title }}
+
+{{ body }}
+
+{{ url }}
+
+--
+{% translate "You get this email because of your account on Sharing Excess." %}
+{% translate "Choose which emails you get" %}: {{ settings_url }}
+{% endautoescape %}

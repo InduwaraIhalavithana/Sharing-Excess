@@ -8,6 +8,7 @@ from django.views.generic import RedirectView
 
 from apps.accounts import views as account_views
 from apps.core import views as core_views
+from apps.notifications import views as notification_views
 from apps.pages import views as page_views
 from apps.reports import views as report_views
 
@@ -18,9 +19,11 @@ admin.site.login = secure_admin_login(admin.site.login)  # type: ignore[method-a
 
 urlpatterns: list[URLPattern | URLResolver] = [
     path("health/", core_views.health, name="health"),
+    path("metrics", core_views.metrics, name="metrics"),
     path("set-theme/", core_views.set_theme, name="set_theme"),
     path("sitemap.xml", page_views.sitemap, name="sitemap"),
     path("robots.txt", page_views.robots, name="robots"),
+    path("sw.js", notification_views.service_worker, name="service_worker"),
     path("favicon.ico", RedirectView.as_view(url=settings.STATIC_URL + "img/favicon.ico", permanent=True)),
 ]
 

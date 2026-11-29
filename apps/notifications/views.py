@@ -1,13 +1,15 @@
+import json
+
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.http import HttpResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
 from apps.accounts.typing import AuthedRequest
 from apps.notifications import services
 from apps.notifications.kinds import render as render_kind
-from apps.notifications.models import Notification
+from apps.notifications.models import Notification, PushSubscription
 
 
 @login_required
@@ -38,3 +40,50 @@ def mark_read(request: AuthedRequest, pk: int | None = None) -> HttpResponse:
 def delete(request: AuthedRequest, pk: int) -> HttpResponse:
     services.delete(request.user, pk)
     return redirect("notifications:list")
+
+
+@login_required
+@require_POST
+def push_subscribe(request: AuthedRequest) -> HttpResponse:
+    """Save this browser's push subscription (sent by app.js after the person allows notifications)."""
+    try:
+        data = json.loads(request.body or b"{}")
+        endpoint, keys = data["endpoint"], data["keys"]
+        if not str(endpoint).startswith("https://"):
+            raise ValueError
+    except (ValueError, KeyError, TypeError):
+        return JsonResponse({"ok": False}, status=400)
+    PushSubscription.objects.update_or_create(
+        endpoint=endpoint,
+        defaults={
+            "user": request.user,
+            "p256dh": keys.get("p256dh", "")[:200],
+            "auth": keys.get("auth", "")[:100],
+            "user_agent": request.headers.get("User-Agent", "")[:300],
+        },
+    )
+    request.user.alert_push = True
+    request.user.save(update_fields=["alert_push"])
+    return JsonResponse({"ok": True})
+
+
+@login_required
+@require_POST
+def push_unsubscribe(request: AuthedRequest) -> HttpResponse:
+    try:
+        endpoint = json.loads(request.body or b"{}").get("endpoint", "")
+    except ValueError:
+        endpoint = ""
+    PushSubscription.objects.filter(user=request.user, endpoint=endpoint).delete()
+    if not PushSubscription.objects.filter(user=request.user).exists():
+        request.user.alert_push = False
+        request.user.save(update_fields=["alert_push"])
+    return JsonResponse({"ok": True})
+
+
+def service_worker(request: HttpRequest) -> HttpResponse:
+    """Served from the site root so it may handle pushes for every page."""
+    response = render(request, "notifications/sw.js", content_type="application/javascript")
+    response["Service-Worker-Allowed"] = "/"
+    response["Cache-Control"] = "no-cache"
+    return response

@@ -81,6 +81,8 @@ class EventSignup(models.Model):
     event = models.ForeignKey(CommunityEvent, on_delete=models.CASCADE, related_name="signups")
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="event_signups")
     created_at = models.DateTimeField(auto_now_add=True)
+    reminded_hour_at = models.DateTimeField(null=True, blank=True)
+    reminded_start_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         verbose_name = _("event sign-up")

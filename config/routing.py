@@ -1,3 +1,7 @@
-"""WebSocket routes. Live listing, request and notification groups arrive in Phase 5."""
+"""WebSocket routes: one live connection per page (notifications, incoming requests, stock)."""
 
-websocket_urlpatterns: list = []
+from django.urls import path
+
+from apps.notifications.consumers import LiveConsumer
+
+websocket_urlpatterns = [path("ws/live/", LiveConsumer.as_asgi())]
