@@ -28,7 +28,7 @@ def test_no_sideways_scroll_and_no_console_errors(page: Page, console_errors, ba
         assert page.locator("html").get_attribute("lang") == lang
         assert page.locator("html").get_attribute("data-theme") == theme
         assert horizontal_overflow(page) <= 0, f"{url} scrolls sideways at {width}px"
-    assert console_errors == []
+    assert console_errors == [], "\n".join(console_errors)
 
 
 @pytest.mark.parametrize("lang", LANGS)

@@ -31,7 +31,14 @@ def browser_context_args(browser_context_args):
 @pytest.fixture
 def console_errors(page: Page) -> list[str]:
     errors: list[str] = []
-    page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+
+    def on_console(msg) -> None:
+        # Chrome ignores COOP on plain-http hosts other than localhost (CI reaches the site as http://web:8004).
+        # Production runs on HTTPS, where the header applies, so this one notice is not a site error.
+        if msg.type == "error" and not msg.text.startswith("The Cross-Origin-Opener-Policy header has been ignored"):
+            errors.append(f"{msg.text} @ {msg.location.get('url')}:{msg.location.get('lineNumber')}")
+
+    page.on("console", on_console)
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     return errors
 

@@ -36,7 +36,7 @@ jobs:
         run: uv run ruff check . && uv run ruff format --check .
       - name: Types (mypy)
         env:
-          SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnop
+          SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
           DATABASE_URL: postgis://x:x@localhost:5432/x
         run: uv run mypy apps config
       - name: Layer rules (import-linter)
@@ -59,7 +59,7 @@ jobs:
           --health-cmd "pg_isready -U sharing -d sharing_excess"
           --health-interval 3s --health-timeout 3s --health-retries 40
     env:
-      SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnop
+      SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
       DATABASE_URL: postgis://sharing:ci-only@localhost:5432/sharing_excess
     steps:
       - uses: actions/checkout@v4
