@@ -5,6 +5,20 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Added (Phase 6: privacy and security)
+
+- Settings → Privacy and your data: agree to or withdraw email alerts, browser notifications and the use of your
+  location (kept as a dated history, applied at once); download everything held about you as a JSON file (ready
+  within a minute, kept 48 hours, needs a fresh sign-in); delete your account (open handovers end first, ratings
+  and reports stay anonymised as "Deleted member").
+- Nightly retention job: contact details, photos, notifications, data files, contact messages and the admin log
+  are removed on a schedule; the privacy notice lists the periods.
+- Security: food requests rate-limited per person, login-code requests rate-limited, CSRF cookie hidden from
+  scripts, at most 5 files per form, websockets limited to this host in the CSP, Cross-Origin-Resource-Policy,
+  `/.well-known/security.txt`.
+- CI: OWASP ZAP baseline (fails on High or unaccepted Medium), pip-audit, CodeQL, Dependabot (7-day cooldown) and
+  SonarCloud (runs once a `SONAR_TOKEN` secret is added).
+
 ### Added (Phase 5: background jobs and live updates)
 
 - Celery worker and scheduler in the Docker stack (and the launchers). Every email, sign-up codes included, is

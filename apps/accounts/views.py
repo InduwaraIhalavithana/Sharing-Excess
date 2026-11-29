@@ -13,6 +13,7 @@ from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
 from apps.listings.selectors import available
 from apps.organisations.models import NgoProfile
+from apps.privacy.services import set_consent
 from apps.ratings.selectors import recent_for, summary_for
 
 
@@ -75,6 +76,8 @@ def settings_page(request: AuthedRequest) -> HttpResponse:
                 return redirect("settings")
         if alerts.is_bound and alerts.is_valid():
             d = alerts.cleaned_data
+            if d["alert_email"] != user.alert_email:
+                set_consent(user, "email_alerts", d["alert_email"])  # the choice is recorded as a consent (PDPA)
             update_alerts(
                 user,
                 districts=d["alert_districts"],

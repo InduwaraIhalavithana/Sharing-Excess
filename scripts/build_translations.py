@@ -19,6 +19,7 @@ import django_si_ta  # noqa: E402
 import domain_si_ta  # noqa: E402
 import en_overrides  # noqa: E402
 import jobs_si_ta  # noqa: E402
+import privacy_si_ta  # noqa: E402
 import public_si_ta  # noqa: E402
 import site_si_ta  # noqa: E402
 
@@ -80,6 +81,10 @@ def main() -> None:
                 )
         missing = []
         for e in po:
+            # Only our dictionaries count. makemessages "fuzzy" guesses from similar strings (e.g. "Delete my account"
+            # guessed as "Create an account") must never ship, even after the fuzzy flag is gone.
+            e.msgstr = ""
+            e.msgstr_plural = {k: "" for k in e.msgstr_plural}
             if e.msgid_plural:
                 pair = (
                     site_si_ta.PLURALS.get(e.msgid)
@@ -101,6 +106,7 @@ def main() -> None:
                     or public_si_ta.TR.get(e.msgid)
                     or account_si_ta.TR.get(e.msgid)
                     or jobs_si_ta.TR.get(e.msgid)
+                    or privacy_si_ta.TR.get(e.msgid)
                     or allauth_si_ta.TR.get(e.msgid)
                     or django_si_ta.TR.get(e.msgid)
                 )

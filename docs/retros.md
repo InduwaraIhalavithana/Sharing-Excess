@@ -47,3 +47,15 @@ Short notes after each phase: what went well, what to change next time.
 - **Found by testing the launcher:** `start-services.bat` named its services, so the new worker would never have
   started from a double-click.
 - **Change:** after adding a service, check the launchers and CI start it too; read server logs during manual tests.
+
+## Phase 6: privacy and security (2026-11-29)
+
+- **Went well:** the domain services made erasure safe to write: ending handovers reuses the same cancel and close
+  rules, so held food goes back on offer and both sides are notified.
+- **Found by reading Sinhala, not by tests:** 23 strings per language had shipped with makemessages' "fuzzy" guesses
+  ("Delete my account" read as "Create an account"), some since Phase 4. The build removed the fuzzy flag and kept
+  the guess. Now only our dictionaries count, and a test fails on any translation that is not in them.
+- **Found by the manual walkthrough:** the dev worker does not reload, so a new task was dropped and the export sat
+  at "pending" for the hour. Lost or failed exports can now be asked for again after 10 minutes.
+- **Found by ZAP:** `connect-src ws: wss:` allowed websockets to any host; now this host only.
+- **Change:** restart the worker after adding tasks; read every new Sinhala and Tamil page, not just the counts.

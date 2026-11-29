@@ -61,3 +61,8 @@ staticfiles/
 media/
 .coverage
 htmlcov/
+/private/
+
+# Security scan and coverage reports
+coverage.xml
+/zap/

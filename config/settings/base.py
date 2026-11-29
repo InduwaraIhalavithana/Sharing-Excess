@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "apps.feedback",
     "apps.notifications",
     "apps.dashboard",
+    "apps.privacy",
     "apps.pages",
 ]
 
@@ -128,6 +129,7 @@ CELERY_BEAT_SCHEDULE = {
     },
     "daily-cleanup": {"task": "apps.accounts.tasks.daily_cleanup", "schedule": crontab(hour=3, minute=30)},
     "stock-self-check": {"task": "apps.listings.tasks.stock_self_check", "schedule": crontab(hour=3, minute=45)},
+    "privacy-retention": {"task": "apps.privacy.tasks.apply_retention", "schedule": crontab(hour=4, minute=0)},
 }
 
 # ---------- Browser push (Web Push with VAPID keys; no Firebase) ----------
@@ -183,6 +185,7 @@ ACCOUNT_RATE_LIMITS = {
     "confirm_email": "1/3m/key",
     "reset_password": "20/m/ip,5/m/key",
     "change_password": "5/m/user",
+    "request_login_code": "20/m/ip,3/m/key",
 }
 MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
 MFA_TOTP_ISSUER = "Sharing Excess"
@@ -202,6 +205,8 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# Files that must never be public (data exports). Not under MEDIA_ROOT, so no web server ever serves them.
+PRIVATE_ROOT = Path(env("PRIVATE_ROOT", default=str(BASE_DIR / "private")))
 
 # ---------- Email ----------
 EMAIL_CONFIG = env.email_url("EMAIL_URL", default="consolemail://")
@@ -213,6 +218,8 @@ SERVER_EMAIL = DEFAULT_FROM_EMAIL
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_HTTPONLY = True  # scripts read the token from the page (hx-headers), never from the cookie
+DATA_UPLOAD_MAX_NUMBER_FILES = 5  # at most 3 photos per form, with room to spare
 X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"

@@ -43,6 +43,10 @@ jobs:
         run: uv run lint-imports
       - name: Templates (djLint)
         run: uv run djlint templates --lint
+      - name: Known vulnerabilities in dependencies (pip-audit)
+        run: |
+          uv export --frozen --no-hashes --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"
 
   tests:
     name: Unit tests (PostGIS)
@@ -61,8 +65,11 @@ jobs:
     env:
       SECRET_KEY: ci-only-not-a-secret-0123456789abcdefghijklmnopqrstuvwxyz-ABCDEFGHIJ
       DATABASE_URL: postgis://sharing:ci-only@localhost:5432/sharing_excess
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # SonarCloud needs the history to tell new code from old
       - uses: astral-sh/setup-uv@v6
         with:
           version: ${{ env.UV_VERSION }}
@@ -78,7 +85,10 @@ jobs:
       - name: Production settings pass Django's deployment checks
         run: uv run python manage.py check --deploy --fail-level WARNING --settings=config.settings.prod
       - name: Tests with coverage
-        run: uv run pytest tests/unit --cov=apps --cov-report=term-missing:skip-covered --cov-fail-under=85
+        run: uv run pytest tests/unit --cov=apps --cov-report=term-missing:skip-covered --cov-report=xml --cov-fail-under=85
+      - name: SonarCloud (only when the SONAR_TOKEN secret is set)
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@v5
 
   browser:
     name: Browser tests (Playwright, Docker stack)
@@ -99,6 +109,19 @@ jobs:
           docker compose up -d --wait web worker
       - name: Browser tests
         run: docker compose --profile e2e run --rm e2e
+      - name: Security scan (OWASP ZAP baseline)
+        run: |
+          mkdir -p zap && chmod 777 zap
+          net=$(docker inspect "$(docker compose ps -q web)" -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}')
+          docker run --rm --network "$net" -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable             zap-baseline.py -t http://web:8004/en/ -J zap.json -I
+          python3 scripts/zap_gate.py zap/zap.json
+      - name: Keep the ZAP report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-report
+          path: zap/zap.json
+          if-no-files-found: ignore
       - name: Site log on failure
         if: failure()
         run: docker compose logs web --tail 200

@@ -17,14 +17,15 @@ SITE_POLICY = (
     "style-src 'self'; "
     "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; "
     "font-src 'self'; "
-    "connect-src 'self' ws: wss:; "
+    "connect-src 'self' {socket}; "
     "manifest-src 'self'; "
     "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
 )
 # Django admin (Unfold) uses inline styles and a standard Alpine build, so its pages get a looser policy.
 ADMIN_POLICY = (
     "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: blob:; font-src 'self' data:; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; "
+    "frame-ancestors 'none'; object-src 'none'"
 )
 
 
@@ -89,7 +90,10 @@ class ContentSecurityPolicyMiddleware:
         response = self.get_response(request)
         if "Content-Security-Policy" not in response:
             is_admin = "/admin/" in request.path
-            policy = ADMIN_POLICY if is_admin else SITE_POLICY.format(nonce=request.csp_nonce)
+            # Live updates use a websocket to this same host only (older Safari does not count ws: as 'self').
+            socket = ("wss://" if request.is_secure() else "ws://") + request.get_host()
+            policy = ADMIN_POLICY if is_admin else SITE_POLICY.format(nonce=request.csp_nonce, socket=socket)
             response["Content-Security-Policy"] = policy
         response.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()")
+        response.setdefault("Cross-Origin-Resource-Policy", "same-origin")
         return response

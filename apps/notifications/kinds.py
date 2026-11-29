@@ -59,6 +59,7 @@ KINDS: dict[str, tuple[Promise, Promise]] = {
     ),
     "event_reminder": (_("Your event starts in an hour"), _("%(event)s at %(place)s.")),
     "event_starting": (_("Your event is starting"), _("%(event)s at %(place)s.")),
+    "export_ready": (_("Your data is ready to download"), _("The file is kept for 48 hours.")),
 }
 
 # Kinds that also go out by email (food alerts only when the person chose email alerts).
@@ -81,6 +82,7 @@ EMAIL_KINDS = frozenset(
         "pickup_reminder",
         "event_reminder",
         "event_starting",
+        "export_ready",
     }
 )
 

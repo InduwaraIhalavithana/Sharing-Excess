@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Delete my account" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--detail">
+    <form class="form panel stack panel--danger" method="post">
+      {% csrf_token %}
+      <h1 class="detail__title">{% translate "Delete my account" %}</h1>
+      <p>{% translate "This cannot be undone. When you delete your account:" %}</p>
+      <ul class="tips">
+        <li>{% translate "Your open requests are cancelled and your food listings are closed, so nobody waits for you." %}</li>
+        <li>{% translate "Your name, email, phone, photo, addresses, messages, feedback, notifications and consents are removed." %}</li>
+        <li>{% translate "Ratings and reports stay, shown as from a deleted member." %}</li>
+      </ul>
+      {% if error %}<div class="alert alert--error" role="alert">{{ error }}</div>{% endif %}
+      <div class="field"><label for="confirm">{% blocktranslate with email=user.email %}Type your email address ({{ email }}) to confirm{% endblocktranslate %}</label>
+        <input id="confirm" name="confirm" type="email" autocomplete="off" required></div>
+      <div class="row">
+        <button class="btn btn--danger" type="submit">{% translate "Delete my account for good" %}</button>
+        <a class="btn btn--ghost" href="{% url 'privacy:home' %}">{% translate "Keep my account" %}</a>
+      </div>
+    </form>
+    <aside class="stack">
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Download your data first?" %}</h2>
+        <p class="muted text-sm">{% translate "Once the account is deleted, the data cannot be exported." %}</p>
+        <a class="btn btn--ghost btn--sm" href="{% url 'privacy:home' %}">{% translate "Download my data" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

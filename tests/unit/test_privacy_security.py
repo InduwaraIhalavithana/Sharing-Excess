@@ -1,0 +1,348 @@
+"""Phase 6: PDPA rights (consent, export, erasure, retention) and security (access control, rate limits,
+headers, uploads)."""
+
+import json
+from datetime import timedelta
+from pathlib import Path
+
+import pytest
+from allauth.account.models import EmailAddress
+from django.core.cache import cache
+from django.utils import timezone
+
+from apps.accounts.models import User
+from apps.core.models import AuditLog
+from apps.events.services import EventInput, create_event, join_event
+from apps.feedback.services import submit_feedback
+from apps.listings.models import Listing, ListingImage
+from apps.notifications.models import Notification, PushSubscription
+from apps.notifications.services import notify
+from apps.pages.models import ContactMessage
+from apps.privacy import services
+from apps.privacy.models import Consent, DataExport
+from apps.ratings.models import Rating
+from apps.ratings.services import rate
+from apps.reports.models import Report
+from apps.reports.services import file_report
+from apps.requests.models import FoodRequest
+from apps.requests.services import change_status, create_request, respond
+
+pytestmark = pytest.mark.django_db
+S = FoodRequest.Status
+
+
+@pytest.fixture(autouse=True)
+def _private_in_tmp(settings, tmp_path):
+    settings.PRIVATE_ROOT = tmp_path / "private"
+    cache.clear()
+
+
+def reauthed(client, user):
+    """Sign in as if the person just entered their password (export and deletion ask for that)."""
+    client.force_login(user)
+    session = client.session
+    session["account_authentication_methods_user"] = str(user.pk)
+    session["account_authentication_methods"] = [
+        {"method": "password", "at": timezone.now().timestamp(), "reauthenticated": True}
+    ]
+    session.save()
+    return client
+
+
+# ---------- consent ----------
+
+
+def test_consents_are_kept_as_history_and_take_effect(recipient):
+    PushSubscription.objects.create(user=recipient, endpoint="https://push.example/1", p256dh="k", auth="a")
+    services.set_consent(recipient, "push", True)
+    services.set_consent(recipient, "push", True)  # repeating the same answer adds nothing
+    services.set_consent(recipient, "push", False)
+    assert list(Consent.objects.filter(user=recipient).values_list("granted", flat=True)) == [False, True]
+    assert not PushSubscription.objects.exists()
+    services.set_consent(recipient, "email_alerts", False)
+    recipient.refresh_from_db()
+    assert recipient.alert_email is False and not services.has_consent(recipient, "email_alerts")
+
+
+def test_consent_page_agree_and_withdraw(client, recipient):
+    client.force_login(recipient)
+    page = client.get("/en/settings/privacy/").content.decode()
+    assert "Using my location to sort food" in page and "Not asked yet" in page and "On from sign-up" in page
+    client.post("/en/settings/privacy/consent/", {"purpose": "location", "granted": "yes"})
+    client.post("/en/settings/privacy/consent/", {"purpose": "location", "granted": "no"})
+    assert not services.has_consent(recipient, "location")
+    assert "Withdrawn on" in client.get("/en/settings/privacy/").content.decode()
+
+
+def test_withdrawn_location_is_never_used(client, recipient, make_listing):
+    make_listing()
+    client.force_login(recipient)
+    client.get("/en/food/?lat=7.29&lng=80.63")
+    assert services.has_consent(recipient, "location")  # choosing "Use my location" records consent
+    services.set_consent(recipient, "location", False)
+    page = client.get("/en/food/?lat=7.29&lng=80.63").content.decode()
+    assert "data-geo-button" not in page and " km</span>" not in page
+
+
+def test_email_alert_choice_in_settings_is_recorded_as_consent(client, recipient, kandy):
+    client.force_login(recipient)
+    client.post("/en/settings/", {"section": "alerts", "a-alert_districts": [kandy.pk]})  # email unticked
+    latest = services.latest_consent(recipient, "email_alerts")
+    assert latest is not None and latest.granted is False
+
+
+# ---------- download my data ----------
+
+
+def test_export_needs_a_fresh_sign_in(client, recipient):
+    client.force_login(recipient)
+    response = client.post("/en/settings/privacy/export/")
+    assert response.status_code == 302 and "reauthenticate" in response["Location"]
+    assert not DataExport.objects.exists()
+
+
+def test_export_contains_my_data_and_only_i_can_download_it(
+    client, recipient, make_listing, make_user, django_capture_on_commit_callbacks
+):
+    listing = make_listing()
+    create_request(recipient, listing.pk, 1, message="For my mother")
+    reauthed(client, recipient)
+    with django_capture_on_commit_callbacks(execute=True):
+        client.post("/en/settings/privacy/export/")
+    export = DataExport.objects.get()
+    assert export.status == DataExport.Status.READY and export.expires_at > timezone.now() + timedelta(hours=47)
+    assert Notification.objects.filter(user=recipient, kind="export_ready").exists()
+    assert str(Path(export.path)).startswith(str(Path(export.path).parents[1]))
+    response = client.get(f"/en/settings/privacy/export/{export.token}/")
+    data = json.loads(b"".join(response.streaming_content))
+    assert data["account"]["email"] == recipient.email
+    assert data["requests_made"][0]["message"] == "For my mother" and data["requests_made"][0]["donor"] == "Dana Donor"
+    assert "contact_phone" not in json.dumps(data["requests_made"])  # other people's contact details stay out
+    client.force_login(make_user(email="other@e2e.example.test"))
+    assert client.get(f"/en/settings/privacy/export/{export.token}/").status_code == 404
+
+
+def test_export_files_are_not_in_the_public_media_folder(settings, recipient):
+    export = services.build(DataExport.objects.create(user=recipient))
+    assert not str(Path(export.path).resolve()).startswith(str(Path(settings.MEDIA_ROOT).resolve()))
+
+
+def test_expired_exports_are_gone(client, recipient):
+    export = services.build(DataExport.objects.create(user=recipient))
+    DataExport.objects.filter(pk=export.pk).update(expires_at=timezone.now() - timedelta(minutes=1))
+    client.force_login(recipient)
+    assert client.get(f"/en/settings/privacy/export/{export.token}/").status_code == 404
+
+
+def test_one_export_an_hour(recipient):
+    first = services.request_export(recipient)
+    assert services.request_export(recipient).pk == first.pk
+
+
+def test_a_lost_or_failed_export_can_be_asked_for_again(recipient):
+    first = services.request_export(recipient)
+    DataExport.objects.filter(pk=first.pk).update(created_at=timezone.now() - timedelta(minutes=11))
+    second = services.request_export(recipient)
+    assert second.pk != first.pk
+    DataExport.objects.filter(pk=second.pk).update(status=DataExport.Status.FAILED)
+    assert services.request_export(recipient).pk not in (first.pk, second.pk)
+    assert DataExport.objects.count() == 1  # the lost and failed ones are gone, so the page shows one file
+
+
+# ---------- delete my account ----------
+
+
+def test_deleting_needs_a_fresh_sign_in_and_the_email_typed(client, recipient):
+    client.force_login(recipient)
+    assert "reauthenticate" in client.get("/en/settings/privacy/delete/")["Location"]
+    reauthed(client, recipient)
+    page = client.post("/en/settings/privacy/delete/", {"confirm": "wrong@example.com"}).content.decode()
+    assert "Type your email address exactly" in page
+    recipient.refresh_from_db()
+    assert recipient.is_active
+
+
+def test_deleting_an_account_ends_handovers_and_removes_personal_data(
+    client, recipient, make_listing, make_ngo, kandy, admin_user
+):
+    listing = make_listing(quantity="10")
+    pending = create_request(recipient, listing.pk, 2, message="Private message")
+    other_listing = make_listing(title="Bread")
+    done = create_request(recipient, other_listing.pk, 1)
+    respond(other_listing.donor, done.pk, accept=True)
+    change_status(other_listing.donor, done.pk, S.COMPLETED)
+    rate(recipient, done.pk, 5, "Lovely people")
+    rate(other_listing.donor, done.pk, 4, "Polite")
+    file_report(recipient, "listing", listing.pk, "Looks old")
+    submit_feedback(recipient, "My private feedback")
+    event = create_event(
+        make_ngo(), EventInput("Drive", "food_drive", kandy, "Hall", timezone.now() + timedelta(days=1))
+    )
+    join_event(recipient, event.pk)
+    notify(recipient, "ngo_approved")
+    PushSubscription.objects.create(user=recipient, endpoint="https://push.example/x", p256dh="k", auth="a")
+    services.set_consent(recipient, "push", True)
+    recipient.phone = "0771234567"
+    recipient.save()
+
+    reauthed(client, recipient)
+    response = client.post("/en/settings/privacy/delete/", {"confirm": recipient.email.upper()})
+    assert response.status_code == 302
+
+    pending.refresh_from_db()
+    assert pending.status == S.CANCELLED and pending.message == ""
+    listing.refresh_from_db()
+    assert listing.quantity_available == 10  # the held food went back on offer
+    gone = User.objects.get(pk=recipient.pk)
+    assert gone.name == "Deleted member" and gone.email.endswith("@deleted.invalid") and not gone.is_active
+    assert gone.phone == "" and not gone.has_usable_password()
+    assert not EmailAddress.objects.filter(user=gone).exists()
+    for model in (Notification, PushSubscription, Consent):
+        assert not model.objects.filter(user=gone).exists()
+    assert not gone.feedback.exists() and not gone.event_signups.exists()
+    given = Rating.objects.get(rater=gone)
+    assert given.score == 5 and given.comment == ""  # stays, anonymised
+    assert Rating.objects.get(ratee=gone).score == 4
+    assert Report.objects.get().reporter is None
+    assert AuditLog.objects.filter(action="user.erase", target_id=str(gone.pk)).exists()
+    assert client.get("/en/dashboard/").status_code == 302  # signed out
+    assert client.get(f"/en/people/{gone.pk}/").status_code == 404
+
+
+def test_deleting_a_donor_closes_their_food_and_wipes_private_details(make_listing, recipient):
+    listing = make_listing()
+    request = create_request(recipient, listing.pk, 1)
+    respond(listing.donor, request.pk, accept=True)
+    services.erase_account(listing.donor)
+    listing.refresh_from_db()
+    request.refresh_from_db()
+    assert listing.status == Listing.Status.CLOSED and request.status == S.CANCELLED
+    assert listing.pickup_address == "" and listing.contact_phone == "" and not ListingImage.objects.exists()
+
+
+def test_the_admin_account_cannot_be_deleted_this_way(admin_user):
+    from apps.core.errors import NotAllowed
+
+    with pytest.raises(NotAllowed):
+        services.erase_account(admin_user)
+
+
+# ---------- retention ----------
+
+
+def test_retention_rules(make_listing, recipient):
+    from apps.privacy.tasks import apply_retention
+
+    now = timezone.now()
+    old_note = notify(recipient, "ngo_approved")
+    Notification.objects.filter(pk=old_note.pk).update(created_at=now - timedelta(days=181))
+    keep_note = notify(recipient, "feedback_replied")
+    stale = make_listing(title="Stale")
+    Listing.objects.filter(pk=stale.pk).update(status=Listing.Status.EXPIRED, expires_at=now - timedelta(days=91))
+    fresh = make_listing(title="Fresh")
+    export = services.build(DataExport.objects.create(user=recipient))
+    DataExport.objects.filter(pk=export.pk).update(expires_at=now - timedelta(hours=1))
+    AuditLog.objects.create(action="x", target_type="t", target_id="1", target_repr="r")
+    AuditLog.objects.update(created_at=now - timedelta(days=800))
+    ContactMessage.objects.create(name="A", email="a@example.com", message="Hello there")
+    ContactMessage.objects.update(created_at=now - timedelta(days=400))
+
+    done = apply_retention()
+    assert done["notifications"] == 1 and Notification.objects.filter(pk=keep_note.pk).exists()
+    assert done["expired_listing_photos"] == 1 and fresh.images.count() == 1
+    stale.refresh_from_db()
+    assert stale.pickup_address == "" and stale.contact_phone == ""
+    assert done["data_exports"] == 1 and not Path(export.path).exists()
+    assert done["audit_entries"] == 1 and done["contact_messages"] == 1
+
+
+# ---------- security ----------
+
+GUEST_ONLY_302 = [
+    "/en/dashboard/",
+    "/en/requests/",
+    "/en/notifications/",
+    "/en/settings/",
+    "/en/settings/privacy/",
+    "/en/feedback/",
+    "/en/food/new/",
+    "/en/events/new/",
+]
+
+
+@pytest.mark.parametrize("path", GUEST_ONLY_302)
+def test_guests_are_sent_to_sign_in(client, path):
+    response = client.get(path)
+    assert response.status_code == 302 and "/accounts/login/" in response["Location"]
+
+
+def test_access_control_matrix(client, make_listing, recipient, make_user, make_ngo, kandy):
+    """Who may open what. Strangers get 404 (not 403), so they cannot even learn that a record exists."""
+    listing = make_listing()
+    request = create_request(recipient, listing.pk, 1)
+    ngo = make_ngo()
+    event = create_event(ngo, EventInput("Drive", "food_drive", kandy, "Hall", timezone.now() + timedelta(days=1)))
+    other_donor = make_user(email="d2@e2e.example.test", role="donor")
+    stranger = make_user(email="s@e2e.example.test")
+    cases = [
+        (listing.donor, f"/en/food/{listing.pk}/edit/", 200),
+        (other_donor, f"/en/food/{listing.pk}/edit/", 404),
+        (recipient, f"/en/food/{listing.pk}/edit/", 403),
+        (recipient, f"/en/requests/{request.pk}/", 200),
+        (listing.donor, f"/en/requests/{request.pk}/", 200),
+        (stranger, f"/en/requests/{request.pk}/", 404),
+        (ngo, f"/en/events/{event.pk}/edit/", 200),
+        (ngo, f"/en/events/{event.pk}/attendees/", 200),
+        (stranger, f"/en/events/{event.pk}/edit/", 404),
+        (stranger, f"/en/events/{event.pk}/attendees/", 404),
+        (recipient, "/en/food/new/", 403),
+        (stranger, "/en/admin/", 302),
+    ]
+    for user, path, expected in cases:
+        client.force_login(user)
+        assert client.get(path).status_code == expected, (user.email, path)
+
+
+def test_posts_need_a_csrf_token(make_listing, recipient):
+    from django.test import Client
+
+    strict = Client(enforce_csrf_checks=True)
+    strict.force_login(recipient)
+    listing = make_listing()
+    assert strict.post(f"/en/food/{listing.pk}/request/", {"quantity": "1"}).status_code == 403
+    assert not FoodRequest.objects.exists()
+
+
+def test_requesting_food_is_rate_limited(client, make_user, make_listing):
+    from apps.core.ratelimit import allow
+
+    person = make_user(email="busy@e2e.example.test")
+    for _ in range(30):
+        allow(f"request:{person.pk}", 30, 3600)
+    listing = make_listing()
+    client.force_login(person)
+    page = client.post(f"/en/food/{listing.pk}/request/", {"quantity": "1"}, follow=True).content.decode()
+    assert "Too many requests" in page and not FoodRequest.objects.exists()
+
+
+def test_security_headers(client):
+    response = client.get("/en/")
+    assert "frame-ancestors 'none'" in response["Content-Security-Policy"]
+    assert response["X-Content-Type-Options"] == "nosniff"
+    assert response["Referrer-Policy"] == "strict-origin-when-cross-origin"
+    assert response["Cross-Origin-Opener-Policy"] == "same-origin"
+    assert "camera=()" in response["Permissions-Policy"]
+    assert response.cookies.get("csrftoken") is None or response.cookies["csrftoken"]["httponly"]
+
+
+def test_security_txt(client):
+    text = client.get("/.well-known/security.txt").content.decode()
+    assert text.startswith("Contact: mailto:") and "Expires: " in text
+
+
+def test_too_many_files_in_one_form_are_refused(client, donor, kandy):
+    from tests.unit.conftest import photo
+
+    client.force_login(donor)
+    response = client.post("/en/food/new/", {"title": "x", "photos": [photo(f"{i}.png") for i in range(6)]})
+    assert response.status_code == 400

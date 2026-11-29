@@ -25,10 +25,10 @@
           </select>
           <input type="hidden" name="lat" value="{% if filters.point %}{{ filters.point.y }}{% endif %}" data-geo-lat>
           <input type="hidden" name="lng" value="{% if filters.point %}{{ filters.point.x }}{% endif %}" data-geo-lng>
-          <button type="button" class="btn btn--ghost btn--sm" data-geo-button
+          {% if location_allowed %}<button type="button" class="btn btn--ghost btn--sm" data-geo-button
                   data-label-busy="{% translate 'Finding you…' %}" data-label-failed="{% translate 'Location not available. Choose a district instead.' %}"
                   {% if filters.point %}aria-pressed="true"{% endif %} hidden>📍 {% if filters.point %}{% translate "Using my location" %}{% else %}{% translate "Use my location" %}{% endif %}</button>
-          <span class="hint" data-geo-status>{% translate "Your location stays in this page's address; it is not saved." %}</span>
+          <span class="hint" data-geo-status>{% translate "Your location stays in this page's address; it is not saved." %}</span>{% endif %}
         </fieldset>
         <div class="field" {% if not filters.point %}data-needs-location{% endif %}>
           <label for="radius">{% translate "Within" %}</label>
