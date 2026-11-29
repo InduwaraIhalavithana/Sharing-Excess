@@ -1,6 +1,7 @@
 from typing import ClassVar
 
 from django.contrib.auth.models import AbstractUser, BaseUserManager
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -40,6 +41,17 @@ class User(AbstractUser):
     phone = models.CharField(_("phone"), max_length=20, blank=True)
     language = models.CharField(_("language"), max_length=5, default="en")
     is_suspended = models.BooleanField(_("suspended"), default=False)
+    avatar = models.ImageField(_("photo"), upload_to="avatars/%Y/", blank=True)
+    # Food alerts (sent from Phase 5): which districts or how far, which kinds of food, and how.
+    alert_districts = models.ManyToManyField(
+        "geo.District", verbose_name=_("alert districts"), blank=True, related_name="+"
+    )
+    alert_categories = ArrayField(
+        models.CharField(max_length=20), verbose_name=_("alert food types"), default=list, blank=True
+    )
+    alert_radius_km = models.PositiveSmallIntegerField(_("alert distance (km)"), null=True, blank=True)
+    alert_email = models.BooleanField(_("email alerts"), default=True)
+    alert_push = models.BooleanField(_("browser alerts"), default=False)
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ["name"]

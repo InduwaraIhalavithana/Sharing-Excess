@@ -22,7 +22,8 @@
         {% endif %}
       {% endif %}
     </div>
-    <aside class="stack">{% include "accounts/_ratings.html" %}</aside>
+    <aside class="stack">{% include "accounts/_ratings.html" %}
+      {% if user.pk != person.pk %}{% include "partials/report.html" with target_type="user" target_id=person.pk %}{% endif %}</aside>
   </div>
 </section>
 {% endblock main %}

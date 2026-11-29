@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{% if event %}{% translate "Edit event" %}{% else %}{% translate "New event" %}{% endif %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <form class="form stack" method="post" data-keep-form>
+      {% csrf_token %}
+      <h1 class="detail__title">{% if event %}{% translate "Edit event" %}{% else %}{% translate "New event" %}{% endif %}</h1>
+      <div class="panel stack">
+        {% if form.non_field_errors %}<div class="alert alert--error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+        {{ form.title.as_field_group }}
+        <div class="form-grid">{{ form.type.as_field_group }}{{ form.capacity.as_field_group }}</div>
+        <div class="form-grid">{{ form.starts_at.as_field_group }}{{ form.ends_at.as_field_group }}</div>
+        <div class="form-grid">{{ form.district.as_field_group }}{{ form.location.as_field_group }}</div>
+        {{ form.description.as_field_group }}
+        <div class="form-grid">{{ form.contact_phone.as_field_group }}{{ form.contact_email.as_field_group }}</div>
+        <button class="btn btn--leaf" type="submit">{% if event %}{% translate "Save changes" %}{% else %}{% translate "Publish event" %}{% endif %}</button>
+      </div>
+    </form>
+    <aside class="stack aside--sticky">
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Good to know" %}</h2>
+        <ul class="tips">
+          <li>{% translate "Subscribers get an email when you publish." %}</li>
+          <li>{% translate "People who join are told if you cancel." %}</li>
+          <li>{% translate "The contact phone and email are public; leave them empty to keep yours private." %}</li>
+        </ul>
+      </div>
+      {% if event %}
+      <form class="panel stack stack--tight panel--danger" method="post" action="{% url 'events:cancel' event.pk %}">
+        {% csrf_token %}
+        <h2 class="h3">{% translate "Cancel this event" %}</h2>
+        <p class="muted text-sm">{% translate "It stays listed as cancelled and everyone who joined is told." %}</p>
+        <button class="btn btn--danger btn--sm" type="submit">{% translate "Cancel event" %}</button>
+      </form>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock main %}

@@ -6,11 +6,14 @@ from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
 from apps.core.ratelimit import allow, client_ip
 from apps.events import selectors, services
+from apps.events.forms import EventForm
 from apps.events.models import CommunityEvent, EventSignup
 from apps.geo.models import District
+from apps.organisations.selectors import is_approved_ngo
 
 
 def event_list(request: HttpRequest) -> HttpResponse:
@@ -59,9 +62,9 @@ def event_detail(request: HttpRequest, pk: int) -> HttpResponse:
 
 @login_required
 @require_POST
-def join(request: HttpRequest, pk: int) -> HttpResponse:
+def join(request: AuthedRequest, pk: int) -> HttpResponse:
     try:
-        services.join_event(request.user, pk)  # type: ignore[arg-type]
+        services.join_event(request.user, pk)
         messages.success(request, _("You have joined. See you there!"))
     except DomainError as exc:
         messages.error(request, str(exc.message))
@@ -70,8 +73,8 @@ def join(request: HttpRequest, pk: int) -> HttpResponse:
 
 @login_required
 @require_POST
-def leave(request: HttpRequest, pk: int) -> HttpResponse:
-    services.leave_event(request.user, pk)  # type: ignore[arg-type]
+def leave(request: AuthedRequest, pk: int) -> HttpResponse:
+    services.leave_event(request.user, pk)
     messages.success(request, _("You have left this event."))
     return redirect("events:detail", pk=pk)
 
@@ -89,3 +92,60 @@ def subscribe(request: HttpRequest) -> HttpResponse:
     except DomainError as exc:
         messages.error(request, str(exc.message))
     return redirect("events:list")
+
+
+# ---------- Approved NGOs: create, edit, cancel, attendees ----------
+
+
+@login_required
+def create(request: AuthedRequest) -> HttpResponse:
+    form = EventForm(request.POST or None, initial={"district": request.user.district_id})
+    if request.method == "POST" and form.is_valid():
+        try:
+            event = services.create_event(request.user, form.to_input())
+        except DomainError as exc:
+            form.add_error(None, str(exc.message))
+        else:
+            messages.success(request, _("Your event is published."))
+            return redirect("events:detail", pk=event.pk)
+    elif request.method == "GET" and not is_approved_ngo(request.user):
+        messages.error(request, _("Only approved NGOs can publish events."))
+        return redirect("dashboard:home")
+    return render(request, "events/form.html", {"form": form, "event": None})
+
+
+def _own_event(request: AuthedRequest, pk: int) -> CommunityEvent:
+    event = CommunityEvent.objects.filter(pk=pk, owner=request.user).first()
+    if event is None:
+        raise Http404
+    return event
+
+
+@login_required
+def edit(request: AuthedRequest, pk: int) -> HttpResponse:
+    event = _own_event(request, pk)
+    form = EventForm(request.POST or None, initial=EventForm.initial_from(event))
+    if request.method == "POST" and form.is_valid():
+        try:
+            services.update_event(request.user, pk, form.to_input())
+        except DomainError as exc:
+            form.add_error(None, str(exc.message))
+        else:
+            messages.success(request, _("Saved."))
+            return redirect("events:detail", pk=pk)
+    return render(request, "events/form.html", {"form": form, "event": event})
+
+
+@login_required
+@require_POST
+def cancel(request: AuthedRequest, pk: int) -> HttpResponse:
+    _own_event(request, pk)
+    services.cancel_event(request.user, pk)
+    messages.success(request, _("Event cancelled. Everyone who joined has been told."))
+    return redirect("events:detail", pk=pk)
+
+
+@login_required
+def attendees(request: AuthedRequest, pk: int) -> HttpResponse:
+    event = _own_event(request, pk)
+    return render(request, "events/attendees.html", {"event": event, "signups": selectors.attendees(event)})

@@ -42,6 +42,7 @@
         {% if event.status != "cancelled" and not ended %}
           {% if is_owner %}
             <p class="muted">{% translate "This is your event." %}</p>
+            <div class="row"><a class="btn btn--leaf btn--sm" href="{% url 'events:edit' event.pk %}">{% translate "Edit" %}</a><a class="btn btn--ghost btn--sm" href="{% url 'events:attendees' event.pk %}">{% translate "Who is coming" %}</a></div>
           {% elif joined %}
             <p class="notice notice--success">{% translate "You have joined this event." %}</p>
             <form method="post" action="{% url 'events:leave' event.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Leave this event" %}</button></form>
@@ -52,8 +53,10 @@
             <a class="btn btn--leaf" href="{% url 'account_login' %}?next={{ request.path|urlencode }}">{% translate "Sign in to join" %}</a>
           {% endif %}
         {% endif %}
+        {% if is_owner and ended %}<a class="btn btn--ghost btn--sm" href="{% url 'events:attendees' event.pk %}">{% translate "Who came" %}</a>{% endif %}
         <a class="btn btn--ghost btn--sm" href="https://www.openstreetmap.org/search?query={{ event.location|urlencode }}%2C%20{{ event.district.name|urlencode }}" rel="noopener" target="_blank">{% translate "Directions" %}</a>
       </div>
+      {% if not is_owner %}{% include "partials/report.html" with target_type="event" target_id=event.pk %}{% endif %}
     </aside>
   </div>
 </section>

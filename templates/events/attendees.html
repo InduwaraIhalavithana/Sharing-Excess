@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Who is coming" %} · {{ event.title }} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap stack">
+    <p><a href="{% url 'events:detail' event.pk %}">← {{ event.title }}</a></p>
+    <h1 class="detail__title">{% translate "Who is coming" %}</h1>
+    <p class="muted">{% blocktranslate count n=signups|length %}{{ n }} person joined{% plural %}{{ n }} people joined{% endblocktranslate %}{% if event.capacity %} · {% blocktranslate with places=event.capacity %}{{ places }} places{% endblocktranslate %}{% endif %}</p>
+    {% if signups %}
+    <ul class="req-list">
+      {% for s in signups %}
+      <li class="req-row"><span class="avatar" aria-hidden="true">{{ s.user.name|slice:":1"|upper }}</span>
+        <span class="stack stack--tight"><b>{{ s.user.name }}</b><span class="muted text-sm">{{ s.user.get_role_display }}{% if s.user.district %} · {{ s.user.district.label }}{% endif %} · {{ s.created_at|when:"day" }}</span></span>
+        <a class="btn btn--ghost btn--sm" href="mailto:{{ s.user.email }}">{% translate "Email" %}</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="empty">{% translate "Nobody has joined yet." %}</p>{% endif %}
+  </div>
+</section>
+{% endblock main %}

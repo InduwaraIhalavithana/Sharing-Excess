@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Requests" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap stack">
+    <h1 class="detail__title">{% if user.role == "donor" %}{% translate "Requests for your food" %}{% else %}{% translate "My requests" %}{% endif %}</h1>
+    <nav class="tabs" aria-label="{% translate 'Requests' %}">
+      <a href="{% query tab='open' page=None %}"{% if tab == "open" %} aria-current="page"{% endif %}>{% translate "Open" %}</a>
+      <a href="{% query tab='done' page=None %}"{% if tab == "done" %} aria-current="page"{% endif %}>{% translate "Completed" %}</a>
+      <a href="{% query tab='closed' page=None %}"{% if tab == "closed" %} aria-current="page"{% endif %}>{% translate "Ended" %}</a>
+    </nav>
+    {% if rows %}
+      <ul class="req-list">{% for row in rows %}{% include "requests/_row.html" %}{% endfor %}</ul>
+      {% if page.has_other_pages %}
+      <nav class="row" aria-label="{% translate 'Pages' %}">
+        {% if page.has_previous %}<a class="btn btn--ghost btn--sm" href="{% query page=page.previous_page_number %}">{% translate "Previous" %}</a>{% endif %}
+        {% if page.has_next %}<a class="btn btn--ghost btn--sm" href="{% query page=page.next_page_number %}">{% translate "Next" %}</a>{% endif %}
+      </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty"><b>{% translate "Nothing here yet." %}</b>
+        {% if user.role == "donor" %}<a class="btn btn--leaf btn--sm" href="{% url 'listings:post' %}">{% translate "Post food" %}</a>
+        {% else %}<a class="btn btn--leaf btn--sm" href="{% url 'listings:find' %}">{% translate "Find food" %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock main %}

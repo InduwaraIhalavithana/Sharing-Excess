@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Request" %} · {{ listing.title }} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--detail">
+    <div class="stack">
+      <p class="row"><span class="chip chip--status-{{ req.status }}">{{ req.get_status_display }}</span>
+        <a href="{% url 'listings:detail' listing.pk %}" class="muted">{% translate "See the listing" %}</a></p>
+      <h1 class="detail__title">{% blocktranslate with qty=req.quantity.normalize unit=listing.get_unit_display food=listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</h1>
+      <p class="muted">{% if mine %}{% blocktranslate with who=other.name %}From {{ who }}{% endblocktranslate %}{% else %}{% blocktranslate with who=other.name %}Requested by {{ who }}{% endblocktranslate %}{% endif %}
+        · <a href="{% url 'people:profile' other.pk %}">{% translate "see profile" %}</a>{% if other_rating.count %} · ★ {{ other_rating.average }} ({{ other_rating.count }}){% endif %}
+        · {{ req.created_at|when:"datetime" }}</p>
+      {% if req.message %}<blockquote class="quote">“{{ req.message }}”</blockquote>{% endif %}
+      {% if req.decline_reason %}<p class="notice">{% blocktranslate with reason=req.decline_reason %}Reason: {{ reason }}{% endblocktranslate %}</p>{% endif %}
+
+      <div class="panel stack">
+        <h2 class="h3">{% translate "Progress" %}</h2>
+        <ol class="timeline">
+          {% for s in steps %}<li{% if s.now %} data-now{% elif s.done %} data-done{% endif %}{% if s.ended %} data-ended{% endif %}><div><b>{{ s.label }}</b></div></li>{% endfor %}
+        </ol>
+        {% if req.status == "pending" %}<p class="muted">{% if mine %}{% translate "The donor will accept or decline. The food is held for you until then." %}{% else %}{% translate "Accept to share contact details, or decline with a reason so the food goes back on offer." %}{% endif %}</p>{% endif %}
+      </div>
+
+      {% if actions %}
+      <div class="panel stack" data-tour-target="request-actions">
+        <h2 class="h3">{% translate "What next" %}</h2>
+        {% if "accepted" in actions %}
+        <div class="row">
+          <form method="post" action="{% url 'requests:answer' req.pk %}">{% csrf_token %}<input type="hidden" name="decision" value="accept"><button class="btn btn--leaf" type="submit">{% translate "Accept" %}</button></form>
+        </div>
+        <form class="form stack stack--tight" method="post" action="{% url 'requests:answer' req.pk %}">
+          {% csrf_token %}<input type="hidden" name="decision" value="decline">
+          <div class="field"><label for="decline-reason">{% translate "Reason for declining" %}</label>
+            <input id="decline-reason" name="reason" maxlength="500" required placeholder="{% translate 'e.g. All given away already' %}"></div>
+          <button class="btn btn--danger btn--sm" type="submit">{% translate "Decline" %}</button>
+        </form>
+        {% endif %}
+        <div class="row">
+          {% if "collected" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="collected"><button class="btn btn--leaf btn--sm" type="submit">{% translate "Mark collected" %}</button></form>{% endif %}
+          {% if "completed" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="completed"><button class="btn btn--leaf btn--sm" type="submit">{% translate "Mark handed over" %}</button></form>{% endif %}
+          {% if "no_show" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="no_show"><button class="btn btn--ghost btn--sm" type="submit">{% translate "They did not come" %}</button></form>{% endif %}
+          {% if "cancelled" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="cancelled"><button class="btn btn--danger btn--sm" type="submit">{% translate "Cancel request" %}</button></form>{% endif %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if can_rate %}
+      <form class="panel stack form" method="post" action="{% url 'requests:rate' req.pk %}">
+        {% csrf_token %}
+        <h2 class="h3">{% blocktranslate with who=other.name %}Rate {{ who }}{% endblocktranslate %}</h2>
+        <fieldset class="stars-input">
+          <legend class="sr-only">{% translate "Stars" %}</legend>
+          {% for n in "54321" %}<input type="radio" name="score" value="{{ n }}" id="star-{{ n }}" required><label for="star-{{ n }}" title="{% blocktranslate %}{{ n }} of 5 stars{% endblocktranslate %}">★</label>{% endfor %}
+        </fieldset>
+        <div class="field"><label for="rate-comment">{% translate "Comment (optional)" %}</label><textarea id="rate-comment" name="comment" rows="2" maxlength="1000"></textarea></div>
+        <button class="btn btn--leaf btn--sm" type="submit">{% translate "Send rating" %}</button>
+      </form>
+      {% endif %}
+    </div>
+
+    <aside class="stack">
+      <div class="panel stack">
+        <h2 class="h3">{% translate "Contact" %}</h2>
+        {% if contact %}
+          <dl class="contact">
+            <div><dt>{% translate "Name" %}</dt><dd>{{ contact.name }}</dd></div>
+            {% if contact.phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></dd></div>{% endif %}
+            <div><dt>{% translate "Email" %}</dt><dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div>
+            {% if contact.address %}<div><dt>{% translate "Pickup address" %}</dt><dd>{{ contact.address }}</dd></div>{% endif %}
+          </dl>
+          <div class="row">
+            {% if contact.phone %}<a class="btn btn--leaf btn--sm" href="tel:{{ contact.phone }}">{% translate "Call" %}</a>{% endif %}
+            {% if mine and listing.pickup_point %}<a class="btn btn--ghost btn--sm" href="https://www.openstreetmap.org/?mlat={{ listing.pickup_point.y }}&amp;mlon={{ listing.pickup_point.x }}#map=17/{{ listing.pickup_point.y }}/{{ listing.pickup_point.x }}" rel="noopener" target="_blank">{% translate "Directions" %}</a>{% endif %}
+          </div>
+        {% else %}
+          <p class="muted">{% if req.status == "pending" %}{% translate "Contact details are shared once the request is accepted." %}{% else %}{% translate "Contact details are not shared for this request." %}{% endif %}</p>
+        {% endif %}
+      </div>
+      {% if req.status == "completed" %}<a class="btn btn--ghost btn--sm" href="{% url 'feedback:home' %}?request={{ req.pk }}">{% translate "Tell the admin how it went" %}</a>{% endif %}
+      {% include "partials/report.html" with target_type="request" target_id=req.pk %}
+    </aside>
+  </div>
+</section>
+{% endblock main %}

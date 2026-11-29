@@ -1,0 +1,14 @@
+<li class="req-row">
+  <span class="avatar" aria-hidden="true">{% if row.mine %}{{ row.r.listing.emoji }}{% else %}{{ row.r.recipient.name|slice:":1"|upper }}{% endif %}</span>
+  <span class="stack stack--tight">
+    {% if row.mine %}
+      <b><a href="{% url 'requests:detail' row.r.pk %}" class="stretched">{% blocktranslate with qty=row.r.quantity.normalize unit=row.r.listing.get_unit_display food=row.r.listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</a></b>
+      <span class="muted text-sm">{{ row.r.listing.area }}, {{ row.r.listing.district.label }} · {{ row.r.created_at|ago }}</span>
+    {% else %}
+      <b><a href="{% url 'requests:detail' row.r.pk %}" class="stretched">{% blocktranslate with who=row.r.recipient.name qty=row.r.quantity.normalize unit=row.r.listing.get_unit_display food=row.r.listing.title %}{{ who }} asks for {{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</a></b>
+      {% if row.r.message %}<span class="muted text-sm">“{{ row.r.message }}”</span>{% endif %}
+      <span class="muted text-sm">{{ row.r.created_at|ago }}</span>
+    {% endif %}
+  </span>
+  <span class="chip chip--status-{{ row.r.status }}">{{ row.r.get_status_display }}</span>
+</li>

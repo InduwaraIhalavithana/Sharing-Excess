@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Notifications" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap stack notes-page">
+    <div class="row row--spread">
+      <h1 class="detail__title">{% translate "Notifications" %}</h1>
+      {% if items %}<form method="post" action="{% url 'notifications:read_all' %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Mark all as read" %}</button></form>{% endif %}
+    </div>
+    {% if items %}
+    <ul class="notes">
+      {% for item in items %}
+      <li class="note{% if not item.n.read_at %} note--unread{% endif %}">
+        <span class="note__dot" aria-hidden="true"></span>
+        <div class="stack stack--tight">
+          <b>{{ item.text.title }}</b>
+          <span>{{ item.text.body }}</span>
+          <span class="muted text-sm">{{ item.n.created_at|ago }}{% if not item.n.read_at %} · <span class="sr-only">{% translate "Unread" %}</span>{% endif %}</span>
+        </div>
+        <div class="row">
+          {% if item.n.link %}<form method="post" action="{% url 'notifications:read' item.n.pk %}">{% csrf_token %}<input type="hidden" name="next" value="/{{ LANGUAGE_CODE }}{{ item.n.link }}"><button class="btn btn--leaf btn--sm" type="submit">{% translate "Open" %}</button></form>
+          {% elif not item.n.read_at %}<form method="post" action="{% url 'notifications:read' item.n.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Mark as read" %}</button></form>{% endif %}
+          <form method="post" action="{% url 'notifications:delete' item.n.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit" aria-label="{% translate 'Delete' %}">✕</button></form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if page.has_other_pages %}<nav class="row" aria-label="{% translate 'Pages' %}">
+      {% if page.has_previous %}<a class="btn btn--ghost btn--sm" href="{% query page=page.previous_page_number %}">{% translate "Previous" %}</a>{% endif %}
+      {% if page.has_next %}<a class="btn btn--ghost btn--sm" href="{% query page=page.next_page_number %}">{% translate "Next" %}</a>{% endif %}</nav>{% endif %}
+    {% else %}
+    <div class="empty"><b>{% translate "No notifications yet." %}</b><p class="muted">{% translate "Requests, answers and handovers appear here." %}</p></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock main %}

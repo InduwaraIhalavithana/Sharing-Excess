@@ -92,7 +92,7 @@ name = "Layers inside each app: views -> services/selectors -> models"
 type = "layers"
 containers = [
     "apps.accounts", "apps.geo", "apps.pages", "apps.organisations", "apps.listings", "apps.requests",
-    "apps.ratings", "apps.reports", "apps.events", "apps.feedback", "apps.notifications",
+    "apps.ratings", "apps.reports", "apps.events", "apps.feedback", "apps.notifications", "apps.dashboard",
 ]
 layers = ["(views)", "(services) | (selectors)", "(models)"]
 exhaustive = false
@@ -103,7 +103,7 @@ type = "forbidden"
 source_modules = ["apps.core"]
 forbidden_modules = [
     "apps.accounts", "apps.geo", "apps.pages", "apps.organisations", "apps.listings", "apps.requests",
-    "apps.ratings", "apps.reports", "apps.events", "apps.feedback", "apps.notifications",
+    "apps.ratings", "apps.reports", "apps.events", "apps.feedback", "apps.notifications", "apps.dashboard",
 ]
 
 [[tool.importlinter.contracts]]

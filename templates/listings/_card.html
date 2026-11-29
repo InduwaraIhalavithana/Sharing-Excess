@@ -1,7 +1,7 @@
 {% load i18n %}{% with img=listing.images.all|first %}
 <article class="food" data-expires-at="{{ listing.expires_at|date:'c' }}" data-window="{{ listing.shelf_minutes }}" data-leaves-feed>
   <div class="food__media food__media--{{ listing.category }}">
-    {% if img %}<img src="{{ img.image.url }}" alt="" loading="lazy" decoding="async" width="400" height="300">
+    {% if img %}<img src="{% if img.thumbnail %}{{ img.thumbnail.url }}{% else %}{{ img.image.url }}{% endif %}" alt="" loading="lazy" decoding="async" width="400" height="300">
     {% else %}<span class="food__emoji" aria-hidden="true">{{ listing.emoji }}</span>{% endif %}
     <span class="chip chip--outline chip--on-media">{{ listing.get_category_display }}</span>
     {% if listing.distance %}<span class="food__dist">{{ listing.distance.km|floatformat:1 }} km</span>

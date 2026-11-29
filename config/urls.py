@@ -6,8 +6,10 @@ from django.contrib import admin
 from django.urls import URLPattern, URLResolver, include, path
 from django.views.generic import RedirectView
 
+from apps.accounts import views as account_views
 from apps.core import views as core_views
 from apps.pages import views as page_views
+from apps.reports import views as report_views
 
 admin.site.site_header = "Sharing Excess"
 admin.site.site_title = "Sharing Excess admin"
@@ -29,6 +31,12 @@ urlpatterns += i18n_patterns(
     path("events/", include("apps.events.urls")),
     path("ngos/", include("apps.organisations.urls")),
     path("people/", include("apps.accounts.urls")),
+    path("dashboard/", include("apps.dashboard.urls")),
+    path("requests/", include("apps.requests.urls")),
+    path("notifications/", include("apps.notifications.urls")),
+    path("feedback/", include("apps.feedback.urls")),
+    path("report/", report_views.report, name="report"),
+    path("settings/", account_views.settings_page, name="settings"),
     path("", include("apps.pages.urls")),
     prefix_default_language=True,
 )

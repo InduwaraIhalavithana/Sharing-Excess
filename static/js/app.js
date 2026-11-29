@@ -287,8 +287,148 @@
     });
   }
 
+
+  // ---------- Phase 4: signed-in areas ----------
+
+  // Photos are made smaller in the browser before upload (slow connections), and previewed.
+  // The server re-encodes them anyway, so if anything here fails the original file is sent unchanged.
+  async function shrink(file, maxSide) {
+    if (!file.type.startsWith("image/") || file.size < 400 * 1024 || !window.createImageBitmap) return file;
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+      if (!blob || blob.size >= file.size) return file;
+      return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+    } catch (e) {
+      return file;
+    }
+  }
+
+  function bindPhotoInputs(root) {
+    root.querySelectorAll("input[type=file][data-photo-input]").forEach((input) => {
+      if (input.dataset.bound) return;
+      input.dataset.bound = "1";
+      const previews = input.closest("form").querySelector("[data-photo-previews]");
+      input.addEventListener("change", async () => {
+        const files = [...input.files].slice(0, input.multiple ? 3 : 1);
+        const smaller = await Promise.all(files.map((f) => shrink(f, 1600)));
+        if (window.DataTransfer) {
+          const box = new DataTransfer();
+          smaller.forEach((f) => box.items.add(f));
+          input.files = box.files;
+        }
+        if (previews) {
+          previews.replaceChildren(...smaller.map((f) => {
+            const img = document.createElement("img");
+            img.alt = "";
+            img.src = URL.createObjectURL(f);
+            return img;
+          }));
+        }
+      });
+    });
+  }
+
+  // Post food: tap the map to mark the pickup point; it starts at the chosen district.
+  function bindPickupMap(root) {
+    const box = root.querySelector("[data-pickup-map]");
+    if (!box || box.dataset.drawn || !window.L) return;
+    box.dataset.drawn = "1";
+    const form = box.closest("form");
+    const lat = form.querySelector("[name=pickup_lat]");
+    const lng = form.querySelector("[name=pickup_lng]");
+    const district = form.querySelector("[name=district]");
+    let centres = {};
+    try { centres = JSON.parse(box.dataset.centres); } catch (e) { /* the map still works */ }
+    const map = window.L.map(box).setView([7.87, 80.7], 7);
+    map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
+    window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+    let marker = null;
+    const place = (latlng) => {
+      if (marker) marker.setLatLng(latlng);
+      else marker = window.L.marker(latlng, { draggable: true }).addTo(map).on("dragend", (e) => place(e.target.getLatLng()));
+      lat.value = latlng.lat.toFixed(5);
+      lng.value = latlng.lng.toFixed(5);
+    };
+    if (lat.value && lng.value) { place({ lat: Number(lat.value), lng: Number(lng.value) }); map.setView([lat.value, lng.value], 15); }
+    else if (district && centres[district.value]) map.setView(centres[district.value], 11);
+    map.on("click", (e) => place(e.latlng));
+    if (district) district.addEventListener("change", () => { if (!marker && centres[district.value]) map.setView(centres[district.value], 11); });
+  }
+
+  // First-run tour: a few steps that point at parts of the dashboard. Shown once per role on this device.
+  function runTour(force) {
+    const data = document.getElementById("tour-steps");
+    if (!data) return;
+    let tour;
+    try { tour = JSON.parse(data.textContent); } catch (e) { return; }
+    const storageKey = "se-tour-" + tour.key;
+    let seen = false;
+    try { seen = localStorage.getItem(storageKey) === "done"; } catch (e) { /* storage blocked: show once per page */ }
+    if (seen && !force) return;
+    const steps = tour.steps.filter((s) => document.querySelector('[data-tour-target="' + s.target + '"]'));
+    if (!steps.length) return;
+    const L = tour.labels;
+    let index = 0, focused = null;
+    const box = document.createElement("div");
+    box.className = "tour-box";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-live", "polite");
+    const finish = () => {
+      if (focused) focused.classList.remove("tour-focus");
+      box.remove();
+      document.removeEventListener("keydown", onKey);
+      try { localStorage.setItem(storageKey, "done"); } catch (e) { /* ignore */ }
+    };
+    const onKey = (e) => { if (e.key === "Escape") finish(); };
+    const show = () => {
+      if (focused) focused.classList.remove("tour-focus");
+      const step = steps[index];
+      focused = document.querySelector('[data-tour-target="' + step.target + '"]');
+      focused.classList.add("tour-focus");
+      focused.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      const title = document.createElement("b");
+      title.textContent = step.title;
+      const body = document.createElement("p");
+      body.textContent = step.body;
+      const count = document.createElement("span");
+      count.className = "tour-box__count";
+      count.textContent = L.count.replace("{n}", index + 1).replace("{total}", steps.length);
+      const row = document.createElement("div");
+      row.className = "row";
+      const button = (label, cls, fn) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "btn btn--sm " + cls; b.textContent = label; b.addEventListener("click", fn);
+        return b;
+      };
+      const last = index === steps.length - 1;
+      row.append(button(last ? L.done : L.next, "btn--leaf", () => { if (last) finish(); else { index += 1; show(); } }));
+      if (index > 0) row.append(button(L.back, "btn--ghost", () => { index -= 1; show(); }));
+      if (!last) row.append(button(L.skip, "btn--ghost", finish));
+      box.replaceChildren(count, title, body, row);
+      row.firstChild.focus({ preventScroll: true });
+    };
+    document.body.append(box);
+    document.addEventListener("keydown", onKey);
+    show();
+  }
+
+  function bindTour() {
+    document.querySelectorAll("[data-tour-start]").forEach((b) => b.addEventListener("click", () => runTour(true)));
+    runTour(new URLSearchParams(location.search).get("tour") === "1");
+  }
+
   function enhance(root) {
     bindGeolocation(root);
+    bindPhotoInputs(root);
+    bindPickupMap(root);
     drawFoodMap(root);
     tick();
   }
@@ -309,6 +449,7 @@
     document.body.addEventListener("htmx:pushedIntoHistory", syncLanguageLinks);
     document.body.addEventListener("htmx:configRequest", dropEmptyFilters);
     trimToFullRows();
+    bindTour();
     let resizeTimer = 0;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(trimToFullRows, 150); });
     window.addEventListener("popstate", syncLanguageLinks);

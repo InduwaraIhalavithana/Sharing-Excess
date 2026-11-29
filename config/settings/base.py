@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     "apps.events",
     "apps.feedback",
     "apps.notifications",
+    "apps.dashboard",
     "apps.pages",
 ]
 
@@ -82,6 +83,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "apps.core.context_processors.ui",
+                "apps.notifications.context_processors.unread",
             ],
             "builtins": ["django.templatetags.i18n", "django.templatetags.static", "apps.core.templatetags.site"],
         },
@@ -117,7 +119,7 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 LOGIN_URL = "account_login"
-LOGIN_REDIRECT_URL = "pages:home"
+LOGIN_REDIRECT_URL = "dashboard:home"
 ACCOUNT_LOGOUT_REDIRECT_URL = "pages:home"  # named URL: stays in the current language
 
 ACCOUNT_LOGIN_METHODS = {"email"}
@@ -180,6 +182,7 @@ SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 
 # ---------- Admin (Unfold) ----------
 UNFOLD = {
+    "DASHBOARD_CALLBACK": "apps.dashboard.admin_dashboard.callback",
     "SITE_TITLE": "Sharing Excess admin",
     "SITE_HEADER": "Sharing Excess",
     "SITE_SYMBOL": "eco",

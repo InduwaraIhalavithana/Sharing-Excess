@@ -21,12 +21,20 @@
         <button type="submit" name="theme" value="system" aria-pressed="{% if theme == 'system' %}true{% else %}false{% endif %}" title="{% translate 'Follow my device' %}">{% translate "Auto" %}</button>
       </form>
       {% if user.is_authenticated %}
+      {% if user.role == "donor" %}<a class="btn btn--leaf btn--sm hide-narrow" href="{% url 'listings:post' %}">＋ {% translate "Post food" %}</a>{% endif %}
+      {% include "notifications/_bell.html" with unread=unread_notifications %}
       <details class="menu" data-menu>
         <summary class="avatar" aria-label="{% translate 'Account menu' %}">{{ user.name|default:user.email|slice:":1"|upper }}</summary>
         <div class="menu__panel">
           <p class="px-3 py-2 text-sm"><b>{{ user.name|default:user.email }}</b><br><span class="muted">{{ user.email }}</span></p>
           <hr>
-          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin panel" %}</a>{% endif %}
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin panel" %}</a>{% else %}
+          <a href="{% url 'dashboard:home' %}">{% translate "Dashboard" %}</a>
+          {% if user.role == "donor" %}<a href="{% url 'listings:post' %}">{% translate "Post food" %}</a>{% endif %}
+          <a href="{% url 'requests:list' %}">{% translate "Requests" %}</a>
+          <a href="{% url 'notifications:list' %}">{% translate "Notifications" %}</a>
+          <a href="{% url 'settings' %}">{% translate "Settings" %}</a>
+          <a href="{% url 'feedback:home' %}">{% translate "Feedback" %}</a>{% endif %}
           <a href="{% url 'account_change_password' %}">{% translate "Change password" %}</a>
           <a href="{% url 'mfa_index' %}">{% translate "Two-step sign-in" %}</a>
           <a href="{% url 'account_email' %}">{% translate "Email address" %}</a>
