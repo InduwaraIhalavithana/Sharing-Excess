@@ -4,29 +4,35 @@ Every page works without JavaScript; HTMX swaps only the results when a filter c
 sync, so the language switch and the back button keep the filters.
 """
 
+import json
 import uuid
 from dataclasses import dataclass, field
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.contrib.gis.geos import Point
+from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST
 
+from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
 from apps.geo.models import District
 from apps.listings import selectors
+from apps.listings.forms import LOCAL_INPUT, ListingEditForm, ListingForm
 from apps.listings.models import Category, Fulfilment, Listing
+from apps.listings.services import add_image, create_listing, remove_image, update_listing
 from apps.organisations.selectors import can_request_food
 from apps.ratings.selectors import summary_for
 from apps.requests.machine import SHARED
 from apps.requests.models import FoodRequest
 from apps.requests.selectors import contact_for
-from apps.requests.services import change_status, create_request
+from apps.requests.services import change_status, close_listing, create_request
 
 PER_PAGE = 24
 MAP_LIMIT = 400
@@ -159,10 +165,10 @@ def stock(request: HttpRequest, pk: int) -> HttpResponse:
 
 @login_required
 @require_POST
-def request_food(request: HttpRequest, pk: int) -> HttpResponse:
+def request_food(request: AuthedRequest, pk: int) -> HttpResponse:
     try:
         create_request(
-            request.user,  # type: ignore[arg-type]
+            request.user,
             pk,
             request.POST.get("quantity", ""),
             request.POST.get("message", ""),
@@ -176,9 +182,9 @@ def request_food(request: HttpRequest, pk: int) -> HttpResponse:
 
 @login_required
 @require_POST
-def cancel_request(request: HttpRequest, pk: int, request_id: int) -> HttpResponse:
+def cancel_request(request: AuthedRequest, pk: int, request_id: int) -> HttpResponse:
     try:
-        change_status(request.user, request_id, FoodRequest.Status.CANCELLED)  # type: ignore[arg-type]
+        change_status(request.user, request_id, FoodRequest.Status.CANCELLED)
     except DomainError as exc:
         return _after(request, pk, error=str(exc.message))
     messages.success(request, _("Request cancelled. The food is back on offer."))
@@ -197,3 +203,105 @@ def _after(request: HttpRequest, pk: int, error: str = "") -> HttpResponse:
     if error:
         messages.error(request, error)
     return redirect("listings:detail", pk=pk)
+
+
+# ---------- Donors: post, edit and close food ----------
+
+
+def _donor_only(request: HttpRequest) -> None:
+    if not request.user.is_authenticated or request.user.role != "donor":
+        raise PermissionDenied
+
+
+@login_required
+def post_food(request: AuthedRequest) -> HttpResponse:
+    _donor_only(request)
+    user = request.user
+    initial = {"district": user.district_id, "contact_phone": user.phone}
+    form = ListingForm(request.POST or None, request.FILES or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        try:
+            listing = create_listing(user, form.to_input(), form.cleaned_data["photos"])
+        except DomainError as exc:
+            form.add_error(None, str(exc.message))
+        else:
+            messages.success(request, _("Your food is live. People nearby can request it now."))
+            return redirect("listings:detail", pk=listing.pk)
+    return render(request, "listings/post.html", {"form": form, "districts_json": json.dumps(district_centres())})
+
+
+def _own_listing(request: HttpRequest, pk: int) -> Listing:
+    listing = Listing.objects.select_related("district").prefetch_related("images").filter(pk=pk).first()
+    if listing is None or listing.donor_id != request.user.pk:
+        raise Http404
+    return listing
+
+
+@login_required
+def edit_listing(request: AuthedRequest, pk: int) -> HttpResponse:
+    _donor_only(request)
+    listing = _own_listing(request, pk)
+    initial = {
+        "title": listing.title,
+        "quantity_total": listing.quantity_total.normalize(),
+        "fulfilment": listing.fulfilment,
+        "expires_at": timezone.localtime(listing.expires_at).strftime(LOCAL_INPUT),
+        "description": listing.description,
+        "area": listing.area,
+        "pickup_address": listing.pickup_address,
+        "contact_phone": listing.contact_phone,
+    }
+    form = ListingEditForm(request.POST or None, initial=initial)
+    if request.method == "POST" and form.is_valid():
+        try:
+            update_listing(request.user, pk, **form.cleaned_data)
+        except DomainError as exc:
+            form.add_error(None, str(exc.message))
+        else:
+            messages.success(request, _("Saved."))
+            return redirect("listings:detail", pk=pk)
+    return render(request, "listings/edit.html", {"form": form, "listing": listing, "images": listing.images.all()})  # type: ignore[attr-defined]
+
+
+@login_required
+@require_POST
+def close(request: AuthedRequest, pk: int) -> HttpResponse:
+    _donor_only(request)
+    try:
+        close_listing(request.user, pk, request.POST.get("reason", ""))
+        messages.success(request, _("Listing closed. Unanswered requests were declined; accepted ones go ahead."))
+    except DomainError as exc:
+        messages.error(request, str(exc.message))
+    return redirect("dashboard:home")
+
+
+@login_required
+@require_POST
+def add_photo(request: AuthedRequest, pk: int) -> HttpResponse:
+    _donor_only(request)
+    upload = request.FILES.get("photo")
+    try:
+        if upload is None:
+            raise DomainError(_("Choose a photo first."))
+        add_image(request.user, pk, upload)
+        messages.success(request, _("Photo added."))
+    except DomainError as exc:
+        messages.error(request, str(exc.message))
+    return redirect("listings:edit", pk=pk)
+
+
+@login_required
+@require_POST
+def remove_photo(request: AuthedRequest, pk: int, image_id: int) -> HttpResponse:
+    _donor_only(request)
+    try:
+        remove_image(request.user, image_id)
+        messages.success(request, _("Photo removed."))
+    except DomainError as exc:
+        messages.error(request, str(exc.message))
+    return redirect("listings:edit", pk=pk)
+
+
+def district_centres() -> dict[int, list[float]]:
+    """Where the pickup map starts for each district."""
+    return {d.pk: [round(d.centroid.y, 4), round(d.centroid.x, 4)] for d in District.objects.only("pk", "centroid")}

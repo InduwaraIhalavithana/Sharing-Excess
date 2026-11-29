@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% load i18n unfold %}
+{% block breadcrumbs %}{% endblock %}
+{% block title %}{{ title }} | {{ site_title }}{% endblock %}
+{% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
+{% block content %}
+{% include "unfold/helpers/messages.html" %}
+<div class="flex flex-col gap-6">
+  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    {% for k in kpis %}
+    {% component "unfold/components/card.html" %}
+      <a href="{% url k.link %}" class="block">
+        {% component "unfold/components/text.html" %}{{ k.title }}{% endcomponent %}
+        {% component "unfold/components/title.html" %}{{ k.value }}{% endcomponent %}
+      </a>
+    {% endcomponent %}
+    {% endfor %}
+  </div>
+  <div class="grid gap-4 md:grid-cols-3">
+    {% for t in todo %}
+    {% component "unfold/components/card.html" with title=t.title %}
+      <a href="{% url t.link %}?{{ t.query }}" class="block">
+        {% component "unfold/components/title.html" %}{{ t.value }}{% endcomponent %}
+        {% component "unfold/components/text.html" %}{% if t.value %}Needs your attention{% else %}All clear{% endif %}{% endcomponent %}
+      </a>
+    {% endcomponent %}
+    {% endfor %}
+  </div>
+  {% component "unfold/components/card.html" with title="Last 14 days" %}
+    {% component "unfold/components/chart/bar.html" with data=chart height=280 %}{% endcomponent %}
+  {% endcomponent %}
+  {% include "unfold/helpers/app_list_default.html" %}
+</div>
+{% endblock %}

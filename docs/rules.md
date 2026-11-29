@@ -94,3 +94,24 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | W6 | Closed listings, pending NGOs, the admin and suspended people have no public page | `test_public_pages.py::test_closed_listings_are_hidden_except_from_their_donor`, `::test_ngo_directory_lists_approved_ngos_only`, `::test_admin_and_suspended_profiles_are_hidden_and_ngos_redirect` |
 | W7 | Public forms are rate-limited and have a honeypot | `test_public_pages.py::test_subscribing_to_event_emails`, `::test_contact_form_validates_saves_and_limits` |
 | W8 | Filters survive a language switch; empty filters stay out of the address | `tests/e2e/test_food_flow.py::test_filters_update_results_and_survive_a_language_switch` |
+
+## Signed-in areas (Phase 4)
+
+| # | Rule | Test |
+|---|---|---|
+| S1 | Signed-in pages ask guests to sign in; signing in lands on the dashboard; the admin goes to the admin panel | `test_signed_in.py::test_signed_in_pages_ask_guests_to_sign_in`, `::test_signing_in_lands_on_the_dashboard`, `::test_the_admin_goes_to_the_admin_panel` |
+| S2 | Only donors post food; photos are re-encoded to WebP with location data removed, plus a thumbnail | `test_signed_in.py::test_only_donors_post_food`, `::test_posting_food_with_photos_strips_location_data` |
+| S3 | Posting needs a real photo, a future expiry and the safety confirmation | `test_signed_in.py::test_posting_food_needs_a_photo_and_a_real_photo`, `::test_posting_food_checks_expiry_and_safety` |
+| S4 | Donors edit and close only their own food; the total never drops below what is held; the last photo stays | `test_signed_in.py::test_editing_a_listing_and_its_photos`, `::test_others_cannot_edit_or_close`, `::test_closing_from_the_edit_page` |
+| S5 | The donor dashboard shows waiting requests (refreshed every 30 s) and the donor's numbers | `test_signed_in.py::test_donor_dashboard_shows_waiting_requests_and_numbers` |
+| S6 | Accept and decline from the pages; a decline needs a reason; redirects never leave the site | `test_signed_in.py::test_accepting_and_declining_from_the_pages` |
+| S7 | Handover steps and ratings from the request page; contact details only once accepted; request pages are private | `test_signed_in.py::test_handover_steps_and_rating_from_the_request_page`, `::test_request_pages_are_private`, `::test_ended_requests_show_how_they_ended` |
+| S8 | Recipients follow open requests and see handovers to rate | `test_signed_in.py::test_recipient_dashboard_lists_open_requests_and_ratings_to_give` |
+| S9 | Pending NGOs see why they wait; approved NGOs create, edit and cancel events and see who is coming; others cannot | `test_signed_in.py::test_pending_ngo_sees_why_and_approved_ngo_runs_events`, `::test_others_cannot_manage_an_event` |
+| S10 | The bell shows unread notifications; read one or all; delete; shown in the reader's language | `test_signed_in.py::test_notifications_page_bell_and_reading`, `::test_notifications_show_in_the_readers_language` |
+| S11 | Reports from any page, ten an hour, to the admin's queue | `test_signed_in.py::test_reporting_from_a_listing_page`, `::test_reports_are_rate_limited_and_check_the_target` |
+| S12 | Feedback with an optional photo (cleaned like listing photos), and the admin's reply shown | `test_signed_in.py::test_feedback_and_the_admins_reply` |
+| S13 | Settings: profile, photo (cleaned), language, food alert choices | `test_signed_in.py::test_settings_profile_photo_and_alerts` |
+| S14 | The admin panel opens on numbers, work waiting and a 14-day chart | `test_signed_in.py::test_admin_dashboard_shows_numbers_work_and_a_chart` |
+| S15 | Every tour step points at something on the screen | `test_signed_in.py::test_every_tour_step_points_at_something_on_the_dashboard`, `tests/e2e/test_signed_in.py::test_the_tour_runs_once_and_can_be_shown_again` |
+| S16 | Two people, two browsers: post with photo and map point, request, accept, contact details appear | `tests/e2e/test_signed_in.py::test_donor_posts_food_and_a_recipient_gets_it` |

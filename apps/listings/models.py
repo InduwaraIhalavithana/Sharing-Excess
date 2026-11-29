@@ -142,6 +142,7 @@ class Listing(models.Model):
 class ListingImage(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(_("photo"), upload_to="listings/%Y/%m/")
+    thumbnail = models.ImageField(upload_to="listings/%Y/%m/thumbs/", blank=True)
     position = models.PositiveSmallIntegerField(default=1)
 
     class Meta:

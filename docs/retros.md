@@ -27,3 +27,13 @@ Short notes after each phase: what went well, what to change next time.
 - **Found:** Django ships no Sinhala catalogue, so dates and "2 hours ago" were English on Sinhala pages; dates and
   countdowns now use our own names and wording.
 - **Change:** measure before fixing layout bugs; write test helpers that look only at the part of the page under test.
+
+## Phase 4: signed-in areas (2026-11-29)
+
+- **Went well:** two browser windows in one Playwright test proved the whole donor-to-recipient handover, photo
+  pipeline and contact reveal end to end.
+- **Found by looking, not by tests:** the rating stars stacked vertically because a general form rule outranked them;
+  the nav highlighted "Find food" on the post-food page.
+- **Lost time:** byte escapes in test code were mangled by the shell several times. Write such code with the file tool,
+  or avoid escapes (`bytes([0x89, ...])`).
+- **Change:** a typed request for signed-in views (`AuthedRequest`) instead of scattering type-ignore comments.

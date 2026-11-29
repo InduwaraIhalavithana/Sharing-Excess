@@ -13,6 +13,7 @@ import polib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "locale"))
+import account_si_ta  # noqa: E402
 import allauth_si_ta  # noqa: E402
 import django_si_ta  # noqa: E402
 import domain_si_ta  # noqa: E402
@@ -82,6 +83,7 @@ def main() -> None:
                 pair = (
                     site_si_ta.PLURALS.get(e.msgid)
                     or public_si_ta.PLURALS.get(e.msgid)
+                    or account_si_ta.PLURALS.get(e.msgid)
                     or allauth_si_ta.PLURALS.get(e.msgid)
                     or django_si_ta.PLURALS.get(e.msgid)
                 )
@@ -96,6 +98,7 @@ def main() -> None:
                     site_si_ta.TR.get(e.msgid)
                     or domain_si_ta.TR.get(e.msgid)
                     or public_si_ta.TR.get(e.msgid)
+                    or account_si_ta.TR.get(e.msgid)
                     or allauth_si_ta.TR.get(e.msgid)
                     or django_si_ta.TR.get(e.msgid)
                 )

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Post food" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{% static 'js/vendor/leaflet/leaflet.css' %}">
+<script src="{% static 'js/vendor/leaflet/leaflet.js' %}" defer></script>{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <form class="form stack" method="post" enctype="multipart/form-data" data-keep-form data-tour-target="post-form">
+      {% csrf_token %}
+      <h1 class="detail__title">{% translate "Share surplus food" %}</h1>
+      <p class="lede">{% translate "It goes live at once, nearest people first. Takes under a minute." %}</p>
+      {% if form.non_field_errors %}<div class="alert alert--error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+
+      <div class="panel stack">
+        <h2 class="h3">{% translate "The food" %}</h2>
+        {{ form.title.as_field_group }}
+        <div class="form-grid">{{ form.category.as_field_group }}{{ form.fulfilment.as_field_group }}</div>
+        <div class="form-grid">{{ form.quantity.as_field_group }}{{ form.unit.as_field_group }}</div>
+        <div class="form-grid">{{ form.expires_at.as_field_group }}{{ form.prepared_at.as_field_group }}</div>
+        {{ form.description.as_field_group }}
+      </div>
+
+      <div class="panel stack" data-tour-target="post-photos">
+        <h2 class="h3">{% translate "Photos" %}</h2>
+        {{ form.photos.as_field_group }}
+        <div class="photo-previews" data-photo-previews aria-live="polite"></div>
+      </div>
+
+      <div class="panel stack" data-tour-target="post-place">
+        <h2 class="h3">{% translate "Where" %}</h2>
+        <div class="form-grid">{{ form.district.as_field_group }}{{ form.area.as_field_group }}</div>
+        <div class="field">
+          <span class="field__label">{% translate "Pickup point (optional)" %}</span>
+          <div class="pickup-map" data-pickup-map data-centres="{{ districts_json }}" role="region" aria-label="{% translate 'Map: tap to mark the pickup point' %}"></div>
+          <span class="help">{% translate "Tap the map to mark the spot. Others only ever see the area within about 1 km." %}</span>
+        </div>
+        {{ form.pickup_lat }}{{ form.pickup_lng }}
+        <div class="private-box stack">
+          <p class="row"><span class="chip">🔒 {% translate "Private" %}</span> <span class="muted text-sm">{% translate "Shown only after you accept a request." %}</span></p>
+          {{ form.pickup_address.as_field_group }}
+          {{ form.contact_phone.as_field_group }}
+        </div>
+      </div>
+
+      <div class="panel stack panel--warm">
+        {{ form.safety_confirmed.as_field_group }}
+        <button type="submit" class="btn btn--leaf">{% translate "Post food" %}</button>
+      </div>
+    </form>
+    <aside class="stack aside--sticky">
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Tips for quick pickups" %}</h2>
+        <ul class="tips">
+          <li>{% translate "A clear photo gets food collected sooner." %}</li>
+          <li>{% translate "Give an honest expiry time. The listing leaves the site when it passes." %}</li>
+          <li>{% translate "Say if people should bring containers." %}</li>
+          <li>{% translate "Answer requests quickly: food is held for each person until you do." %}</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

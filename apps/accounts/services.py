@@ -3,7 +3,8 @@ from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import User
-from apps.core.errors import NotAllowed, NotFound
+from apps.core.errors import DomainError, NotAllowed, NotFound
+from apps.core.images import to_webp
 from apps.core.services import audit
 from apps.geo.models import District
 from apps.organisations.models import NgoProfile
@@ -58,4 +59,36 @@ def set_suspended(admin: User, user_id: int, suspended: bool) -> User:
     user.is_active = not suspended
     user.save(update_fields=["is_suspended", "is_active"])
     audit(admin, "user.suspend" if suspended else "user.restore", user)
+    return user
+
+
+@transaction.atomic
+def update_profile(
+    user: User, *, name: str, phone: str, district: District, language: str, avatar=None, remove_avatar: bool = False
+) -> User:
+    name = name.strip()
+    if not name:
+        raise DomainError(_("Tell us your name."))
+    user.name = name
+    user.phone = phone.strip()
+    user.district = district
+    user.language = language if language in {"en", "si", "ta"} else "en"
+    if remove_avatar and user.avatar:
+        user.avatar.delete(save=False)
+        user.avatar = ""  # type: ignore[assignment]
+    if avatar:
+        if user.avatar:
+            user.avatar.delete(save=False)
+        user.avatar = to_webp(avatar, 320)  # type: ignore[assignment]
+    user.save()
+    return user
+
+
+@transaction.atomic
+def update_alerts(user: User, *, districts, categories: list[str], radius_km: int | None, email: bool) -> User:
+    user.alert_categories = list(categories)
+    user.alert_radius_km = radius_km
+    user.alert_email = email
+    user.save(update_fields=["alert_categories", "alert_radius_km", "alert_email"])
+    user.alert_districts.set(districts)
     return user

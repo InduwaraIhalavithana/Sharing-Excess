@@ -5,6 +5,20 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Added (Phase 4: signed-in areas)
+
+- Dashboards for donors (requests waiting, refreshed every 30 s; handovers to finish; listings; meals and kilograms
+  shared; rating), recipients and NGOs (open requests with progress, handovers to rate, food nearby, events).
+- Post food with 1-3 photos (made smaller in the browser, re-encoded to WebP on the server with location data
+  removed, plus thumbnails) and a pickup point tapped on a map; edit, add or remove photos, close.
+- Request pages with a timeline, accept/decline, collected/handed over/no-show/cancel, call and directions links,
+  and ratings.
+- NGO events: create, edit, cancel, who is coming.
+- Notifications page and header bell; report a listing, person, event or request from its page; feedback with
+  the admin's reply; settings for profile, photo, language and food alert choices.
+- Admin panel home with key numbers, work waiting and a 14-day chart.
+- First-run tours per role; signing in now lands on the dashboard.
+
 ### Added (Phase 3: public website)
 
 - Find food: search (works in Sinhala and Tamil), district or "use my location" (never stored), distance, food type

@@ -8,6 +8,7 @@ from apps.accounts.models import User
 from apps.accounts.selectors import is_active_member
 from apps.core.errors import Conflict, DomainError, NotAllowed, NotFound
 from apps.core.events import emit
+from apps.core.images import to_webp
 from apps.core.services import audit
 from apps.feedback.models import Feedback
 from apps.requests.models import FoodRequest
@@ -46,7 +47,11 @@ def submit_feedback(
     try:
         with transaction.atomic():
             feedback = Feedback.objects.create(
-                author=author, comment=comment, rating=rating, request=request, image=image or ""
+                author=author,
+                comment=comment,
+                rating=rating,
+                request=request,
+                image=to_webp(image, 1600) if image else "",
             )
     except IntegrityError:
         raise Conflict(_("You have already sent feedback about this handover.")) from None

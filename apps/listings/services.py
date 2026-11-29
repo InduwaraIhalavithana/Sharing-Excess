@@ -19,6 +19,7 @@ from apps.accounts.models import User
 from apps.accounts.selectors import is_active_member
 from apps.core.errors import DomainError, NotAllowed, NotFound
 from apps.core.events import emit
+from apps.core.images import to_webp
 from apps.core.services import audit
 from apps.geo.models import District
 from apps.listings.models import (
@@ -181,7 +182,7 @@ def create_listing(donor: User, data: ListingInput, images: list[UploadedFile]) 
         safety_confirmed=True,
     )
     for position, upload in enumerate(images, start=1):
-        ListingImage.objects.create(listing=listing, image=upload, position=position)
+        _save_image(listing, upload, position)
     emit("listing_created", listing_id=listing.pk)
     return listing
 
@@ -239,3 +240,37 @@ def delete_listing(actor: User, listing_id: int) -> None:
     for image in listing.images.all():  # type: ignore[attr-defined]
         image.image.delete(save=False)
     listing.delete()
+
+
+def _save_image(listing: Listing, upload: UploadedFile, position: int) -> ListingImage:
+    """Re-encode to WebP without location data: a full-size photo and a card-size thumbnail."""
+    return ListingImage.objects.create(
+        listing=listing, image=to_webp(upload, 1600), thumbnail=to_webp(upload, 640, quality=75), position=position
+    )
+
+
+@transaction.atomic
+def add_image(donor: User, listing_id: int, upload: UploadedFile) -> ListingImage:
+    listing = StockService.lock(listing_id)
+    if listing.donor_id != donor.pk:
+        raise NotAllowed(_("You can only change your own listings."))
+    positions = list(listing.images.values_list("position", flat=True))  # type: ignore[attr-defined]
+    if len(positions) >= MAX_IMAGES:
+        raise DomainError(_("You can add up to %(count)s photos.") % {"count": MAX_IMAGES})
+    free = min(set(range(1, MAX_IMAGES + 1)) - set(positions))
+    return _save_image(listing, upload, free)
+
+
+@transaction.atomic
+def remove_image(donor: User, image_id: int) -> None:
+    image = ListingImage.objects.select_related("listing").filter(pk=image_id).first()
+    if image is None:
+        raise NotFound(_("Photo not found."))
+    listing = StockService.lock(image.listing_id)
+    if listing.donor_id != donor.pk:
+        raise NotAllowed(_("You can only change your own listings."))
+    if listing.images.count() <= 1:  # type: ignore[attr-defined]
+        raise DomainError(_("A listing needs at least one photo."))
+    image.image.delete(save=False)
+    image.thumbnail.delete(save=False)
+    image.delete()

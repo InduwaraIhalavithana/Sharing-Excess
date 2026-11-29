@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Feedback" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--detail">
+    <form class="form panel stack" method="post" enctype="multipart/form-data" data-keep-form>
+      {% csrf_token %}
+      <h1 class="detail__title">{% translate "Feedback to the admin" %}</h1>
+      <p class="muted">{% translate "Problems, ideas or praise. Only the admin reads it, and replies here." %}</p>
+      {% if error %}<div class="alert alert--error" role="alert">{{ error }}</div>{% endif %}
+      {% if request_id %}<input type="hidden" name="request_id" value="{{ request_id }}"><p class="chip">{% translate "About one of your handovers" %}</p>{% endif %}
+      <div class="field"><label for="fb-comment">{% translate "Your message" %}</label>
+        <textarea id="fb-comment" name="comment" rows="6" maxlength="3000" required>{{ data.comment }}</textarea></div>
+      <fieldset class="field"><legend>{% translate "How was your experience? (optional)" %}</legend>
+        <div class="stars-input">{% for n in "54321" %}<input type="radio" name="rating" value="{{ n }}" id="fb-star-{{ n }}"{% if data.rating == n %} checked{% endif %}><label for="fb-star-{{ n }}" title="{% blocktranslate %}{{ n }} of 5 stars{% endblocktranslate %}">★</label>{% endfor %}</div></fieldset>
+      <div class="field"><label for="fb-image">{% translate "Photo (optional)" %}</label><input id="fb-image" type="file" name="image" accept="image/*" data-photo-input></div>
+      <button class="btn btn--leaf" type="submit">{% translate "Send feedback" %}</button>
+    </form>
+    <aside class="stack">
+      <h2 class="h3">{% translate "Your messages" %}</h2>
+      {% for f in sent %}
+      <article class="panel stack stack--tight">
+        <p class="row"><span class="chip{% if f.status == 'resolved' %} chip--status-accepted{% endif %}">{{ f.get_status_display }}</span><span class="muted text-sm">{{ f.created_at|when:"day" }}</span></p>
+        <p>{{ f.comment|linebreaksbr }}</p>
+        {% if f.admin_reply %}<div class="reply"><b>{% translate "Admin" %}</b><p>{{ f.admin_reply|linebreaksbr }}</p></div>{% endif %}
+      </article>
+      {% empty %}
+      <p class="muted">{% translate "Nothing sent yet." %}</p>
+      {% endfor %}
+    </aside>
+  </div>
+</section>
+{% endblock main %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Edit listing" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <form class="form stack" method="post" data-keep-form>
+      {% csrf_token %}
+      <h1 class="detail__title">{% translate "Edit listing" %}</h1>
+      <p class="muted"><a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a> · {% blocktranslate with held=listing.quantity_held.normalize unit=listing.get_unit_display %}{{ held }} {{ unit }} already requested or handed over{% endblocktranslate %}</p>
+      <div class="panel stack">
+        {{ form.non_field_errors }}
+        {{ form.title.as_field_group }}
+        <div class="form-grid">{{ form.quantity_total.as_field_group }}{{ form.expires_at.as_field_group }}</div>
+        {{ form.fulfilment.as_field_group }}
+        {{ form.description.as_field_group }}
+        {{ form.area.as_field_group }}
+        <div class="private-box stack">
+          <p class="row"><span class="chip">🔒 {% translate "Private" %}</span></p>
+          {{ form.pickup_address.as_field_group }}
+          {{ form.contact_phone.as_field_group }}
+        </div>
+        <button type="submit" class="btn btn--leaf">{% translate "Save changes" %}</button>
+      </div>
+    </form>
+    <aside class="stack aside--sticky">
+      <div class="panel stack">
+        <h2 class="h3">{% translate "Photos" %}</h2>
+        <div class="photo-previews">
+          {% for img in images %}
+          <figure class="photo-thumb">
+            <img src="{% if img.thumbnail %}{{ img.thumbnail.url }}{% else %}{{ img.image.url }}{% endif %}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the food{% endblocktranslate %}">
+            {% if images|length > 1 %}
+            <form method="post" action="{% url 'listings:remove_photo' listing.pk img.pk %}">{% csrf_token %}<button class="btn btn--danger btn--sm" type="submit">{% translate "Remove" %}</button></form>
+            {% endif %}
+          </figure>
+          {% endfor %}
+        </div>
+        {% if images|length < 3 %}
+        <form class="stack stack--tight" method="post" action="{% url 'listings:add_photo' listing.pk %}" enctype="multipart/form-data">
+          {% csrf_token %}
+          <label for="add-photo" class="field__label">{% translate "Add a photo" %}</label>
+          <input id="add-photo" type="file" name="photo" accept="image/*" required data-photo-input>
+          <button class="btn btn--ghost btn--sm" type="submit">{% translate "Upload" %}</button>
+        </form>
+        {% endif %}
+      </div>
+      <form class="panel stack stack--tight panel--danger" method="post" action="{% url 'listings:close' listing.pk %}">
+        {% csrf_token %}
+        <h2 class="h3">{% translate "Close this listing" %}</h2>
+        <p class="muted text-sm">{% translate "Unanswered requests are declined; accepted ones go ahead." %}</p>
+        <label class="sr-only" for="close-reason">{% translate "Reason (optional)" %}</label>
+        <input id="close-reason" class="input" name="reason" maxlength="300" placeholder="{% translate 'Reason (optional)' %}">
+        <button class="btn btn--danger btn--sm" type="submit">{% translate "Close listing" %}</button>
+      </form>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Settings" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <div class="stack">
+      <h1 class="detail__title">{% translate "Settings" %}</h1>
+      <form class="form panel stack" method="post" enctype="multipart/form-data" id="profile" data-keep-form>
+        {% csrf_token %}<input type="hidden" name="section" value="profile">
+        <h2 class="h3">{% translate "Profile" %}</h2>
+        <div class="row">
+          {% if user.avatar %}<img class="avatar avatar--big avatar--photo" src="{{ user.avatar.url }}" alt="">{% else %}<span class="avatar avatar--big" aria-hidden="true">{{ user.name|slice:":1"|upper }}</span>{% endif %}
+          <span class="muted text-sm">{{ user.email }} · {{ user.get_role_display }}</span>
+        </div>
+        {{ profile.non_field_errors }}
+        <div class="form-grid">{{ profile.name.as_field_group }}{{ profile.phone.as_field_group }}</div>
+        <div class="form-grid">{{ profile.district.as_field_group }}{{ profile.language.as_field_group }}</div>
+        {{ profile.avatar.as_field_group }}
+        {% if user.avatar %}{{ profile.remove_avatar.as_field_group }}{% endif %}
+        <button class="btn btn--leaf" type="submit">{% translate "Save profile" %}</button>
+      </form>
+
+      <form class="form panel stack" method="post" id="alerts">
+        {% csrf_token %}<input type="hidden" name="section" value="alerts">
+        <h2 class="h3">{% translate "Food alerts" %}</h2>
+        <p class="muted text-sm">{% translate "Choose which new food you want to hear about. Alerts appear in your notifications; emails follow the choice below." %}</p>
+        <fieldset class="field"><legend>{{ alerts.alert_districts.label }}</legend>
+          <div class="chips chips--scroll">{% for box in alerts.alert_districts %}<label class="chip-check">{{ box.tag }}<span>{{ box.choice_label }}</span></label>{% endfor %}</div></fieldset>
+        {{ alerts.alert_radius_km.as_field_group }}
+        <fieldset class="field"><legend>{{ alerts.alert_categories.label }}</legend>
+          <div class="chips">{% for box in alerts.alert_categories %}<label class="chip-check">{{ box.tag }}<span>{{ box.choice_label }}</span></label>{% endfor %}</div>
+          <span class="help">{{ alerts.alert_categories.help_text }}</span></fieldset>
+        {{ alerts.alert_email.as_field_group }}
+        <button class="btn btn--leaf" type="submit">{% translate "Save alerts" %}</button>
+      </form>
+    </div>
+    <aside class="stack">
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Sign-in and security" %}</h2>
+        <a href="{% url 'account_change_password' %}">{% translate "Change password" %}</a>
+        <a href="{% url 'mfa_index' %}">{% translate "Two-step sign-in" %}</a>
+        <a href="{% url 'account_email' %}">{% translate "Email address" %}</a>
+      </div>
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Look" %}</h2>
+        <p class="muted text-sm">{% translate "Language and light or dark theme are at the top of every page and are remembered on this device." %}</p>
+        <a href="{% url 'dashboard:home' %}?tour=1">{% translate "Show the tour again" %}</a>
+      </div>
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "Your data" %}</h2>
+        <p class="muted text-sm">{% translate "To download or delete your data, write to the admin for now; these tools arrive in your settings soon." %}</p>
+        <a href="{% url 'pages:contact' %}">{% translate "Contact the admin" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

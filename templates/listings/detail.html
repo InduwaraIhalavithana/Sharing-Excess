@@ -32,6 +32,7 @@
         <h2 class="h3">{% translate "Pickup area" %}</h2>
         <p class="muted">{% blocktranslate with area=listing.area district=listing.district.label %}Around {{ area }}, {{ district }}. The exact place is shared once a request is accepted.{% endblocktranslate %}</p>
       </div>
+      {% if not is_donor %}{% include "partials/report.html" with target_type="listing" target_id=listing.pk %}{% endif %}
     </aside>
   </div>
 </section>

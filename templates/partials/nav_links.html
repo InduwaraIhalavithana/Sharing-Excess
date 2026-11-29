@@ -1,6 +1,6 @@
 {% with section=request.resolver_match.app_name name=request.resolver_match.url_name %}
-<a href="{% url 'listings:find' %}"{% if section == "listings" %} aria-current="page"{% endif %}>{% translate "Find food" %}</a>
-<a href="{% url 'events:list' %}"{% if section == "events" %} aria-current="page"{% endif %}>{% translate "Events" %}</a>
+<a href="{% url 'listings:find' %}"{% if section == "listings" and name != "post" and name != "edit" %} aria-current="page"{% endif %}>{% translate "Find food" %}</a>
+<a href="{% url 'events:list' %}"{% if section == "events" and name == "list" or section == "events" and name == "detail" %} aria-current="page"{% endif %}>{% translate "Events" %}</a>
 <a href="{% url 'organisations:list' %}"{% if section == "organisations" %} aria-current="page"{% endif %}>{% translate "NGOs" %}</a>
 <a href="{% url 'pages:about' %}"{% if section == "pages" and name == "about" %} aria-current="page"{% endif %}>{% translate "About" %}</a>
 {% endwith %}

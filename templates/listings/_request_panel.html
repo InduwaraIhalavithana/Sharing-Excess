@@ -32,6 +32,7 @@
     <a class="btn btn--leaf" href="{% url 'listings:find' %}">{% translate "Find other food" %}</a>
   {% elif is_donor %}
     <p class="muted">{% translate "This is your listing. People's requests appear on your dashboard." %}</p>
+    <div class="row"><a class="btn btn--leaf btn--sm" href="{% url 'listings:edit' listing.pk %}">{% translate "Edit or close" %}</a><a class="btn btn--ghost btn--sm" href="{% url 'dashboard:home' %}">{% translate "Dashboard" %}</a></div>
   {% elif can_request %}
     <form class="form" method="post" action="{% url 'listings:request' listing.pk %}" hx-post="{% url 'listings:request' listing.pk %}" hx-target="#request-panel" hx-swap="outerHTML" hx-disabled-elt="find button" data-keep-form data-request-form>
       {% csrf_token %}
