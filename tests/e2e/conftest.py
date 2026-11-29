@@ -15,11 +15,23 @@ MAILPIT_URL = os.environ.get("MAILPIT_URL", "http://localhost:8026").rstrip("/")
 WIDTHS = [390, 1280, 1536, 1745, 1920]
 LANGS = ["en", "si", "ta"]
 THEMES = ["light", "dark"]
+LOCAL_URL = "http://localhost:" + str(urllib.parse.urlparse(BASE_URL).port or 80)  # a secure context, same site
 
 
 @pytest.fixture(scope="session")
 def base_url() -> str:
     return BASE_URL
+
+
+@pytest.fixture(scope="session")
+def browser_type_launch_args(browser_type_launch_args):
+    # Production is HTTPS. Secure-context features (the service worker) need HTTPS or localhost, so "localhost" in
+    # the test browser points at the site's container (LOCAL_URL).
+    host = urllib.parse.urlparse(BASE_URL).hostname
+    args = [*browser_type_launch_args.get("args", [])]
+    if host not in ("localhost", "127.0.0.1"):
+        args.append(f"--host-resolver-rules=MAP localhost {host}")
+    return {**browser_type_launch_args, "args": args}
 
 
 @pytest.fixture

@@ -55,4 +55,17 @@ RUN export SECRET_KEY=build-only-not-secret-0123456789abcdef0123456789-xyz DATAB
  && useradd --create-home app && chown -R app /app
 USER app
 EXPOSE 8004
-CMD ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8004", "--proxy-headers", "--forwarded-allow-ips", "*", "--timeout-graceful-shutdown", "10"]
+# Pages: gunicorn (WSGI, processes x threads). The WebSocket service runs the same image with the ASGI command:
+#   uvicorn config.asgi:application --host 0.0.0.0 --port 8004 --proxy-headers --forwarded-allow-ips "*"
+CMD ["gunicorn", "config.wsgi:application", "--config", "deploy/gunicorn.conf.py"]
+
+# ---------- nginx with the collected static files (production front end) ----------
+FROM nginx:1.28-alpine AS proxy
+COPY deploy/nginx/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=prod /app/staticfiles /srv/static
+
+# ---------- the same, with a self-signed certificate, for local measurements only ----------
+FROM proxy AS proxy-local
+RUN apk add --no-cache openssl && mkdir -p /etc/nginx/certs \
+ && openssl req -x509 -nodes -newkey rsa:2048 -days 30 -subj "/CN=proxy" \
+    -keyout /etc/nginx/certs/privkey.pem -out /etc/nginx/certs/fullchain.pem 2>/dev/null

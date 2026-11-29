@@ -151,3 +151,18 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | S6 | At most 5 files in one form | `test_privacy_security.py::test_too_many_files_in_one_form_are_refused` |
 | S7 | CI fails on any High ZAP alert, any unaccepted Medium, or a known-vulnerable dependency; CodeQL runs weekly and on every pull request | `.github/workflows/ci.yml` (ZAP, pip-audit), `.github/workflows/codeql.yml` |
 | S8 | Read-only pages answer only GET and HEAD (others get 405); theme and language cookies are secure on HTTPS | `test_privacy_security.py::test_read_only_pages_refuse_other_methods`, `::test_cookies_are_secure_on_https` |
+
+## Quality (Phase 7)
+
+| # | Rule | Test |
+|---|---|---|
+| Q1 | No axe (WCAG 2.2 AA) violations on any page, in every language and theme, signed in or out, and in the phone menu | `tests/e2e/test_accessibility.py` |
+| Q2 | Lighthouse in CI on the production build (median of 3): performance ≥ 85, accessibility, best practices and SEO ≥ 95, layout shift < 0.1 | `lighthouserc.json`, `.github/workflows/ci.yml` |
+| Q3 | A page preloads only fonts it needs; English pages never fetch the Sinhala or Tamil font | `test_quality.py::test_pages_preload_only_their_own_fonts` |
+| Q4 | The map library loads only when a map is drawn | `test_quality.py::test_maps_load_their_library_only_when_drawn`, `tests/e2e/test_app_and_low_data.py::test_maps_still_draw_normally` |
+| Q5 | Low-data mode is a per-device switch: no list photos, photos on a tap, maps and web fonts only when asked | `test_quality.py::test_low_data_*`, `tests/e2e/test_app_and_low_data.py::test_low_data_*` |
+| Q6 | The site installs as an app (manifest with normal and maskable icons) | `test_quality.py::test_web_app_manifest`, `tests/e2e/test_app_and_low_data.py::test_the_app_can_be_installed` |
+| Q7 | Without signal, the offline page appears in the visitor's language; the device stores no pages, photos or personal data | `tests/e2e/test_app_and_low_data.py::test_without_signal_*`, `test_quality.py::test_offline_page_*`, `::test_service_worker_*` |
+| Q8 | Cached food cards change with every stock change | `test_quality.py::test_cached_food_cards_follow_every_stock_change` |
+| Q9 | Under load (200 browsing + 50 racing): find food and a listing p95 < 300 ms, no failed requests, nothing oversold | `loadtests/k6/load.js` + `manage.py loadtest --check` (run with `loadtests/run.ps1`) |
+| Q10 | Load-test data only on DEBUG stacks, with throwaway addresses | `test_quality.py::test_load_test_data_is_debug_only_and_adds_up` |

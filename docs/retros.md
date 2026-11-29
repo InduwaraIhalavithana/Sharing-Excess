@@ -59,3 +59,17 @@ Short notes after each phase: what went well, what to change next time.
   at "pending" for the hour. Lost or failed exports can now be asked for again after 10 minutes.
 - **Found by ZAP:** `connect-src ws: wss:` allowed websockets to any host; now this host only.
 - **Change:** restart the worker after adding tasks; read every new Sinhala and Tamil page, not just the counts.
+
+## Phase 7: quality (2026-11-29)
+
+- **Went well:** axe in the browser tests found four real accessibility problems on the first run, all small and fixed
+  the same hour; every page now scores 100 for accessibility in Lighthouse.
+- **Found by measuring, not guessing:** English pages were downloading the Sinhala and Tamil fonts (180 KB) because
+  of two words in the language switcher and a shared zero-width joiner; Leaflet loaded on every food page.
+- **The big one:** the first load test gave 8-second pages at 30 requests a second. Profiling showed Django under
+  ASGI runs one ordinary view at a time per process. Pages moved to gunicorn (processes, not threads) and food cards
+  are cached against a stock version number: 102 ms at the 95th percentile, nothing oversold.
+- **Caught by a unit test:** the first card cache keyed on the address, so a withdrawn location consent could still
+  show cached distances. The key now uses what the server actually applied.
+- **Change:** measure on the production build behind nginx; development-server numbers misled every time. The full
+  every-role audit on a copy of real data moves to Phase 8, right after the v2 import.

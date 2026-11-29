@@ -1,2 +1,5 @@
 # batch files need Windows line endings or cmd.exe mis-parses them
 *.bat text eol=crlf
+# shell scripts and nginx config run inside Linux containers
+*.sh text eol=lf
+*.conf text eol=lf

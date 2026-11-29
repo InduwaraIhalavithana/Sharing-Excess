@@ -5,6 +5,28 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Added (Phase 7: quality)
+
+- Installable app: web manifest, "Install the app" button, offline page in the visitor's language, cached CSS,
+  scripts and icons (never pages, photos or personal data).
+- Low-data mode (footer and Settings, per device): no list photos, photos on a tap, maps and web fonts only when asked.
+- axe accessibility checks on every page in the browser tests; Lighthouse CI on the production build; k6 load test on
+  a throwaway copy of the stack (`loadtests/`); review sheets for a native Sinhala and Tamil speaker
+  (`scripts/translation_review.py`).
+- Production setup: nginx (HTTPS, compression, long caching), gunicorn for pages and uvicorn for live updates.
+
+### Changed (Phase 7)
+
+- English pages no longer download the Sinhala and Tamil fonts; each language loads only its own script font.
+  Sinhala and Tamil use the phone's font on a slow first load instead of shifting the page.
+- Leaflet loads only when a map is drawn. Food cards are cached for 30 s and refreshed by every stock change.
+
+### Fixed (Phase 7)
+
+- Accessibility: home-map links hidden from screen readers, a low-contrast countdown, skipped heading levels, an
+  invalid facts list.
+- Translations: the build kept makemessages' guesses; the placeholder test now checks plural forms properly.
+
 ### Added (Phase 6: privacy and security)
 
 - Settings → Privacy and your data: agree to or withdraw email alerts, browser notifications and the use of your

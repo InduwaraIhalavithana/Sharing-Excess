@@ -21,6 +21,7 @@ import en_overrides  # noqa: E402
 import jobs_si_ta  # noqa: E402
 import privacy_si_ta  # noqa: E402
 import public_si_ta  # noqa: E402
+import quality_si_ta  # noqa: E402
 import site_si_ta  # noqa: E402
 
 LANGS = {"si": 0, "ta": 1}
@@ -90,6 +91,7 @@ def main() -> None:
                     site_si_ta.PLURALS.get(e.msgid)
                     or public_si_ta.PLURALS.get(e.msgid)
                     or account_si_ta.PLURALS.get(e.msgid)
+                    or quality_si_ta.PLURALS.get(e.msgid)
                     or allauth_si_ta.PLURALS.get(e.msgid)
                     or django_si_ta.PLURALS.get(e.msgid)
                 )
@@ -107,6 +109,7 @@ def main() -> None:
                     or account_si_ta.TR.get(e.msgid)
                     or jobs_si_ta.TR.get(e.msgid)
                     or privacy_si_ta.TR.get(e.msgid)
+                    or quality_si_ta.TR.get(e.msgid)
                     or allauth_si_ta.TR.get(e.msgid)
                     or django_si_ta.TR.get(e.msgid)
                 )

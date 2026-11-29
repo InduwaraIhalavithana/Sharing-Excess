@@ -1,5 +1,5 @@
 {% load static %}<!doctype html>
-<html lang="{{ LANGUAGE_CODE }}"{% if theme != "system" %} data-theme="{{ theme }}"{% endif %}>
+<html lang="{{ LANGUAGE_CODE }}"{% if theme != "system" %} data-theme="{{ theme }}"{% endif %}{% if low_data %} data-low-data{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,7 +18,11 @@
   {% for lang in ui_languages %}<link rel="alternate" hreflang="{{ lang.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ lang.url }}">
   {% endfor %}<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
   <link rel="icon" href="{% static 'img/icon-192.png' %}" type="image/png">
-  <link rel="preload" href="{% static 'fonts/noto-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <meta name="theme-color" content="#157A55">
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+  {% if not low_data %}<link rel="preload" href="{% static 'fonts/noto-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/bricolage-grotesque-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>{% endif %}
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'js/vendor/htmx-ext-ws.js' %}" defer></script>

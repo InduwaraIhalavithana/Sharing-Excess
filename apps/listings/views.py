@@ -25,6 +25,7 @@ from apps.core.errors import DomainError
 from apps.core.ratelimit import allow
 from apps.geo.models import District
 from apps.listings import selectors
+from apps.listings.feed_cache import feed_version
 from apps.listings.forms import LOCAL_INPUT, ListingEditForm, ListingForm
 from apps.listings.models import Category, Fulfilment, Listing
 from apps.listings.services import add_image, create_listing, remove_image, update_listing
@@ -106,6 +107,15 @@ def find_food(request: HttpRequest) -> HttpResponse:
         "radii": RADII,
         "just_shared": selectors.just_shared(),
         "location_allowed": location_allowed,
+        "feed_version": feed_version(),
+        # What the server actually applied (not just the address): consent can drop the location from a URL.
+        "feed_key": ":".join(
+            [
+                str(filters.near.pk if filters.near else ""),
+                filters.point.wkt if filters.point else "",
+                str(filters.radius),
+            ]
+        ),
     }
     if filters.view == "map":
         context["map_points"] = map_points(qs[:MAP_LIMIT])

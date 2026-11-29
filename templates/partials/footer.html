@@ -13,6 +13,12 @@
       <a href="{% url 'pages:privacy' %}">{% translate "Privacy" %}</a>
       <a href="{% url 'pages:terms' %}">{% translate "Terms" %}</a>
     </nav>
-    <p class="text-sm on-leaf-muted">{% translate "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL." %}</p>
+    <div class="stack stack--tight foot__tools">
+      <div class="row">
+        {% include "partials/low_data_form.html" %}
+        <button type="button" class="btn btn--on-leaf btn--sm" data-install hidden>{% translate "Install the app" %}</button>
+      </div>
+      <p class="text-sm on-leaf-muted">{% translate "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL." %}</p>
+    </div>
   </div>
 </footer>

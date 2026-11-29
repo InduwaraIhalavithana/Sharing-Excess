@@ -1,0 +1,15 @@
+# A throwaway copy of the stack for load tests: its own project name (so its own empty database volume) and no
+# ports on your computer. Used by loadtests/run.ps1; removed with its data when the run ends.
+services:
+  db:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  mailpit:
+    ports: !reset []
+  web:
+    ports: !reset []
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8004/health/', timeout=3)"]
+  proxy:
+    ports: !reset []

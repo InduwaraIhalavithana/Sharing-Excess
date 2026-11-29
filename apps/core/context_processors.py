@@ -3,7 +3,7 @@ from django.http import HttpRequest
 from django.urls import translate_url
 from django.utils.translation import get_language
 
-from apps.core.views import THEME_COOKIE, THEMES
+from apps.core.views import LOW_DATA_COOKIE, THEME_COOKIE, THEMES
 
 NATIVE_NAMES = {"en": ("EN", "English"), "si": ("සිං", "සිංහල"), "ta": ("தமி", "தமிழ்")}
 
@@ -23,6 +23,7 @@ def ui(request: HttpRequest) -> dict:
         languages.append({"code": code, "url": url, "short": short, "native": native, "current": code == current})
     return {
         "theme": theme,
+        "low_data": request.COOKIES.get(LOW_DATA_COOKIE) == "1",
         "ui_languages": languages,
         "csp_nonce": getattr(request, "csp_nonce", ""),
     }

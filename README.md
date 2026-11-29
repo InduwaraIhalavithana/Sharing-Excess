@@ -189,6 +189,8 @@ App at http://localhost, API docs at http://localhost:8003/docs (this machine on
 
 ## Tests and checks
 
+Accessibility, Lighthouse and load-test results, and how to run them: [docs/quality.md](docs/quality.md).
+
 ```bash
 cd backend  && .venv\Scripts\python -m pytest -q        # API tests (use the dev database; they clean up after themselves)
 cd frontend && npm test                                 # component and unit tests

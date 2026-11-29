@@ -1,7 +1,7 @@
 {% load i18n %}{% with img=listing.images.all|first %}
 <article class="food" data-expires-at="{{ listing.expires_at|date:'c' }}" data-window="{{ listing.shelf_minutes }}" data-leaves-feed>
   <div class="food__media food__media--{{ listing.category }}">
-    {% if img %}<img src="{% if img.thumbnail %}{{ img.thumbnail.url }}{% else %}{{ img.image.url }}{% endif %}" alt="" loading="lazy" decoding="async" width="400" height="300">
+    {% if img and not low_data %}<img src="{% if img.thumbnail %}{{ img.thumbnail.url }}{% else %}{{ img.image.url }}{% endif %}" alt="" loading="lazy" decoding="async" width="400" height="300">
     {% else %}<span class="food__emoji" aria-hidden="true">{{ listing.emoji }}</span>{% endif %}
     <span class="chip chip--outline chip--on-media">{{ listing.get_category_display }}</span>
     {% if listing.distance %}<span class="food__dist">{{ listing.distance.km|floatformat:1 }} km</span>
@@ -9,7 +9,7 @@
     {% elif listing.tier == 1 %}<span class="food__dist food__dist--near">{% translate "Next door" %}</span>{% endif %}
   </div>
   <div class="food__body">
-    <h3 class="food__title"><a href="{% url 'listings:detail' listing.pk %}" class="stretched">{{ listing.title }}</a></h3>
+    <h2 class="food__title"><a href="{% url 'listings:detail' listing.pk %}" class="stretched">{{ listing.title }}</a></h2>
     <p class="food__meta"><span>{{ listing.area }}, {{ listing.district.label }}</span><span>{{ listing.get_fulfilment_display }}</span></p>
     <div class="fresh" role="presentation"></div>
     <div class="food__foot">

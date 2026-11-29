@@ -27,6 +27,7 @@ dependencies = [
     "opentelemetry-instrumentation-django>=0.51b0",
     "opentelemetry-instrumentation-celery>=0.51b0",
     "opentelemetry-instrumentation-psycopg>=0.51b0",
+    "gunicorn>=27.0.1",
 ]
 
 [dependency-groups]

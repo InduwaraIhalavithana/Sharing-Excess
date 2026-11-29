@@ -9,7 +9,7 @@
   <p class="muted">{% if filters.point %}{% translate "Closest first, then whatever expires soonest." %}{% elif filters.near %}{% blocktranslate with district=filters.near.label %}{{ district }} first, then neighbouring districts, then the rest. Within each, whatever expires soonest.{% endblocktranslate %}{% else %}{% translate "Whatever expires soonest comes first. Choose a district or share your location to see the nearest food first." %}{% endif %}</p>
   {% if filters.view == "map" %}
     {{ map_points|json_script:"map-points" }}
-    <div id="food-map" class="food-map" data-food-map data-label-left="{% translate 'left' %}" role="region" aria-label="{% translate 'Map of food listings' %}"></div>
+    <div id="food-map" class="food-map" data-food-map data-leaflet-js="{% static 'js/vendor/leaflet/leaflet.js' %}" data-leaflet-css="{% static 'js/vendor/leaflet/leaflet.css' %}" data-label-left="{% translate 'left' %}" data-label-load-map="{% translate 'Load the map (uses data)' %}" role="region" aria-label="{% translate 'Map of food listings' %}"></div>
     <p class="hint">{% translate "Points show the area within about 1 km, never the exact pickup place." %} {% translate "Map data: © OpenStreetMap contributors." %}</p>
   {% endif %}
   {% if total %}

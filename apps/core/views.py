@@ -9,6 +9,15 @@ from django.views.decorators.http import require_POST, require_safe
 
 THEMES = {"light", "dark", "system"}
 THEME_COOKIE = "theme"
+LOW_DATA_COOKIE = "low_data"
+YEAR = 60 * 60 * 24 * 365
+
+
+def _back(request: HttpRequest) -> str:
+    nxt = request.POST.get("next", "/")
+    if not url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
+        nxt = "/"
+    return nxt
 
 
 @never_cache
@@ -53,6 +62,53 @@ def not_found(request: HttpRequest, exception: Exception | None = None) -> HttpR
 def server_error(request: HttpRequest) -> HttpResponse:
     """Rendered without the database or context processors, which may be what failed."""
     return HttpResponse(loader.get_template("500.html").render(), status=500)
+
+
+@require_POST
+def set_low_data(request: HttpRequest) -> HttpResponse:
+    """Low-data mode is kept per device (a cookie), because the data plan belongs to the phone, not the account."""
+    response = HttpResponseRedirect(_back(request))
+    if request.POST.get("low_data") == "on":
+        response.set_cookie(
+            LOW_DATA_COOKIE, "1", max_age=YEAR, samesite="Lax", httponly=True, secure=request.is_secure()
+        )
+    else:
+        response.delete_cookie(LOW_DATA_COOKIE, samesite="Lax")
+    return response
+
+
+@require_safe
+def manifest(request: HttpRequest) -> JsonResponse:
+    """Web app manifest: lets phones install the site and open it without the browser bar."""
+    from django.templatetags.static import static
+    from django.utils.translation import gettext as _
+
+    data = {
+        "name": _("Sharing Excess"),
+        "short_name": _("Sharing Excess"),
+        "description": _("Share surplus food in Sri Lanka, nearest first."),
+        "id": "/",
+        "start_url": "/?source=app",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#F6F8F1",
+        "theme_color": "#157A55",
+        "lang": getattr(request, "LANGUAGE_CODE", "en"),
+        "categories": ["food", "social"],
+        "icons": [
+            {"src": static("img/icon-192.png"), "sizes": "192x192", "type": "image/png"},
+            {"src": static("img/icon-512.png"), "sizes": "512x512", "type": "image/png"},
+            {
+                "src": static("img/icon-maskable-512.png"),
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
+        ],
+    }
+    response = JsonResponse(data, json_dumps_params={"ensure_ascii": False})
+    response["Content-Type"] = "application/manifest+json"
+    return response
 
 
 @require_safe

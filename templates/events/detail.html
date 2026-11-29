@@ -24,7 +24,8 @@
       <p class="muted">{% blocktranslate with org=event.owner.ngo_profile.org_name %}Organised by {{ org }}{% endblocktranslate %} · <a href="{% url 'organisations:detail' event.owner.ngo_profile.pk %}">{% translate "see the organisation" %}</a></p>
       {% if event.description %}<p class="prose">{{ event.description|linebreaksbr }}</p>{% endif %}
       {% with photos=event.images.all %}{% if photos %}
-      <div class="gallery{% if photos|length > 1 %} gallery--many{% endif %}">{% for img in photos %}<img src="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the event{% endblocktranslate %}" loading="lazy" decoding="async">{% endfor %}</div>
+      <div class="gallery{% if photos|length > 1 %} gallery--many{% endif %}">{% for img in photos %}<img {% if low_data %}data-src{% else %}src{% endif %}="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the event{% endblocktranslate %}" loading="lazy" decoding="async"{% if low_data %} hidden{% endif %}>{% endfor %}
+        {% if low_data %}<button type="button" class="btn btn--ghost btn--sm" data-show-photos>{% blocktranslate count n=photos|length %}Show the photo{% plural %}Show {{ n }} photos{% endblocktranslate %}</button>{% endif %}</div>
       {% endif %}{% endwith %}
       {% if others %}
       <h2 class="h3">{% translate "More upcoming events" %}</h2>
@@ -36,8 +37,8 @@
         <dl class="facts">
           <div><dt>{% translate "When" %}</dt><dd>{{ event.starts_at|when:"datetime" }}{% if event.ends_at %} – {{ event.ends_at|when:"time" }}{% endif %}</dd></div>
           <div><dt>{% translate "Where" %}</dt><dd>{{ event.location }}, {{ event.district.label }}</dd></div>
-          {% if event.capacity %}<div><dt>{% translate "Places" %}</dt><dd>{% blocktranslate with going=going places=event.capacity left=places_left %}{{ going }} of {{ places }} joined, {{ left }} left{% endblocktranslate %}</dd>
-            <meter class="places" min="0" max="100" low="70" high="90" optimum="10" value="{{ filled }}">{{ filled }}%</meter></div>
+          {% if event.capacity %}<div><dt>{% translate "Places" %}</dt><dd>{% blocktranslate with going=going places=event.capacity left=places_left %}{{ going }} of {{ places }} joined, {{ left }} left{% endblocktranslate %}
+            <meter class="places" min="0" max="100" low="70" high="90" optimum="10" value="{{ filled }}">{{ filled }}%</meter></dd></div>
           {% else %}<div><dt>{% translate "Going" %}</dt><dd>{{ going }}</dd></div>{% endif %}
           {% if event.contact_phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ event.contact_phone }}">{{ event.contact_phone }}</a></dd></div>{% endif %}
           {% if event.contact_email %}<div><dt>{% translate "Email" %}</dt><dd><a href="mailto:{{ event.contact_email }}">{{ event.contact_email }}</a></dd></div>{% endif %}

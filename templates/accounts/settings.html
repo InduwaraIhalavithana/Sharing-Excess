@@ -58,6 +58,8 @@
       <div class="panel stack stack--tight">
         <h2 class="h3">{% translate "Look" %}</h2>
         <p class="muted text-sm">{% translate "Language and light or dark theme are at the top of every page and are remembered on this device." %}</p>
+        <p class="muted text-sm">{% translate "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device." %}</p>
+        {% include "partials/low_data_form.html" with button_class="btn--ghost" %}
         <a href="{% url 'dashboard:home' %}?tour=1">{% translate "Show the tour again" %}</a>
       </div>
       <div class="panel stack stack--tight">

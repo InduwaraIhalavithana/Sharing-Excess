@@ -161,6 +161,13 @@
     const max = Math.max(1, ...Object.values(counts));
     const label = map.dataset.labelListings || "";
     const findUrl = document.querySelector(".nav a[href*='/food/']");
+    const svg = map.querySelector("svg");
+    if (findUrl && svg) {
+      // The districts become links, so the map is no longer decoration: expose it as a labelled group.
+      svg.removeAttribute("aria-hidden");
+      svg.setAttribute("role", "group");
+      svg.setAttribute("aria-label", map.dataset.labelMap || "");
+    }
     map.querySelectorAll(".district").forEach((path) => {
       const n = counts[path.dataset.district] || 0;
       path.style.setProperty("--food", String(n ? Math.round(18 + (n / max) * 82) : 0));
@@ -230,11 +237,88 @@
     });
   }
 
+  // Leaflet (160 KB) is fetched only when a map is about to be drawn, not with every page.
+  let leafletReady = null;
+  function loadLeaflet(box) {
+    if (window.L) return Promise.resolve();
+    if (!leafletReady) {
+      leafletReady = new Promise((resolve, reject) => {
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = box.dataset.leafletCss;
+        document.head.append(css);
+        const script = document.createElement("script");
+        script.src = box.dataset.leafletJs;
+        script.onload = resolve;
+        script.onerror = () => { leafletReady = null; reject(new Error("map library did not load")); };
+        document.head.append(script);
+      });
+    }
+    return leafletReady;
+  }
+
+  // Low-data mode: maps and photos wait until the person asks for them.
+  const lowData = () => document.documentElement.hasAttribute("data-low-data");
+  function askBeforeMap(box, draw) {
+    if (!lowData() || box.dataset.allowed) return false;
+    if (box.querySelector("[data-load-map]")) return true;
+    box.classList.add("map-defer");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn--ghost btn--sm";
+    button.dataset.loadMap = "1";
+    button.textContent = box.dataset.labelLoadMap || "Load the map";
+    button.addEventListener("click", () => {
+      box.dataset.allowed = "1";
+      box.classList.remove("map-defer");
+      button.remove();
+      draw();
+    });
+    box.append(button);
+    return true;
+  }
+  function bindShowPhotos(root) {
+    root.querySelectorAll("[data-show-photos]").forEach((button) => {
+      if (button.dataset.bound) return;
+      button.dataset.bound = "1";
+      button.addEventListener("click", () => {
+        button.closest(".gallery").querySelectorAll("img[data-src]").forEach((img) => {
+          img.src = img.dataset.src;
+          img.hidden = false;
+        });
+        button.remove();
+      });
+    });
+  }
+
+  // Installable app: offer "Install the app" when the browser says it can, and keep pages working offline.
+  function bindInstall() {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
+    const button = document.querySelector("[data-install]");
+    if (!button) return;
+    let prompt = null;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      prompt = event;
+      button.hidden = false;
+    });
+    button.addEventListener("click", async () => {
+      if (!prompt) return;
+      prompt.prompt();
+      await prompt.userChoice.catch(() => null);
+      prompt = null;
+      button.hidden = true;
+    });
+    window.addEventListener("appinstalled", () => { button.hidden = true; });
+  }
+
   // Find food: the map view (Leaflet + OpenStreetMap tiles). Points are the ~1 km public points.
   function drawFoodMap(root) {
     const box = root.querySelector("[data-food-map]");
     const data = root.querySelector("#map-points");
-    if (!box || !data || box.dataset.drawn || !window.L) return;
+    if (!box || !data || box.dataset.drawn) return;
+    if (askBeforeMap(box, () => drawFoodMap(root))) return;
+    if (!window.L) { loadLeaflet(box).then(() => drawFoodMap(root)).catch(() => {}); return; }
     box.dataset.drawn = "1";
     const list = root.querySelector("[data-list]");
     if (list) list.hidden = true;
@@ -338,7 +422,9 @@
   // Post food: tap the map to mark the pickup point; it starts at the chosen district.
   function bindPickupMap(root) {
     const box = root.querySelector("[data-pickup-map]");
-    if (!box || box.dataset.drawn || !window.L) return;
+    if (!box || box.dataset.drawn) return;
+    if (askBeforeMap(box, () => bindPickupMap(root))) return;
+    if (!window.L) { loadLeaflet(box).then(() => bindPickupMap(root)).catch(() => {}); return; }
     box.dataset.drawn = "1";
     const form = box.closest("form");
     const lat = form.querySelector("[name=pickup_lat]");
@@ -488,6 +574,7 @@
     bindPhotoInputs(root);
     bindPickupMap(root);
     drawFoodMap(root);
+    bindShowPhotos(root);
     tick();
   }
 
@@ -508,6 +595,7 @@
     document.body.addEventListener("htmx:configRequest", dropEmptyFilters);
     trimToFullRows();
     bindTour();
+    bindInstall();
     bindPush().catch(() => {}); // browser notifications are optional
     let resizeTimer = 0;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(trimToFullRows, 150); });

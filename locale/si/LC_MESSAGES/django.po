@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 15:50+0530\n"
+"POT-Creation-Date: 2026-11-29 20:58+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -178,7 +178,7 @@ msgstr "ගිණුම හමු නොවීය."
 msgid "The admin account cannot be changed here."
 msgstr "පරිපාලක ගිණුම මෙහි වෙනස් කළ නොහැක."
 
-#: apps/accounts/services.py:71 apps/pages/views.py:62
+#: apps/accounts/services.py:71 apps/pages/views.py:72
 msgid "Tell us your name."
 msgstr "ඔබගේ නම අපට කියන්න."
 
@@ -230,11 +230,11 @@ msgstr "සියලු ආහාර වර්ග සඳහා සියල්�
 msgid "Email me new food that matches"
 msgstr "ගැළපෙන නව ආහාර ගැන මට ඊමේල් කරන්න"
 
-#: apps/accounts/views.py:75
+#: apps/accounts/views.py:77
 msgid "Profile saved."
 msgstr "පැතිකඩ සුරැකිණි."
 
-#: apps/accounts/views.py:88
+#: apps/accounts/views.py:90
 msgid "Alert choices saved."
 msgstr "ඇඟවීම් තේරීම් සුරැකිණි."
 
@@ -287,7 +287,7 @@ msgstr "විගණන සටහනක්"
 msgid "audit log"
 msgstr "විගණන සටහන්"
 
-#: apps/core/templatetags/site.py:108 apps/core/templatetags/site.py:141 apps/listings/models.py:66 apps/requests/models.py:18 templates/listings/_card.html:17 templates/listings/_request_panel.html:6 templates/listings/detail.html:19
+#: apps/core/templatetags/site.py:108 apps/core/templatetags/site.py:141 apps/listings/models.py:66 apps/requests/models.py:18 templates/listings/_card.html:17 templates/listings/_request_panel.html:6 templates/listings/detail.html:20
 msgid "Expired"
 msgstr "කල් ඉකුත් වී ඇත"
 
@@ -324,6 +324,14 @@ msgstr "පැය {h}කට පෙර"
 #, python-brace-format
 msgid "{d}d ago"
 msgstr "දින {d}කට පෙර"
+
+#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+msgid "Sharing Excess"
+msgstr "Sharing Excess"
+
+#: apps/core/views.py:89 templates/base.html:8 templates/base.html:13
+msgid "Share surplus food in Sri Lanka, nearest first."
+msgstr "ශ්‍රී ලංකාවේ අතිරික්ත ආහාර බෙදාගන්න, ළඟම මුලින්."
 
 #: apps/dashboard/apps.py:8 templates/dashboard/home.html:2 templates/listings/_request_panel.html:35 templates/partials/header.html:32
 msgid "Dashboard"
@@ -385,23 +393,23 @@ msgstr "අනුමැතිය බලාපොරොත්තුවෙන්"
 msgid "The admin checks each organisation. You will get a notification when it is done."
 msgstr "පරිපාලක එක් එක් සංවිධානය පරීක්ෂා කරයි. එය අවසන් වූ විට ඔබට දැනුම්දීමක් ලැබේ."
 
-#: apps/dashboard/views.py:31 templates/events/list.html:37 templates/notifications/list.html:31 templates/requests/list.html:18
+#: apps/dashboard/views.py:33 templates/events/list.html:37 templates/notifications/list.html:31 templates/requests/list.html:18
 msgid "Next"
 msgstr "ඊළඟ"
 
-#: apps/dashboard/views.py:32
+#: apps/dashboard/views.py:34
 msgid "Back"
 msgstr "ආපසු"
 
-#: apps/dashboard/views.py:33
+#: apps/dashboard/views.py:35
 msgid "Done"
 msgstr "අවසන්"
 
-#: apps/dashboard/views.py:34
+#: apps/dashboard/views.py:36
 msgid "Skip the tour"
 msgstr "සංචාරය මඟ හරින්න"
 
-#: apps/dashboard/views.py:35
+#: apps/dashboard/views.py:37
 #, python-brace-format
 msgid "Step {n} of {total}"
 msgstr "පියවර {total}න් {n}"
@@ -627,11 +635,11 @@ msgstr "ඔබ මෙම වැඩසටහනේ සංවිධායකයා
 msgid "This event has already taken place."
 msgstr "මෙම වැඩසටහන දැනටමත් පවත්වා අවසන්ය."
 
-#: apps/events/services.py:148 templates/events/detail.html:53
+#: apps/events/services.py:148 templates/events/detail.html:54
 msgid "Sorry, this event is full."
 msgstr "කණගාටුයි, මෙම වැඩසටහනේ ඉඩ පිරී ඇත."
 
-#: apps/events/services.py:163 apps/pages/views.py:66
+#: apps/events/services.py:163 apps/pages/views.py:76
 msgid "Enter a valid email address."
 msgstr "වලංගු ඊමේල් ලිපිනයක් ඇතුළත් කරන්න."
 
@@ -644,43 +652,43 @@ msgstr "වැඩසටහනකට ඡායාරූප %(count)sක් දක
 msgid "Photo not found."
 msgstr "ඡායාරූපය හමු නොවීය."
 
-#: apps/events/views.py:74
+#: apps/events/views.py:76
 msgid "You have joined. See you there!"
 msgstr "ඔබ එක් වුණා. එහිදී හමුවෙමු!"
 
-#: apps/events/views.py:84
+#: apps/events/views.py:86
 msgid "You have left this event."
 msgstr "ඔබ මෙම වැඩසටහනෙන් ඉවත් වුණා."
 
-#: apps/events/views.py:93 apps/pages/views.py:70
+#: apps/events/views.py:95 apps/pages/views.py:80
 msgid "Too many attempts. Please try again in an hour."
 msgstr "උත්සාහයන් වැඩියි. පැයකින් නැවත උත්සාහ කරන්න."
 
-#: apps/events/views.py:97
+#: apps/events/views.py:99
 msgid "Subscribed. We will email you when an NGO publishes a new event."
 msgstr "දායක විය. රාජ්‍ය නොවන සංවිධානයක් නව වැඩසටහනක් පළ කළ විට අපි ඔබට ඊමේල් කරන්නෙමු."
 
-#: apps/events/views.py:117
+#: apps/events/views.py:119
 msgid "Your event is published."
 msgstr "ඔබගේ වැඩසටහන පළ විය."
 
-#: apps/events/views.py:120
+#: apps/events/views.py:122
 msgid "Only approved NGOs can publish events."
 msgstr "වැඩසටහන් පළ කළ හැක්කේ අනුමත රාජ්‍ය නොවන සංවිධානවලට පමණි."
 
-#: apps/events/views.py:144 apps/listings/views.py:275 apps/requests/views.py:129
+#: apps/events/views.py:146 apps/listings/views.py:277 apps/requests/views.py:131
 msgid "Saved."
 msgstr "සුරැකිණි."
 
-#: apps/events/views.py:155 apps/listings/views.py:313
+#: apps/events/views.py:157 apps/listings/views.py:315
 msgid "Photo removed."
 msgstr "ඡායාරූපය ඉවත් කළා."
 
-#: apps/events/views.py:166
+#: apps/events/views.py:168
 msgid "Event cancelled. Everyone who joined has been told."
 msgstr "වැඩසටහන අවලංගු කළා. එක් වූ සැමට දැනුම් දී ඇත."
 
-#: apps/events/views.py:183
+#: apps/events/views.py:187
 msgid "You will no longer get event emails."
 msgstr "ඔබට තවදුරටත් වැඩසටහන් ඊමේල් නොලැබේ."
 
@@ -1097,31 +1105,31 @@ msgstr "කෙනෙක් දැනටමත් මෙම ආහාර ඉල�
 msgid "A listing needs at least one photo."
 msgstr "ආහාර දීමනාවකට අවම වශයෙන් එක් ඡායාරූපයක් අවශ්‍යයි."
 
-#: apps/listings/views.py:182
+#: apps/listings/views.py:184
 msgid "Too many requests in a short time. Please try again later."
 msgstr "කෙටි කාලයක් තුළ ඉල්ලීම් වැඩියි. කරුණාකර පසුව නැවත උත්සාහ කරන්න."
 
-#: apps/listings/views.py:193
+#: apps/listings/views.py:195
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr "ඔබ වෙනුවෙන් වෙන් කර ඇත. දායකයාට දැනුම් දී ඇති අතර ඉක්මනින් පිළිතුරු ලැබෙනු ඇත."
 
-#: apps/listings/views.py:204 apps/requests/views.py:119
+#: apps/listings/views.py:206 apps/requests/views.py:121
 msgid "Request cancelled. The food is back on offer."
 msgstr "ඉල්ලීම අවලංගු කළා. ආහාර නැවත ලබා ගත හැක."
 
-#: apps/listings/views.py:242
+#: apps/listings/views.py:244
 msgid "Your food is live. People nearby can request it now."
 msgstr "ඔබගේ ආහාර දැන් පළ වී ඇත. අසල සිටින අයට දැන් එය ඉල්ලිය හැක."
 
-#: apps/listings/views.py:286
+#: apps/listings/views.py:288
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr "ආහාර දීමනාව වසා දැමිණි. පිළිතුරු නොදුන් ඉල්ලීම් ප්‍රතික්ෂේප විය; පිළිගත් ඒවා ඉදිරියට යයි."
 
-#: apps/listings/views.py:299
+#: apps/listings/views.py:301
 msgid "Choose a photo first."
 msgstr "පළමුව ඡායාරූපයක් තෝරන්න."
 
-#: apps/listings/views.py:301
+#: apps/listings/views.py:303
 msgid "Photo added."
 msgstr "ඡායාරූපය එක් කළා."
 
@@ -1381,11 +1389,11 @@ msgstr "සම්බන්ධතා පණිවිඩය"
 msgid "contact messages"
 msgstr "සම්බන්ධතා පණිවිඩ"
 
-#: apps/pages/views.py:68
+#: apps/pages/views.py:78
 msgid "Write a little more so we can help."
 msgstr "අපට උදව් කිරීමට හැකි වන සේ තව ටිකක් ලියන්න."
 
-#: apps/pages/views.py:73
+#: apps/pages/views.py:83
 msgid "Thank you. Your message reached the admin, who replies by email."
 msgstr "ස්තුතියි. ඔබගේ පණිවිඩය පරිපාලකට ලැබුණි; පිළිතුර ඊමේල් මගින් ලැබේ."
 
@@ -1457,19 +1465,19 @@ msgstr "පරිපාලක ගිණුම මෙහිදී මැකිය
 msgid "The other person deleted their account."
 msgstr "අනෙක් පුද්ගලයා තම ගිණුම මකා දැමීය."
 
-#: apps/privacy/views.py:39
+#: apps/privacy/views.py:40
 msgid "Your choice is saved."
 msgstr "ඔබගේ තේරීම සුරැකිණි."
 
-#: apps/privacy/views.py:52
+#: apps/privacy/views.py:53
 msgid "Your file is being prepared. You will get a notification when it is ready, usually within a minute."
 msgstr "ඔබගේ ගොනුව සකස් වෙමින් පවතී. එය සූදානම් වූ විට, සාමාන්‍යයෙන් මිනිත්තුවක් ඇතුළත, ඔබට දැනුම්දීමක් ලැබේ."
 
-#: apps/privacy/views.py:79
+#: apps/privacy/views.py:81
 msgid "Type your email address exactly to confirm."
 msgstr "තහවුරු කිරීමට ඔබගේ ඊමේල් ලිපිනය නිවැරදිව ටයිප් කරන්න."
 
-#: apps/privacy/views.py:87
+#: apps/privacy/views.py:89
 msgid "Your account and personal data have been deleted."
 msgstr "ඔබගේ ගිණුම සහ පුද්ගලික දත්ත මකා දමා ඇත."
 
@@ -1683,27 +1691,27 @@ msgstr "මෙම ඉල්ලීමට පිළිතුරු දිය හ�
 msgid "The donor closed this listing."
 msgstr "දායකයා මෙම ආහාර දීමනාව වසා දැමීය."
 
-#: apps/requests/views.py:106
+#: apps/requests/views.py:108
 msgid "Accepted. You can now see each other's contact details."
 msgstr "පිළිගත්තා. දැන් ඔබට එකිනෙකාගේ සම්බන්ධතා විස්තර බැලිය හැක."
 
-#: apps/requests/views.py:108
+#: apps/requests/views.py:110
 msgid "Declined. The food is back on offer."
 msgstr "ප්‍රතික්ෂේප කළා. ආහාර නැවත ලබා ගත හැක."
 
-#: apps/requests/views.py:116
+#: apps/requests/views.py:118
 msgid "Marked as collected."
 msgstr "ලබා ගත් ලෙස සලකුණු කළා."
 
-#: apps/requests/views.py:117
+#: apps/requests/views.py:119
 msgid "Handover completed. Please rate how it went."
 msgstr "භාරදීම සම්පූර්ණයි. එය සිදු වූ ආකාරය ඇගයීමට ලක් කරන්න."
 
-#: apps/requests/views.py:118
+#: apps/requests/views.py:120
 msgid "Marked as not collected. The food is back on offer."
 msgstr "ලබා නොගත් ලෙස සලකුණු කළා. ආහාර නැවත ලබා ගත හැක."
 
-#: apps/requests/views.py:144
+#: apps/requests/views.py:146
 msgid "Thank you for rating."
 msgstr "ඇගයීමට ස්තුතියි."
 
@@ -1722,10 +1730,6 @@ msgstr "දෙමළ"
 #: templates/404.html:2
 msgid "Page not found"
 msgstr "පිටුව හමු නොවීය"
-
-#: templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
-msgid "Sharing Excess"
-msgstr "Sharing Excess"
 
 #: templates/404.html:8
 msgid "This page isn't here"
@@ -1837,19 +1841,23 @@ msgstr "පෙනුම"
 msgid "Language and light or dark theme are at the top of every page and are remembered on this device."
 msgstr "භාෂාව සහ ආලෝක හෝ අඳුරු තේමාව සෑම පිටුවකම ඉහළින් ඇති අතර මෙම උපාංගයේ මතක තබා ගනී."
 
-#: templates/accounts/settings.html:61 templates/dashboard/home.html:122
+#: templates/accounts/settings.html:61
+msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
+msgstr "අඩු දත්ත ප්‍රකාරය ඔබ ඉල්ලන තුරු ඡායාරූප සහ සිතියම් සඟවා, ඔබගේ දුරකථනයේම අකුරු භාවිත කරයි. එය මෙම උපාංගයේ මතක තබා ගනී."
+
+#: templates/accounts/settings.html:63 templates/dashboard/home.html:122
 msgid "Show the tour again"
 msgstr "සංචාරය නැවත පෙන්වන්න"
 
-#: templates/accounts/settings.html:64
+#: templates/accounts/settings.html:66
 msgid "Your data"
 msgstr "ඔබගේ දත්ත"
 
-#: templates/accounts/settings.html:65
+#: templates/accounts/settings.html:67
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr "ඔබ එකඟ වූ දේ බලන්න, අප සතු ඔබ පිළිබඳ සියලු දත්ත බාගන්න, නැතහොත් ඔබගේ ගිණුම මකන්න."
 
-#: templates/accounts/settings.html:66 templates/pages/privacy.html:38 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: templates/accounts/settings.html:68 templates/pages/privacy.html:38 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "පෞද්ගලිකත්වය සහ ඔබගේ දත්ත"
 
@@ -1873,11 +1881,7 @@ msgstr "නැවුම් පාන් ගෙඩි"
 msgid "Vegetable box, 8 kg"
 msgstr "එළවළු පෙට්ටිය, කිලෝ 8"
 
-#: templates/base.html:8 templates/base.html:13
-msgid "Share surplus food in Sri Lanka, nearest first."
-msgstr "ශ්‍රී ලංකාවේ අතිරික්ත ආහාර බෙදාගන්න, ළඟම මුලින්."
-
-#: templates/base.html:32
+#: templates/base.html:35
 msgid "Skip to content"
 msgstr "අන්තර්ගතයට යන්න"
 
@@ -1967,7 +1971,7 @@ msgstr "ඔවුන්ට ආහාර ලැබුණු පසු එය භ�
 msgid "All requests"
 msgstr "සියලු ඉල්ලීම්"
 
-#: templates/dashboard/home.html:57 templates/events/detail.html:48
+#: templates/dashboard/home.html:57 templates/events/detail.html:49
 msgid "Edit"
 msgstr "සංස්කරණය කරන්න"
 
@@ -2088,7 +2092,7 @@ msgstr "Sharing Excess හි ඔබගේ ගිණුම නිසා ඔබ�
 msgid "%(going)s of %(places)s joined"
 msgstr "%(places)sන් %(going)s ක් එක්ව ඇත"
 
-#: templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:48
+#: templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:49
 msgid "Who is coming"
 msgstr "පැමිණෙන්නේ කවුද"
 
@@ -2104,7 +2108,7 @@ msgstr[1] "%(n)s දෙනෙක් එක් වී ඇත"
 msgid "%(places)s places"
 msgstr "ඉඩ %(places)s"
 
-#: templates/events/attendees.html:15 templates/events/detail.html:43 templates/listings/_request_panel.html:19 templates/pages/contact.html:35 templates/requests/detail.html:69
+#: templates/events/attendees.html:15 templates/events/detail.html:44 templates/listings/_request_panel.html:19 templates/pages/contact.html:35 templates/requests/detail.html:69
 msgid "Email"
 msgstr "ඊමේල්"
 
@@ -2130,60 +2134,68 @@ msgstr "සංවිධානය බලන්න"
 msgid "Photo %(n)s of the event"
 msgstr "වැඩසටහනේ ඡායාරූපය %(n)s"
 
-#: templates/events/detail.html:30
+#: templates/events/detail.html:28 templates/listings/detail.html:14
+#, python-format
+#| msgid "Show the tour again"
+msgid "Show the photo"
+msgid_plural "Show %(n)s photos"
+msgstr[0] "ඡායාරූපය පෙන්වන්න"
+msgstr[1] "ඡායාරූප %(n)sම පෙන්වන්න"
+
+#: templates/events/detail.html:31
 msgid "More upcoming events"
 msgstr "තවත් ඉදිරි වැඩසටහන්"
 
-#: templates/events/detail.html:37
+#: templates/events/detail.html:38
 msgid "When"
 msgstr "කවදාද"
 
-#: templates/events/detail.html:38 templates/listings/post.html:31
+#: templates/events/detail.html:39 templates/listings/post.html:31
 msgid "Where"
 msgstr "කොහේද"
 
-#: templates/events/detail.html:39
+#: templates/events/detail.html:40
 msgid "Places"
 msgstr "ඉඩ ප්‍රමාණය"
 
-#: templates/events/detail.html:39
+#: templates/events/detail.html:40
 #, python-format
 msgid "%(going)s of %(places)s joined, %(left)s left"
 msgstr "%(places)sන් %(going)s ක් එක්ව ඇත, %(left)s ක් ඉතිරියි"
 
-#: templates/events/detail.html:41
+#: templates/events/detail.html:42
 msgid "Going"
 msgstr "සහභාගී වන්නන්"
 
-#: templates/events/detail.html:42 templates/listings/_request_panel.html:18 templates/requests/detail.html:68
+#: templates/events/detail.html:43 templates/listings/_request_panel.html:18 templates/requests/detail.html:68
 msgid "Phone"
 msgstr "දුරකථනය"
 
-#: templates/events/detail.html:47
+#: templates/events/detail.html:48
 msgid "This is your event."
 msgstr "මෙය ඔබගේ වැඩසටහනයි."
 
-#: templates/events/detail.html:50
+#: templates/events/detail.html:51
 msgid "You have joined this event."
 msgstr "ඔබ මෙම වැඩසටහනට එක්ව ඇත."
 
-#: templates/events/detail.html:51
+#: templates/events/detail.html:52
 msgid "Leave this event"
 msgstr "මෙම වැඩසටහනෙන් ඉවත් වන්න"
 
-#: templates/events/detail.html:54
+#: templates/events/detail.html:55
 msgid "Join this event"
 msgstr "මෙම වැඩසටහනට එක්වන්න"
 
-#: templates/events/detail.html:56
+#: templates/events/detail.html:57
 msgid "Sign in to join"
 msgstr "එක්වීමට පිවිසෙන්න"
 
-#: templates/events/detail.html:59
+#: templates/events/detail.html:60
 msgid "Who came"
 msgstr "පැමිණියේ කවුද"
 
-#: templates/events/detail.html:60 templates/listings/_request_panel.html:22 templates/requests/detail.html:74
+#: templates/events/detail.html:61 templates/listings/_request_panel.html:22 templates/requests/detail.html:74
 msgid "Directions"
 msgstr "මාර්ග උපදෙස්"
 
@@ -2458,6 +2470,10 @@ msgstr "මුලින් %(district)s, ඉන්පසු අසල්වැ�
 msgid "Whatever expires soonest comes first. Choose a district or share your location to see the nearest food first."
 msgstr "ඉක්මනින් කල් ඉකුත් වන දේ මුලින් පෙනේ. ළඟම ආහාර මුලින් බැලීමට දිස්ත්‍රික්කයක් තෝරන්න හෝ ඔබගේ ස්ථානය බෙදාගන්න."
 
+#: templates/listings/_results.html:12 templates/listings/post.html:35
+msgid "Load the map (uses data)"
+msgstr "සිතියම පූරණය කරන්න (දත්ත වැය වේ)"
+
 #: templates/listings/_results.html:12
 msgid "Map of food listings"
 msgstr "ආහාර දීමනා සිතියම"
@@ -2497,29 +2513,29 @@ msgstr "%(area)s, %(district)s හි %(unit)s %(qty)sක් ඉතිරිය�
 msgid "Photo %(n)s of the food"
 msgstr "ආහාරයේ ඡායාරූපය %(n)s"
 
-#: templates/listings/detail.html:18
+#: templates/listings/detail.html:19
 #, python-format
 msgid "Prepared at %(t)s"
 msgstr "සකස් කළේ %(t)s"
 
-#: templates/listings/detail.html:23
+#: templates/listings/detail.html:24
 #, python-format
 msgid "shared by %(name)s"
 msgstr "බෙදාගත්තේ %(name)s"
 
-#: templates/listings/detail.html:24 templates/requests/detail.html:12
+#: templates/listings/detail.html:25 templates/requests/detail.html:12
 msgid "see profile"
 msgstr "පැතිකඩ බලන්න"
 
-#: templates/listings/detail.html:26
+#: templates/listings/detail.html:27
 msgid "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted."
 msgstr "මෙම ආහාර අනුභවයට ආරක්ෂිත සහ කල් ඉකුත් නොවූ බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙනෙන්නේ ඔබගේ ඉල්ලීම පිළිගත් පසුව පමණි."
 
-#: templates/listings/detail.html:32
+#: templates/listings/detail.html:33
 msgid "Pickup area"
 msgstr "ගැනීමේ ප්‍රදේශය"
 
-#: templates/listings/detail.html:33
+#: templates/listings/detail.html:34
 #, python-format
 msgid "Around %(area)s, %(district)s. The exact place is shared once a request is accepted."
 msgstr "%(area)s, %(district)s අවට. ඉල්ලීමක් පිළිගත් පසු නිශ්චිත ස්ථානය බෙදාගනී."
@@ -2917,7 +2933,7 @@ msgstr "අද තවම කිසිවක් නැත. මුලින්ම 
 msgid "listings now"
 msgstr "දැන් ආහාර දීමනා"
 
-#: templates/pages/home.html:34
+#: templates/pages/home.html:31 templates/pages/home.html:34
 msgid "Food available now"
 msgstr "දැන් ලබා ගත හැකි ආහාර"
 
@@ -3053,6 +3069,22 @@ msgstr "මට එය ලබා ගත නොහැකි නම්?"
 #: templates/pages/home.html:95
 msgid "Cancel your request so the food goes back on offer for someone else."
 msgstr "ආහාර වෙනත් අයෙකුට නැවත ලබා ගත හැකි වන සේ ඔබගේ ඉල්ලීම අවලංගු කරන්න."
+
+#: templates/pages/offline.html:7 templates/pages/offline.html:15
+msgid "No connection"
+msgstr "සම්බන්ධතාවක් නැත"
+
+#: templates/pages/offline.html:16
+msgid "You are offline. Food, requests and messages need a connection, so nothing here is out of date."
+msgstr "ඔබ නොබැඳි තත්ත්වයේ සිටී. ආහාර, ඉල්ලීම් සහ පණිවිඩ සඳහා සම්බන්ධතාවක් අවශ්‍ය නිසා, මෙහි කිසිවක් පරණ තොරතුරු නොවේ."
+
+#: templates/pages/offline.html:17
+msgid "This page will work again as soon as you are back online."
+msgstr "ඔබ නැවත සම්බන්ධ වූ විගස මෙම පිටුව නැවත ක්‍රියා කරයි."
+
+#: templates/pages/offline.html:18
+msgid "Try again"
+msgstr "නැවත උත්සාහ කරන්න"
 
 #: templates/pages/privacy.html:3
 msgid "What Sharing Excess collects, why, who sees it and how long it is kept."
@@ -3234,7 +3266,11 @@ msgstr "ශ්‍රී ලංකාව පුරා, ළඟම මුලින�
 msgid "Site"
 msgstr "වෙබ් අඩවිය"
 
-#: templates/partials/footer.html:16
+#: templates/partials/footer.html:19
+msgid "Install the app"
+msgstr "යෙදුම ස්ථාපනය කරන්න"
+
+#: templates/partials/footer.html:21
 msgid "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL."
 msgstr "සිතියම් දත්ත: geoBoundaries, © OpenStreetMap දායකයින්, ODbL."
 
@@ -3281,6 +3317,14 @@ msgstr "පරිපාලක පුවරුව"
 #: templates/partials/header.html:47
 msgid "Sign up"
 msgstr "ලියාපදිංචි වන්න"
+
+#: templates/partials/low_data_form.html:4
+msgid "Low-data mode: on"
+msgstr "අඩු දත්ත ප්‍රකාරය: සක්‍රියයි"
+
+#: templates/partials/low_data_form.html:6
+msgid "Low-data mode: off"
+msgstr "අඩු දත්ත ප්‍රකාරය: අක්‍රියයි"
 
 #: templates/partials/report.html:2
 msgid "Report a problem"
