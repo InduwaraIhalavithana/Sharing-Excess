@@ -19,8 +19,16 @@ class StaticSitemap(_I18nSitemap):
     changefreq = "weekly"
 
     def items(self):
-        return ["pages:home", "listings:find", "events:list", "organisations:list", "pages:about", "pages:contact",
-                "pages:privacy", "pages:terms"]
+        return [
+            "pages:home",
+            "listings:find",
+            "events:list",
+            "organisations:list",
+            "pages:about",
+            "pages:contact",
+            "pages:privacy",
+            "pages:terms",
+        ]
 
     def location(self, item):
         return reverse(item)

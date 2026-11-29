@@ -10,9 +10,9 @@ from datetime import datetime
 from typing import Protocol
 
 from django.contrib.gis.db.models.functions import Distance
-from django.contrib.postgres.search import SearchQuery
 from django.contrib.gis.geos import Point
 from django.contrib.gis.measure import D
+from django.contrib.postgres.search import SearchQuery
 from django.db.models import Case, Count, IntegerField, QuerySet, Value, When
 from django.utils import timezone
 
@@ -98,9 +98,7 @@ def _words(text: str) -> list[str]:
 
 def public_listing(pk: int, viewer=None) -> Listing | None:
     """A listing as anyone may see it. Closed listings are only for their donor and the admin."""
-    listing = (
-        Listing.objects.select_related("district", "donor").prefetch_related("images").filter(pk=pk).first()
-    )
+    listing = Listing.objects.select_related("district", "donor").prefetch_related("images").filter(pk=pk).first()
     if listing is None:
         return None
     if listing.status == Listing.Status.CLOSED:

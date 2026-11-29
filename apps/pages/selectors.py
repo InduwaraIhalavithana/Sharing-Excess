@@ -7,7 +7,7 @@ from apps.events.models import CommunityEvent
 from apps.events.selectors import happening_now, upcoming
 from apps.geo.models import District
 from apps.listings.models import Unit
-from apps.listings.selectors import available, available_by_district
+from apps.listings.selectors import available_by_district
 from apps.organisations.models import NgoProfile
 from apps.requests.models import FoodRequest
 

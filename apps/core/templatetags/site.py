@@ -27,14 +27,40 @@ def query(context, **changes) -> str:
 # ---------- Dates and countdowns in all three languages ----------
 # Django ships no Sinhala catalogue and an incomplete Tamil one, so day and month names live here.
 MONTHS = {
-    "en": "January February March April May June July August September October November December".split(),
-    "si": "ජනවාරි පෙබරවාරි මාර්තු අප්‍රේල් මැයි ජූනි ජූලි අගෝස්තු සැප්තැම්බර් ඔක්තෝබර් නොවැම්බර් දෙසැම්බර්".split(),
-    "ta": "ஜனவரி பிப்ரவரி மார்ச் ஏப்ரல் மே ஜூன் ஜூலை ஆகஸ்ட் செப்டம்பர் அக்டோபர் நவம்பர் டிசம்பர்".split(),
+    "en": [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+    ],
+    "si": [
+        "ජනවාරි",
+        "පෙබරවාරි",
+        "මාර්තු",
+        "අප්\u200dරේල්",
+        "මැයි",
+        "ජූනි",
+        "ජූලි",
+        "අගෝස්තු",
+        "සැප්තැම්බර්",
+        "ඔක්තෝබර්",
+        "නොවැම්බර්",
+        "දෙසැම්බර්",
+    ],
+    "ta": ["ஜனவரி", "பிப்ரவரி", "மார்ச்", "ஏப்ரல்", "மே", "ஜூன்", "ஜூலை", "ஆகஸ்ட்", "செப்டம்பர்", "அக்டோபர்", "நவம்பர்", "டிசம்பர்"],
 }
 DAYS = {  # Monday first, as datetime.weekday()
-    "en": "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split(),
-    "si": "සඳුදා අඟහරුවාදා බදාදා බ්‍රහස්පතින්දා සිකුරාදා සෙනසුරාදා ඉරිදා".split(),
-    "ta": "திங்கள் செவ்வாய் புதன் வியாழன் வெள்ளி சனி ஞாயிறு".split(),
+    "en": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "si": ["සඳුදා", "අඟහරුවාදා", "බදාදා", "බ්\u200dරහස්පතින්දා", "සිකුරාදා", "සෙනසුරාදා", "ඉරිදා"],
+    "ta": ["திங்கள்", "செவ்வாய்", "புதன்", "வியாழன்", "வெள்ளி", "சனி", "ஞாயிறு"],
 }
 NOON = {"en": ("AM", "PM"), "si": ("පෙ.ව.", "ප.ව."), "ta": ("முற்பகல்", "பிற்பகல்")}
 
@@ -69,8 +95,11 @@ def when(value, style: str = "datetime") -> str:
         return f"{dt.day} {month}"
     if style == "date":
         return f"{day}, {dt.day} {month}" if lang == "en" else f"{month} {dt.day}, {day}"
-    return (f"{day}, {dt.day} {month} {dt.year} · {_clock(dt, lang)}" if lang == "en"
-            else f"{dt.year} {month} {dt.day}, {day} · {_clock(dt, lang)}")
+    return (
+        f"{day}, {dt.day} {month} {dt.year} · {_clock(dt, lang)}"
+        if lang == "en"
+        else f"{dt.year} {month} {dt.day}, {day} · {_clock(dt, lang)}"
+    )
 
 
 def duration_text(seconds: float) -> str:

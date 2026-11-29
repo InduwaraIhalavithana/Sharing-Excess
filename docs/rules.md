@@ -81,3 +81,16 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | P1 | Admin actions (approve/reject NGOs, close listings, resolve reports, suspend) go through the same services and land in the audit log | `test_domain_plumbing.py::test_admin_actions_use_the_services_and_are_logged` |
 | P2 | Requests and the audit log are read-only in the panel | `test_domain_plumbing.py::test_requests_and_the_audit_log_are_read_only_in_the_admin` |
 | P3 | Every admin page opens in English, Sinhala and Tamil | `test_domain_plumbing.py::test_every_admin_page_opens_in_every_language` |
+
+## Public website (Phase 3)
+
+| # | Rule | Test |
+|---|---|---|
+| W1 | Guests never see a pickup address or phone; only the accepted recipient does | `test_public_pages.py::test_guests_see_no_contact_details_and_are_asked_to_sign_in`, `::test_contact_details_appear_for_the_accepted_recipient_only` |
+| W2 | The map shows ~1 km grid points, never the exact place | `test_public_pages.py::test_the_map_shows_grid_points_never_the_exact_place` |
+| W3 | Guests are asked to sign in and come back to the same listing | `test_public_pages.py::test_requesting_needs_a_sign_in`, `tests/e2e/test_food_flow.py::test_guest_signs_up_from_a_listing_and_requests_it` |
+| W4 | A double submit makes one request | `test_public_pages.py::test_a_double_submit_makes_one_request` |
+| W5 | Food past its expiry time shows as expired even before the sweep marks it | `test_public_pages.py::test_food_past_its_expiry_shows_as_expired_before_the_sweep` |
+| W6 | Closed listings, pending NGOs, the admin and suspended people have no public page | `test_public_pages.py::test_closed_listings_are_hidden_except_from_their_donor`, `::test_ngo_directory_lists_approved_ngos_only`, `::test_admin_and_suspended_profiles_are_hidden_and_ngos_redirect` |
+| W7 | Public forms are rate-limited and have a honeypot | `test_public_pages.py::test_subscribing_to_event_emails`, `::test_contact_form_validates_saves_and_limits` |
+| W8 | Filters survive a language switch; empty filters stay out of the address | `tests/e2e/test_food_flow.py::test_filters_update_results_and_survive_a_language_switch` |

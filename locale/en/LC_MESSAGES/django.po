@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 07:13+0530\n"
+"POT-Creation-Date: 2026-11-29 10:15+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1325,7 +1325,6 @@ msgid "Phone"
 msgstr ""
 
 #: templates/events/detail.html:40 templates/listings/_request_panel.html:19 templates/pages/contact.html:35
-#| msgid "Add Email"
 msgid "Email"
 msgstr ""
 
@@ -1508,7 +1507,6 @@ msgid "Message to the donor (optional)"
 msgstr ""
 
 #: templates/listings/_request_panel.html:48
-#| msgid "Request Code"
 msgid "Request food"
 msgstr ""
 
@@ -2074,7 +2072,7 @@ msgid "What you post: food listings with photos, pickup address and phone; reque
 msgstr ""
 
 #: templates/pages/privacy.html:13
-msgid "Your location only if you choose \\"
+msgid "Your location only if you choose “Use my location”. It stays in the page address to sort food by distance and is not saved."
 msgstr ""
 
 #: templates/pages/privacy.html:14
@@ -2162,7 +2160,6 @@ msgid "Answer requests promptly, and give a reason when you decline."
 msgstr ""
 
 #: templates/pages/terms.html:15
-#| msgid "Request Code"
 msgid "Requesting food"
 msgstr ""
 

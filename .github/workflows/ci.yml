@@ -95,7 +95,7 @@ jobs:
         run: |
           docker compose build web
           docker compose up -d --wait db redis mailpit
-          docker compose run --rm web sh -c "python manage.py migrate --noinput && python manage.py load_districts && python manage.py compilemessages -v0 && tailwindcss -i static/src/app.css -o static/css/app.css --minify"
+          docker compose run --rm web sh -c "python manage.py migrate --noinput && python manage.py load_districts && python manage.py seed_demo && python manage.py compilemessages -v0 && tailwindcss -i static/src/app.css -o static/css/app.css --minify"
           docker compose up -d --wait web
       - name: Browser tests
         run: docker compose --profile e2e run --rm e2e

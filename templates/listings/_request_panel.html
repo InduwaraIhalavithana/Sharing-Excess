@@ -27,8 +27,8 @@
       </form>
       {% endif %}
     </div>
-  {% elif listing.status != "active" %}
-    <p class="notice">{% if listing.status == "expired" %}{% translate "This food has expired." %}{% elif listing.status == "sold_out" %}{% translate "All of this food has been requested. Check again later: some may come back if a request is cancelled." %}{% else %}{% translate "This listing is closed." %}{% endif %}</p>
+  {% elif listing.effective_status != "active" %}
+    <p class="notice">{% if listing.effective_status == "expired" %}{% translate "This food has expired." %}{% elif listing.effective_status == "sold_out" %}{% translate "All of this food has been requested. Check again later: some may come back if a request is cancelled." %}{% else %}{% translate "This listing is closed." %}{% endif %}</p>
     <a class="btn btn--leaf" href="{% url 'listings:find' %}">{% translate "Find other food" %}</a>
   {% elif is_donor %}
     <p class="muted">{% translate "This is your listing. People's requests appear on your dashboard." %}</p>

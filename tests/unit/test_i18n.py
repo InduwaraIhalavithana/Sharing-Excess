@@ -15,9 +15,30 @@ PAGES = [
     "/{lang}/accounts/signup/",
     "/{lang}/accounts/login/code/",
     "/{lang}/accounts/password/reset/",
+    "/{lang}/food/",
+    "/{lang}/food/?view=map",
+    "/{lang}/events/",
+    "/{lang}/ngos/",
+    "/{lang}/about/",
+    "/{lang}/contact/",
+    "/{lang}/privacy/",
+    "/{lang}/terms/",
+    "/{lang}/no-such-page/",
 ]
 # Text that is the same in every language: brand, numbers, units, map credits, language names in the switcher.
-ALLOWED = {"Sharing Excess", "EN", "km", "ODbL", "geoBoundaries", "OpenStreetMap", "©", "·", "kg"}
+ALLOWED = {
+    "Sharing Excess",
+    "you@example.com",
+    "Leaflet",
+    "EN",
+    "km",
+    "ODbL",
+    "geoBoundaries",
+    "OpenStreetMap",
+    "©",
+    "·",
+    "kg",
+}
 LATIN_WORD = re.compile(r"[A-Za-z]{3,}")
 
 

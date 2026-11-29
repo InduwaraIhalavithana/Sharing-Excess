@@ -17,3 +17,13 @@ Short notes after each phase: what went well, what to change next time.
 - **Found:** notification handlers that read the request's current status mislabelled quick successive steps; the
   status now travels with the event.
 - **Change:** transactional tests empty every table, so fixtures that rely on seeded data must reload it.
+
+## Phase 3: public website (2026-11-29)
+
+- **Went well:** building the pages on the Phase 0 components kept them consistent; the guest-to-request journey
+  worked first time in real Chrome.
+- **Caught by the width sweep:** Tamil pages scrolled sideways at 1280 px. The cause was the footer credit, not the
+  header as first assumed; measuring which element overflowed found it in one step.
+- **Found:** Django ships no Sinhala catalogue, so dates and "2 hours ago" were English on Sinhala pages; dates and
+  countdowns now use our own names and wording.
+- **Change:** measure before fixing layout bugs; write test helpers that look only at the part of the page under test.

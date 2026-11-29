@@ -143,7 +143,7 @@ def listing_detail(request: HttpRequest, pk: int) -> HttpResponse:
     context.update(
         images=list(listing.images.all()),  # type: ignore[attr-defined]
         donor_rating=summary_for(listing.donor),
-        expired=listing.status == Listing.Status.EXPIRED,
+        expired=listing.effective_status == Listing.Status.EXPIRED,
     )
     return render(request, "listings/detail.html", context)
 

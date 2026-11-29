@@ -5,6 +5,7 @@ from django.contrib.gis.db import models
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVector, SearchVectorField
 from django.db.models import F, Q
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 MAX_DAYS_AHEAD = 30
@@ -24,7 +25,7 @@ class Category(models.TextChoices):
 
 
 # Shown on a card when the donor's photo is still loading or missing.
-CATEGORY_EMOJI = {
+CATEGORY_EMOJI: dict[str, str] = {
     Category.COOKED_MEALS: "🍛",
     Category.RICE_GRAINS: "🍚",
     Category.VEGETABLES_FRUITS: "🥬",
@@ -118,6 +119,14 @@ class Listing(models.Model):
     @property
     def quantity_held(self) -> Decimal:
         return self.quantity_total - self.quantity_available
+
+    @property
+    def effective_status(self) -> str:
+        """The status as people should see it now: past its expiry time counts as expired even before the
+        scheduled sweep has marked it."""
+        if self.status in (self.Status.ACTIVE, self.Status.SOLD_OUT) and self.expires_at <= timezone.now():
+            return self.Status.EXPIRED
+        return self.status
 
     @property
     def emoji(self) -> str:

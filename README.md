@@ -20,6 +20,7 @@ Developer commands (run in this folder):
 docker compose exec web python -m pytest tests/unit          # unit tests (real PostGIS)
 docker compose --profile e2e run --rm e2e                    # browser tests (Playwright)
 docker compose exec web python scripts/build_translations.py # refresh Sinhala/Tamil catalogues
+docker compose exec web python manage.py seed_demo          # demo food, NGOs and events (local only)
 ```
 
 

@@ -363,7 +363,8 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 
 /* Footer */
 .foot__grid { display: grid; gap: var(--s4); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 900px) { .foot__grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); } .foot__grid > :last-child { text-align: end; } }
+@media (min-width: 900px) { .foot__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); } .foot__grid > :last-child { text-align: end; } }
+.foot__grid p { overflow-wrap: anywhere; }
 .foot__brand { font: 750 1.15rem/1.2 var(--font-display); }
 .foot__links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
 .foot__links a { text-decoration: none; font-weight: 600; }
