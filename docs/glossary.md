@@ -65,6 +65,12 @@ Rules carried over from the earlier audits:
 | Cancel | අවලංගු කරන්න | ரத்து செய்யவும் | kept, button form |
 | Handover | භාරදීම | ஒப்படைப்பு | new |
 | Rating | ඇගයීම | மதிப்பீடு | kept |
+| Declined | ප්‍රතික්ෂේප කළ | நிராகரிக்கப்பட்டது | new |
+| All requested (listing status) | සියල්ල ඉල්ලා ඇත | அனைத்தும் கோரப்பட்டன | new |
+| Organiser (of an event) | සංවිධායකයා | ஏற்பாட்டாளர் | new |
+| Report (noun) | වාර්තාව | புகார் | new |
+| Dismiss (a report) | ඉවත දමන්න | தள்ளுபடி செய்யவும் | new |
+| Audit log | විගණන සටහන් | தணிக்கைப் பதிவேடு | new |
 
 ## Community
 

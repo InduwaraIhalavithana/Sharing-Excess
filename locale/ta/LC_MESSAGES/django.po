@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 05:26+0530\n"
+"POT-Creation-Date: 2026-11-29 06:35+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,17 +18,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:22
+#: apps/accounts/admin.py:24
 msgid "Profile"
 msgstr "சுயவிவரம்"
 
-#: apps/accounts/admin.py:23
+#: apps/accounts/admin.py:25
 msgid "Status"
 msgstr "நிலை"
 
-#: apps/accounts/admin.py:24
+#: apps/accounts/admin.py:26
 msgid "Dates"
 msgstr "தேதிகள்"
+
+#: apps/accounts/admin.py:41
+msgid "Suspend the selected accounts"
+msgstr "தேர்ந்தெடுத்த கணக்குகளை இடைநிறுத்தவும்"
+
+#: apps/accounts/admin.py:45
+msgid "Restore the selected accounts"
+msgstr "தேர்ந்தெடுத்த கணக்குகளை மீண்டும் செயல்படுத்தவும்"
 
 #: apps/accounts/forms.py:9
 msgid "Share food (donor)"
@@ -98,7 +106,7 @@ msgstr "அரச சார்பற்ற நிறுவனம்"
 msgid "Admin"
 msgstr "நிர்வாகி"
 
-#: apps/accounts/models.py:34
+#: apps/accounts/models.py:34 apps/events/models.py:97
 msgid "email address"
 msgstr "மின்னஞ்சல் முகவரி"
 
@@ -110,7 +118,7 @@ msgstr "பெயர்"
 msgid "role"
 msgstr "பங்கு"
 
-#: apps/accounts/models.py:38
+#: apps/accounts/models.py:38 apps/events/models.py:34 apps/listings/models.py:63
 msgid "district"
 msgstr "மாவட்டம்"
 
@@ -134,6 +142,719 @@ msgstr "பயனர்"
 msgid "users"
 msgstr "பயனர்கள்"
 
+#: apps/accounts/services.py:51 apps/feedback/services.py:60 apps/feedback/services.py:79 apps/organisations/services.py:14 apps/reports/services.py:52
+msgid "Only the admin can do this."
+msgstr "இதை நிர்வாகி மட்டுமே செய்ய முடியும்."
+
+#: apps/accounts/services.py:54
+msgid "Account not found."
+msgstr "கணக்கு கிடைக்கவில்லை."
+
+#: apps/accounts/services.py:56
+msgid "The admin account cannot be changed here."
+msgstr "நிர்வாகக் கணக்கை இங்கே மாற்ற முடியாது."
+
+#: apps/core/admin.py:22
+#, python-format
+msgid "Done: %(count)s."
+msgstr "முடிந்தது: %(count)s."
+
+#: apps/core/models.py:28
+msgid "by"
+msgstr "செய்தவர்"
+
+#: apps/core/models.py:30
+msgid "action"
+msgstr "செயல்"
+
+#: apps/core/models.py:31
+msgid "record type"
+msgstr "பதிவு வகை"
+
+#: apps/core/models.py:32 apps/reports/models.py:29
+msgid "record number"
+msgstr "பதிவு எண்"
+
+#: apps/core/models.py:33
+msgid "record"
+msgstr "பதிவு"
+
+#: apps/core/models.py:34
+msgid "details"
+msgstr "விவரங்கள்"
+
+#: apps/core/models.py:35
+msgid "when"
+msgstr "எப்போது"
+
+#: apps/core/models.py:39
+msgid "audit log entry"
+msgstr "தணிக்கைப் பதிவு"
+
+#: apps/core/models.py:40
+msgid "audit log"
+msgstr "தணிக்கைப் பதிவேடு"
+
+#: apps/events/admin.py:37
+msgid "Cancel the selected events"
+msgstr "தேர்ந்தெடுத்த நிகழ்வுகளை ரத்து செய்யவும்"
+
+#: apps/events/apps.py:8
+msgid "Events"
+msgstr "நிகழ்வுகள்"
+
+#: apps/events/models.py:16
+msgid "Food drive"
+msgstr "உணவு சேகரிப்பு இயக்கம்"
+
+#: apps/events/models.py:17
+msgid "Volunteering"
+msgstr "தன்னார்வப் பணி"
+
+#: apps/events/models.py:18
+msgid "Food distribution"
+msgstr "உணவு விநியோகம்"
+
+#: apps/events/models.py:19
+msgid "Awareness"
+msgstr "விழிப்புணர்வு"
+
+#: apps/events/models.py:20
+msgid "Workshop"
+msgstr "பயிலரங்கு"
+
+#: apps/events/models.py:21 apps/listings/models.py:21
+msgid "Other"
+msgstr "பிற"
+
+#: apps/events/models.py:24
+msgid "Published"
+msgstr "வெளியிடப்பட்டது"
+
+#: apps/events/models.py:25 apps/requests/models.py:14
+msgid "Cancelled"
+msgstr "ரத்து செய்யப்பட்டது"
+
+#: apps/events/models.py:28
+msgid "organiser"
+msgstr "ஏற்பாட்டாளர்"
+
+#: apps/events/models.py:30
+msgid "title"
+msgstr "தலைப்பு"
+
+#: apps/events/models.py:31 apps/listings/models.py:57
+msgid "description"
+msgstr "விவரம்"
+
+#: apps/events/models.py:32
+msgid "type"
+msgstr "வகை"
+
+#: apps/events/models.py:36
+msgid "place"
+msgstr "இடம்"
+
+#: apps/events/models.py:38
+msgid "starts"
+msgstr "தொடக்கம்"
+
+#: apps/events/models.py:39
+msgid "ends"
+msgstr "முடிவு"
+
+#: apps/events/models.py:40
+msgid "places"
+msgstr "இடங்கள்"
+
+#: apps/events/models.py:41 apps/listings/models.py:69
+msgid "contact phone"
+msgstr "தொடர்புக் கைபேசி"
+
+#: apps/events/models.py:42
+msgid "contact email"
+msgstr "தொடர்பு மின்னஞ்சல்"
+
+#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:76 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
+msgid "status"
+msgstr "நிலை"
+
+#: apps/events/models.py:49
+msgid "event"
+msgstr "நிகழ்வு"
+
+#: apps/events/models.py:50
+msgid "events"
+msgstr "நிகழ்வுகள்"
+
+#: apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:104
+msgid "photo"
+msgstr "புகைப்படம்"
+
+#: apps/events/models.py:86
+msgid "event sign-up"
+msgstr "நிகழ்வில் இணைவு"
+
+#: apps/events/models.py:87
+msgid "event sign-ups"
+msgstr "நிகழ்வு இணைவுகள்"
+
+#: apps/events/models.py:101
+msgid "event email subscriber"
+msgstr "நிகழ்வு மின்னஞ்சல் சந்தாதாரர்"
+
+#: apps/events/models.py:102
+msgid "event email subscribers"
+msgstr "நிகழ்வு மின்னஞ்சல் சந்தாதாரர்கள்"
+
+#: apps/events/services.py:36
+msgid "Only NGO accounts can do this."
+msgstr "இதை அரச சார்பற்ற நிறுவனக் கணக்குகள் மட்டுமே செய்ய முடியும்."
+
+#: apps/events/services.py:38 apps/requests/services.py:44
+msgid "Your organisation is waiting for admin approval."
+msgstr "உங்கள் நிறுவனம் நிர்வாகியின் ஒப்புதலுக்காகக் காத்திருக்கிறது."
+
+#: apps/events/services.py:43
+msgid "Give the event a title."
+msgstr "நிகழ்வுக்கு ஒரு தலைப்பைக் கொடுக்கவும்."
+
+#: apps/events/services.py:45
+msgid "Choose an event type."
+msgstr "நிகழ்வு வகையைத் தேர்ந்தெடுக்கவும்."
+
+#: apps/events/services.py:47
+msgid "The event must start in the future."
+msgstr "நிகழ்வு எதிர்காலத்தில் தொடங்க வேண்டும்."
+
+#: apps/events/services.py:49
+msgid "The event must end after it starts."
+msgstr "நிகழ்வு தொடங்கிய பிறகே முடிய வேண்டும்."
+
+#: apps/events/services.py:52
+msgid "Places must be at least 1."
+msgstr "இடங்கள் குறைந்தது 1 ஆக இருக்க வேண்டும்."
+
+#: apps/events/services.py:55
+#, python-format
+msgid "%(count)s people have already joined, so places cannot be fewer than that."
+msgstr "ஏற்கனவே %(count)s பேர் இணைந்துள்ளதால், இடங்களை அதைவிடக் குறைக்க முடியாது."
+
+#: apps/events/services.py:63 apps/events/services.py:136
+msgid "Event not found."
+msgstr "நிகழ்வு கிடைக்கவில்லை."
+
+#: apps/events/services.py:65 apps/events/services.py:94
+msgid "You can only change your own events."
+msgstr "உங்கள் சொந்த நிகழ்வுகளை மட்டுமே மாற்ற முடியும்."
+
+#: apps/events/services.py:131
+msgid "Sign in to join events."
+msgstr "நிகழ்வுகளில் இணைய உள்நுழையவும்."
+
+#: apps/events/services.py:133
+msgid "The admin moderates events and does not join them."
+msgstr "நிர்வாகி நிகழ்வுகளை மேற்பார்வையிடுவார்; அவற்றில் இணைவதில்லை."
+
+#: apps/events/services.py:138
+msgid "This event was cancelled."
+msgstr "இந்த நிகழ்வு ரத்து செய்யப்பட்டது."
+
+#: apps/events/services.py:140
+msgid "You are the organiser of this event."
+msgstr "நீங்கள் இந்த நிகழ்வின் ஏற்பாட்டாளர்."
+
+#: apps/events/services.py:142
+msgid "This event has already taken place."
+msgstr "இந்த நிகழ்வு ஏற்கனவே நடந்து முடிந்தது."
+
+#: apps/events/services.py:147
+msgid "Sorry, this event is full."
+msgstr "மன்னிக்கவும், இந்த நிகழ்வில் இடங்கள் நிரம்பிவிட்டன."
+
+#: apps/events/services.py:162
+msgid "Enter a valid email address."
+msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
+
+#: apps/feedback/admin.py:29
+msgid "Reopen"
+msgstr "மீண்டும் திறக்கவும்"
+
+#: apps/feedback/apps.py:8
+msgid "Feedback"
+msgstr "கருத்து"
+
+#: apps/feedback/models.py:11 apps/reports/models.py:16
+msgid "Open"
+msgstr "திறந்துள்ளது"
+
+#: apps/feedback/models.py:12
+msgid "Answered"
+msgstr "பதிலளிக்கப்பட்டது"
+
+#: apps/feedback/models.py:15
+msgid "from"
+msgstr "அனுப்பியவர்"
+
+#: apps/feedback/models.py:19 apps/ratings/models.py:11 apps/requests/models.py:38
+msgid "food request"
+msgstr "உணவுக் கோரிக்கை"
+
+#: apps/feedback/models.py:25 apps/ratings/models.py:19
+msgid "stars"
+msgstr "நட்சத்திரங்கள்"
+
+#: apps/feedback/models.py:26 apps/ratings/models.py:20
+msgid "comment"
+msgstr "கருத்துரை"
+
+#: apps/feedback/models.py:28
+msgid "reply"
+msgstr "பதில்"
+
+#: apps/feedback/models.py:30
+msgid "sent"
+msgstr "அனுப்பிய நாள்"
+
+#: apps/feedback/models.py:35 apps/feedback/models.py:36
+msgid "feedback"
+msgstr "கருத்து"
+
+#: apps/feedback/services.py:27
+msgid "Sign in to send feedback."
+msgstr "கருத்தை அனுப்ப உள்நுழையவும்."
+
+#: apps/feedback/services.py:29
+msgid "The admin reads feedback and does not send it."
+msgstr "நிர்வாகி கருத்துகளைப் படிப்பார்; அனுப்புவதில்லை."
+
+#: apps/feedback/services.py:32
+msgid "Write your feedback."
+msgstr "உங்கள் கருத்தை எழுதவும்."
+
+#: apps/feedback/services.py:34
+#, python-format
+msgid "Keep it to %(count)s characters or fewer."
+msgstr "%(count)s எழுத்துகள் அல்லது அதற்குக் குறைவாக எழுதவும்."
+
+#: apps/feedback/services.py:36 apps/ratings/services.py:25
+msgid "Choose 1 to 5 stars."
+msgstr "1 முதல் 5 நட்சத்திரங்களைத் தேர்ந்தெடுக்கவும்."
+
+#: apps/feedback/services.py:43 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:75 apps/requests/services.py:86 apps/requests/services.py:119
+msgid "Request not found."
+msgstr "கோரிக்கை கிடைக்கவில்லை."
+
+#: apps/feedback/services.py:45
+msgid "Feedback can only be about a completed handover."
+msgstr "நிறைவுற்ற ஒப்படைப்பு பற்றி மட்டுமே கருத்து தெரிவிக்க முடியும்."
+
+#: apps/feedback/services.py:52
+msgid "You have already sent feedback about this handover."
+msgstr "இந்த ஒப்படைப்பு பற்றி ஏற்கனவே கருத்து அனுப்பியுள்ளீர்கள்."
+
+#: apps/feedback/services.py:63
+msgid "Write a reply."
+msgstr "ஒரு பதிலை எழுதவும்."
+
+#: apps/feedback/services.py:66 apps/feedback/services.py:82
+msgid "Feedback not found."
+msgstr "கருத்து கிடைக்கவில்லை."
+
+#: apps/listings/admin.py:40
+msgid "Close the selected listings"
+msgstr "தேர்ந்தெடுத்த உணவு வழங்கல்களை மூடவும்"
+
+#: apps/listings/admin.py:42
+msgid "Closed by the admin."
+msgstr "நிர்வாகியால் மூடப்பட்டது."
+
+#: apps/listings/apps.py:8
+msgid "Food listings"
+msgstr "உணவு வழங்கல்கள்"
+
+#: apps/listings/models.py:14
+msgid "Cooked meals"
+msgstr "சமைத்த உணவுகள்"
+
+#: apps/listings/models.py:15
+msgid "Rice and grains"
+msgstr "அரிசி மற்றும் தானியங்கள்"
+
+#: apps/listings/models.py:16
+msgid "Vegetables and fruit"
+msgstr "காய்கறிகள் மற்றும் பழங்கள்"
+
+#: apps/listings/models.py:17
+msgid "Bakery"
+msgstr "பேக்கரி பொருட்கள்"
+
+#: apps/listings/models.py:18
+msgid "Dairy and eggs"
+msgstr "பால் பொருட்கள் மற்றும் முட்டைகள்"
+
+#: apps/listings/models.py:19
+msgid "Packaged food"
+msgstr "பொதி செய்யப்பட்ட உணவு"
+
+#: apps/listings/models.py:20
+msgid "Drinks"
+msgstr "பானங்கள்"
+
+#: apps/listings/models.py:29
+msgid "packs"
+msgstr "பொதிகள்"
+
+#: apps/listings/models.py:30
+msgid "packets"
+msgstr "பாக்கெட்டுகள்"
+
+#: apps/listings/models.py:31
+msgid "portions"
+msgstr "பங்குகள்"
+
+#: apps/listings/models.py:32
+msgid "pieces"
+msgstr "துண்டுகள்"
+
+#: apps/listings/models.py:33
+msgid "boxes"
+msgstr "பெட்டிகள்"
+
+#: apps/listings/models.py:34
+msgid "loaves"
+msgstr "ரொட்டிகள்"
+
+#: apps/listings/models.py:35
+msgid "meals"
+msgstr "உணவுகள்"
+
+#: apps/listings/models.py:39
+msgid "Pickup"
+msgstr "எடுத்தல்"
+
+#: apps/listings/models.py:40
+msgid "Delivery"
+msgstr "விநியோகம்"
+
+#: apps/listings/models.py:41
+msgid "Pickup or delivery"
+msgstr "எடுத்தல் அல்லது விநியோகம்"
+
+#: apps/listings/models.py:48
+msgid "Available"
+msgstr "கிடைக்கிறது"
+
+#: apps/listings/models.py:49
+msgid "All requested"
+msgstr "அனைத்தும் கோரப்பட்டன"
+
+#: apps/listings/models.py:50 apps/requests/models.py:18
+msgid "Expired"
+msgstr "காலாவதியானது"
+
+#: apps/listings/models.py:51
+msgid "Closed"
+msgstr "மூடப்பட்டது"
+
+#: apps/listings/models.py:54 apps/requests/machine.py:75
+msgid "donor"
+msgstr "நன்கொடையாளர்"
+
+#: apps/listings/models.py:56
+msgid "food"
+msgstr "உணவு"
+
+#: apps/listings/models.py:58
+msgid "category"
+msgstr "வகை"
+
+#: apps/listings/models.py:59
+msgid "unit"
+msgstr "அலகு"
+
+#: apps/listings/models.py:60
+msgid "total quantity"
+msgstr "மொத்த அளவு"
+
+#: apps/listings/models.py:61
+msgid "quantity left"
+msgstr "மீதமுள்ள அளவு"
+
+#: apps/listings/models.py:65
+msgid "town or area"
+msgstr "நகரம் அல்லது பகுதி"
+
+#: apps/listings/models.py:67
+msgid "pickup point"
+msgstr "எடுக்கும் இடம்"
+
+#: apps/listings/models.py:68
+msgid "pickup address"
+msgstr "எடுக்கும் முகவரி"
+
+#: apps/listings/models.py:72
+msgid "prepared at"
+msgstr "தயாரித்த நேரம்"
+
+#: apps/listings/models.py:73
+msgid "expires at"
+msgstr "காலாவதி நேரம்"
+
+#: apps/listings/models.py:74
+msgid "pickup or delivery"
+msgstr "எடுத்தல் அல்லது விநியோகம்"
+
+#: apps/listings/models.py:75
+msgid "safe and not expired"
+msgstr "உண்பதற்குப் பாதுகாப்பானது, காலாவதியாகவில்லை"
+
+#: apps/listings/models.py:77
+msgid "posted"
+msgstr "பதிவிட்ட நாள்"
+
+#: apps/listings/models.py:82 apps/requests/models.py:24
+msgid "food listing"
+msgstr "உணவு வழங்கல்"
+
+#: apps/listings/models.py:83
+msgid "food listings"
+msgstr "உணவு வழங்கல்கள்"
+
+#: apps/listings/services.py:57
+msgid "This food listing no longer exists."
+msgstr "இந்த உணவு வழங்கல் இனி இல்லை."
+
+#: apps/listings/services.py:75 apps/requests/services.py:34
+msgid "Ask for more than 0."
+msgstr "0-க்கு மேல் கோரவும்."
+
+#: apps/listings/services.py:78
+msgid "This food is no longer available."
+msgstr "இந்த உணவு இனி கிடைக்காது."
+
+#: apps/listings/services.py:81
+#, python-format
+msgid "Only %(quantity)s %(unit)s left."
+msgstr "%(quantity)s %(unit)s மட்டுமே மீதமுள்ளது."
+
+#: apps/listings/services.py:123 apps/requests/services.py:32
+msgid "Quantity must be a number."
+msgstr "அளவு ஒரு எண்ணாக இருக்க வேண்டும்."
+
+#: apps/listings/services.py:125
+msgid "Quantity must be more than 0."
+msgstr "அளவு 0-க்கு மேல் இருக்க வேண்டும்."
+
+#: apps/listings/services.py:132
+msgid "The expiry time must be in the future."
+msgstr "காலாவதி நேரம் எதிர்காலத்தில் இருக்க வேண்டும்."
+
+#: apps/listings/services.py:134
+#, python-format
+msgid "Surplus food should be shared within %(days)s days."
+msgstr "மிகை உணவை %(days)s நாட்களுக்குள் பகிர வேண்டும்."
+
+#: apps/listings/services.py:139
+msgid "Only donors can post food."
+msgstr "நன்கொடையாளர்கள் மட்டுமே உணவைப் பகிர முடியும்."
+
+#: apps/listings/services.py:146
+msgid "Please confirm that this food is safe to eat and not expired."
+msgstr "இந்த உணவு உண்பதற்குப் பாதுகாப்பானது, காலாவதியாகவில்லை என்பதை உறுதிப்படுத்தவும்."
+
+#: apps/listings/services.py:149 apps/listings/services.py:215
+msgid "Say what the food is."
+msgstr "உணவு என்னவென்று குறிப்பிடவும்."
+
+#: apps/listings/services.py:151 apps/listings/services.py:217
+msgid "Choose a food category."
+msgstr "உணவு வகையைத் தேர்ந்தெடுக்கவும்."
+
+#: apps/listings/services.py:153
+msgid "Choose a unit."
+msgstr "ஒரு அலகைத் தேர்ந்தெடுக்கவும்."
+
+#: apps/listings/services.py:155 apps/listings/services.py:219
+msgid "Choose pickup, delivery or both."
+msgstr "எடுத்தல், விநியோகம் அல்லது இரண்டையும் தேர்ந்தெடுக்கவும்."
+
+#: apps/listings/services.py:159
+msgid "The preparation time cannot be in the future."
+msgstr "தயாரித்த நேரம் எதிர்காலத்தில் இருக்க முடியாது."
+
+#: apps/listings/services.py:161
+msgid "Add at least one photo of the food."
+msgstr "உணவின் குறைந்தது ஒரு புகைப்படத்தைச் சேர்க்கவும்."
+
+#: apps/listings/services.py:163
+#, python-format
+msgid "You can add up to %(count)s photos."
+msgstr "நீங்கள் %(count)s புகைப்படங்கள் வரை சேர்க்கலாம்."
+
+#: apps/listings/services.py:196 apps/listings/services.py:236 apps/requests/services.py:149
+msgid "You can only change your own listings."
+msgstr "உங்கள் சொந்த உணவு வழங்கல்களை மட்டுமே மாற்ற முடியும்."
+
+#: apps/listings/services.py:198
+msgid "This listing is closed."
+msgstr "இந்த உணவு வழங்கல் மூடப்பட்டுள்ளது."
+
+#: apps/listings/services.py:204
+#, python-format
+msgid "%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower."
+msgstr "%(quantity)s %(unit)s ஏற்கனவே கோரப்பட்டுள்ளது அல்லது ஒப்படைக்கப்பட்டுள்ளது, எனவே மொத்த அளவை அதைவிடக் குறைக்க முடியாது."
+
+#: apps/listings/services.py:238
+msgid "Someone has already requested this food. Close the listing instead."
+msgstr "ஒருவர் ஏற்கனவே இந்த உணவைக் கோரியுள்ளார். அதற்குப் பதிலாக உணவு வழங்கலை மூடவும்."
+
+#: apps/notifications/apps.py:8
+msgid "Notifications"
+msgstr "அறிவிப்புகள்"
+
+#: apps/notifications/kinds.py:25
+#, python-format
+msgid "%(who)s requested your food"
+msgstr "%(who)s உங்கள் உணவைக் கோரியுள்ளார்"
+
+#: apps/notifications/kinds.py:26
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s. It is held for them until you answer."
+msgstr "%(food)s %(qty)s %(unit)s. நீங்கள் பதிலளிக்கும் வரை அது அவர்களுக்காக ஒதுக்கப்பட்டுள்ளது."
+
+#: apps/notifications/kinds.py:29
+msgid "Your request was accepted"
+msgstr "உங்கள் கோரிக்கை ஏற்கப்பட்டது"
+
+#: apps/notifications/kinds.py:30
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s is yours. You can now see the pickup details."
+msgstr "%(food)s %(qty)s %(unit)s உங்களுடையது. இப்போது எடுக்கும் விவரங்களைப் பார்க்கலாம்."
+
+#: apps/notifications/kinds.py:32
+msgid "Your request was declined"
+msgstr "உங்கள் கோரிக்கை நிராகரிக்கப்பட்டது"
+
+#: apps/notifications/kinds.py:32 apps/notifications/kinds.py:41
+#, python-format
+msgid "%(food)s. Reason: %(reason)s"
+msgstr "%(food)s. காரணம்: %(reason)s"
+
+#: apps/notifications/kinds.py:33
+msgid "Your request expired"
+msgstr "உங்கள் கோரிக்கை காலாவதியானது"
+
+#: apps/notifications/kinds.py:33
+#, python-format
+msgid "%(food)s expired before the donor answered."
+msgstr "நன்கொடையாளர் பதிலளிக்கும் முன் %(food)s காலாவதியானது."
+
+#: apps/notifications/kinds.py:34
+#, python-format
+msgid "%(who)s cancelled the request"
+msgstr "%(who)s கோரிக்கையை ரத்து செய்தார்"
+
+#: apps/notifications/kinds.py:34
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s is back on offer."
+msgstr "%(food)s %(qty)s %(unit)s மீண்டும் கிடைக்கிறது."
+
+#: apps/notifications/kinds.py:35
+#, python-format
+msgid "%(who)s marked the food as collected"
+msgstr "%(who)s உணவு பெறப்பட்டதாகக் குறித்தார்"
+
+#: apps/notifications/kinds.py:35
+#, python-format
+msgid "%(food)s"
+msgstr "%(food)s"
+
+#: apps/notifications/kinds.py:36
+msgid "Handover completed"
+msgstr "ஒப்படைப்பு நிறைவுற்றது"
+
+#: apps/notifications/kinds.py:36
+#, python-format
+msgid "%(food)s. Please rate how it went."
+msgstr "%(food)s. அது எப்படி நடந்தது என்பதை மதிப்பிடவும்."
+
+#: apps/notifications/kinds.py:38
+msgid "You were marked as not collecting the food"
+msgstr "நீங்கள் உணவைப் பெற வரவில்லை எனக் குறிக்கப்பட்டுள்ளது"
+
+#: apps/notifications/kinds.py:39
+#, python-format
+msgid "%(food)s. If this is a mistake, contact the donor."
+msgstr "%(food)s. இது தவறு என்றால், நன்கொடையாளரைத் தொடர்பு கொள்ளவும்."
+
+#: apps/notifications/kinds.py:41
+msgid "Your food listing was removed by the admin"
+msgstr "உங்கள் உணவு வழங்கல் நிர்வாகியால் அகற்றப்பட்டது"
+
+#: apps/notifications/kinds.py:42
+msgid "Your organisation is approved"
+msgstr "உங்கள் நிறுவனம் அங்கீகரிக்கப்பட்டது"
+
+#: apps/notifications/kinds.py:42
+msgid "You can now request food and publish events."
+msgstr "இப்போது நீங்கள் உணவைக் கோரலாம், நிகழ்வுகளை வெளியிடலாம்."
+
+#: apps/notifications/kinds.py:43
+msgid "Your organisation was not approved"
+msgstr "உங்கள் நிறுவனம் அங்கீகரிக்கப்படவில்லை"
+
+#: apps/notifications/kinds.py:43
+#, python-format
+msgid "Reason: %(reason)s"
+msgstr "காரணம்: %(reason)s"
+
+#: apps/notifications/kinds.py:44
+msgid "An event you joined was cancelled"
+msgstr "நீங்கள் இணைந்த ஒரு நிகழ்வு ரத்து செய்யப்பட்டது"
+
+#: apps/notifications/kinds.py:44
+#, python-format
+msgid "%(event)s"
+msgstr "%(event)s"
+
+#: apps/notifications/kinds.py:45
+msgid "You received a rating"
+msgstr "உங்களுக்கு ஒரு மதிப்பீடு கிடைத்தது"
+
+#: apps/notifications/kinds.py:45
+#, python-format
+msgid "%(stars)s stars for %(food)s."
+msgstr "%(food)s-க்கு %(stars)s நட்சத்திரங்கள்."
+
+#: apps/notifications/kinds.py:46
+msgid "The admin replied to your feedback"
+msgstr "நிர்வாகி உங்கள் கருத்துக்குப் பதிலளித்தார்"
+
+#: apps/notifications/kinds.py:46
+msgid "Open it to read the reply."
+msgstr "பதிலைப் படிக்க அதைத் திறக்கவும்."
+
+#: apps/notifications/models.py:11
+msgid "kind"
+msgstr "வகை"
+
+#: apps/notifications/models.py:19
+msgid "notification"
+msgstr "அறிவிப்பு"
+
+#: apps/notifications/models.py:20
+msgid "notifications"
+msgstr "அறிவிப்புகள்"
+
+#: apps/organisations/admin.py:24
+msgid "Approve the selected organisations"
+msgstr "தேர்ந்தெடுத்த நிறுவனங்களை அங்கீகரிக்கவும்"
+
+#: apps/organisations/admin.py:28
+msgid "Reject the selected organisations (write the reason on each first)"
+msgstr "தேர்ந்தெடுத்த நிறுவனங்களை நிராகரிக்கவும் (முதலில் ஒவ்வொன்றுக்கும் காரணத்தை எழுதவும்)"
+
 #: apps/organisations/models.py:10
 msgid "Waiting for approval"
 msgstr "ஒப்புதலுக்குக் காத்திருக்கிறது"
@@ -154,10 +875,6 @@ msgstr "நிறுவனத்தின் பெயர்"
 msgid "about the organisation"
 msgstr "நிறுவனம் பற்றி"
 
-#: apps/organisations/models.py:17
-msgid "status"
-msgstr "நிலை"
-
 #: apps/organisations/models.py:18
 msgid "reason for rejecting"
 msgstr "நிராகரிப்பதற்கான காரணம்"
@@ -170,15 +887,225 @@ msgstr "அரச சார்பற்ற நிறுவனச் சுயவ
 msgid "NGO profiles"
 msgstr "அரச சார்பற்ற நிறுவனச் சுயவிவரங்கள்"
 
-#: config/settings/base.py:144
+#: apps/organisations/services.py:17
+msgid "Organisation not found."
+msgstr "நிறுவனம் கிடைக்கவில்லை."
+
+#: apps/organisations/services.py:36
+msgid "Give a reason so the organisation knows what to fix."
+msgstr "நிறுவனம் எதைச் சரிசெய்ய வேண்டும் என்று அறிய ஒரு காரணத்தைக் கொடுக்கவும்."
+
+#: apps/ratings/apps.py:8
+msgid "Ratings"
+msgstr "மதிப்பீடுகள்"
+
+#: apps/ratings/models.py:14
+msgid "rated by"
+msgstr "மதிப்பிட்டவர்"
+
+#: apps/ratings/models.py:17
+msgid "rated"
+msgstr "மதிப்பிடப்பட்டவர்"
+
+#: apps/ratings/models.py:25
+msgid "rating"
+msgstr "மதிப்பீடு"
+
+#: apps/ratings/models.py:26
+msgid "ratings"
+msgstr "மதிப்பீடுகள்"
+
+#: apps/ratings/services.py:23
+msgid "You can rate once the handover is marked completed."
+msgstr "ஒப்படைப்பு நிறைவுற்றதாகக் குறிக்கப்பட்ட பின் மதிப்பிடலாம்."
+
+#: apps/ratings/services.py:32
+msgid "You have already rated this handover."
+msgstr "இந்த ஒப்படைப்பை ஏற்கனவே மதிப்பிட்டுள்ளீர்கள்."
+
+#: apps/reports/admin.py:24
+msgid "Mark as action taken"
+msgstr "நடவடிக்கை எடுக்கப்பட்டதாகக் குறிக்கவும்"
+
+#: apps/reports/admin.py:30
+msgid "Dismiss"
+msgstr "தள்ளுபடி செய்யவும்"
+
+#: apps/reports/apps.py:8
+msgid "Reports"
+msgstr "புகார்கள்"
+
+#: apps/reports/models.py:10
+msgid "Food listing"
+msgstr "உணவு வழங்கல்"
+
+#: apps/reports/models.py:11
+msgid "Person"
+msgstr "நபர்"
+
+#: apps/reports/models.py:12
+msgid "Event"
+msgstr "நிகழ்வு"
+
+#: apps/reports/models.py:13
+msgid "Food request"
+msgstr "உணவுக் கோரிக்கை"
+
+#: apps/reports/models.py:17
+msgid "Action taken"
+msgstr "நடவடிக்கை எடுக்கப்பட்டது"
+
+#: apps/reports/models.py:18
+msgid "Dismissed"
+msgstr "தள்ளுபடி செய்யப்பட்டது"
+
+#: apps/reports/models.py:22
+msgid "reported by"
+msgstr "புகாரளித்தவர்"
+
+#: apps/reports/models.py:28
+msgid "what"
+msgstr "எது"
+
+#: apps/reports/models.py:30 apps/requests/models.py:29
+msgid "reason"
+msgstr "காரணம்"
+
+#: apps/reports/models.py:32
+msgid "admin note"
+msgstr "நிர்வாகக் குறிப்பு"
+
+#: apps/reports/models.py:33
+msgid "reported"
+msgstr "புகாரளித்த நாள்"
+
+#: apps/reports/models.py:38
+msgid "report"
+msgstr "புகார்"
+
+#: apps/reports/models.py:39
+msgid "reports"
+msgstr "புகார்கள்"
+
+#: apps/reports/services.py:29
+msgid "Choose what you are reporting."
+msgstr "நீங்கள் எதைப் பற்றிப் புகாரளிக்கிறீர்கள் என்பதைத் தேர்ந்தெடுக்கவும்."
+
+#: apps/reports/services.py:31
+msgid "That item no longer exists."
+msgstr "அது இனி இல்லை."
+
+#: apps/reports/services.py:34
+msgid "Tell us what is wrong."
+msgstr "என்ன தவறு என்று எங்களிடம் சொல்லவும்."
+
+#: apps/reports/services.py:37
+msgid "You cannot report yourself."
+msgstr "உங்களைப் பற்றியே புகாரளிக்க முடியாது."
+
+#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:128
+msgid "That is not a valid status."
+msgstr "அது சரியான நிலை அல்ல."
+
+#: apps/reports/services.py:57
+msgid "Report not found."
+msgstr "புகார் கிடைக்கவில்லை."
+
+#: apps/requests/apps.py:8
+msgid "Food requests"
+msgstr "உணவுக் கோரிக்கைகள்"
+
+#: apps/requests/machine.py:60
+#, python-format
+msgid "The %(actor)s cannot mark a request as %(status)s."
+msgstr "%(actor)s ஒரு கோரிக்கையை %(status)s எனக் குறிக்க முடியாது."
+
+#: apps/requests/machine.py:65
+#, python-format
+msgid "A request that is %(current)s cannot be marked %(status)s."
+msgstr "%(current)s நிலையிலுள்ள கோரிக்கையை %(status)s எனக் குறிக்க முடியாது."
+
+#: apps/requests/machine.py:75 apps/requests/models.py:21
+msgid "recipient"
+msgstr "பெறுநர்"
+
+#: apps/requests/machine.py:75
+msgid "system"
+msgstr "அமைப்பு"
+
+#: apps/requests/models.py:11
+msgid "Pending"
+msgstr "நிலுவையில்"
+
+#: apps/requests/models.py:12
+msgid "Accepted"
+msgstr "ஏற்கப்பட்டது"
+
+#: apps/requests/models.py:13
+msgid "Declined"
+msgstr "நிராகரிக்கப்பட்டது"
+
+#: apps/requests/models.py:15
+msgid "Collected"
+msgstr "பெறப்பட்டது"
+
+#: apps/requests/models.py:16
+msgid "Completed"
+msgstr "நிறைவுற்றது"
+
+#: apps/requests/models.py:17
+msgid "No-show"
+msgstr "வரவில்லை"
+
+#: apps/requests/models.py:26
+msgid "quantity"
+msgstr "அளவு"
+
+#: apps/requests/models.py:27
+msgid "message"
+msgstr "செய்தி"
+
+#: apps/requests/models.py:33
+msgid "requested"
+msgstr "கோரிய நாள்"
+
+#: apps/requests/models.py:39
+msgid "food requests"
+msgstr "உணவுக் கோரிக்கைகள்"
+
+#: apps/requests/services.py:45
+msgid "Only recipients and approved NGOs can request food."
+msgstr "பெறுநர்களும் அங்கீகரிக்கப்பட்ட அரச சார்பற்ற நிறுவனங்களும் மட்டுமே உணவைக் கோர முடியும்."
+
+#: apps/requests/services.py:51
+msgid "You cannot request your own food."
+msgstr "உங்கள் சொந்த உணவைக் கோர முடியாது."
+
+#: apps/requests/services.py:54 apps/requests/services.py:62
+msgid "You already have an open request for this food."
+msgstr "இந்த உணவுக்கு ஏற்கனவே உங்களிடம் ஒரு திறந்த கோரிக்கை உள்ளது."
+
+#: apps/requests/services.py:114
+msgid "Please give a reason for declining."
+msgstr "நிராகரிப்பதற்கான காரணத்தைக் கொடுக்கவும்."
+
+#: apps/requests/services.py:118
+msgid "Only the donor can answer this request."
+msgstr "இந்தக் கோரிக்கைக்கு நன்கொடையாளர் மட்டுமே பதிலளிக்க முடியும்."
+
+#: apps/requests/services.py:153
+msgid "The donor closed this listing."
+msgstr "நன்கொடையாளர் இந்த உணவு வழங்கலை மூடினார்."
+
+#: config/settings/base.py:151
 msgid "English"
 msgstr "ஆங்கிலம்"
 
-#: config/settings/base.py:144
+#: config/settings/base.py:151
 msgid "Sinhala"
 msgstr "சிங்களம்"
 
-#: config/settings/base.py:144
+#: config/settings/base.py:151
 msgid "Tamil"
 msgstr "தமிழ்"
 
@@ -585,10 +1512,6 @@ msgstr "மின்னஞ்சல் முகவரிகள்"
 #: allauth
 msgid "created"
 msgstr "உருவாக்கப்பட்டது"
-
-#: allauth
-msgid "sent"
-msgstr "அனுப்பப்பட்டது"
 
 #: allauth
 msgid "key"
@@ -1363,10 +2286,6 @@ msgstr "நம்ப வேண்டாம்"
 #: allauth
 msgid "Enter a valid value."
 msgstr "சரியான மதிப்பை உள்ளிடவும்."
-
-#: allauth
-msgid "Enter a valid email address."
-msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
 
 #: allauth
 #, python-format

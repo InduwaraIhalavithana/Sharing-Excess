@@ -1,5 +1,5 @@
 """Build the Sinhala and Tamil catalogues: extract the site's strings, add the allauth strings the site shows,
-fill in translations from locale/site_si_ta.py and locale/allauth_si_ta.py, and compile.
+fill in translations from locale/site_si_ta.py, locale/domain_si_ta.py and locale/allauth_si_ta.py, and compile.
 
 Run inside the web container:  python scripts/build_translations.py
 """
@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "locale"))
 import allauth_si_ta  # noqa: E402
 import django_si_ta  # noqa: E402
+import domain_si_ta  # noqa: E402
 import en_overrides  # noqa: E402
 import site_si_ta  # noqa: E402
 
@@ -89,7 +90,12 @@ def main() -> None:
                 if pair:
                     e.msgstr = pair[idx]
             else:
-                pair = site_si_ta.TR.get(e.msgid) or allauth_si_ta.TR.get(e.msgid) or django_si_ta.TR.get(e.msgid)
+                pair = (
+                    site_si_ta.TR.get(e.msgid)
+                    or domain_si_ta.TR.get(e.msgid)
+                    or allauth_si_ta.TR.get(e.msgid)
+                    or django_si_ta.TR.get(e.msgid)
+                )
                 if pair:
                     e.msgstr = pair[idx]
             if "fuzzy" in e.flags:

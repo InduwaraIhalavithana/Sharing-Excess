@@ -1,0 +1,83 @@
+# Business rules and the tests that prove them
+
+Phase 2 is done when every v2 rule is proved by a test. The rules below were read from v2's code (`v2-final`:
+`backend/app/services/stock.py`, `routers/*.py`, `dependencies.py`); each row names the v3 test that proves it.
+Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a deliberate difference from v2.
+
+## Roles and accounts
+
+| # | Rule | Test |
+|---|---|---|
+| A1 | Only recipients and admin-approved NGOs can request food; a pending NGO is told it is waiting for approval | `test_requests.py::test_approved_ngos_can_request`, `::test_pending_ngos_wait_for_approval`, `::test_donors_and_the_admin_cannot_request` |
+| A2 | Only donors post food | `test_listings.py::test_only_donors_post_food` |
+| A3 | Suspended accounts cannot act. **Changed:** suspension also deactivates the account, so the person cannot sign in | `test_community.py::test_suspending_blocks_and_restoring_unblocks`, `test_listings.py::test_suspended_donors_cannot_post`, `test_requests.py::test_suspended_recipients_cannot_request` |
+| A4 | The admin account cannot be suspended, deleted or have its role changed from the panel | `test_community.py::test_the_admin_account_cannot_be_suspended`, `test_accounts.py::test_the_admin_account_cannot_be_deleted_from_the_panel` |
+| A5 | The admin approves NGOs, or rejects them with a reason the NGO sees; the decision is logged | `test_community.py::test_rejecting_an_ngo_needs_a_reason_the_ngo_sees`, `::test_approving_an_ngo_lets_it_request_food_and_shows_it_in_the_directory` |
+| A6 | The NGO directory lists approved, active organisations only, without email or phone | `test_community.py::test_approving_an_ngo_lets_it_request_food_and_shows_it_in_the_directory` |
+
+## Listings and stock
+
+| # | Rule | Test |
+|---|---|---|
+| L1 | A listing is live at once, with all its quantity available | `test_listings.py::test_a_new_listing_is_live_at_once_with_all_its_stock` |
+| L2 | Posting needs the safety confirmation, a quantity above 0 (at most 100,000), a known category, unit and pickup/delivery choice, and a name | `test_listings.py::test_posting_rules` |
+| L3 | Expiry is in the future and at most 30 days ahead; the preparation time is not in the future | `test_listings.py::test_posting_rules`, `::test_prepared_time_cannot_be_in_the_future` |
+| L4 | One to three photos | `test_listings.py::test_one_to_three_photos` |
+| L5 | `0 ≤ available ≤ total`, enforced by a database CHECK constraint as the last line of defence | `test_listings.py::test_the_database_refuses_impossible_stock` |
+| L6 | Status follows the stock and the clock: all requested at 0, available again when stock returns; closed is never overridden | `test_listings.py::test_hold_and_release_keep_status_in_step`, `::test_a_closed_listing_stays_closed_whatever_the_stock` |
+| L7 | The total can be edited but never below what is held; only the donor edits; closed listings are frozen | `test_listings.py::test_the_total_can_change_but_never_below_what_is_held`, `::test_only_the_donor_edits_and_closed_listings_are_frozen`, `::test_editing_checks_the_same_rules` |
+| L8 | Food nobody requested can be deleted; anything with requests is closed instead; the admin can delete any listing (logged) | `test_listings.py::test_food_nobody_asked_for_can_be_deleted`, `::test_food_with_requests_must_be_closed_instead`, `::test_the_admin_can_delete_any_listing_and_it_is_logged` |
+| L9 | Closing declines unanswered requests (stock returned) and lets accepted handovers go on; the admin's close is logged and the donor told | `test_requests.py::test_closing_declines_unanswered_requests_but_keeps_accepted_ones`, `::test_closing_rules`, `test_domain_plumbing.py::test_declines_carry_the_reason_and_closing_by_the_admin_tells_the_donor` |
+| L10 | Listings expire at their expiry time: unanswered requests expire and return their stock; agreed handovers are kept | `test_requests.py::test_expiry_ends_unanswered_requests_and_returns_their_stock` |
+| L11 | **New:** the map shows a point snapped to a ~1 km grid, never the exact pickup spot | `test_listings.py::test_the_public_point_is_snapped_and_never_the_exact_spot`, `::test_snapping_keeps_nearby_points_in_the_same_cell` |
+
+## Nearest first
+
+| # | Rule | Test |
+|---|---|---|
+| N1 | Own district, then neighbouring districts, then the rest; within each, the soonest expiry first | `test_listings.py::test_own_district_then_neighbours_then_the_rest_then_soonest_expiry` |
+| N2 | Neighbours come from the real boundaries (58 pairs, symmetric; v2's table was wrong on 8 pairs) | `test_geo.py` |
+| N3 | **New:** with a shared location, the closest food comes first, optionally within a radius | `test_listings.py::test_with_a_location_the_closest_food_comes_first` |
+| N4 | Expired, closed and fully requested food never shows; filters by category, pickup/delivery, district | `test_listings.py::test_the_feed_hides_expired_closed_and_fully_requested_food`, `::test_feed_filters` |
+
+## Requests and handovers
+
+| # | Rule | Test |
+|---|---|---|
+| R1 | A request holds its quantity at once | `test_requests.py::test_a_request_holds_its_quantity_at_once` |
+| R2 | Nobody asks for more than is left, for expired or closed food, or for their own food | `test_requests.py::test_cannot_ask_for_more_than_is_left`, `::test_expired_and_closed_food_cannot_be_requested`, `::test_nobody_requests_their_own_food` |
+| R3 | One open (pending or accepted) request per person per listing. **Changed:** also a partial unique index in the database | `test_requests.py::test_one_open_request_per_person_per_listing` |
+| R4 | Two people can never be promised the same portion (row lock + CHECK constraint) | `test_race.py::test_two_people_and_the_last_portion_exactly_one_gets_it`, `::test_many_people_never_oversell` |
+| R5 | **New:** a double-click or retry never creates two requests (idempotency key), even from two tabs at once | `test_requests.py::test_a_double_click_or_retry_never_creates_two_requests`, `test_race.py::test_the_same_double_click_from_two_tabs_makes_one_request` |
+| R6 | Only the donor answers; declining needs a reason and returns the stock; a request is answered once | `test_requests.py::test_declining_needs_a_reason_and_returns_the_stock`, `::test_only_the_donor_answers`, `::test_a_request_is_answered_once` |
+| R7 | Contact details are shared only between the donor and the accepted recipient | `test_requests.py::test_accepting_keeps_the_hold_and_shares_contact_details`, `::test_nobody_else_sees_contact_details` |
+| R8 | **New:** contact details are hidden again 30 days after the handover was completed | `test_requests.py::test_contact_details_are_hidden_30_days_after_completion` |
+| R9 | The lifecycle follows the transition table only (who may move a request where) | `test_stock_properties.py::test_random_walks_only_take_listed_moves`, `test_requests.py::test_full_handover_collect_then_complete`, `::test_the_donor_can_complete_straight_from_accepted`, `::test_the_recipient_completes_only_after_collecting` |
+| R10 | Cancelling (recipient while pending or accepted; donor once accepted) and no-show (donor only) return the stock | `test_requests.py::test_cancelling_an_accepted_request_returns_the_stock`, `::test_the_recipient_can_cancel_while_pending_but_the_donor_declines_instead`, `::test_no_show_is_the_donors_call_and_returns_the_stock` |
+| R11 | Final statuses never move, and stock is released at most once | `test_requests.py::test_final_statuses_do_not_move`, `test_stock_properties.py::test_final_statuses_have_no_way_out` |
+| R12 | Whatever happens, in any order: `0 ≤ available ≤ total` and `available + held = total` | `test_stock_properties.py::test_any_sequence_keeps_the_stock_right` (Hypothesis), `test_requests.py::test_available_plus_held_equals_total` |
+| R13 | Strangers are told a request does not exist (404, not 403) | `test_requests.py::test_strangers_cannot_touch_a_request`, `::test_only_the_donor_answers` |
+| R14 | Recipients see their requests, donors the requests on their food, the admin all | `test_requests.py::test_who_sees_which_requests` |
+| R15 | Each step notifies the other side, in the reader's language | `test_domain_plumbing.py::test_a_request_notifies_the_donor_then_each_step_the_other_side`, `::test_every_kind_renders_in_every_language` |
+
+## Ratings, reports, events, feedback
+
+| # | Rule | Test |
+|---|---|---|
+| C1 | After a completed handover each side rates the other once, 1 to 5 stars | `test_community.py::test_both_sides_rate_each_other_once`, `::test_ratings_only_after_completion`, `::test_stars_are_one_to_five`, `::test_outsiders_cannot_rate` |
+| C2 | Anyone, signed in or not, can report a listing, person, event or request; not themselves; a repeat while open adds nothing | `test_community.py::test_anyone_can_report_even_signed_out`, `::test_reporting_twice_while_open_adds_nothing`, `::test_report_rules` |
+| C3 | The admin marks reports as actioned or dismissed (logged) | `test_community.py::test_the_admin_resolves_reports_and_it_is_logged` |
+| C4 | Only approved NGOs publish events; events start in the future and end after they start; places at least 1 | `test_community.py::test_approved_ngos_publish_events`, `::test_pending_ngos_and_other_roles_cannot_publish`, `::test_event_rules` |
+| C5 | Joining respects places, once per person; not for the admin, the organiser, cancelled or past events | `test_community.py::test_joining_respects_capacity_and_is_idempotent`, `::test_who_cannot_join`, `::test_signups_are_unique` |
+| C6 | Places cannot drop below the number who joined; only the organiser edits; the admin can cancel and delete (logged) | `test_community.py::test_capacity_cannot_drop_below_who_joined`, `::test_only_the_organiser_edits_but_the_admin_can_cancel_and_delete` |
+| C7 | **New:** "Happening now" covers running events; one without an end time counts as running for 3 hours | `test_community.py::test_happening_now` |
+| C8 | Anyone can subscribe to event emails (one row per address) | `test_community.py::test_anyone_can_subscribe_to_event_emails` |
+| C9 | Members (not the admin) send feedback up to 3,000 characters, optionally 1-5 stars and about one completed handover once; the admin replies or reopens | `test_community.py::test_members_send_feedback_and_the_admin_replies`, `::test_feedback_rules`, `::test_feedback_about_a_handover_once_and_only_when_completed` |
+
+## Admin panel
+
+| # | Rule | Test |
+|---|---|---|
+| P1 | Admin actions (approve/reject NGOs, close listings, resolve reports, suspend) go through the same services and land in the audit log | `test_domain_plumbing.py::test_admin_actions_use_the_services_and_are_logged` |
+| P2 | Requests and the audit log are read-only in the panel | `test_domain_plumbing.py::test_requests_and_the_audit_log_are_read_only_in_the_admin` |
+| P3 | Every admin page opens in English, Sinhala and Tamil | `test_domain_plumbing.py::test_every_admin_page_opens_in_every_language` |

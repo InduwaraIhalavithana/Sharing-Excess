@@ -5,6 +5,8 @@ from unfold.admin import ModelAdmin
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from apps.accounts.models import User
+from apps.accounts.services import set_suspended
+from apps.core.admin import run_for_each
 
 
 @admin.register(User)
@@ -23,6 +25,7 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
         (_("Status"), {"fields": ["is_active", "is_suspended"]}),
         (_("Dates"), {"fields": ["last_login", "date_joined"]}),
     ]
+    actions = ["suspend_selected", "restore_selected"]
     add_fieldsets = [(None, {"classes": ["wide"], "fields": ["email", "name", "password1", "password2"]})]
 
     def has_delete_permission(self, request, obj=None):
@@ -34,3 +37,11 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
         if obj and obj.is_admin:
             fields += ["role", "is_active", "is_suspended"]
         return fields
+
+    @admin.action(description=_("Suspend the selected accounts"))
+    def suspend_selected(self, request, queryset):
+        run_for_each(self, request, queryset, lambda u: set_suspended(request.user, u.pk, True))
+
+    @admin.action(description=_("Restore the selected accounts"))
+    def restore_selected(self, request, queryset):
+        run_for_each(self, request, queryset, lambda u: set_suspended(request.user, u.pk, False))

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 05:26+0530\n"
+"POT-Creation-Date: 2026-11-29 06:35+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,16 +18,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:22
+#: apps/accounts/admin.py:24
 msgid "Profile"
 msgstr ""
 
-#: apps/accounts/admin.py:23
+#: apps/accounts/admin.py:25
 msgid "Status"
 msgstr ""
 
-#: apps/accounts/admin.py:24
+#: apps/accounts/admin.py:26
 msgid "Dates"
+msgstr ""
+
+#: apps/accounts/admin.py:41
+msgid "Suspend the selected accounts"
+msgstr ""
+
+#: apps/accounts/admin.py:45
+msgid "Restore the selected accounts"
 msgstr ""
 
 #: apps/accounts/forms.py:9
@@ -98,7 +106,7 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: apps/accounts/models.py:34
+#: apps/accounts/models.py:34 apps/events/models.py:97
 msgid "email address"
 msgstr ""
 
@@ -110,7 +118,7 @@ msgstr ""
 msgid "role"
 msgstr ""
 
-#: apps/accounts/models.py:38
+#: apps/accounts/models.py:38 apps/events/models.py:34 apps/listings/models.py:63
 msgid "district"
 msgstr ""
 
@@ -134,6 +142,719 @@ msgstr ""
 msgid "users"
 msgstr ""
 
+#: apps/accounts/services.py:51 apps/feedback/services.py:60 apps/feedback/services.py:79 apps/organisations/services.py:14 apps/reports/services.py:52
+msgid "Only the admin can do this."
+msgstr ""
+
+#: apps/accounts/services.py:54
+msgid "Account not found."
+msgstr ""
+
+#: apps/accounts/services.py:56
+msgid "The admin account cannot be changed here."
+msgstr ""
+
+#: apps/core/admin.py:22
+#, python-format
+msgid "Done: %(count)s."
+msgstr ""
+
+#: apps/core/models.py:28
+msgid "by"
+msgstr ""
+
+#: apps/core/models.py:30
+msgid "action"
+msgstr ""
+
+#: apps/core/models.py:31
+msgid "record type"
+msgstr ""
+
+#: apps/core/models.py:32 apps/reports/models.py:29
+msgid "record number"
+msgstr ""
+
+#: apps/core/models.py:33
+msgid "record"
+msgstr ""
+
+#: apps/core/models.py:34
+msgid "details"
+msgstr ""
+
+#: apps/core/models.py:35
+msgid "when"
+msgstr ""
+
+#: apps/core/models.py:39
+msgid "audit log entry"
+msgstr ""
+
+#: apps/core/models.py:40
+msgid "audit log"
+msgstr ""
+
+#: apps/events/admin.py:37
+msgid "Cancel the selected events"
+msgstr ""
+
+#: apps/events/apps.py:8
+msgid "Events"
+msgstr ""
+
+#: apps/events/models.py:16
+msgid "Food drive"
+msgstr ""
+
+#: apps/events/models.py:17
+msgid "Volunteering"
+msgstr ""
+
+#: apps/events/models.py:18
+msgid "Food distribution"
+msgstr ""
+
+#: apps/events/models.py:19
+msgid "Awareness"
+msgstr ""
+
+#: apps/events/models.py:20
+msgid "Workshop"
+msgstr ""
+
+#: apps/events/models.py:21 apps/listings/models.py:21
+msgid "Other"
+msgstr ""
+
+#: apps/events/models.py:24
+msgid "Published"
+msgstr ""
+
+#: apps/events/models.py:25 apps/requests/models.py:14
+msgid "Cancelled"
+msgstr ""
+
+#: apps/events/models.py:28
+msgid "organiser"
+msgstr ""
+
+#: apps/events/models.py:30
+msgid "title"
+msgstr ""
+
+#: apps/events/models.py:31 apps/listings/models.py:57
+msgid "description"
+msgstr ""
+
+#: apps/events/models.py:32
+msgid "type"
+msgstr ""
+
+#: apps/events/models.py:36
+msgid "place"
+msgstr ""
+
+#: apps/events/models.py:38
+msgid "starts"
+msgstr ""
+
+#: apps/events/models.py:39
+msgid "ends"
+msgstr ""
+
+#: apps/events/models.py:40
+msgid "places"
+msgstr ""
+
+#: apps/events/models.py:41 apps/listings/models.py:69
+msgid "contact phone"
+msgstr ""
+
+#: apps/events/models.py:42
+msgid "contact email"
+msgstr ""
+
+#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:76 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
+msgid "status"
+msgstr ""
+
+#: apps/events/models.py:49
+msgid "event"
+msgstr ""
+
+#: apps/events/models.py:50
+msgid "events"
+msgstr ""
+
+#: apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:104
+msgid "photo"
+msgstr ""
+
+#: apps/events/models.py:86
+msgid "event sign-up"
+msgstr ""
+
+#: apps/events/models.py:87
+msgid "event sign-ups"
+msgstr ""
+
+#: apps/events/models.py:101
+msgid "event email subscriber"
+msgstr ""
+
+#: apps/events/models.py:102
+msgid "event email subscribers"
+msgstr ""
+
+#: apps/events/services.py:36
+msgid "Only NGO accounts can do this."
+msgstr ""
+
+#: apps/events/services.py:38 apps/requests/services.py:44
+msgid "Your organisation is waiting for admin approval."
+msgstr ""
+
+#: apps/events/services.py:43
+msgid "Give the event a title."
+msgstr ""
+
+#: apps/events/services.py:45
+msgid "Choose an event type."
+msgstr ""
+
+#: apps/events/services.py:47
+msgid "The event must start in the future."
+msgstr ""
+
+#: apps/events/services.py:49
+msgid "The event must end after it starts."
+msgstr ""
+
+#: apps/events/services.py:52
+msgid "Places must be at least 1."
+msgstr ""
+
+#: apps/events/services.py:55
+#, python-format
+msgid "%(count)s people have already joined, so places cannot be fewer than that."
+msgstr ""
+
+#: apps/events/services.py:63 apps/events/services.py:136
+msgid "Event not found."
+msgstr ""
+
+#: apps/events/services.py:65 apps/events/services.py:94
+msgid "You can only change your own events."
+msgstr ""
+
+#: apps/events/services.py:131
+msgid "Sign in to join events."
+msgstr ""
+
+#: apps/events/services.py:133
+msgid "The admin moderates events and does not join them."
+msgstr ""
+
+#: apps/events/services.py:138
+msgid "This event was cancelled."
+msgstr ""
+
+#: apps/events/services.py:140
+msgid "You are the organiser of this event."
+msgstr ""
+
+#: apps/events/services.py:142
+msgid "This event has already taken place."
+msgstr ""
+
+#: apps/events/services.py:147
+msgid "Sorry, this event is full."
+msgstr ""
+
+#: apps/events/services.py:162
+msgid "Enter a valid email address."
+msgstr ""
+
+#: apps/feedback/admin.py:29
+msgid "Reopen"
+msgstr ""
+
+#: apps/feedback/apps.py:8
+msgid "Feedback"
+msgstr ""
+
+#: apps/feedback/models.py:11 apps/reports/models.py:16
+msgid "Open"
+msgstr ""
+
+#: apps/feedback/models.py:12
+msgid "Answered"
+msgstr ""
+
+#: apps/feedback/models.py:15
+msgid "from"
+msgstr ""
+
+#: apps/feedback/models.py:19 apps/ratings/models.py:11 apps/requests/models.py:38
+msgid "food request"
+msgstr ""
+
+#: apps/feedback/models.py:25 apps/ratings/models.py:19
+msgid "stars"
+msgstr ""
+
+#: apps/feedback/models.py:26 apps/ratings/models.py:20
+msgid "comment"
+msgstr ""
+
+#: apps/feedback/models.py:28
+msgid "reply"
+msgstr ""
+
+#: apps/feedback/models.py:30
+msgid "sent"
+msgstr ""
+
+#: apps/feedback/models.py:35 apps/feedback/models.py:36
+msgid "feedback"
+msgstr ""
+
+#: apps/feedback/services.py:27
+msgid "Sign in to send feedback."
+msgstr ""
+
+#: apps/feedback/services.py:29
+msgid "The admin reads feedback and does not send it."
+msgstr ""
+
+#: apps/feedback/services.py:32
+msgid "Write your feedback."
+msgstr ""
+
+#: apps/feedback/services.py:34
+#, python-format
+msgid "Keep it to %(count)s characters or fewer."
+msgstr ""
+
+#: apps/feedback/services.py:36 apps/ratings/services.py:25
+msgid "Choose 1 to 5 stars."
+msgstr ""
+
+#: apps/feedback/services.py:43 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:75 apps/requests/services.py:86 apps/requests/services.py:119
+msgid "Request not found."
+msgstr ""
+
+#: apps/feedback/services.py:45
+msgid "Feedback can only be about a completed handover."
+msgstr ""
+
+#: apps/feedback/services.py:52
+msgid "You have already sent feedback about this handover."
+msgstr ""
+
+#: apps/feedback/services.py:63
+msgid "Write a reply."
+msgstr ""
+
+#: apps/feedback/services.py:66 apps/feedback/services.py:82
+msgid "Feedback not found."
+msgstr ""
+
+#: apps/listings/admin.py:40
+msgid "Close the selected listings"
+msgstr ""
+
+#: apps/listings/admin.py:42
+msgid "Closed by the admin."
+msgstr ""
+
+#: apps/listings/apps.py:8
+msgid "Food listings"
+msgstr ""
+
+#: apps/listings/models.py:14
+msgid "Cooked meals"
+msgstr ""
+
+#: apps/listings/models.py:15
+msgid "Rice and grains"
+msgstr ""
+
+#: apps/listings/models.py:16
+msgid "Vegetables and fruit"
+msgstr ""
+
+#: apps/listings/models.py:17
+msgid "Bakery"
+msgstr ""
+
+#: apps/listings/models.py:18
+msgid "Dairy and eggs"
+msgstr ""
+
+#: apps/listings/models.py:19
+msgid "Packaged food"
+msgstr ""
+
+#: apps/listings/models.py:20
+msgid "Drinks"
+msgstr ""
+
+#: apps/listings/models.py:29
+msgid "packs"
+msgstr ""
+
+#: apps/listings/models.py:30
+msgid "packets"
+msgstr ""
+
+#: apps/listings/models.py:31
+msgid "portions"
+msgstr ""
+
+#: apps/listings/models.py:32
+msgid "pieces"
+msgstr ""
+
+#: apps/listings/models.py:33
+msgid "boxes"
+msgstr ""
+
+#: apps/listings/models.py:34
+msgid "loaves"
+msgstr ""
+
+#: apps/listings/models.py:35
+msgid "meals"
+msgstr ""
+
+#: apps/listings/models.py:39
+msgid "Pickup"
+msgstr ""
+
+#: apps/listings/models.py:40
+msgid "Delivery"
+msgstr ""
+
+#: apps/listings/models.py:41
+msgid "Pickup or delivery"
+msgstr ""
+
+#: apps/listings/models.py:48
+msgid "Available"
+msgstr ""
+
+#: apps/listings/models.py:49
+msgid "All requested"
+msgstr ""
+
+#: apps/listings/models.py:50 apps/requests/models.py:18
+msgid "Expired"
+msgstr ""
+
+#: apps/listings/models.py:51
+msgid "Closed"
+msgstr ""
+
+#: apps/listings/models.py:54 apps/requests/machine.py:75
+msgid "donor"
+msgstr ""
+
+#: apps/listings/models.py:56
+msgid "food"
+msgstr ""
+
+#: apps/listings/models.py:58
+msgid "category"
+msgstr ""
+
+#: apps/listings/models.py:59
+msgid "unit"
+msgstr ""
+
+#: apps/listings/models.py:60
+msgid "total quantity"
+msgstr ""
+
+#: apps/listings/models.py:61
+msgid "quantity left"
+msgstr ""
+
+#: apps/listings/models.py:65
+msgid "town or area"
+msgstr ""
+
+#: apps/listings/models.py:67
+msgid "pickup point"
+msgstr ""
+
+#: apps/listings/models.py:68
+msgid "pickup address"
+msgstr ""
+
+#: apps/listings/models.py:72
+msgid "prepared at"
+msgstr ""
+
+#: apps/listings/models.py:73
+msgid "expires at"
+msgstr ""
+
+#: apps/listings/models.py:74
+msgid "pickup or delivery"
+msgstr ""
+
+#: apps/listings/models.py:75
+msgid "safe and not expired"
+msgstr ""
+
+#: apps/listings/models.py:77
+msgid "posted"
+msgstr ""
+
+#: apps/listings/models.py:82 apps/requests/models.py:24
+msgid "food listing"
+msgstr ""
+
+#: apps/listings/models.py:83
+msgid "food listings"
+msgstr ""
+
+#: apps/listings/services.py:57
+msgid "This food listing no longer exists."
+msgstr ""
+
+#: apps/listings/services.py:75 apps/requests/services.py:34
+msgid "Ask for more than 0."
+msgstr ""
+
+#: apps/listings/services.py:78
+msgid "This food is no longer available."
+msgstr ""
+
+#: apps/listings/services.py:81
+#, python-format
+msgid "Only %(quantity)s %(unit)s left."
+msgstr ""
+
+#: apps/listings/services.py:123 apps/requests/services.py:32
+msgid "Quantity must be a number."
+msgstr ""
+
+#: apps/listings/services.py:125
+msgid "Quantity must be more than 0."
+msgstr ""
+
+#: apps/listings/services.py:132
+msgid "The expiry time must be in the future."
+msgstr ""
+
+#: apps/listings/services.py:134
+#, python-format
+msgid "Surplus food should be shared within %(days)s days."
+msgstr ""
+
+#: apps/listings/services.py:139
+msgid "Only donors can post food."
+msgstr ""
+
+#: apps/listings/services.py:146
+msgid "Please confirm that this food is safe to eat and not expired."
+msgstr ""
+
+#: apps/listings/services.py:149 apps/listings/services.py:215
+msgid "Say what the food is."
+msgstr ""
+
+#: apps/listings/services.py:151 apps/listings/services.py:217
+msgid "Choose a food category."
+msgstr ""
+
+#: apps/listings/services.py:153
+msgid "Choose a unit."
+msgstr ""
+
+#: apps/listings/services.py:155 apps/listings/services.py:219
+msgid "Choose pickup, delivery or both."
+msgstr ""
+
+#: apps/listings/services.py:159
+msgid "The preparation time cannot be in the future."
+msgstr ""
+
+#: apps/listings/services.py:161
+msgid "Add at least one photo of the food."
+msgstr ""
+
+#: apps/listings/services.py:163
+#, python-format
+msgid "You can add up to %(count)s photos."
+msgstr ""
+
+#: apps/listings/services.py:196 apps/listings/services.py:236 apps/requests/services.py:149
+msgid "You can only change your own listings."
+msgstr ""
+
+#: apps/listings/services.py:198
+msgid "This listing is closed."
+msgstr ""
+
+#: apps/listings/services.py:204
+#, python-format
+msgid "%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower."
+msgstr ""
+
+#: apps/listings/services.py:238
+msgid "Someone has already requested this food. Close the listing instead."
+msgstr ""
+
+#: apps/notifications/apps.py:8
+msgid "Notifications"
+msgstr ""
+
+#: apps/notifications/kinds.py:25
+#, python-format
+msgid "%(who)s requested your food"
+msgstr ""
+
+#: apps/notifications/kinds.py:26
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s. It is held for them until you answer."
+msgstr ""
+
+#: apps/notifications/kinds.py:29
+msgid "Your request was accepted"
+msgstr ""
+
+#: apps/notifications/kinds.py:30
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s is yours. You can now see the pickup details."
+msgstr ""
+
+#: apps/notifications/kinds.py:32
+msgid "Your request was declined"
+msgstr ""
+
+#: apps/notifications/kinds.py:32 apps/notifications/kinds.py:41
+#, python-format
+msgid "%(food)s. Reason: %(reason)s"
+msgstr ""
+
+#: apps/notifications/kinds.py:33
+msgid "Your request expired"
+msgstr ""
+
+#: apps/notifications/kinds.py:33
+#, python-format
+msgid "%(food)s expired before the donor answered."
+msgstr ""
+
+#: apps/notifications/kinds.py:34
+#, python-format
+msgid "%(who)s cancelled the request"
+msgstr ""
+
+#: apps/notifications/kinds.py:34
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s is back on offer."
+msgstr ""
+
+#: apps/notifications/kinds.py:35
+#, python-format
+msgid "%(who)s marked the food as collected"
+msgstr ""
+
+#: apps/notifications/kinds.py:35
+#, python-format
+msgid "%(food)s"
+msgstr ""
+
+#: apps/notifications/kinds.py:36
+msgid "Handover completed"
+msgstr ""
+
+#: apps/notifications/kinds.py:36
+#, python-format
+msgid "%(food)s. Please rate how it went."
+msgstr ""
+
+#: apps/notifications/kinds.py:38
+msgid "You were marked as not collecting the food"
+msgstr ""
+
+#: apps/notifications/kinds.py:39
+#, python-format
+msgid "%(food)s. If this is a mistake, contact the donor."
+msgstr ""
+
+#: apps/notifications/kinds.py:41
+msgid "Your food listing was removed by the admin"
+msgstr ""
+
+#: apps/notifications/kinds.py:42
+msgid "Your organisation is approved"
+msgstr ""
+
+#: apps/notifications/kinds.py:42
+msgid "You can now request food and publish events."
+msgstr ""
+
+#: apps/notifications/kinds.py:43
+msgid "Your organisation was not approved"
+msgstr ""
+
+#: apps/notifications/kinds.py:43
+#, python-format
+msgid "Reason: %(reason)s"
+msgstr ""
+
+#: apps/notifications/kinds.py:44
+msgid "An event you joined was cancelled"
+msgstr ""
+
+#: apps/notifications/kinds.py:44
+#, python-format
+msgid "%(event)s"
+msgstr ""
+
+#: apps/notifications/kinds.py:45
+msgid "You received a rating"
+msgstr ""
+
+#: apps/notifications/kinds.py:45
+#, python-format
+msgid "%(stars)s stars for %(food)s."
+msgstr ""
+
+#: apps/notifications/kinds.py:46
+msgid "The admin replied to your feedback"
+msgstr ""
+
+#: apps/notifications/kinds.py:46
+msgid "Open it to read the reply."
+msgstr ""
+
+#: apps/notifications/models.py:11
+msgid "kind"
+msgstr ""
+
+#: apps/notifications/models.py:19
+msgid "notification"
+msgstr ""
+
+#: apps/notifications/models.py:20
+msgid "notifications"
+msgstr ""
+
+#: apps/organisations/admin.py:24
+msgid "Approve the selected organisations"
+msgstr ""
+
+#: apps/organisations/admin.py:28
+msgid "Reject the selected organisations (write the reason on each first)"
+msgstr ""
+
 #: apps/organisations/models.py:10
 msgid "Waiting for approval"
 msgstr ""
@@ -154,10 +875,6 @@ msgstr ""
 msgid "about the organisation"
 msgstr ""
 
-#: apps/organisations/models.py:17
-msgid "status"
-msgstr ""
-
 #: apps/organisations/models.py:18
 msgid "reason for rejecting"
 msgstr ""
@@ -170,15 +887,225 @@ msgstr ""
 msgid "NGO profiles"
 msgstr ""
 
-#: config/settings/base.py:144
+#: apps/organisations/services.py:17
+msgid "Organisation not found."
+msgstr ""
+
+#: apps/organisations/services.py:36
+msgid "Give a reason so the organisation knows what to fix."
+msgstr ""
+
+#: apps/ratings/apps.py:8
+msgid "Ratings"
+msgstr ""
+
+#: apps/ratings/models.py:14
+msgid "rated by"
+msgstr ""
+
+#: apps/ratings/models.py:17
+msgid "rated"
+msgstr ""
+
+#: apps/ratings/models.py:25
+msgid "rating"
+msgstr ""
+
+#: apps/ratings/models.py:26
+msgid "ratings"
+msgstr ""
+
+#: apps/ratings/services.py:23
+msgid "You can rate once the handover is marked completed."
+msgstr ""
+
+#: apps/ratings/services.py:32
+msgid "You have already rated this handover."
+msgstr ""
+
+#: apps/reports/admin.py:24
+msgid "Mark as action taken"
+msgstr ""
+
+#: apps/reports/admin.py:30
+msgid "Dismiss"
+msgstr ""
+
+#: apps/reports/apps.py:8
+msgid "Reports"
+msgstr ""
+
+#: apps/reports/models.py:10
+msgid "Food listing"
+msgstr ""
+
+#: apps/reports/models.py:11
+msgid "Person"
+msgstr ""
+
+#: apps/reports/models.py:12
+msgid "Event"
+msgstr ""
+
+#: apps/reports/models.py:13
+msgid "Food request"
+msgstr ""
+
+#: apps/reports/models.py:17
+msgid "Action taken"
+msgstr ""
+
+#: apps/reports/models.py:18
+msgid "Dismissed"
+msgstr ""
+
+#: apps/reports/models.py:22
+msgid "reported by"
+msgstr ""
+
+#: apps/reports/models.py:28
+msgid "what"
+msgstr ""
+
+#: apps/reports/models.py:30 apps/requests/models.py:29
+msgid "reason"
+msgstr ""
+
+#: apps/reports/models.py:32
+msgid "admin note"
+msgstr ""
+
+#: apps/reports/models.py:33
+msgid "reported"
+msgstr ""
+
+#: apps/reports/models.py:38
+msgid "report"
+msgstr ""
+
+#: apps/reports/models.py:39
+msgid "reports"
+msgstr ""
+
+#: apps/reports/services.py:29
+msgid "Choose what you are reporting."
+msgstr ""
+
+#: apps/reports/services.py:31
+msgid "That item no longer exists."
+msgstr ""
+
+#: apps/reports/services.py:34
+msgid "Tell us what is wrong."
+msgstr ""
+
+#: apps/reports/services.py:37
+msgid "You cannot report yourself."
+msgstr ""
+
+#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:128
+msgid "That is not a valid status."
+msgstr ""
+
+#: apps/reports/services.py:57
+msgid "Report not found."
+msgstr ""
+
+#: apps/requests/apps.py:8
+msgid "Food requests"
+msgstr ""
+
+#: apps/requests/machine.py:60
+#, python-format
+msgid "The %(actor)s cannot mark a request as %(status)s."
+msgstr ""
+
+#: apps/requests/machine.py:65
+#, python-format
+msgid "A request that is %(current)s cannot be marked %(status)s."
+msgstr ""
+
+#: apps/requests/machine.py:75 apps/requests/models.py:21
+msgid "recipient"
+msgstr ""
+
+#: apps/requests/machine.py:75
+msgid "system"
+msgstr ""
+
+#: apps/requests/models.py:11
+msgid "Pending"
+msgstr ""
+
+#: apps/requests/models.py:12
+msgid "Accepted"
+msgstr ""
+
+#: apps/requests/models.py:13
+msgid "Declined"
+msgstr ""
+
+#: apps/requests/models.py:15
+msgid "Collected"
+msgstr ""
+
+#: apps/requests/models.py:16
+msgid "Completed"
+msgstr ""
+
+#: apps/requests/models.py:17
+msgid "No-show"
+msgstr ""
+
+#: apps/requests/models.py:26
+msgid "quantity"
+msgstr ""
+
+#: apps/requests/models.py:27
+msgid "message"
+msgstr ""
+
+#: apps/requests/models.py:33
+msgid "requested"
+msgstr ""
+
+#: apps/requests/models.py:39
+msgid "food requests"
+msgstr ""
+
+#: apps/requests/services.py:45
+msgid "Only recipients and approved NGOs can request food."
+msgstr ""
+
+#: apps/requests/services.py:51
+msgid "You cannot request your own food."
+msgstr ""
+
+#: apps/requests/services.py:54 apps/requests/services.py:62
+msgid "You already have an open request for this food."
+msgstr ""
+
+#: apps/requests/services.py:114
+msgid "Please give a reason for declining."
+msgstr ""
+
+#: apps/requests/services.py:118
+msgid "Only the donor can answer this request."
+msgstr ""
+
+#: apps/requests/services.py:153
+msgid "The donor closed this listing."
+msgstr ""
+
+#: config/settings/base.py:151
 msgid "English"
 msgstr ""
 
-#: config/settings/base.py:144
+#: config/settings/base.py:151
 msgid "Sinhala"
 msgstr ""
 
-#: config/settings/base.py:144
+#: config/settings/base.py:151
 msgid "Tamil"
 msgstr ""
 
