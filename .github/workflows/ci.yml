@@ -122,6 +122,19 @@ jobs:
           name: zap-report
           path: zap/zap.json
           if-no-files-found: ignore
+      - name: Production build behind nginx (HTTPS, compression, caching)
+        run: docker compose --profile prodlike up -d --build app ws proxy
+      - name: Lighthouse (phone settings, median of 3 runs)
+        run: |
+          for i in $(seq 1 30); do curl -skf https://localhost:8443/health/ >/dev/null && break; sleep 2; done
+          npx -y @lhci/cli@0.16.1 autorun
+      - name: Keep the Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: lighthouse-report
+          if-no-files-found: ignore
       - name: Site log on failure
         if: failure()
         run: docker compose logs web --tail 200

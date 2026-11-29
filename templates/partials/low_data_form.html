@@ -1,0 +1,7 @@
+<form method="post" action="{% url 'set_low_data' %}" class="low-data-form">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+  {% if low_data %}<input type="hidden" name="low_data" value="off">
+  <button type="submit" class="btn btn--sm {{ button_class|default:'btn--on-leaf' }}" aria-pressed="true">{% translate "Low-data mode: on" %}</button>
+  {% else %}<input type="hidden" name="low_data" value="on">
+  <button type="submit" class="btn btn--sm {{ button_class|default:'btn--on-leaf' }}" aria-pressed="false">{% translate "Low-data mode: off" %}</button>{% endif %}
+</form>

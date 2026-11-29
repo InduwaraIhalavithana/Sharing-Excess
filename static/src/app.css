@@ -28,8 +28,10 @@
    Phase 1 moves these tokens into Tailwind v4's @theme; names stay the same. */
 
 @font-face { font-family: "Noto Sans"; src: url("../fonts/noto-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Noto Sans Sinhala"; src: url("../fonts/noto-sans-sinhala-sinhala-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0D80-0DFF, U+200C-200D, U+25CC; }
-@font-face { font-family: "Noto Sans Tamil"; src: url("../fonts/noto-sans-tamil-tamil-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; }
+/* Sinhala and Tamil: "optional", so a slow first load keeps the phone's own Sinhala or Tamil font (Android and
+   Windows ship Noto) instead of swapping later and shifting the page; the downloaded font is used from the next page. */
+@font-face { font-family: "Noto Sans Sinhala"; src: url("../fonts/noto-sans-sinhala-sinhala-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: optional; unicode-range: U+0D80-0DFF, U+200C-200D, U+25CC; }
+@font-face { font-family: "Noto Sans Tamil"; src: url("../fonts/noto-sans-tamil-tamil-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: optional; unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC; }
 @font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 /* ---------- Tokens ---------- */
@@ -42,7 +44,7 @@
   --paddy-2: #E2EDD6;     /* alternate section band */
   --card: #FBFDF6;
   --turmeric: #F2A21B;    /* warmth, highlights, "fresh but going" */
-  --coconut: #E8702A;     /* soon: under 3 hours */
+  --coconut: #B4520E;     /* soon: under 3 hours (4.5:1 on cards, WCAG AA) */
   --chilli: #C2362B;      /* urgent: under 1 hour, errors */
   --sky: #2B7FB8;         /* info, links on dark bands */
   --ink: var(--leaf-deep);
@@ -51,8 +53,11 @@
   --shadow: 0 1px 0 rgb(14 59 43 / 0.06), 0 8px 20px -12px rgb(14 59 43 / 0.35);
   --on-leaf: #FFFFFF;
 
-  --font-body: "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
-  --font-display: "Bricolage Grotesque", "Noto Sans Sinhala", "Noto Sans Tamil", "Noto Sans", sans-serif;
+  /* One script font per page language, so a page never downloads another script's font (they share characters
+     such as the zero-width joiner, which made English and Sinhala pages fetch the Tamil font too). Text in another
+     script, such as a Sinhala food title on an English page, uses the phone's own font. */
+  --font-body: "Noto Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Noto Sans", sans-serif;
 
   /* Type scale (1.25 ratio, 17 px base) */
   --t-xs: 0.8rem; --t-sm: 0.9rem; --t-base: 1.0625rem; --t-lg: 1.25rem; --t-xl: 1.6rem; --t-2xl: 2.1rem; --t-3xl: clamp(2.05rem, 3.2vw + 1rem, 3.6rem);
@@ -66,6 +71,8 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light;
 }
+html[lang="si"] { --font-body: "Noto Sans", "Noto Sans Sinhala", system-ui, sans-serif; --font-display: "Bricolage Grotesque", "Noto Sans Sinhala", "Noto Sans", sans-serif; }
+html[lang="ta"] { --font-body: "Noto Sans", "Noto Sans Tamil", system-ui, sans-serif; --font-display: "Bricolage Grotesque", "Noto Sans Tamil", "Noto Sans", sans-serif; }
 
 :root[data-theme="dark"] {
   --leaf: #4FC48A;
@@ -555,6 +562,21 @@ progress.steps::-moz-progress-bar { background: var(--leaf); }
 /* Privacy */
 .consents { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
 .consent-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+
+/* The language switcher shows "සිං" and "தமி" in the system font, so English pages never download the
+   Sinhala and Tamil web fonts (about 180 KB) just for two words. */
+[data-lang-switch] a[lang="si"], [data-lang-switch] a[lang="ta"] { font-family: system-ui, "Nirmala UI", "Iskoola Pota", "Latha", sans-serif; }
+
+/* Low-data mode and the installable app */
+.btn--on-leaf { background: rgb(255 255 255 / .08); color: #EAF3E4; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .38); }
+.btn--on-leaf:hover { background: rgb(255 255 255 / .16); }
+.btn--on-leaf[aria-pressed="true"] { background: var(--turmeric); color: #2A1A00; box-shadow: none; }
+.foot__tools .row { flex-wrap: wrap; }
+/* The phone's own fonts: no web-font downloads (Android and Windows ship Sinhala and Tamil fonts). */
+html[data-low-data] { --font-body: system-ui, "Nirmala UI", "Iskoola Pota", "Latha", sans-serif; --font-display: var(--font-body); }
+.map-defer { display: grid; place-items: center; gap: var(--s2); min-height: 220px; padding: var(--s4); text-align: center;
+  border-radius: var(--r-md, 14px); background: color-mix(in oklab, var(--leaf) 8%, var(--card)); }
+.offline { min-height: 100vh; display: grid; place-items: center; padding: var(--s4); text-align: center; }
 
 /* First-run tour */
 .tour-dim { position: fixed; inset: 0; z-index: 60; background: rgb(8 23 15 / .55); }

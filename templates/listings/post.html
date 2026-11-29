@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{% translate "Post food" %} · {% translate "Sharing Excess" %}{% endblock %}
 {% block head %}<meta name="robots" content="noindex">
-<link rel="stylesheet" href="{% static 'js/vendor/leaflet/leaflet.css' %}">
-<script src="{% static 'js/vendor/leaflet/leaflet.js' %}" defer></script>{% endblock %}
+{% endblock %}
 {% block main %}
 <section class="band">
   <div class="wrap split split--dash">
@@ -32,7 +31,7 @@
         <div class="form-grid">{{ form.district.as_field_group }}{{ form.area.as_field_group }}</div>
         <div class="field">
           <span class="field__label">{% translate "Pickup point (optional)" %}</span>
-          <div class="pickup-map" data-pickup-map data-centres="{{ districts_json }}" role="region" aria-label="{% translate 'Map: tap to mark the pickup point' %}"></div>
+          <div class="pickup-map" data-pickup-map data-leaflet-js="{% static 'js/vendor/leaflet/leaflet.js' %}" data-leaflet-css="{% static 'js/vendor/leaflet/leaflet.css' %}" data-centres="{{ districts_json }}" data-label-load-map="{% translate 'Load the map (uses data)' %}" role="region" aria-label="{% translate 'Map: tap to mark the pickup point' %}"></div>
           <span class="help">{% translate "Tap the map to mark the spot. Others only ever see the area within about 1 km." %}</span>
         </div>
         {{ form.pickup_lat }}{{ form.pickup_lng }}

@@ -42,7 +42,7 @@ Retention runs nightly at 04:00 (`apps.privacy.tasks.apply_retention`):
 | Finding | Why it is accepted |
 |---|---|
 | ZAP 10055, CSP allows inline and eval scripts, `/admin/` only | The admin panel (Unfold) uses inline styles and the standard Alpine build. Only signed-in staff with two-factor sign-in can open it. The public site has a strict CSP with nonces. |
-| ZAP 10021 / 10063, headers missing on `/static/` files (dev only) | In development Django's static handler skips middleware. In production nginx serves static files and adds the headers (Phase 8). |
+| ZAP 10021 / 10063, headers missing on `/static/` files (dev only) | In development Django's static handler skips middleware. In production nginx serves static files and adds `nosniff` and CORP (`deploy/nginx/nginx.conf`). |
 | ZAP 90004, no Cross-Origin-Embedder-Policy | Map tiles come from OpenStreetMap, which does not send the headers that `require-corp` needs. |
 | ZAP 10110, `eval` in `htmx.min.js` | HTMX's optional `hx-on`/`js:` features; the CSP blocks eval on the public site. |
 

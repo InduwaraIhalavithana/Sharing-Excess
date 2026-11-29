@@ -1,3 +1,4 @@
+import hashlib
 import json
 
 from django.contrib.auth.decorators import login_required
@@ -88,7 +89,28 @@ def push_unsubscribe(request: AuthedRequest) -> HttpResponse:
 @require_safe
 def service_worker(request: HttpRequest) -> HttpResponse:
     """Served from the site root so it may handle pushes for every page."""
-    response = render(request, "notifications/sw.js", content_type="application/javascript")
+    from django.conf import settings
+    from django.templatetags.static import static
+
+    files = [
+        "css/app.css",
+        "js/app.js",
+        "js/vendor/htmx.min.js",
+        "js/vendor/htmx-ext-ws.js",
+        "js/vendor/alpine-csp.min.js",
+        "fonts/noto-sans-latin-wght-normal.woff2",
+        "img/icon-192.png",
+        "img/logo.png",
+    ]
+    static_urls = [static(f) for f in files]
+    context = {
+        # Production file names carry a content hash, so the cache name changes whenever a file does.
+        "version": hashlib.sha256("".join(static_urls).encode()).hexdigest()[:12],
+        "static_urls": static_urls,
+        # In development the file names never change, so caching them would hide your edits.
+        "cache_static": not settings.DEBUG,
+    }
+    response = render(request, "notifications/sw.js", context, content_type="application/javascript")
     response["Service-Worker-Allowed"] = "/"
     response["Cache-Control"] = "no-cache"
     return response

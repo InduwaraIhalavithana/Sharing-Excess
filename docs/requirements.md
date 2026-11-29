@@ -65,7 +65,8 @@ does not check food quality or supervise handovers; it makes finding, holding an
 - **Must:** parity with v2, fresh design, EN/SI/TA, light/dark, PostGIS nearest-first, live updates, PDPA features, admin MFA, launchers.
 - **Should:** Web Push, PWA install + offline page, impact page, MCP server, Helm chart on kind, supply-chain security, property-based tests, feature flags, open-source readiness, write-ups, accessibility statement.
 - **Could:** Google sign-in, Cloudflare CDN, privacy-friendly analytics.
-- **Won't (this version):** mobile app, AI features, payments, microservices, real-world pilot.
+- **Won't (this version):** AI features, payments, microservices, real-world pilot.
+- **Not planned:** a mobile app. The website installs on phones as an app (PWA) instead.
 
 ## 6. User stories
 

@@ -58,9 +58,14 @@ def test_placeholders_survive_translation(lang):
     for e in po:
         if not e.translated():
             continue
-        targets = list(e.msgstr_plural.values()) if e.msgid_plural else [e.msgstr]
-        for target in targets:
-            assert sorted(pattern.findall(target)) == sorted(pattern.findall(e.msgid)), e.msgid
+        # Sinhala and Tamil have two forms like English (plural=(n != 1)): form 0 matches msgid, form 1 msgid_plural.
+        pairs = (
+            [(e.msgstr_plural[0], e.msgid), (e.msgstr_plural[1], e.msgid_plural)]
+            if e.msgid_plural
+            else [(e.msgstr, e.msgid)]
+        )
+        for target, source in pairs:
+            assert sorted(pattern.findall(target)) == sorted(pattern.findall(source)), source
 
 
 @pytest.mark.parametrize("lang", ["si", "ta"])
@@ -71,7 +76,7 @@ def test_every_translation_comes_from_our_dictionaries(lang):
     import sys
 
     sys.path.insert(0, str(LOCALE))
-    names = ["site", "domain", "public", "account", "jobs", "privacy", "allauth", "django"]
+    names = ["site", "domain", "public", "account", "jobs", "privacy", "quality", "allauth", "django"]
     singles: dict[str, tuple[str, str]] = {}
     for name in names:
         singles = {**importlib.import_module(f"{name}_si_ta").TR, **singles}  # earlier files win, as in the build

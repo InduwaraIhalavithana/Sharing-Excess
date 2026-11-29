@@ -1,3 +1,5 @@
+{% load cache %}{# Cached briefly; any stock change bumps feed_version (apps/listings/feed_cache.py). #}
+{% cache 30 feed_cards feed_version LANGUAGE_CODE low_data feed_key request.get_full_path %}
 {% for listing in page %}{% include "listings/_card.html" %}{% endfor %}
 {% if page.has_next %}
 <div id="more-{{ page.next_page_number }}" class="load-more" hx-get="{% query page=page.next_page_number %}"
@@ -5,3 +7,4 @@
   <a class="btn btn--ghost" href="{% query page=page.next_page_number %}">{% translate "Show more" %}</a>
 </div>
 {% endif %}
+{% endcache %}

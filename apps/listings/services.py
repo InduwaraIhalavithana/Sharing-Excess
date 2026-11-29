@@ -258,7 +258,9 @@ def add_image(donor: User, listing_id: int, upload: UploadedFile) -> ListingImag
     if len(positions) >= MAX_IMAGES:
         raise DomainError(_("You can add up to %(count)s photos.") % {"count": MAX_IMAGES})
     free = min(set(range(1, MAX_IMAGES + 1)) - set(positions))
-    return _save_image(listing, upload, free)
+    image = _save_image(listing, upload, free)
+    emit("listing_changed", listing_id=listing.pk)
+    return image
 
 
 @transaction.atomic
@@ -273,4 +275,5 @@ def remove_image(donor: User, image_id: int) -> None:
         raise DomainError(_("A listing needs at least one photo."))
     image.image.delete(save=False)
     image.thumbnail.delete(save=False)
+    emit("listing_changed", listing_id=listing.pk)
     image.delete()

@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% translate "No connection" %} · {% translate "Sharing Excess" %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <meta name="theme-color" content="#157A55">
+</head>
+<body>
+<main class="offline">
+  <div class="stack">
+    <img src="{% static 'img/icon-192.png' %}" alt="" width="96" height="96">
+    <h1>{% translate "No connection" %}</h1>
+    <p class="lede">{% translate "You are offline. Food, requests and messages need a connection, so nothing here is out of date." %}</p>
+    <p class="muted">{% translate "This page will work again as soon as you are back online." %}</p>
+    <p><a class="btn btn--leaf" href="">{% translate "Try again" %}</a></p>
+  </div>
+</main>
+</body>
+</html>

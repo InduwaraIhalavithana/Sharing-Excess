@@ -3,6 +3,7 @@ import json
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.sites.requests import RequestSite
+from django.core.cache import cache
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.http import Http404, HttpRequest, HttpResponse
@@ -14,6 +15,7 @@ from django.views.decorators.http import require_GET, require_safe
 
 from apps.core.ratelimit import allow, client_ip
 from apps.events.selectors import happening_now
+from apps.listings.feed_cache import feed_version
 from apps.listings.selectors import DistrictRanking, available_by_district, feed, just_shared
 from apps.pages import selectors
 from apps.pages.models import ContactMessage
@@ -23,15 +25,17 @@ from apps.pages.sitemaps import SITEMAPS
 @require_safe
 def home(request: HttpRequest) -> HttpResponse:
     district = request.user.district if request.user.is_authenticated else None
-    by_district = available_by_district()
+    version = feed_version()
+    by_district = cache.get_or_set(f"home:by-district:{version}", available_by_district, 300)
     return render(
         request,
         "pages/home.html",
         {
             "districts": selectors.districts_for_map(),
             "food_by_district": json.dumps(by_district),
-            "numbers": selectors.home_numbers(),
+            "numbers": cache.get_or_set("home:numbers", selectors.home_numbers, 600),
             "nearby": feed(DistrictRanking(district))[:12],  # trimmed to whole rows in the browser
+            "feed_version": version,
             "just_shared": just_shared(),
             "event": selectors.featured_event(),
             "event_is_now": happening_now().exists(),
@@ -53,6 +57,12 @@ def privacy(request: HttpRequest) -> HttpResponse:
 @require_safe
 def terms(request: HttpRequest) -> HttpResponse:
     return render(request, "pages/terms.html")
+
+
+@require_safe
+def offline(request: HttpRequest) -> HttpResponse:
+    """Shown by the service worker when there is no signal. A page of its own, so it holds nothing personal."""
+    return render(request, "pages/offline.html")
 
 
 def contact(request: HttpRequest) -> HttpResponse:

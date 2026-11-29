@@ -28,7 +28,7 @@
       </div>
     </div>
     <div class="panel panel--snug lk-map" data-food-by-district="{{ food_by_district }}"{% if my_district %} data-here="{{ my_district.slug }}"{% endif %}
-         data-label-listings="{% translate 'listings now' %}">
+         data-label-listings="{% translate 'listings now' %}" data-label-map="{% translate 'Food available now' %}">
       {% include "partials/map.svg" %}
       <div class="stack stack--tight text-sm">
         <b>{% translate "Food available now" %}</b>
@@ -49,7 +49,7 @@
       <a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% blocktranslate count n=numbers.listings_now %}See {{ n }} listing{% plural %}See all {{ n }}{% endblocktranslate %}</a>
     </div>
     {% if nearby %}
-      <div class="grid-food" data-full-rows>{% for listing in nearby %}{% include "listings/_card.html" %}{% endfor %}</div>
+      {% load cache %}{% cache 30 home_cards feed_version LANGUAGE_CODE low_data my_district.pk %}<div class="grid-food" data-full-rows>{% for listing in nearby %}{% include "listings/_card.html" %}{% endfor %}</div>{% endcache %}
     {% else %}
       <div class="empty"><b>{% translate "No food on offer right now." %}</b><p class="muted">{% translate "Donors share through the day. Create an account to get alerts for your district." %}</p></div>
     {% endif %}

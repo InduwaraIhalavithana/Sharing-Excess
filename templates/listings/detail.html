@@ -9,8 +9,9 @@
   <div class="wrap split split--detail">
     <article class="stack">
       <div class="gallery{% if images|length > 1 %} gallery--many{% endif %}">
-        {% for img in images %}<img src="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the food{% endblocktranslate %}" {% if not forloop.first %}loading="lazy" {% endif %}decoding="async">
+        {% for img in images %}<img {% if low_data %}data-src{% else %}src{% endif %}="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the food{% endblocktranslate %}" {% if not forloop.first %}loading="lazy" {% endif %}decoding="async"{% if low_data %} hidden{% endif %}>
         {% empty %}<div class="gallery__empty food__media--{{ listing.category }}" aria-hidden="true">{{ listing.emoji }}</div>{% endfor %}
+        {% if low_data and images %}<button type="button" class="btn btn--ghost btn--sm" data-show-photos>{% blocktranslate count n=images|length %}Show the photo{% plural %}Show {{ n }} photos{% endblocktranslate %}</button>{% endif %}
       </div>
       <div class="row">
         <span class="chip">{{ listing.get_category_display }}</span>
