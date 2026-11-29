@@ -10,7 +10,7 @@ from django.shortcuts import redirect, render
 from django.template.response import TemplateResponse
 from django.utils.translation import gettext as _
 from django.views.decorators.cache import cache_page
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_safe
 
 from apps.core.ratelimit import allow, client_ip
 from apps.events.selectors import happening_now
@@ -20,6 +20,7 @@ from apps.pages.models import ContactMessage
 from apps.pages.sitemaps import SITEMAPS
 
 
+@require_safe
 def home(request: HttpRequest) -> HttpResponse:
     district = request.user.district if request.user.is_authenticated else None
     by_district = available_by_district()
@@ -39,14 +40,17 @@ def home(request: HttpRequest) -> HttpResponse:
     )
 
 
+@require_safe
 def about(request: HttpRequest) -> HttpResponse:
     return render(request, "pages/about.html", {"numbers": selectors.home_numbers()})
 
 
+@require_safe
 def privacy(request: HttpRequest) -> HttpResponse:
     return render(request, "pages/privacy.html")
 
 
+@require_safe
 def terms(request: HttpRequest) -> HttpResponse:
     return render(request, "pages/terms.html")
 
@@ -99,6 +103,7 @@ def robots(request: HttpRequest) -> HttpResponse:
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
 
 
+@require_safe
 def design(request: HttpRequest) -> HttpResponse:
     """Living style guide for development checks; not part of the public site."""
     if not settings.DEBUG:

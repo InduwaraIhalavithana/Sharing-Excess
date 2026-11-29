@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_safe
 
 from apps.accounts.models import User
 from apps.accounts.selectors import is_active_member
@@ -17,6 +18,7 @@ from apps.privacy.services import set_consent
 from apps.ratings.selectors import recent_for, summary_for
 
 
+@require_safe
 def profile(request: HttpRequest, pk: int) -> HttpResponse:
     """A public profile: name, role, district, ratings and current food. Never an email, phone or address."""
     person = User.objects.select_related("district").filter(pk=pk).first()

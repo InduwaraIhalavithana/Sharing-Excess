@@ -9,7 +9,7 @@ from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
@@ -18,6 +18,7 @@ from apps.privacy.models import Consent, DataExport
 
 
 @login_required
+@require_safe
 def privacy_page(request: AuthedRequest) -> HttpResponse:
     consents = services.current_consents(request.user)
     # With no recorded choice yet, show what is actually happening (email alerts are on from sign-up).
@@ -55,6 +56,7 @@ def request_export(request: AuthedRequest) -> HttpResponse:
 
 
 @login_required
+@require_safe
 def download_export(request: AuthedRequest, token: str) -> FileResponse:
     export = DataExport.objects.filter(token=token, user=request.user, status=DataExport.Status.READY).first()
     if export is None or (export.expires_at and export.expires_at < timezone.now()) or not Path(export.path).exists():

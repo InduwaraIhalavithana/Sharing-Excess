@@ -150,3 +150,4 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | S5 | `/.well-known/security.txt` says how to report a problem | `test_privacy_security.py::test_security_txt` |
 | S6 | At most 5 files in one form | `test_privacy_security.py::test_too_many_files_in_one_form_are_refused` |
 | S7 | CI fails on any High ZAP alert, any unaccepted Medium, or a known-vulnerable dependency; CodeQL runs weekly and on every pull request | `.github/workflows/ci.yml` (ZAP, pip-audit), `.github/workflows/codeql.yml` |
+| S8 | Read-only pages answer only GET and HEAD (others get 405); theme and language cookies are secure on HTTPS | `test_privacy_security.py::test_read_only_pages_refuse_other_methods`, `::test_cookies_are_secure_on_https` |

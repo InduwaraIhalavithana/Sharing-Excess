@@ -183,8 +183,8 @@ ACCOUNT_RATE_LIMITS = {
     "login_failed": "10/m/ip,5/5m/key",
     "signup": "20/m/ip",
     "confirm_email": "1/3m/key",
-    "reset_password": "20/m/ip,5/m/key",
-    "change_password": "5/m/user",
+    "reset_password": "20/m/ip,5/m/key",  # NOSONAR  rate-limit names, not credentials
+    "change_password": "5/m/user",  # NOSONAR
     "request_login_code": "20/m/ip,3/m/key",
 }
 MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]

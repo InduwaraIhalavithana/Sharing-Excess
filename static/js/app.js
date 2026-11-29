@@ -58,7 +58,8 @@
       form.querySelectorAll("button[name=theme]").forEach((b) => b.setAttribute("aria-pressed", String(b.value === theme)));
       const body = new FormData(form);
       body.set("theme", theme);
-      fetch(form.action, { method: "POST", body, headers: { "HX-Request": "true" }, credentials: "same-origin" });
+      fetch(form.action, { method: "POST", body, headers: { "HX-Request": "true" }, credentials: "same-origin" })
+        .catch(() => {}); // the theme already changed on screen; saving it is best effort
     });
   }
 
@@ -507,7 +508,7 @@
     document.body.addEventListener("htmx:configRequest", dropEmptyFilters);
     trimToFullRows();
     bindTour();
-    bindPush();
+    bindPush().catch(() => {}); // browser notifications are optional
     let resizeTimer = 0;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(trimToFullRows, 150); });
     window.addEventListener("popstate", syncLanguageLinks);

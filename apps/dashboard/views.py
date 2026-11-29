@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
+from django.views.decorators.http import require_safe
 
 from apps.accounts.models import User
 from apps.accounts.typing import AuthedRequest
@@ -10,6 +11,7 @@ from apps.dashboard.tours import steps_for
 
 
 @login_required
+@require_safe
 def home(request: AuthedRequest) -> HttpResponse:
     user = request.user
     if user.is_admin:

@@ -74,7 +74,12 @@ class RememberLanguageMiddleware:
         prefixed = any(request.path_info.startswith(f"/{code}/") for code, _name in settings.LANGUAGES)
         if lang and prefixed and request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME) != lang:
             response.set_cookie(
-                settings.LANGUAGE_COOKIE_NAME, lang, max_age=60 * 60 * 24 * 365, samesite="Lax", httponly=True
+                settings.LANGUAGE_COOKIE_NAME,
+                lang,
+                max_age=60 * 60 * 24 * 365,
+                samesite="Lax",
+                httponly=True,
+                secure=request.is_secure(),
             )
         return response
 
