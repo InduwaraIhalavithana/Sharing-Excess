@@ -26,6 +26,7 @@ from typing import Any, Protocol
 from zoneinfo import ZoneInfo
 
 from allauth.account.models import EmailAddress
+from django.contrib.auth.hashers import make_password
 from django.core.files import File
 from django.db import models, transaction
 
@@ -96,6 +97,10 @@ class Result:
 def aware(value: datetime | None) -> datetime | None:
     if value is None:
         return None
+    return when(value)
+
+
+def when(value: datetime) -> datetime:
     return value if value.tzinfo else value.replace(tzinfo=V2_TZ)
 
 
@@ -149,7 +154,7 @@ class Importer:
         """auto_now_add/auto_now fields are set on save; put back the v2 times afterwards."""
         values = {k: aware(v) for k, v in times.items() if v is not None}
         if values:
-            type(obj).objects.filter(pk=obj.pk).update(**values)
+            type(obj)._default_manager.filter(pk=obj.pk).update(**values)
 
     # -- tables -----------------------------------------------------------------------------------------------
 
@@ -176,7 +181,7 @@ class Importer:
             try:
                 password = from_passlib(row["password"])
             except ValueError:
-                password = "!"  # unusable: the person sets a new one with "Forgot your password?"
+                password = make_password(None)  # unusable: the person sets a new one with "Forgot your password?"
                 self.result.notes.append(f"{email}: password not in a known format; they need a reset")
             district = self.district(row.get("district"))
             user = User(
@@ -235,7 +240,7 @@ class Importer:
                 contact_phone=(row.get("contact_phone") or "")[:20],
                 public_point=district.centroid,  # v2 kept no map position: the district's centre, as v3 does
                 prepared_at=aware(row.get("prepared_at")),
-                expires_at=aware(row["expires_at"]),
+                expires_at=when(row["expires_at"]),
                 fulfilment=row["fulfilment"],
                 safety_confirmed=row["safety_confirmed"],
                 status=row["status"],
@@ -334,7 +339,7 @@ class Importer:
                 type=row["event_type"],
                 district=district,
                 location=row["location"][:200],
-                starts_at=aware(row["starts_at"]),
+                starts_at=when(row["starts_at"]),
                 ends_at=aware(row.get("ends_at")),
                 capacity=row.get("capacity"),
                 contact_phone=(row.get("contact_phone") or "")[:20],
@@ -377,7 +382,7 @@ class Importer:
                 continue
             feedback = Feedback.objects.create(
                 author_id=author,
-                request_id=self.map["food_requests"].get(row.get("request_id")),
+                request_id=self.map["food_requests"].get(row.get("request_id") or 0),
                 rating=row.get("rating"),
                 comment=row["comment"][:3000],
                 image=self.photo(row.get("image_path"), 1600) or "",
