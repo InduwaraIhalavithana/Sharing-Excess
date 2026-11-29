@@ -1,0 +1,59 @@
+<div id="request-panel" class="panel stack" aria-live="polite">
+  {% if inline_messages %}{% for message in messages %}<p class="notice notice--{{ message.tags }}">{{ message }}</p>{% endfor %}{% endif %}
+  {% if error %}<p class="notice notice--error" role="alert">{{ error }}</p>{% endif %}
+  {% include "listings/_stock.html" %}
+  <div class="fresh fresh--big" role="presentation"></div>
+  <p class="row row--spread"><span>{% translate "Expires in" %}</span> <span class="countdown countdown--big" data-label-expired="{% translate 'Expired' %}">{{ listing.expires_at|left }}</span></p>
+
+  {% if my_request %}
+    <div class="held stack stack--tight">
+      <p class="row"><span class="chip chip--status-{{ my_request.status }}">{{ my_request.get_status_display }}</span>
+        <b>{% blocktranslate with qty=my_request.quantity.normalize unit=listing.get_unit_display %}{{ qty }} {{ unit }} held for you{% endblocktranslate %}</b></p>
+      {% if my_request.status == "pending" %}
+        <p class="muted">{% translate "The donor will accept or decline. The pickup address and phone number appear here once they accept." %}</p>
+      {% endif %}
+      {% if contact %}
+        <dl class="contact">
+          <div><dt>{% translate "Donor" %}</dt><dd>{{ contact.name }}</dd></div>
+          {% if contact.phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ contact.phone }}">{{ contact.phone }}</a></dd></div>{% endif %}
+          <div><dt>{% translate "Email" %}</dt><dd><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></dd></div>
+          {% if contact.address %}<div><dt>{% translate "Pickup address" %}</dt><dd>{{ contact.address }}</dd></div>{% endif %}
+        </dl>
+        {% if listing.pickup_point %}<a class="btn btn--ghost btn--sm" href="https://www.openstreetmap.org/?mlat={{ listing.pickup_point.y }}&amp;mlon={{ listing.pickup_point.x }}#map=17/{{ listing.pickup_point.y }}/{{ listing.pickup_point.x }}" rel="noopener" target="_blank">{% translate "Directions" %}</a>{% endif %}
+      {% endif %}
+      {% if my_request.status == "pending" or my_request.status == "accepted" %}
+      <form method="post" action="{% url 'listings:cancel_request' listing.pk my_request.pk %}" hx-post="{% url 'listings:cancel_request' listing.pk my_request.pk %}" hx-target="#request-panel" hx-swap="outerHTML">
+        {% csrf_token %}<button type="submit" class="btn btn--danger btn--sm">{% translate "Cancel my request" %}</button>
+      </form>
+      {% endif %}
+    </div>
+  {% elif listing.status != "active" %}
+    <p class="notice">{% if listing.status == "expired" %}{% translate "This food has expired." %}{% elif listing.status == "sold_out" %}{% translate "All of this food has been requested. Check again later: some may come back if a request is cancelled." %}{% else %}{% translate "This listing is closed." %}{% endif %}</p>
+    <a class="btn btn--leaf" href="{% url 'listings:find' %}">{% translate "Find other food" %}</a>
+  {% elif is_donor %}
+    <p class="muted">{% translate "This is your listing. People's requests appear on your dashboard." %}</p>
+  {% elif can_request %}
+    <form class="form" method="post" action="{% url 'listings:request' listing.pk %}" hx-post="{% url 'listings:request' listing.pk %}" hx-target="#request-panel" hx-swap="outerHTML" hx-disabled-elt="find button" data-keep-form data-request-form>
+      {% csrf_token %}
+      <input type="hidden" name="idempotency_key" value="{{ idempotency_key }}">
+      <div class="field">
+        <label for="quantity">{% blocktranslate with unit=listing.get_unit_display %}How many {{ unit }} do you need?{% endblocktranslate %}</label>
+        <input id="quantity" name="quantity" type="number" inputmode="decimal" min="0.01" step="any" max="{{ listing.quantity_available|stringformat:'s' }}" value="1" required>
+        <span class="help">{% translate "Held for you as soon as you ask. You can cancel before pickup." %}</span>
+      </div>
+      <div class="field">
+        <label for="message">{% translate "Message to the donor (optional)" %}</label>
+        <textarea id="message" name="message" rows="2" maxlength="500"></textarea>
+      </div>
+      <button type="submit" class="btn btn--leaf">{% translate "Request food" %}</button>
+    </form>
+  {% elif user.is_authenticated %}
+    <p class="notice">{% if user.role == "ngo" %}{% translate "Your organisation can request food once the admin approves it." %}{% else %}{% translate "Only recipients and approved NGOs can request food." %}{% endif %}</p>
+  {% else %}
+    <p>{% translate "Sign in to request this food. It is held for you the moment you ask." %}</p>
+    <div class="row">
+      <a class="btn btn--leaf" href="{% url 'account_login' %}?next={{ request.path|urlencode }}">{% translate "Sign in to request" %}</a>
+      <a class="btn btn--ghost" href="{% url 'account_signup' %}?next={{ request.path|urlencode }}">{% translate "Create an account" %}</a>
+    </div>
+  {% endif %}
+</div>

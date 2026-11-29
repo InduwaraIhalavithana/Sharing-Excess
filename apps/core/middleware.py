@@ -13,7 +13,7 @@ SITE_POLICY = (
     "default-src 'self'; "
     "script-src 'self' 'nonce-{nonce}'; "
     "style-src 'self'; "
-    "img-src 'self' data: blob: https://*.tile.openstreetmap.org; "
+    "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org; "
     "font-src 'self'; "
     "connect-src 'self' ws: wss:; "
     "manifest-src 'self'; "

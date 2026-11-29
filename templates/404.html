@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Page not found" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap stack error-page">
+    <p class="error-page__code" aria-hidden="true">404</p>
+    <h1>{% translate "This page isn't here" %}</h1>
+    <p class="lede">{% translate "The food may have been handed over or the link may be old. Fresh food is shared all day." %}</p>
+    <div class="row"><a class="btn btn--leaf" href="{% url 'listings:find' %}">{% translate "Find food" %}</a><a class="btn btn--ghost" href="{% url 'pages:home' %}">{% translate "Home" %}</a></div>
+  </div>
+</section>
+{% endblock main %}

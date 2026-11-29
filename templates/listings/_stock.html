@@ -1,0 +1,4 @@
+<p class="stock stock--big" id="stock-{{ listing.pk }}" hx-get="{% url 'listings:stock' listing.pk %}" hx-trigger="every 60s" hx-swap="outerHTML">
+  <b class="num">{{ listing.quantity_available.normalize }}</b> {{ listing.get_unit_display }} {% translate "left" %}
+  <span class="muted">{% blocktranslate with total=listing.quantity_total.normalize %}of {{ total }}{% endblocktranslate %}</span>
+</p>

@@ -1,0 +1,199 @@
+"""Find food (list and map) and the listing page with its request form.
+
+Every page works without JavaScript; HTMX swaps only the results when a filter changes and keeps the address in
+sync, so the language switch and the back button keep the filters.
+"""
+
+import uuid
+from dataclasses import dataclass, field
+
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.contrib.gis.geos import Point
+from django.core.paginator import Paginator
+from django.http import Http404, HttpRequest, HttpResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from django.utils.translation import gettext as _
+from django.views.decorators.http import require_GET, require_POST
+
+from apps.core.errors import DomainError
+from apps.geo.models import District
+from apps.listings import selectors
+from apps.listings.models import Category, Fulfilment, Listing
+from apps.organisations.selectors import can_request_food
+from apps.ratings.selectors import summary_for
+from apps.requests.machine import SHARED
+from apps.requests.models import FoodRequest
+from apps.requests.selectors import contact_for
+from apps.requests.services import change_status, create_request
+
+PER_PAGE = 24
+MAP_LIMIT = 400
+RADII = (5, 10, 25, 50, 100)
+
+
+@dataclass
+class Filters:
+    near: District | None = None
+    point: Point | None = None
+    radius: int | None = None
+    categories: list[str] = field(default_factory=list)
+    fulfilment: str = ""
+    query: str = ""
+    view: str = "list"
+
+    @classmethod
+    def from_request(cls, request: HttpRequest) -> "Filters":
+        get = request.GET
+        f = cls(view="map" if get.get("view") == "map" else "list", query=get.get("q", "").strip()[:80])
+        f.categories = [c for c in get.getlist("category") if c in Category.values]
+        f.fulfilment = get.get("fulfilment", "") if get.get("fulfilment") in Fulfilment.values else ""
+        try:
+            lat, lng = float(get.get("lat", "")), float(get.get("lng", ""))
+            if 5.5 <= lat <= 10.2 and 79.3 <= lng <= 82.2:  # Sri Lanka, with a margin
+                f.point = Point(round(lng, 3), round(lat, 3), srid=4326)  # ~100 m is enough; less is kept
+        except ValueError:
+            pass
+        if f.point is not None and get.get("radius", "").isdigit() and int(get["radius"]) in RADII:
+            f.radius = int(get["radius"])
+        slug = get.get("near", "")
+        if slug:
+            f.near = District.objects.filter(slug=slug).first()
+        elif f.point is None and request.user.is_authenticated:
+            f.near = request.user.district
+        return f
+
+    def queryset(self):
+        ranking = selectors.ranking_for(point=self.point, district=self.near, radius_km=self.radius)
+        return selectors.feed(
+            ranking, category=self.categories or None, fulfilment=self.fulfilment or None, query=self.query
+        )
+
+    @property
+    def active(self) -> bool:
+        return bool(self.categories or self.fulfilment or self.query or self.radius)
+
+
+def find_food(request: HttpRequest) -> HttpResponse:
+    filters = Filters.from_request(request)
+    qs = filters.queryset()
+    page = Paginator(qs, PER_PAGE).get_page(request.GET.get("page"))
+    context = {
+        "filters": filters,
+        "page": page,
+        "total": page.paginator.count,
+        "districts": District.objects.only("slug", "name", "name_si", "name_ta"),
+        "categories": Category.choices,
+        "fulfilments": [(Fulfilment.PICKUP, Fulfilment.PICKUP.label), (Fulfilment.DELIVERY, Fulfilment.DELIVERY.label)],
+        "radii": RADII,
+        "just_shared": selectors.just_shared(),
+    }
+    if filters.view == "map":
+        context["map_points"] = map_points(qs[:MAP_LIMIT])
+    if request.headers.get("HX-Request"):
+        target = request.headers.get("HX-Target", "")
+        template = "listings/_cards.html" if target.startswith("more-") else "listings/_results.html"
+        return render(request, template, context)
+    return render(request, "listings/find_food.html", context)
+
+
+def map_points(listings) -> list[dict]:
+    return [
+        {
+            "id": x.pk,
+            "title": x.title,
+            "lat": x.public_point.y,
+            "lng": x.public_point.x,
+            "left": f"{x.quantity_available.normalize():f} {x.get_unit_display()}",
+            "expires": x.expires_at.isoformat(),
+            "url": reverse("listings:detail", args=[x.pk]),
+        }
+        for x in listings
+        if x.public_point is not None
+    ]
+
+
+def _my_request(listing: Listing, user) -> FoodRequest | None:
+    if not user.is_authenticated:
+        return None
+    return listing.requests.filter(recipient=user).order_by("-pk").first()  # type: ignore[attr-defined]
+
+
+def _panel_context(request: HttpRequest, listing: Listing, error: str = "") -> dict:
+    user = request.user
+    mine = _my_request(listing, user)
+    open_request = mine if mine and mine.status in (FoodRequest.Status.PENDING, *SHARED) else None
+    return {
+        "listing": listing,
+        "my_request": open_request,
+        "contact": contact_for(open_request, user) if open_request else None,
+        "can_request": can_request_food(user) and listing.donor_id != user.pk,
+        "is_donor": user.is_authenticated and listing.donor_id == user.pk,
+        "idempotency_key": uuid.uuid4().hex,
+        "error": error,
+    }
+
+
+def listing_detail(request: HttpRequest, pk: int) -> HttpResponse:
+    listing = selectors.public_listing(pk, request.user if request.user.is_authenticated else None)
+    if listing is None:
+        raise Http404
+    context = _panel_context(request, listing)
+    context.update(
+        images=list(listing.images.all()),  # type: ignore[attr-defined]
+        donor_rating=summary_for(listing.donor),
+        expired=listing.status == Listing.Status.EXPIRED,
+    )
+    return render(request, "listings/detail.html", context)
+
+
+@require_GET
+def stock(request: HttpRequest, pk: int) -> HttpResponse:
+    """The live stock line, polled every minute (Phase 5 pushes it over a WebSocket instead)."""
+    listing = selectors.public_listing(pk)
+    if listing is None:
+        raise Http404
+    return render(request, "listings/_stock.html", {"listing": listing})
+
+
+@login_required
+@require_POST
+def request_food(request: HttpRequest, pk: int) -> HttpResponse:
+    try:
+        create_request(
+            request.user,  # type: ignore[arg-type]
+            pk,
+            request.POST.get("quantity", ""),
+            request.POST.get("message", ""),
+            idempotency_key=request.POST.get("idempotency_key") or None,
+        )
+    except DomainError as exc:
+        return _after(request, pk, error=str(exc.message))
+    messages.success(request, _("Held for you. The donor has been told and will answer soon."))
+    return _after(request, pk)
+
+
+@login_required
+@require_POST
+def cancel_request(request: HttpRequest, pk: int, request_id: int) -> HttpResponse:
+    try:
+        change_status(request.user, request_id, FoodRequest.Status.CANCELLED)  # type: ignore[arg-type]
+    except DomainError as exc:
+        return _after(request, pk, error=str(exc.message))
+    messages.success(request, _("Request cancelled. The food is back on offer."))
+    return _after(request, pk)
+
+
+def _after(request: HttpRequest, pk: int, error: str = "") -> HttpResponse:
+    """HTMX gets the updated request panel; a normal form post goes back to the listing page."""
+    if request.headers.get("HX-Request"):
+        listing = selectors.public_listing(pk, request.user)
+        if listing is None:
+            raise Http404
+        context = _panel_context(request, listing, error)
+        context["inline_messages"] = True  # a swapped panel has no toast area, so it shows its own message
+        return render(request, "listings/_request_panel.html", context)
+    if error:
+        messages.error(request, error)
+    return redirect("listings:detail", pk=pk)

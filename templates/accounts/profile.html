@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ person.name }} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% blocktranslate with name=person.name %}{{ name }} on Sharing Excess.{% endblocktranslate %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <div class="stack">
+      <div class="row">
+        <span class="avatar avatar--big" aria-hidden="true">{{ person.name|slice:":1"|upper }}</span>
+        <div class="stack stack--tight">
+          <h1 class="detail__title">{{ person.name }}</h1>
+          <p class="muted">{{ person.get_role_display }}{% if person.district %} · {{ person.district.label }}{% endif %} · {% blocktranslate with since=person.date_joined|when:"day" year=person.date_joined.year %}member since {{ since }} {{ year }}{% endblocktranslate %}</p>
+        </div>
+      </div>
+      {% if person.role == "donor" %}
+        <h2>{% translate "Food on offer now" %}</h2>
+        {% if listings %}
+          <div class="grid-food">{% for listing in listings %}{% include "listings/_card.html" %}{% endfor %}</div>
+        {% else %}
+          <p class="muted">{% translate "Nothing on offer right now." %}</p>
+        {% endif %}
+      {% endif %}
+    </div>
+    <aside class="stack">{% include "accounts/_ratings.html" %}</aside>
+  </div>
+</section>
+{% endblock main %}

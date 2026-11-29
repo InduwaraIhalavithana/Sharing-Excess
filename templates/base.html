@@ -6,6 +6,15 @@
   <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "selfRequestsOnly": true}'>
   <title>{% block title %}{% translate "Sharing Excess" %}{% endblock %}</title>
   <meta name="description" content="{% block description %}{% translate "Share surplus food in Sri Lanka, nearest first." %}{% endblock %}">
+  <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:site_name" content="{% translate 'Sharing Excess' %}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{% translate 'Sharing Excess' %}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% translate "Share surplus food in Sri Lanka, nearest first." %}{% endblock %}">
+  <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+  <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/icon-512.png' %}{% endblock %}">
+  <meta property="og:locale" content="{% if LANGUAGE_CODE == 'si' %}si_LK{% elif LANGUAGE_CODE == 'ta' %}ta_LK{% else %}en_GB{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
   {% for lang in ui_languages %}<link rel="alternate" hreflang="{{ lang.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ lang.url }}">
   {% endfor %}<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
   <link rel="icon" href="{% static 'img/icon-192.png' %}" type="image/png">
@@ -14,6 +23,7 @@
   <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
   <script src="{% static 'js/vendor/alpine-csp.min.js' %}" defer></script>
+  <script type="application/json" id="time-units">{% time_units %}</script>
   {% block head %}{% endblock %}
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>

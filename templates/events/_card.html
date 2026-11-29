@@ -1,0 +1,9 @@
+<article class="event-card event-card--{{ event.type }}">
+  <time class="event-card__date" datetime="{{ event.starts_at|date:'c' }}"><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|when:"month" }}</span></time>
+  <div class="stack stack--tight">
+    <span class="chip chip--outline">{{ event.get_type_display }}</span>
+    <h3 class="event-card__title"><a href="{% url 'events:detail' event.pk %}" class="stretched">{{ event.title }}</a></h3>
+    <p class="muted text-sm">{{ event.starts_at|when:"datetime" }} · {{ event.location }}, {{ event.district.label }}</p>
+    <p class="text-sm">{{ event.owner.ngo_profile.org_name }}{% if event.capacity %} · {% blocktranslate with going=event.going places=event.capacity %}{{ going }} of {{ places }} joined{% endblocktranslate %}{% endif %}</p>
+  </div>
+</article>

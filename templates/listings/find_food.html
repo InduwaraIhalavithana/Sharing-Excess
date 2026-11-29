@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% translate "Find food" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "Surplus food shared near you in Sri Lanka: meals, bread, vegetables and more, nearest first." %}{% endblock %}
+{% block og_title %}{% translate "Find food" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'js/vendor/leaflet/leaflet.css' %}">
+<script src="{% static 'js/vendor/leaflet/leaflet.js' %}" defer></script>{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--rail">
+    <aside class="stack" aria-label="{% translate 'Filters' %}">
+      <form class="panel stack filters" method="get" action="{% url 'listings:find' %}" data-keep-form
+            hx-get="{% url 'listings:find' %}" hx-target="#results" hx-swap="outerHTML" hx-push-url="true"
+            hx-trigger="change, submit, input changed delay:450ms from:find input[name=q]">
+        <div class="field">
+          <label for="q">{% translate "Search" %}</label>
+          <input id="q" name="q" type="search" class="input" value="{{ filters.query }}" placeholder="{% translate 'Rice, bread, vegetables…' %}" maxlength="80" autocomplete="off">
+        </div>
+        <fieldset class="field">
+          <legend>{% translate "Near" %}</legend>
+          <label class="sr-only" for="near">{% translate "District" %}</label>
+          <select id="near" name="near" class="select">
+            <option value="">{% translate "Any district" %}</option>
+            {% for d in districts %}<option value="{{ d.slug }}"{% if filters.near and filters.near.pk == d.pk and not filters.point %} selected{% endif %}>{{ d.label }}</option>{% endfor %}
+          </select>
+          <input type="hidden" name="lat" value="{% if filters.point %}{{ filters.point.y }}{% endif %}" data-geo-lat>
+          <input type="hidden" name="lng" value="{% if filters.point %}{{ filters.point.x }}{% endif %}" data-geo-lng>
+          <button type="button" class="btn btn--ghost btn--sm" data-geo-button
+                  data-label-busy="{% translate 'Finding you…' %}" data-label-failed="{% translate 'Location not available. Choose a district instead.' %}"
+                  {% if filters.point %}aria-pressed="true"{% endif %} hidden>📍 {% if filters.point %}{% translate "Using my location" %}{% else %}{% translate "Use my location" %}{% endif %}</button>
+          <span class="hint" data-geo-status>{% translate "Your location stays in this page's address; it is not saved." %}</span>
+        </fieldset>
+        <div class="field" {% if not filters.point %}data-needs-location{% endif %}>
+          <label for="radius">{% translate "Within" %}</label>
+          <select id="radius" name="radius" class="select"{% if not filters.point %} disabled{% endif %}>
+            <option value="">{% translate "Any distance" %}</option>
+            {% for r in radii %}<option value="{{ r }}"{% if filters.radius == r %} selected{% endif %}>{% blocktranslate %}{{ r }} km{% endblocktranslate %}</option>{% endfor %}
+          </select>
+        </div>
+        <fieldset class="field">
+          <legend>{% translate "Food" %}</legend>
+          <div class="chips">
+            {% for value, label in categories %}
+            <label class="chip-check"><input type="checkbox" name="category" value="{{ value }}"{% if value in filters.categories %} checked{% endif %}><span>{{ label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>{% translate "How" %}</legend>
+          <div class="chips">
+            <label class="chip-check"><input type="radio" name="fulfilment" value=""{% if not filters.fulfilment %} checked{% endif %}><span>{% translate "Any" %}</span></label>
+            {% for value, label in fulfilments %}
+            <label class="chip-check"><input type="radio" name="fulfilment" value="{{ value }}"{% if filters.fulfilment == value %} checked{% endif %}><span>{{ label }}</span></label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        <input type="hidden" name="view" value="{{ filters.view }}">
+        <div class="row">
+          <button type="submit" class="btn btn--leaf btn--sm" data-no-js-only>{% translate "Show food" %}</button>
+          {% if filters.active or filters.near or filters.point %}<a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% translate "Clear filters" %}</a>{% endif %}
+        </div>
+      </form>
+    </aside>
+
+    {% include "listings/_results.html" %}
+
+    <aside class="stack rail-right" aria-label="{% translate 'Just shared' %}">
+      <div class="panel stack stack--tight">
+        <b class="row"><span class="live-dot" aria-hidden="true"></span> {% translate "Just shared" %}</b>
+        {% if just_shared %}
+        <ul class="ticker">
+          {% for x in just_shared %}<li><span aria-hidden="true">{{ x.emoji }}</span><a href="{% url 'listings:detail' x.pk %}">{{ x.title }}, {{ x.district.label }}</a><span class="muted">{{ x.created_at|ago }}</span></li>{% endfor %}
+        </ul>
+        {% else %}<p class="muted">{% translate "Nothing yet today." %}</p>{% endif %}
+      </div>
+      {% if not user.is_authenticated %}
+      <div class="panel stack stack--tight panel--warm">
+        <b>{% translate "Never miss food nearby" %}</b>
+        <p class="muted">{% translate "Create a free account to request food and get alerts for your district." %}</p>
+        <a class="btn btn--turmeric btn--sm" href="{% url 'account_signup' %}">{% translate "Create an account" %}</a>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock main %}

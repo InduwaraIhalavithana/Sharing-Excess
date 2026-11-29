@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{{ event.get_type_display }} · {{ event.starts_at|when:"datetime" }} · {{ event.location }}, {{ event.district.label }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ event.title }}{% endblock %}
+{% block og_description %}{{ event.get_type_display }} · {{ event.starts_at|when:"datetime" }} · {{ event.location }}, {{ event.district.label }}{% endblock %}
+{% block head %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context": "https://schema.org", "@type": "Event", "name": "{{ event.title|escapejs }}", "startDate": "{{ event.starts_at|date:'c' }}"{% if event.ends_at %}, "endDate": "{{ event.ends_at|date:'c' }}"{% endif %}, "eventStatus": "https://schema.org/{% if event.status == 'cancelled' %}EventCancelled{% else %}EventScheduled{% endif %}", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "{{ event.location|escapejs }}", "address": "{{ event.location|escapejs }}, {{ event.district.name|escapejs }}, Sri Lanka"}, "organizer": {"@type": "Organization", "name": "{{ event.owner.ngo_profile.org_name|escapejs }}"}, "description": "{{ event.description|truncatechars:300|escapejs }}"}</script>{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--detail">
+    <article class="stack">
+      <div class="event-hero event-card--{{ event.type }}">
+        <time class="event-card__date event-card__date--big" datetime="{{ event.starts_at|date:'c' }}"><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|when:"month" }}</span></time>
+        <div class="stack stack--tight">
+          <p class="event-hero__when">{{ event.starts_at|when:"date" }} · {{ event.starts_at|when:"time" }}</p>
+          <p class="muted">{{ event.location }}, {{ event.district.label }}</p>
+        </div>
+      </div>
+      <div class="row">
+        <span class="chip">{{ event.get_type_display }}</span>
+        {% if event.status == "cancelled" %}<span class="chip chip--urgent">{% translate "Cancelled" %}</span>{% elif ended %}<span class="chip chip--outline">{% translate "Finished" %}</span>{% endif %}
+      </div>
+      <h1 class="detail__title">{{ event.title }}</h1>
+      <p class="muted">{% blocktranslate with org=event.owner.ngo_profile.org_name %}Organised by {{ org }}{% endblocktranslate %} · <a href="{% url 'organisations:detail' event.owner.ngo_profile.pk %}">{% translate "see the organisation" %}</a></p>
+      {% if event.description %}<p class="prose">{{ event.description|linebreaksbr }}</p>{% endif %}
+      {% if others %}
+      <h2 class="h3">{% translate "More upcoming events" %}</h2>
+      <div class="grid-cards">{% for event in others %}{% include "events/_card.html" %}{% endfor %}</div>
+      {% endif %}
+    </article>
+    <aside class="stack">
+      <div class="panel stack">
+        <dl class="facts">
+          <div><dt>{% translate "When" %}</dt><dd>{{ event.starts_at|when:"datetime" }}{% if event.ends_at %} – {{ event.ends_at|when:"time" }}{% endif %}</dd></div>
+          <div><dt>{% translate "Where" %}</dt><dd>{{ event.location }}, {{ event.district.label }}</dd></div>
+          {% if event.capacity %}<div><dt>{% translate "Places" %}</dt><dd>{% blocktranslate with going=going places=event.capacity left=places_left %}{{ going }} of {{ places }} joined, {{ left }} left{% endblocktranslate %}</dd>
+            <meter class="places" min="0" max="100" low="70" high="90" optimum="10" value="{{ filled }}">{{ filled }}%</meter></div>
+          {% else %}<div><dt>{% translate "Going" %}</dt><dd>{{ going }}</dd></div>{% endif %}
+          {% if event.contact_phone %}<div><dt>{% translate "Phone" %}</dt><dd><a href="tel:{{ event.contact_phone }}">{{ event.contact_phone }}</a></dd></div>{% endif %}
+          {% if event.contact_email %}<div><dt>{% translate "Email" %}</dt><dd><a href="mailto:{{ event.contact_email }}">{{ event.contact_email }}</a></dd></div>{% endif %}
+        </dl>
+        {% if event.status != "cancelled" and not ended %}
+          {% if is_owner %}
+            <p class="muted">{% translate "This is your event." %}</p>
+          {% elif joined %}
+            <p class="notice notice--success">{% translate "You have joined this event." %}</p>
+            <form method="post" action="{% url 'events:leave' event.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Leave this event" %}</button></form>
+          {% elif user.is_authenticated %}
+            {% if places_left == 0 %}<p class="notice">{% translate "Sorry, this event is full." %}</p>
+            {% elif not user.is_admin %}<form method="post" action="{% url 'events:join' event.pk %}">{% csrf_token %}<button class="btn btn--leaf" type="submit">{% translate "Join this event" %}</button></form>{% endif %}
+          {% else %}
+            <a class="btn btn--leaf" href="{% url 'account_login' %}?next={{ request.path|urlencode }}">{% translate "Sign in to join" %}</a>
+          {% endif %}
+        {% endif %}
+        <a class="btn btn--ghost btn--sm" href="https://www.openstreetmap.org/search?query={{ event.location|urlencode }}%2C%20{{ event.district.name|urlencode }}" rel="noopener" target="_blank">{% translate "Directions" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}
