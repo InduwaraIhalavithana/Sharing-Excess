@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 12:08+0530\n"
+"POT-Creation-Date: 2026-11-29 15:50+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -230,11 +230,11 @@ msgstr ""
 msgid "Email me new food that matches"
 msgstr ""
 
-#: apps/accounts/views.py:74
+#: apps/accounts/views.py:75
 msgid "Profile saved."
 msgstr ""
 
-#: apps/accounts/views.py:85
+#: apps/accounts/views.py:88
 msgid "Alert choices saved."
 msgstr ""
 
@@ -275,7 +275,7 @@ msgstr ""
 msgid "details"
 msgstr ""
 
-#: apps/core/models.py:35
+#: apps/core/models.py:35 apps/privacy/models.py:25
 msgid "when"
 msgstr ""
 
@@ -644,43 +644,43 @@ msgstr ""
 msgid "Photo not found."
 msgstr ""
 
-#: apps/events/views.py:72
+#: apps/events/views.py:74
 msgid "You have joined. See you there!"
 msgstr ""
 
-#: apps/events/views.py:82
+#: apps/events/views.py:84
 msgid "You have left this event."
 msgstr ""
 
-#: apps/events/views.py:91 apps/pages/views.py:70
+#: apps/events/views.py:93 apps/pages/views.py:70
 msgid "Too many attempts. Please try again in an hour."
 msgstr ""
 
-#: apps/events/views.py:95
+#: apps/events/views.py:97
 msgid "Subscribed. We will email you when an NGO publishes a new event."
 msgstr ""
 
-#: apps/events/views.py:115
+#: apps/events/views.py:117
 msgid "Your event is published."
 msgstr ""
 
-#: apps/events/views.py:118
+#: apps/events/views.py:120
 msgid "Only approved NGOs can publish events."
 msgstr ""
 
-#: apps/events/views.py:142 apps/listings/views.py:262 apps/requests/views.py:129
+#: apps/events/views.py:144 apps/listings/views.py:275 apps/requests/views.py:129
 msgid "Saved."
 msgstr ""
 
-#: apps/events/views.py:153 apps/listings/views.py:300
+#: apps/events/views.py:155 apps/listings/views.py:313
 msgid "Photo removed."
 msgstr ""
 
-#: apps/events/views.py:164
+#: apps/events/views.py:166
 msgid "Event cancelled. Everyone who joined has been told."
 msgstr ""
 
-#: apps/events/views.py:181
+#: apps/events/views.py:183
 msgid "You will no longer get event emails."
 msgstr ""
 
@@ -1097,27 +1097,31 @@ msgstr ""
 msgid "A listing needs at least one photo."
 msgstr ""
 
-#: apps/listings/views.py:180
+#: apps/listings/views.py:182
+msgid "Too many requests in a short time. Please try again later."
+msgstr ""
+
+#: apps/listings/views.py:193
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr ""
 
-#: apps/listings/views.py:191 apps/requests/views.py:119
+#: apps/listings/views.py:204 apps/requests/views.py:119
 msgid "Request cancelled. The food is back on offer."
 msgstr ""
 
-#: apps/listings/views.py:229
+#: apps/listings/views.py:242
 msgid "Your food is live. People nearby can request it now."
 msgstr ""
 
-#: apps/listings/views.py:273
+#: apps/listings/views.py:286
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr ""
 
-#: apps/listings/views.py:286
+#: apps/listings/views.py:299
 msgid "Choose a photo first."
 msgstr ""
 
-#: apps/listings/views.py:288
+#: apps/listings/views.py:301
 msgid "Photo added."
 msgstr ""
 
@@ -1289,6 +1293,14 @@ msgstr ""
 msgid "Your event is starting"
 msgstr ""
 
+#: apps/notifications/kinds.py:62
+msgid "Your data is ready to download"
+msgstr ""
+
+#: apps/notifications/kinds.py:62
+msgid "The file is kept for 48 hours."
+msgstr ""
+
 #: apps/notifications/models.py:11
 msgid "kind"
 msgstr ""
@@ -1375,6 +1387,90 @@ msgstr ""
 
 #: apps/pages/views.py:73
 msgid "Thank you. Your message reached the admin, who replies by email."
+msgstr ""
+
+#: apps/privacy/apps.py:8 templates/pages/privacy.html:2 templates/pages/privacy.html:7 templates/partials/footer.html:13
+msgid "Privacy"
+msgstr ""
+
+#: apps/privacy/models.py:17
+msgid "Email alerts about new food"
+msgstr ""
+
+#: apps/privacy/models.py:18 templates/accounts/settings.html:44
+msgid "Browser notifications"
+msgstr ""
+
+#: apps/privacy/models.py:19
+msgid "Using my location to sort food"
+msgstr ""
+
+#: apps/privacy/models.py:22
+msgid "purpose"
+msgstr ""
+
+#: apps/privacy/models.py:23
+msgid "agreed"
+msgstr ""
+
+#: apps/privacy/models.py:24
+msgid "notice version"
+msgstr ""
+
+#: apps/privacy/models.py:29
+msgid "consent"
+msgstr ""
+
+#: apps/privacy/models.py:30
+msgid "consents"
+msgstr ""
+
+#: apps/privacy/models.py:46
+msgid "Being prepared"
+msgstr ""
+
+#: apps/privacy/models.py:47
+msgid "Ready"
+msgstr ""
+
+#: apps/privacy/models.py:48
+msgid "Failed"
+msgstr ""
+
+#: apps/privacy/models.py:60
+msgid "data export"
+msgstr ""
+
+#: apps/privacy/models.py:61
+msgid "data exports"
+msgstr ""
+
+#: apps/privacy/services.py:51
+msgid "That is not something you can agree to here."
+msgstr ""
+
+#: apps/privacy/services.py:253
+msgid "The admin account cannot be deleted here."
+msgstr ""
+
+#: apps/privacy/services.py:255
+msgid "The other person deleted their account."
+msgstr ""
+
+#: apps/privacy/views.py:39
+msgid "Your choice is saved."
+msgstr ""
+
+#: apps/privacy/views.py:52
+msgid "Your file is being prepared. You will get a notification when it is ready, usually within a minute."
+msgstr ""
+
+#: apps/privacy/views.py:79
+msgid "Type your email address exactly to confirm."
+msgstr ""
+
+#: apps/privacy/views.py:87
+msgid "Your account and personal data have been deleted."
 msgstr ""
 
 #: apps/ratings/apps.py:8 templates/accounts/_ratings.html:2
@@ -1611,15 +1707,15 @@ msgstr ""
 msgid "Thank you for rating."
 msgstr ""
 
-#: config/settings/base.py:190
+#: config/settings/base.py:196
 msgid "English"
 msgstr ""
 
-#: config/settings/base.py:190
+#: config/settings/base.py:196
 msgid "Sinhala"
 msgstr ""
 
-#: config/settings/base.py:190
+#: config/settings/base.py:196
 msgid "Tamil"
 msgstr ""
 
@@ -1627,7 +1723,7 @@ msgstr ""
 msgid "Page not found"
 msgstr ""
 
-#: templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/requests/detail.html:2 templates/requests/list.html:2
+#: templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr ""
 
@@ -1713,10 +1809,6 @@ msgstr ""
 msgid "This browser cannot show notifications. On iPhone, add the site to your home screen first."
 msgstr ""
 
-#: templates/accounts/settings.html:44
-msgid "Browser notifications"
-msgstr ""
-
 #: templates/accounts/settings.html:45
 msgid "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately."
 msgstr ""
@@ -1754,11 +1846,11 @@ msgid "Your data"
 msgstr ""
 
 #: templates/accounts/settings.html:65
-msgid "To download or delete your data, write to the admin for now; these tools arrive in your settings soon."
+msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr ""
 
-#: templates/accounts/settings.html:66 templates/dashboard/home.html:20 templates/pages/privacy.html:29
-msgid "Contact the admin"
+#: templates/accounts/settings.html:66 templates/pages/privacy.html:38 templates/privacy/home.html:2 templates/privacy/home.html:8
+msgid "Privacy and your data"
 msgstr ""
 
 #: templates/allauth/layouts/entrance.html:5 templates/pages/home.html:10
@@ -1841,6 +1933,10 @@ msgstr ""
 #: templates/dashboard/home.html:20
 #, python-format
 msgid "Your organisation was not approved. Reason: %(reason)s"
+msgstr ""
+
+#: templates/dashboard/home.html:20 templates/pages/privacy.html:42
+msgid "Contact the admin"
 msgstr ""
 
 #: templates/dashboard/home.html:24
@@ -2958,10 +3054,6 @@ msgstr ""
 msgid "Cancel your request so the food goes back on offer for someone else."
 msgstr ""
 
-#: templates/pages/privacy.html:2 templates/pages/privacy.html:7 templates/partials/footer.html:13
-msgid "Privacy"
-msgstr ""
-
 #: templates/pages/privacy.html:3
 msgid "What Sharing Excess collects, why, who sees it and how long it is kept."
 msgstr ""
@@ -3014,23 +3106,55 @@ msgstr ""
 msgid "How long we keep it"
 msgstr ""
 
-#: templates/pages/privacy.html:24
-msgid "Contact details in a handover are hidden 30 days after it is completed. You can ask for your account to be deleted at any time."
+#: templates/pages/privacy.html:25 templates/privacy/home.html:54
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
 msgstr ""
 
-#: templates/pages/privacy.html:25
+#: templates/pages/privacy.html:26 templates/privacy/home.html:55
+msgid "Food photos: removed 90 days after the listing expires or is closed."
+msgstr ""
+
+#: templates/pages/privacy.html:27 templates/privacy/home.html:56
+msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
+msgstr ""
+
+#: templates/pages/privacy.html:28 templates/privacy/home.html:57
+msgid "Your data download: 48 hours, then the file is deleted."
+msgstr ""
+
+#: templates/pages/privacy.html:29
+msgid "Your account: until you delete it."
+msgstr ""
+
+#: templates/pages/privacy.html:31
 msgid "Your rights"
 msgstr ""
 
-#: templates/pages/privacy.html:26
-msgid "You can see, correct, download or delete your personal data. Until those tools are in your settings, write to the admin from the contact page and we will do it for you."
+#: templates/pages/privacy.html:33
+msgid "Correct: change your name, phone, district and photo in your settings at any time."
 msgstr ""
 
-#: templates/pages/privacy.html:27
+#: templates/pages/privacy.html:34
+msgid "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once."
+msgstr ""
+
+#: templates/pages/privacy.html:35
+msgid "Download: get everything we hold about you as a file, usually within a minute."
+msgstr ""
+
+#: templates/pages/privacy.html:36
+msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."
+msgstr ""
+
+#: templates/pages/privacy.html:39
+msgid "Sign in and open Settings, then “Privacy and your data”."
+msgstr ""
+
+#: templates/pages/privacy.html:40
 msgid "Cookies"
 msgstr ""
 
-#: templates/pages/privacy.html:28
+#: templates/pages/privacy.html:41
 msgid "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies."
 msgstr ""
 
@@ -3172,6 +3296,118 @@ msgstr ""
 
 #: templates/partials/report.html:12
 msgid "Send report"
+msgstr ""
+
+#: templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:47 templates/privacy/home.html:49
+msgid "Delete my account"
+msgstr ""
+
+#: templates/privacy/delete.html:10
+msgid "This cannot be undone. When you delete your account:"
+msgstr ""
+
+#: templates/privacy/delete.html:12
+msgid "Your open requests are cancelled and your food listings are closed, so nobody waits for you."
+msgstr ""
+
+#: templates/privacy/delete.html:13
+msgid "Your name, email, phone, photo, addresses, messages, feedback, notifications and consents are removed."
+msgstr ""
+
+#: templates/privacy/delete.html:14
+msgid "Ratings and reports stay, shown as from a deleted member."
+msgstr ""
+
+#: templates/privacy/delete.html:17
+#, python-format
+msgid "Type your email address (%(email)s) to confirm"
+msgstr ""
+
+#: templates/privacy/delete.html:20
+msgid "Delete my account for good"
+msgstr ""
+
+#: templates/privacy/delete.html:21
+msgid "Keep my account"
+msgstr ""
+
+#: templates/privacy/delete.html:26
+msgid "Download your data first?"
+msgstr ""
+
+#: templates/privacy/delete.html:27
+msgid "Once the account is deleted, the data cannot be exported."
+msgstr ""
+
+#: templates/privacy/delete.html:28 templates/privacy/home.html:32
+msgid "Download my data"
+msgstr ""
+
+#: templates/privacy/home.html:9
+msgid "Your rights under Sri Lanka's Personal Data Protection Act: choose what you agree to, download your data, or delete your account."
+msgstr ""
+
+#: templates/privacy/home.html:12
+msgid "What you agreed to"
+msgstr ""
+
+#: templates/privacy/home.html:18
+#, python-format
+msgid "Agreed on %(when)s"
+msgstr ""
+
+#: templates/privacy/home.html:18
+#, python-format
+msgid "Withdrawn on %(when)s"
+msgstr ""
+
+#: templates/privacy/home.html:18
+msgid "On from sign-up"
+msgstr ""
+
+#: templates/privacy/home.html:18
+msgid "Not asked yet"
+msgstr ""
+
+#: templates/privacy/home.html:22
+msgid "Withdraw"
+msgstr ""
+
+#: templates/privacy/home.html:23
+msgid "Agree"
+msgstr ""
+
+#: templates/privacy/home.html:28
+msgid "Withdrawing browser notifications turns them off on every device. Withdrawing location hides “Use my location”."
+msgstr ""
+
+#: templates/privacy/home.html:33
+msgid "One file (JSON) with your account, listings, requests, ratings, reports, feedback and notifications. It is ready within a minute or two and kept for 48 hours."
+msgstr ""
+
+#: templates/privacy/home.html:36
+msgid "Download"
+msgstr ""
+
+#: templates/privacy/home.html:37
+#, python-format
+msgid "Available until %(until)s"
+msgstr ""
+
+#: templates/privacy/home.html:42
+msgid "Prepare my data"
+msgstr ""
+
+#: templates/privacy/home.html:48
+msgid "Your personal data is removed for good. Ratings and reports stay for others' history, shown as from a deleted member."
+msgstr ""
+
+#: templates/privacy/home.html:52
+msgid "How long we keep things"
+msgstr ""
+
+#: templates/privacy/home.html:59
+msgid "Read the privacy notice"
 msgstr ""
 
 #: templates/requests/detail.html:2

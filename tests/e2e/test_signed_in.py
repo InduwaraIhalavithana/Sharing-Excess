@@ -95,6 +95,7 @@ SIGNED_IN_PAGES = [
     "/{lang}/requests/",
     "/{lang}/notifications/",
     "/{lang}/settings/",
+    "/{lang}/settings/privacy/",
     "/{lang}/feedback/",
 ]
 

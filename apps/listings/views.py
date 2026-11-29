@@ -22,12 +22,14 @@ from django.views.decorators.http import require_GET, require_POST
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
+from apps.core.ratelimit import allow
 from apps.geo.models import District
 from apps.listings import selectors
 from apps.listings.forms import LOCAL_INPUT, ListingEditForm, ListingForm
 from apps.listings.models import Category, Fulfilment, Listing
 from apps.listings.services import add_image, create_listing, remove_image, update_listing
 from apps.organisations.selectors import can_request_food
+from apps.privacy import services as privacy
 from apps.ratings.selectors import summary_for
 from apps.requests.machine import SHARED
 from apps.requests.models import FoodRequest
@@ -83,6 +85,14 @@ class Filters:
 
 def find_food(request: HttpRequest) -> HttpResponse:
     filters = Filters.from_request(request)
+    location_allowed = True
+    if request.user.is_authenticated:
+        latest = privacy.latest_consent(request.user, "location")
+        location_allowed = latest is None or latest.granted
+        if not location_allowed:
+            filters.point, filters.radius = None, None  # they withdrew consent: never use a location
+        elif filters.point is not None and latest is None:
+            privacy.set_consent(request.user, "location", True)  # they chose "Use my location"
     qs = filters.queryset()
     page = Paginator(qs, PER_PAGE).get_page(request.GET.get("page"))
     context = {
@@ -94,6 +104,7 @@ def find_food(request: HttpRequest) -> HttpResponse:
         "fulfilments": [(Fulfilment.PICKUP, Fulfilment.PICKUP.label), (Fulfilment.DELIVERY, Fulfilment.DELIVERY.label)],
         "radii": RADII,
         "just_shared": selectors.just_shared(),
+        "location_allowed": location_allowed,
     }
     if filters.view == "map":
         context["map_points"] = map_points(qs[:MAP_LIMIT])
@@ -167,6 +178,8 @@ def stock(request: HttpRequest, pk: int) -> HttpResponse:
 @login_required
 @require_POST
 def request_food(request: AuthedRequest, pk: int) -> HttpResponse:
+    if not allow(f"request:{request.user.pk}", 30, 3600):
+        return _after(request, pk, error=_("Too many requests in a short time. Please try again later."))
     try:
         create_request(
             request.user,

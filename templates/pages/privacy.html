@@ -21,9 +21,22 @@
       <li>{% translate "We never sell your data or share it with advertisers." %}</li>
     </ul>
     <h2>{% translate "How long we keep it" %}</h2>
-    <p>{% translate "Contact details in a handover are hidden 30 days after it is completed. You can ask for your account to be deleted at any time." %}</p>
+    <ul>
+      <li>{% translate "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered." %}</li>
+      <li>{% translate "Food photos: removed 90 days after the listing expires or is closed." %}</li>
+      <li>{% translate "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years." %}</li>
+      <li>{% translate "Your data download: 48 hours, then the file is deleted." %}</li>
+      <li>{% translate "Your account: until you delete it." %}</li>
+    </ul>
     <h2>{% translate "Your rights" %}</h2>
-    <p>{% translate "You can see, correct, download or delete your personal data. Until those tools are in your settings, write to the admin from the contact page and we will do it for you." %}</p>
+    <ul>
+      <li>{% translate "Correct: change your name, phone, district and photo in your settings at any time." %}</li>
+      <li>{% translate "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once." %}</li>
+      <li>{% translate "Download: get everything we hold about you as a file, usually within a minute." %}</li>
+      <li>{% translate "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name." %}</li>
+    </ul>
+    {% if user.is_authenticated %}<p><a href="{% url 'privacy:home' %}">{% translate "Privacy and your data" %}</a></p>
+    {% else %}<p>{% translate "Sign in and open Settings, then “Privacy and your data”." %}</p>{% endif %}
     <h2>{% translate "Cookies" %}</h2>
     <p>{% translate "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies." %}</p>
     <p class="muted"><a href="{% url 'pages:contact' %}">{% translate "Contact the admin" %}</a></p>

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Privacy and your data" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block main %}
+<section class="band">
+  <div class="wrap split split--dash">
+    <div class="stack">
+      <h1 class="detail__title">{% translate "Privacy and your data" %}</h1>
+      <p class="lede">{% translate "Your rights under Sri Lanka's Personal Data Protection Act: choose what you agree to, download your data, or delete your account." %}</p>
+
+      <div class="panel stack">
+        <h2 class="h3">{% translate "What you agreed to" %}</h2>
+        <ul class="consents">
+          {% for row in rows %}
+          <li class="consent-row">
+            <div class="stack stack--tight">
+              <b>{{ row.label }}</b>
+              <span class="muted text-sm">{% if row.consent %}{% if row.consent.granted %}{% blocktranslate with when=row.consent.created_at|when:"day" %}Agreed on {{ when }}{% endblocktranslate %}{% else %}{% blocktranslate with when=row.consent.created_at|when:"day" %}Withdrawn on {{ when }}{% endblocktranslate %}{% endif %}{% elif row.on %}{% translate "On from sign-up" %}{% else %}{% translate "Not asked yet" %}{% endif %}</span>
+            </div>
+            <form method="post" action="{% url 'privacy:consent' %}">
+              {% csrf_token %}<input type="hidden" name="purpose" value="{{ row.purpose }}">
+              {% if row.on %}<button class="btn btn--ghost btn--sm" type="submit" name="granted" value="no">{% translate "Withdraw" %}</button>
+              {% else %}<button class="btn btn--leaf btn--sm" type="submit" name="granted" value="yes">{% translate "Agree" %}</button>{% endif %}
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+        <p class="help">{% translate "Withdrawing browser notifications turns them off on every device. Withdrawing location hides “Use my location”." %}</p>
+      </div>
+
+      <div class="panel stack">
+        <h2 class="h3">{% translate "Download my data" %}</h2>
+        <p class="muted">{% translate "One file (JSON) with your account, listings, requests, ratings, reports, feedback and notifications. It is ready within a minute or two and kept for 48 hours." %}</p>
+        {% for e in exports %}
+        <p class="row">
+          {% if e.status == "ready" %}<a class="btn btn--leaf btn--sm" href="{% url 'privacy:download' e.token %}">{% translate "Download" %}</a>
+            <span class="muted text-sm">{% blocktranslate with until=e.expires_at|when:"datetime" %}Available until {{ until }}{% endblocktranslate %}</span>
+          {% elif e.status == "pending" %}<span class="chip chip--status-pending">{{ e.get_status_display }}</span>
+          {% else %}<span class="chip chip--status-declined">{{ e.get_status_display }}</span>{% endif %}
+        </p>
+        {% endfor %}
+        <form method="post" action="{% url 'privacy:export' %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Prepare my data" %}</button></form>
+      </div>
+    </div>
+    <aside class="stack">
+      <div class="panel stack stack--tight panel--danger">
+        <h2 class="h3">{% translate "Delete my account" %}</h2>
+        <p class="muted text-sm">{% translate "Your personal data is removed for good. Ratings and reports stay for others' history, shown as from a deleted member." %}</p>
+        <a class="btn btn--danger btn--sm" href="{% url 'privacy:delete' %}">{% translate "Delete my account" %}</a>
+      </div>
+      <div class="panel stack stack--tight">
+        <h2 class="h3">{% translate "How long we keep things" %}</h2>
+        <ul class="tips">
+          <li>{% translate "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered." %}</li>
+          <li>{% translate "Food photos: removed 90 days after the listing expires or is closed." %}</li>
+          <li>{% translate "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years." %}</li>
+          <li>{% translate "Your data download: 48 hours, then the file is deleted." %}</li>
+        </ul>
+        <a href="{% url 'pages:privacy' %}">{% translate "Read the privacy notice" %}</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock main %}

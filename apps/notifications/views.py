@@ -10,6 +10,7 @@ from apps.accounts.typing import AuthedRequest
 from apps.notifications import services
 from apps.notifications.kinds import render as render_kind
 from apps.notifications.models import Notification, PushSubscription
+from apps.privacy.services import set_consent
 
 
 @login_required
@@ -64,6 +65,7 @@ def push_subscribe(request: AuthedRequest) -> HttpResponse:
     )
     request.user.alert_push = True
     request.user.save(update_fields=["alert_push"])
+    set_consent(request.user, "push", True)
     return JsonResponse({"ok": True})
 
 

@@ -1,0 +1,38 @@
+name: CodeQL
+
+# GitHub's code scanning: looks for injection, unsafe redirects, weak crypto and similar problems in the Python and
+# JavaScript. Findings appear under the repository's Security tab.
+on:
+  push:
+    branches: [master, main, v3]
+  pull_request:
+  schedule:
+    - cron: "23 2 * * 1"  # weekly, so new rules also check old code
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: ${{ matrix.language }}
+          queries: security-extended
+          config: |
+            paths-ignore:
+              - static/js/vendor
+              - tests
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:${{ matrix.language }}

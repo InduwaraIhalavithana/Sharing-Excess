@@ -63,6 +63,28 @@ def test_placeholders_survive_translation(lang):
             assert sorted(pattern.findall(target)) == sorted(pattern.findall(e.msgid)), e.msgid
 
 
+@pytest.mark.parametrize("lang", ["si", "ta"])
+def test_every_translation_comes_from_our_dictionaries(lang):
+    """makemessages fills new strings with "fuzzy" guesses from similar ones ("Delete my account" became "Create an
+    account"). Only text from locale/*_si_ta.py may ship."""
+    import importlib
+    import sys
+
+    sys.path.insert(0, str(LOCALE))
+    names = ["site", "domain", "public", "account", "jobs", "privacy", "allauth", "django"]
+    singles: dict[str, tuple[str, str]] = {}
+    for name in names:
+        singles = {**importlib.import_module(f"{name}_si_ta").TR, **singles}  # earlier files win, as in the build
+    idx = {"si": 0, "ta": 1}[lang]
+    po = polib.pofile(str(LOCALE / lang / "LC_MESSAGES" / "django.po"))
+    stray = [
+        e.msgid
+        for e in po
+        if e.msgstr and not e.msgctxt and not e.msgid_plural and singles.get(e.msgid, ("", ""))[idx] != e.msgstr
+    ]
+    assert stray == []
+
+
 class VisibleText(HTMLParser):
     SKIP = {"script", "style", "title", "svg"}
 

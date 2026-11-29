@@ -20,6 +20,7 @@ admin.site.login = secure_admin_login(admin.site.login)  # type: ignore[method-a
 urlpatterns: list[URLPattern | URLResolver] = [
     path("health/", core_views.health, name="health"),
     path("metrics", core_views.metrics, name="metrics"),
+    path(".well-known/security.txt", core_views.security_txt, name="security_txt"),
     path("set-theme/", core_views.set_theme, name="set_theme"),
     path("sitemap.xml", page_views.sitemap, name="sitemap"),
     path("robots.txt", page_views.robots, name="robots"),
@@ -40,6 +41,7 @@ urlpatterns += i18n_patterns(
     path("feedback/", include("apps.feedback.urls")),
     path("report/", report_views.report, name="report"),
     path("settings/", account_views.settings_page, name="settings"),
+    path("settings/privacy/", include("apps.privacy.urls")),
     path("", include("apps.pages.urls")),
     prefix_default_language=True,
 )

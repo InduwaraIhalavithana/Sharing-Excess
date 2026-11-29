@@ -52,6 +52,24 @@ def server_error(request: HttpRequest) -> HttpResponse:
     return HttpResponse(loader.get_template("500.html").render(), status=500)
 
 
+def security_txt(request: HttpRequest) -> HttpResponse:
+    """RFC 9116: how to report a security problem."""
+    from datetime import timedelta
+
+    from django.conf import settings
+    from django.utils import timezone
+
+    expires = (timezone.now() + timedelta(days=180)).strftime("%Y-%m-%dT00:00:00Z")
+    contact = settings.ADMIN_EMAIL or "admin@sharingexcess.lk"
+    lines = [
+        f"Contact: mailto:{contact}",
+        f"Expires: {expires}",
+        "Preferred-Languages: en, si, ta",
+        f"Canonical: {request.scheme}://{request.get_host()}/.well-known/security.txt",
+    ]
+    return HttpResponse("".join(line + chr(10) for line in lines), content_type="text/plain")
+
+
 def metrics(request: HttpRequest) -> HttpResponse:
     """Prometheus scrape endpoint. Hidden (404) unless METRICS_TOKEN is set and sent as a bearer token."""
     import hmac

@@ -133,3 +133,20 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | J11 | Every scheduled job names a real task | `test_jobs_realtime.py::test_beat_schedule_names_real_tasks` |
 | J12 | Live updates: the bell and the donor's waiting requests, and the stock on a listing page, arrive without reloading | `test_jobs_realtime.py::test_listing_pages_receive_live_stock`, `::test_people_receive_their_bell_and_donors_their_dashboard`, `tests/e2e/test_live.py::test_requests_and_stock_arrive_live` |
 | J13 | Metrics are hidden without the token; traces are off without a collector | `test_jobs_realtime.py::test_metrics_need_the_token`, `::test_tracing_is_off_without_a_collector` |
+
+## Privacy and security (Phase 6)
+
+| # | Rule | Test |
+|---|---|---|
+| P1 | Consents (email alerts, browser notifications, location) are kept as a dated history and take effect at once: withdrawing push removes every subscribed browser, withdrawing email alerts switches them off | `test_privacy_security.py::test_consents_are_kept_as_history_and_take_effect`, `::test_consent_page_agree_and_withdraw`, `::test_email_alert_choice_in_settings_is_recorded_as_consent` |
+| P2 | A withdrawn location consent hides "Use my location" and the location is never used | `test_privacy_security.py::test_withdrawn_location_is_never_used` |
+| P3 | Downloading your data needs a fresh sign-in; the JSON file is ready within minutes, kept outside the public media folder, valid 48 hours and only for its owner; others appear by name only; at most one new file an hour | `test_privacy_security.py::test_export_needs_a_fresh_sign_in`, `::test_export_contains_my_data_and_only_i_can_download_it`, `::test_export_files_are_not_in_the_public_media_folder`, `::test_expired_exports_are_gone`, `::test_one_export_an_hour` |
+| P4 | Deleting an account needs a fresh sign-in and the email typed; open handovers end first (held food goes back on offer); personal data is removed; ratings stay with comments removed; reports lose the reporter; the person is signed out everywhere; the admin account cannot be deleted this way | `test_privacy_security.py::test_deleting_needs_a_fresh_sign_in_and_the_email_typed`, `::test_deleting_an_account_ends_handovers_and_removes_personal_data`, `::test_deleting_a_donor_closes_their_food_and_wipes_private_details`, `::test_the_admin_account_cannot_be_deleted_this_way` |
+| P5 | Retention, nightly: contact details 30 days after a handover or the end of a listing, photos 90 days after a listing ends, notifications 180 days, data files after 48 hours, contact messages 1 year, admin log 2 years | `test_privacy_security.py::test_retention_rules` |
+| S1 | Signed-in pages send guests to sign in; strangers get 404 for others' listings, requests and events (no hint that they exist); wrong roles get 403 | `test_privacy_security.py::test_guests_are_sent_to_sign_in`, `::test_access_control_matrix` |
+| S2 | Every form post needs a CSRF token | `test_privacy_security.py::test_posts_need_a_csrf_token` |
+| S3 | Rate limits: sign-in, sign-up and code requests (allauth), contact form, and 30 food requests an hour per person | `test_privacy_security.py::test_requesting_food_is_rate_limited` |
+| S4 | Security headers on every page: strict CSP (websockets to this host only), nosniff, referrer policy, COOP, CORP, permissions policy | `test_privacy_security.py::test_security_headers` |
+| S5 | `/.well-known/security.txt` says how to report a problem | `test_privacy_security.py::test_security_txt` |
+| S6 | At most 5 files in one form | `test_privacy_security.py::test_too_many_files_in_one_form_are_refused` |
+| S7 | CI fails on any High ZAP alert, any unaccepted Medium, or a known-vulnerable dependency; CodeQL runs weekly and on every pull request | `.github/workflows/ci.yml` (ZAP, pip-audit), `.github/workflows/codeql.yml` |

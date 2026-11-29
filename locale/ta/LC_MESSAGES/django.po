@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 12:08+0530\n"
+"POT-Creation-Date: 2026-11-29 15:50+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -230,11 +230,11 @@ msgstr "எல்லா வகை உணவுக்கும் அனைத்
 msgid "Email me new food that matches"
 msgstr "பொருந்தும் புதிய உணவு பற்றி எனக்கு மின்னஞ்சல் அனுப்பவும்"
 
-#: apps/accounts/views.py:74
+#: apps/accounts/views.py:75
 msgid "Profile saved."
 msgstr "சுயவிவரம் சேமிக்கப்பட்டது."
 
-#: apps/accounts/views.py:85
+#: apps/accounts/views.py:88
 msgid "Alert choices saved."
 msgstr "எச்சரிக்கைத் தேர்வுகள் சேமிக்கப்பட்டன."
 
@@ -275,7 +275,7 @@ msgstr "பதிவு"
 msgid "details"
 msgstr "விவரங்கள்"
 
-#: apps/core/models.py:35
+#: apps/core/models.py:35 apps/privacy/models.py:25
 msgid "when"
 msgstr "எப்போது"
 
@@ -644,43 +644,43 @@ msgstr "ஒரு நிகழ்வுக்கு %(count)s புகைப்
 msgid "Photo not found."
 msgstr "புகைப்படம் கிடைக்கவில்லை."
 
-#: apps/events/views.py:72
+#: apps/events/views.py:74
 msgid "You have joined. See you there!"
 msgstr "நீங்கள் இணைந்துவிட்டீர்கள். அங்கே சந்திப்போம்!"
 
-#: apps/events/views.py:82
+#: apps/events/views.py:84
 msgid "You have left this event."
 msgstr "இந்த நிகழ்விலிருந்து விலகிவிட்டீர்கள்."
 
-#: apps/events/views.py:91 apps/pages/views.py:70
+#: apps/events/views.py:93 apps/pages/views.py:70
 msgid "Too many attempts. Please try again in an hour."
 msgstr "அதிக முயற்சிகள். ஒரு மணி நேரத்தில் மீண்டும் முயற்சிக்கவும்."
 
-#: apps/events/views.py:95
+#: apps/events/views.py:97
 msgid "Subscribed. We will email you when an NGO publishes a new event."
 msgstr "சந்தா செய்யப்பட்டது. அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது உங்களுக்கு மின்னஞ்சல் அனுப்புவோம்."
 
-#: apps/events/views.py:115
+#: apps/events/views.py:117
 msgid "Your event is published."
 msgstr "உங்கள் நிகழ்வு வெளியிடப்பட்டது."
 
-#: apps/events/views.py:118
+#: apps/events/views.py:120
 msgid "Only approved NGOs can publish events."
 msgstr "அங்கீகரிக்கப்பட்ட அரச சார்பற்ற நிறுவனங்கள் மட்டுமே நிகழ்வுகளை வெளியிட முடியும்."
 
-#: apps/events/views.py:142 apps/listings/views.py:262 apps/requests/views.py:129
+#: apps/events/views.py:144 apps/listings/views.py:275 apps/requests/views.py:129
 msgid "Saved."
 msgstr "சேமிக்கப்பட்டது."
 
-#: apps/events/views.py:153 apps/listings/views.py:300
+#: apps/events/views.py:155 apps/listings/views.py:313
 msgid "Photo removed."
 msgstr "புகைப்படம் அகற்றப்பட்டது."
 
-#: apps/events/views.py:164
+#: apps/events/views.py:166
 msgid "Event cancelled. Everyone who joined has been told."
 msgstr "நிகழ்வு ரத்து செய்யப்பட்டது. இணைந்த அனைவருக்கும் தெரிவிக்கப்பட்டது."
 
-#: apps/events/views.py:181
+#: apps/events/views.py:183
 msgid "You will no longer get event emails."
 msgstr "இனி உங்களுக்கு நிகழ்வு மின்னஞ்சல்கள் வராது."
 
@@ -851,7 +851,7 @@ msgstr "தனிப்பட்டது: நீங்கள் கோரிக
 
 #: apps/listings/forms.py:83
 msgid "Contact phone"
-msgstr "தொடர்புக் கைபேசி"
+msgstr "தொடர்புத் தொலைபேசி"
 
 #: apps/listings/forms.py:86
 msgid "Private, like the address."
@@ -1097,27 +1097,31 @@ msgstr "ஒருவர் ஏற்கனவே இந்த உணவைக்
 msgid "A listing needs at least one photo."
 msgstr "ஒரு உணவு வழங்கலுக்குக் குறைந்தது ஒரு புகைப்படம் தேவை."
 
-#: apps/listings/views.py:180
+#: apps/listings/views.py:182
+msgid "Too many requests in a short time. Please try again later."
+msgstr "குறுகிய நேரத்தில் அதிகமான கோரிக்கைகள். பின்னர் மீண்டும் முயற்சிக்கவும்."
+
+#: apps/listings/views.py:193
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr "உங்களுக்காக ஒதுக்கப்பட்டுள்ளது. நன்கொடையாளருக்குத் தெரிவிக்கப்பட்டுள்ளது, விரைவில் பதிலளிப்பார்."
 
-#: apps/listings/views.py:191 apps/requests/views.py:119
+#: apps/listings/views.py:204 apps/requests/views.py:119
 msgid "Request cancelled. The food is back on offer."
 msgstr "கோரிக்கை ரத்து செய்யப்பட்டது. உணவு மீண்டும் கிடைக்கிறது."
 
-#: apps/listings/views.py:229
+#: apps/listings/views.py:242
 msgid "Your food is live. People nearby can request it now."
 msgstr "உங்கள் உணவு இப்போது வெளியாகிவிட்டது. அருகிலுள்ளவர்கள் இப்போது கோரலாம்."
 
-#: apps/listings/views.py:273
+#: apps/listings/views.py:286
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr "உணவு வழங்கல் மூடப்பட்டது. பதிலளிக்காத கோரிக்கைகள் நிராகரிக்கப்பட்டன; ஏற்கப்பட்டவை தொடரும்."
 
-#: apps/listings/views.py:286
+#: apps/listings/views.py:299
 msgid "Choose a photo first."
 msgstr "முதலில் ஒரு புகைப்படத்தைத் தேர்ந்தெடுக்கவும்."
 
-#: apps/listings/views.py:288
+#: apps/listings/views.py:301
 msgid "Photo added."
 msgstr "புகைப்படம் சேர்க்கப்பட்டது."
 
@@ -1289,6 +1293,14 @@ msgstr "%(place)s இல் %(event)s."
 msgid "Your event is starting"
 msgstr "உங்கள் நிகழ்வு இப்போது தொடங்குகிறது"
 
+#: apps/notifications/kinds.py:62
+msgid "Your data is ready to download"
+msgstr "உங்கள் தரவு பதிவிறக்கத் தயாராக உள்ளது"
+
+#: apps/notifications/kinds.py:62
+msgid "The file is kept for 48 hours."
+msgstr "கோப்பு 48 மணி நேரம் வைக்கப்படும்."
+
 #: apps/notifications/models.py:11
 msgid "kind"
 msgstr "வகை"
@@ -1376,6 +1388,90 @@ msgstr "நாங்கள் உதவ இன்னும் சிறிது
 #: apps/pages/views.py:73
 msgid "Thank you. Your message reached the admin, who replies by email."
 msgstr "நன்றி. உங்கள் செய்தி நிர்வாகியை அடைந்தது; அவர் மின்னஞ்சல் மூலம் பதிலளிப்பார்."
+
+#: apps/privacy/apps.py:8 templates/pages/privacy.html:2 templates/pages/privacy.html:7 templates/partials/footer.html:13
+msgid "Privacy"
+msgstr "தனியுரிமை"
+
+#: apps/privacy/models.py:17
+msgid "Email alerts about new food"
+msgstr "புதிய உணவு பற்றிய மின்னஞ்சல் அறிவிப்புகள்"
+
+#: apps/privacy/models.py:18 templates/accounts/settings.html:44
+msgid "Browser notifications"
+msgstr "உலாவி அறிவிப்புகள்"
+
+#: apps/privacy/models.py:19
+msgid "Using my location to sort food"
+msgstr "உணவை வரிசைப்படுத்த எனது இருப்பிடத்தைப் பயன்படுத்துதல்"
+
+#: apps/privacy/models.py:22
+msgid "purpose"
+msgstr "நோக்கம்"
+
+#: apps/privacy/models.py:23
+msgid "agreed"
+msgstr "ஒப்புக்கொண்டது"
+
+#: apps/privacy/models.py:24
+msgid "notice version"
+msgstr "அறிவிப்புப் பதிப்பு"
+
+#: apps/privacy/models.py:29
+msgid "consent"
+msgstr "ஒப்புதல்"
+
+#: apps/privacy/models.py:30
+msgid "consents"
+msgstr "ஒப்புதல்கள்"
+
+#: apps/privacy/models.py:46
+msgid "Being prepared"
+msgstr "தயாராகிறது"
+
+#: apps/privacy/models.py:47
+msgid "Ready"
+msgstr "தயார்"
+
+#: apps/privacy/models.py:48
+msgid "Failed"
+msgstr "தோல்வியடைந்தது"
+
+#: apps/privacy/models.py:60
+msgid "data export"
+msgstr "தரவுப் பதிவிறக்கம்"
+
+#: apps/privacy/models.py:61
+msgid "data exports"
+msgstr "தரவுப் பதிவிறக்கங்கள்"
+
+#: apps/privacy/services.py:51
+msgid "That is not something you can agree to here."
+msgstr "இதை இங்கே நீங்கள் ஒப்புக்கொள்ள முடியாது."
+
+#: apps/privacy/services.py:253
+msgid "The admin account cannot be deleted here."
+msgstr "நிர்வாகி கணக்கை இங்கே நீக்க முடியாது."
+
+#: apps/privacy/services.py:255
+msgid "The other person deleted their account."
+msgstr "மற்றவர் தமது கணக்கை நீக்கிவிட்டார்."
+
+#: apps/privacy/views.py:39
+msgid "Your choice is saved."
+msgstr "உங்கள் தேர்வு சேமிக்கப்பட்டது."
+
+#: apps/privacy/views.py:52
+msgid "Your file is being prepared. You will get a notification when it is ready, usually within a minute."
+msgstr "உங்கள் கோப்பு தயாராகிறது. தயாரானதும், பொதுவாக ஒரு நிமிடத்துக்குள், உங்களுக்கு அறிவிப்பு வரும்."
+
+#: apps/privacy/views.py:79
+msgid "Type your email address exactly to confirm."
+msgstr "உறுதிப்படுத்த உங்கள் மின்னஞ்சல் முகவரியைச் சரியாகத் தட்டச்சு செய்யவும்."
+
+#: apps/privacy/views.py:87
+msgid "Your account and personal data have been deleted."
+msgstr "உங்கள் கணக்கும் தனிப்பட்ட தரவும் நீக்கப்பட்டன."
 
 #: apps/ratings/apps.py:8 templates/accounts/_ratings.html:2
 msgid "Ratings"
@@ -1611,15 +1707,15 @@ msgstr "பெறப்படவில்லை எனக் குறிக்�
 msgid "Thank you for rating."
 msgstr "மதிப்பிட்டதற்கு நன்றி."
 
-#: config/settings/base.py:190
+#: config/settings/base.py:196
 msgid "English"
 msgstr "ஆங்கிலம்"
 
-#: config/settings/base.py:190
+#: config/settings/base.py:196
 msgid "Sinhala"
 msgstr "சிங்களம்"
 
-#: config/settings/base.py:190
+#: config/settings/base.py:196
 msgid "Tamil"
 msgstr "தமிழ்"
 
@@ -1627,7 +1723,7 @@ msgstr "தமிழ்"
 msgid "Page not found"
 msgstr "பக்கம் கிடைக்கவில்லை"
 
-#: templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/requests/detail.html:2 templates/requests/list.html:2
+#: templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr "Sharing Excess"
 
@@ -1713,10 +1809,6 @@ msgstr "உங்கள் உலாவி அமைப்புகளில் 
 msgid "This browser cannot show notifications. On iPhone, add the site to your home screen first."
 msgstr "இந்த உலாவியால் அறிவிப்புகளைக் காட்ட முடியாது. iPhone இல், முதலில் தளத்தை முகப்புத் திரையில் சேர்க்கவும்."
 
-#: templates/accounts/settings.html:44
-msgid "Browser notifications"
-msgstr "உலாவி அறிவிப்புகள்"
-
 #: templates/accounts/settings.html:45
 msgid "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately."
 msgstr "தளம் மூடியிருக்கும்போதும் இந்தச் சாதனத்தில் அறிவிப்புகளைப் பெறவும். ஒவ்வொரு கைபேசியையும் கணினியையும் தனித்தனியாக இயக்க வேண்டும்."
@@ -1754,12 +1846,12 @@ msgid "Your data"
 msgstr "உங்கள் தரவு"
 
 #: templates/accounts/settings.html:65
-msgid "To download or delete your data, write to the admin for now; these tools arrive in your settings soon."
-msgstr "உங்கள் தரவைப் பதிவிறக்க அல்லது நீக்க இப்போதைக்கு நிர்வாகிக்கு எழுதவும்; இந்தக் கருவிகள் விரைவில் உங்கள் அமைப்புகளில் வரும்."
+msgid "See what you agreed to, download everything we hold about you, or delete your account."
+msgstr "நீங்கள் ஒப்புக்கொண்டவற்றைப் பாருங்கள், உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் பதிவிறக்குங்கள், அல்லது உங்கள் கணக்கை நீக்குங்கள்."
 
-#: templates/accounts/settings.html:66 templates/dashboard/home.html:20 templates/pages/privacy.html:29
-msgid "Contact the admin"
-msgstr "நிர்வாகியைத் தொடர்பு கொள்ளவும்"
+#: templates/accounts/settings.html:66 templates/pages/privacy.html:38 templates/privacy/home.html:2 templates/privacy/home.html:8
+msgid "Privacy and your data"
+msgstr "தனியுரிமையும் உங்கள் தரவும்"
 
 #: templates/allauth/layouts/entrance.html:5 templates/pages/home.html:10
 msgid "Good food, nearest first."
@@ -1842,6 +1934,10 @@ msgstr "உங்கள் நிறுவனம் நிர்வாகிய�
 #, python-format
 msgid "Your organisation was not approved. Reason: %(reason)s"
 msgstr "உங்கள் நிறுவனம் அங்கீகரிக்கப்படவில்லை. காரணம்: %(reason)s"
+
+#: templates/dashboard/home.html:20 templates/pages/privacy.html:42
+msgid "Contact the admin"
+msgstr "நிர்வாகியைத் தொடர்பு கொள்ளவும்"
 
 #: templates/dashboard/home.html:24
 msgid "open requests"
@@ -2958,10 +3054,6 @@ msgstr "என்னால் பெற முடியாவிட்டால�
 msgid "Cancel your request so the food goes back on offer for someone else."
 msgstr "உணவு வேறொருவருக்கு மீண்டும் கிடைக்கும்படி உங்கள் கோரிக்கையை ரத்து செய்யவும்."
 
-#: templates/pages/privacy.html:2 templates/pages/privacy.html:7 templates/partials/footer.html:13
-msgid "Privacy"
-msgstr "தனியுரிமை"
-
 #: templates/pages/privacy.html:3
 msgid "What Sharing Excess collects, why, who sees it and how long it is kept."
 msgstr "Sharing Excess எதைச் சேகரிக்கிறது, ஏன், யார் பார்க்கிறார்கள், எவ்வளவு காலம் வைத்திருக்கப்படுகிறது."
@@ -3014,23 +3106,55 @@ msgstr "உங்கள் தரவை நாங்கள் ஒருபோத
 msgid "How long we keep it"
 msgstr "எவ்வளவு காலம் வைத்திருக்கிறோம்"
 
-#: templates/pages/privacy.html:24
-msgid "Contact details in a handover are hidden 30 days after it is completed. You can ask for your account to be deleted at any time."
-msgstr "ஒப்படைப்பிலுள்ள தொடர்பு விவரங்கள் நிறைவுற்று 30 நாட்களுக்குப் பின் மறைக்கப்படும். உங்கள் கணக்கை எப்போது வேண்டுமானாலும் நீக்கக் கோரலாம்."
+#: templates/pages/privacy.html:25 templates/privacy/home.html:54
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgstr "எடுக்கும் முகவரிகளும் தொலைபேசி எண்களும்: ஒப்படைப்பு முடிந்து அல்லது உணவு இனி வழங்கப்படாத நிலையில் 30 நாட்களுக்குப் பின் நீக்கப்படும்."
 
-#: templates/pages/privacy.html:25
+#: templates/pages/privacy.html:26 templates/privacy/home.html:55
+msgid "Food photos: removed 90 days after the listing expires or is closed."
+msgstr "உணவுப் படங்கள்: வழங்கல் காலாவதியாகி அல்லது மூடப்பட்டு 90 நாட்களுக்குப் பின் நீக்கப்படும்."
+
+#: templates/pages/privacy.html:27 templates/privacy/home.html:56
+msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
+msgstr "அறிவிப்புகள்: 180 நாட்கள். தொடர்புப் பக்கம் வழியாக அனுப்பிய செய்திகள்: 1 ஆண்டு. நிர்வாகி செயல் பதிவு: 2 ஆண்டுகள்."
+
+#: templates/pages/privacy.html:28 templates/privacy/home.html:57
+msgid "Your data download: 48 hours, then the file is deleted."
+msgstr "உங்கள் தரவுப் பதிவிறக்கம்: 48 மணி நேரம், பின்னர் கோப்பு நீக்கப்படும்."
+
+#: templates/pages/privacy.html:29
+msgid "Your account: until you delete it."
+msgstr "உங்கள் கணக்கு: நீங்கள் நீக்கும் வரை."
+
+#: templates/pages/privacy.html:31
 msgid "Your rights"
 msgstr "உங்கள் உரிமைகள்"
 
-#: templates/pages/privacy.html:26
-msgid "You can see, correct, download or delete your personal data. Until those tools are in your settings, write to the admin from the contact page and we will do it for you."
-msgstr "உங்கள் தனிப்பட்ட தரவைப் பார்க்க, திருத்த, பதிவிறக்க அல்லது நீக்கலாம். அந்தக் கருவிகள் உங்கள் அமைப்புகளில் வரும் வரை, தொடர்புப் பக்கத்திலிருந்து நிர்வாகிக்கு எழுதவும்; நாங்கள் உங்களுக்காகச் செய்வோம்."
+#: templates/pages/privacy.html:33
+msgid "Correct: change your name, phone, district and photo in your settings at any time."
+msgstr "திருத்துதல்: உங்கள் பெயர், தொலைபேசி, மாவட்டம், படம் ஆகியவற்றை எப்போது வேண்டுமானாலும் அமைப்புகளில் மாற்றலாம்."
 
-#: templates/pages/privacy.html:27
+#: templates/pages/privacy.html:34
+msgid "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once."
+msgstr "தேர்வு: மின்னஞ்சல் அறிவிப்புகள், உலாவி அறிவிப்புகள், உங்கள் இருப்பிடப் பயன்பாடு ஆகியவற்றுக்கு ஒப்புதல் தரலாம் அல்லது திரும்பப் பெறலாம். திரும்பப் பெற்றவுடன் நடைமுறைக்கு வரும்."
+
+#: templates/pages/privacy.html:35
+msgid "Download: get everything we hold about you as a file, usually within a minute."
+msgstr "பதிவிறக்கம்: உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் ஒரு கோப்பாக, பொதுவாக ஒரு நிமிடத்துக்குள் பெறுங்கள்."
+
+#: templates/pages/privacy.html:36
+msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."
+msgstr "நீக்குதல்: உங்கள் கணக்கை அகற்றுங்கள். திறந்த ஒப்படைப்புகள் முதலில் முடிக்கப்படும். உங்கள் மதிப்பீடுகளும் புகார்களும் மற்றவர்களின் பதிவுக்காக இருக்கும், ஆனால் உங்கள் பெயருக்குப் பதிலாக “நீக்கப்பட்ட உறுப்பினர்” எனக் காட்டப்படும்."
+
+#: templates/pages/privacy.html:39
+msgid "Sign in and open Settings, then “Privacy and your data”."
+msgstr "உள்நுழைந்து அமைப்புகளைத் திறந்து, “தனியுரிமையும் உங்கள் தரவும்” என்பதைத் தேர்ந்தெடுக்கவும்."
+
+#: templates/pages/privacy.html:40
 msgid "Cookies"
 msgstr "குக்கீகள்"
 
-#: templates/pages/privacy.html:28
+#: templates/pages/privacy.html:41
 msgid "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies."
 msgstr "தளத்துக்குத் தேவையான குக்கீகளை மட்டுமே பயன்படுத்துகிறோம்: உங்களை உள்நுழைந்த நிலையில் வைக்க, படிவங்களைப் பாதுகாக்க, உங்கள் மொழியையும் தோற்றத்தையும் நினைவில் வைக்க. கண்காணிப்பு அல்லது விளம்பரக் குக்கீகள் இல்லை."
 
@@ -3173,6 +3297,118 @@ msgstr "புகார்களை நிர்வாகி மட்டும�
 #: templates/partials/report.html:12
 msgid "Send report"
 msgstr "புகாரை அனுப்பவும்"
+
+#: templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:47 templates/privacy/home.html:49
+msgid "Delete my account"
+msgstr "எனது கணக்கை நீக்கவும்"
+
+#: templates/privacy/delete.html:10
+msgid "This cannot be undone. When you delete your account:"
+msgstr "இதைத் திரும்ப மாற்ற முடியாது. உங்கள் கணக்கை நீக்கும்போது:"
+
+#: templates/privacy/delete.html:12
+msgid "Your open requests are cancelled and your food listings are closed, so nobody waits for you."
+msgstr "யாரும் உங்களுக்காகக் காத்திருக்காமல் இருக்க, உங்கள் திறந்த கோரிக்கைகள் ரத்துசெய்யப்பட்டு உங்கள் உணவு வழங்கல்கள் மூடப்படும்."
+
+#: templates/privacy/delete.html:13
+msgid "Your name, email, phone, photo, addresses, messages, feedback, notifications and consents are removed."
+msgstr "உங்கள் பெயர், மின்னஞ்சல், தொலைபேசி, படம், முகவரிகள், செய்திகள், கருத்துகள், அறிவிப்புகள், ஒப்புதல்கள் நீக்கப்படும்."
+
+#: templates/privacy/delete.html:14
+msgid "Ratings and reports stay, shown as from a deleted member."
+msgstr "மதிப்பீடுகளும் புகார்களும் இருக்கும், நீக்கப்பட்ட உறுப்பினரிடமிருந்து எனக் காட்டப்படும்."
+
+#: templates/privacy/delete.html:17
+#, python-format
+msgid "Type your email address (%(email)s) to confirm"
+msgstr "உறுதிப்படுத்த உங்கள் மின்னஞ்சல் முகவரியை (%(email)s) தட்டச்சு செய்யவும்"
+
+#: templates/privacy/delete.html:20
+msgid "Delete my account for good"
+msgstr "எனது கணக்கை நிரந்தரமாக நீக்கவும்"
+
+#: templates/privacy/delete.html:21
+msgid "Keep my account"
+msgstr "எனது கணக்கை வைத்திருக்கவும்"
+
+#: templates/privacy/delete.html:26
+msgid "Download your data first?"
+msgstr "முதலில் உங்கள் தரவைப் பதிவிறக்கவா?"
+
+#: templates/privacy/delete.html:27
+msgid "Once the account is deleted, the data cannot be exported."
+msgstr "கணக்கு நீக்கப்பட்ட பின் தரவைப் பதிவிறக்க முடியாது."
+
+#: templates/privacy/delete.html:28 templates/privacy/home.html:32
+msgid "Download my data"
+msgstr "எனது தரவைப் பதிவிறக்கவும்"
+
+#: templates/privacy/home.html:9
+msgid "Your rights under Sri Lanka's Personal Data Protection Act: choose what you agree to, download your data, or delete your account."
+msgstr "இலங்கையின் தனிப்பட்ட தரவுப் பாதுகாப்புச் சட்டத்தின் கீழ் உங்கள் உரிமைகள்: நீங்கள் ஒப்புக்கொள்வதைத் தேர்ந்தெடுங்கள், உங்கள் தரவைப் பதிவிறக்குங்கள், அல்லது உங்கள் கணக்கை நீக்குங்கள்."
+
+#: templates/privacy/home.html:12
+msgid "What you agreed to"
+msgstr "நீங்கள் ஒப்புக்கொண்டவை"
+
+#: templates/privacy/home.html:18
+#, python-format
+msgid "Agreed on %(when)s"
+msgstr "%(when)s அன்று ஒப்புக்கொள்ளப்பட்டது"
+
+#: templates/privacy/home.html:18
+#, python-format
+msgid "Withdrawn on %(when)s"
+msgstr "%(when)s அன்று திரும்பப் பெறப்பட்டது"
+
+#: templates/privacy/home.html:18
+msgid "On from sign-up"
+msgstr "பதிவுசெய்ததிலிருந்து இயக்கத்தில் உள்ளது"
+
+#: templates/privacy/home.html:18
+msgid "Not asked yet"
+msgstr "இன்னும் கேட்கப்படவில்லை"
+
+#: templates/privacy/home.html:22
+msgid "Withdraw"
+msgstr "திரும்பப் பெறு"
+
+#: templates/privacy/home.html:23
+msgid "Agree"
+msgstr "ஒப்புக்கொள்"
+
+#: templates/privacy/home.html:28
+msgid "Withdrawing browser notifications turns them off on every device. Withdrawing location hides “Use my location”."
+msgstr "உலாவி அறிவிப்புகளுக்கான ஒப்புதலைத் திரும்பப் பெற்றால் எல்லா சாதனங்களிலும் அவை நிறுத்தப்படும். இருப்பிட ஒப்புதலைத் திரும்பப் பெற்றால் “எனது இருப்பிடத்தைப் பயன்படுத்து” மறைக்கப்படும்."
+
+#: templates/privacy/home.html:33
+msgid "One file (JSON) with your account, listings, requests, ratings, reports, feedback and notifications. It is ready within a minute or two and kept for 48 hours."
+msgstr "உங்கள் கணக்கு, வழங்கல்கள், கோரிக்கைகள், மதிப்பீடுகள், புகார்கள், கருத்துகள், அறிவிப்புகள் அடங்கிய ஒரு கோப்பு (JSON). ஓரிரு நிமிடங்களில் தயாராகி 48 மணி நேரம் வைக்கப்படும்."
+
+#: templates/privacy/home.html:36
+msgid "Download"
+msgstr "பதிவிறக்கவும்"
+
+#: templates/privacy/home.html:37
+#, python-format
+msgid "Available until %(until)s"
+msgstr "%(until)s வரை கிடைக்கும்"
+
+#: templates/privacy/home.html:42
+msgid "Prepare my data"
+msgstr "எனது தரவைத் தயாரிக்கவும்"
+
+#: templates/privacy/home.html:48
+msgid "Your personal data is removed for good. Ratings and reports stay for others' history, shown as from a deleted member."
+msgstr "உங்கள் தனிப்பட்ட தரவு நிரந்தரமாக நீக்கப்படும். மதிப்பீடுகளும் புகார்களும் மற்றவர்களின் வரலாற்றுக்காக இருக்கும், நீக்கப்பட்ட உறுப்பினரிடமிருந்து எனக் காட்டப்படும்."
+
+#: templates/privacy/home.html:52
+msgid "How long we keep things"
+msgstr "நாங்கள் எவ்வளவு காலம் வைத்திருக்கிறோம்"
+
+#: templates/privacy/home.html:59
+msgid "Read the privacy notice"
+msgstr "தனியுரிமை அறிவிப்பைப் படிக்கவும்"
 
 #: templates/requests/detail.html:2
 msgid "Request"
@@ -4181,10 +4417,6 @@ msgstr[1] "%(total_count)s மீட்புக் குறியீடுக�
 #: allauth
 msgid "No recovery codes set up."
 msgstr "மீட்புக் குறியீடுகள் அமைக்கப்படவில்லை."
-
-#: allauth
-msgid "Download"
-msgstr "பதிவிறக்கவும்"
 
 #: allauth
 msgid "Generate"
