@@ -11,8 +11,9 @@ from apps.accounts.models import User
 from apps.accounts.selectors import is_active_member
 from apps.core.errors import DomainError, NotAllowed, NotFound
 from apps.core.events import emit
+from apps.core.images import to_webp
 from apps.core.services import audit
-from apps.events.models import CommunityEvent, EventSignup, EventSubscriber
+from apps.events.models import MAX_EVENT_IMAGES, CommunityEvent, EventImage, EventSignup, EventSubscriber
 from apps.geo.models import District
 from apps.organisations.selectors import is_approved_ngo
 
@@ -166,3 +167,27 @@ def subscribe(email: str) -> EventSubscriber:
 
 def unsubscribe(email: str) -> None:
     EventSubscriber.objects.filter(email=email.strip().lower()).delete()
+
+
+@transaction.atomic
+def add_images(user: User, event_id: int, uploads: list) -> int:
+    """Up to three photos per event, re-encoded to WebP without location data."""
+    event = _own(user, event_id, lock=True)
+    if event.owner_id != user.pk:
+        raise NotAllowed(_("You can only change your own events."))
+    taken = list(event.images.values_list("position", flat=True))  # type: ignore[attr-defined]
+    if len(taken) + len(uploads) > MAX_EVENT_IMAGES:
+        raise DomainError(_("An event can have up to %(count)s photos.") % {"count": MAX_EVENT_IMAGES})
+    free = sorted(set(range(1, MAX_EVENT_IMAGES + 1)) - set(taken))
+    for position, upload in zip(free, uploads, strict=False):
+        EventImage.objects.create(event=event, image=to_webp(upload, 1600), position=position)
+    return len(uploads)
+
+
+@transaction.atomic
+def remove_image(user: User, image_id: int) -> None:
+    image = EventImage.objects.select_related("event").filter(pk=image_id).first()
+    if image is None or image.event.owner_id != user.pk:
+        raise NotFound(_("Photo not found."))
+    image.image.delete(save=False)
+    image.delete()

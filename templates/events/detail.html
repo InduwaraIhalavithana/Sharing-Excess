@@ -23,6 +23,9 @@
       <h1 class="detail__title">{{ event.title }}</h1>
       <p class="muted">{% blocktranslate with org=event.owner.ngo_profile.org_name %}Organised by {{ org }}{% endblocktranslate %} · <a href="{% url 'organisations:detail' event.owner.ngo_profile.pk %}">{% translate "see the organisation" %}</a></p>
       {% if event.description %}<p class="prose">{{ event.description|linebreaksbr }}</p>{% endif %}
+      {% with photos=event.images.all %}{% if photos %}
+      <div class="gallery{% if photos|length > 1 %} gallery--many{% endif %}">{% for img in photos %}<img src="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the event{% endblocktranslate %}" loading="lazy" decoding="async">{% endfor %}</div>
+      {% endif %}{% endwith %}
       {% if others %}
       <h2 class="h3">{% translate "More upcoming events" %}</h2>
       <div class="grid-cards">{% for event in others %}{% include "events/_card.html" %}{% endfor %}</div>

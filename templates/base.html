@@ -21,12 +21,14 @@
   <link rel="preload" href="{% static 'fonts/noto-sans-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/vendor/htmx-ext-ws.js' %}" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
   <script src="{% static 'js/vendor/alpine-csp.min.js' %}" defer></script>
   <script type="application/json" id="time-units">{% time_units %}</script>
   {% block head %}{% endblock %}
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+{% if user.is_authenticated or live_listing %}<div hidden hx-ext="ws" ws-connect="/ws/live/?lang={{ LANGUAGE_CODE }}{% if live_listing %}&amp;listing={{ live_listing }}{% endif %}{% if live_page %}&amp;page={{ live_page }}{% endif %}"></div>{% endif %}
 <a class="skip-link" href="#main">{% translate "Skip to content" %}</a>
 <div class="shell">
   {% include "partials/header.html" %}

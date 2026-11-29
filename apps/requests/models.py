@@ -30,6 +30,9 @@ class FoodRequest(models.Model):
     responded_at = models.DateTimeField(null=True, blank=True)
     collected_at = models.DateTimeField(null=True, blank=True)
     completed_at = models.DateTimeField(null=True, blank=True)
+    # Reminders are sent once each (scheduled jobs check these).
+    answer_reminded_at = models.DateTimeField(null=True, blank=True)
+    pickup_reminded_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(_("requested"), auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

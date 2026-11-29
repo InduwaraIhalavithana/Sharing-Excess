@@ -97,3 +97,27 @@ def on_rating(rating_id: int, **_: Any) -> None:
 def on_feedback_replied(feedback_id: int, **_: Any) -> None:
     feedback = Feedback.objects.select_related("author").get(pk=feedback_id)
     notify(feedback.author, "feedback_replied", "")
+
+
+# ---------- Phase 5: background work for new food, stock changes and new events ----------
+
+
+@subscribe("listing_created")
+def on_listing_created(listing_id: int, **_: Any) -> None:
+    from apps.notifications.tasks import fan_out_alerts
+
+    fan_out_alerts.delay(listing_id)
+
+
+@subscribe("stock_changed")
+def on_stock_changed(listing_id: int, **_: Any) -> None:
+    from apps.notifications.tasks import broadcast_stock
+
+    broadcast_stock.delay(listing_id)
+
+
+@subscribe("event_published")
+def on_event_published(event_id: int, **_: Any) -> None:
+    from apps.notifications.tasks import email_event_subscribers
+
+    email_event_subscribers.delay(event_id)

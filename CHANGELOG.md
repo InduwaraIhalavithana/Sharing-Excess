@@ -5,6 +5,24 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Added (Phase 5: background jobs and live updates)
+
+- Celery worker and scheduler in the Docker stack (and the launchers). Every email, sign-up codes included, is
+  sent in the background with retries, so a slow mail server never delays a page.
+- Live updates over WebSockets (Channels + HTMX): the notification bell, a donor's waiting requests and the stock
+  on a listing page change without reloading; pages still poll as a fallback.
+- Food alerts for new listings by chosen districts, distance or food type, in-app and by email.
+- Browser notifications (Web Push with VAPID keys, no Firebase); `setup.bat` creates the keys.
+- Reminders: requests waiting two hours, food to collect within the hour, events an hour before and at the start.
+- Weekly digest for donors; daily clean-up; nightly stock self-check; event emails to subscribers with unsubscribe.
+- Event photos (up to three).
+- Prometheus metrics at `/metrics` (token-protected) and optional OpenTelemetry traces.
+
+### Fixed (Phase 5)
+
+- Live connections timed out every 5 s with redis-py 8 (its new default socket timeout equals channels-redis's
+  blocking read); the channel layer now uses a longer timeout.
+
 ### Added (Phase 4: signed-in areas)
 
 - Dashboards for donors (requests waiting, refreshed every 30 s; handovers to finish; listings; meals and kilograms

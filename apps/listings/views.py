@@ -150,6 +150,7 @@ def listing_detail(request: HttpRequest, pk: int) -> HttpResponse:
         images=list(listing.images.all()),  # type: ignore[attr-defined]
         donor_rating=summary_for(listing.donor),
         expired=listing.effective_status == Listing.Status.EXPIRED,
+        live_listing=listing.pk,  # stock changes arrive over the live connection
     )
     return render(request, "listings/detail.html", context)
 

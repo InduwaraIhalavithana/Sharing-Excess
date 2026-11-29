@@ -34,6 +34,19 @@
         {{ alerts.alert_email.as_field_group }}
         <button class="btn btn--leaf" type="submit">{% translate "Save alerts" %}</button>
       </form>
+
+      {% if vapid_public_key %}
+      <div class="panel stack" id="push" data-push data-key="{{ vapid_public_key }}"
+           data-subscribe-url="{% url 'notifications:push_subscribe' %}" data-unsubscribe-url="{% url 'notifications:push_unsubscribe' %}"
+           data-label-on="{% translate 'Turn off on this device' %}" data-label-off="{% translate 'Turn on for this device' %}"
+           data-label-denied="{% translate 'Notifications are blocked for this site in your browser settings.' %}"
+           data-label-unsupported="{% translate 'This browser cannot show notifications. On iPhone, add the site to your home screen first.' %}">
+        <h2 class="h3">{% translate "Browser notifications" %}</h2>
+        <p class="muted text-sm">{% translate "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately." %}</p>
+        <p class="hint" data-push-status aria-live="polite"></p>
+        <button class="btn btn--ghost btn--sm" type="button" data-push-toggle hidden></button>
+      </div>
+      {% endif %}
     </div>
     <aside class="stack">
       <div class="panel stack stack--tight">

@@ -1,5 +1,6 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core import signing
 from django.core.paginator import Paginator
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
@@ -40,7 +41,12 @@ def event_list(request: HttpRequest) -> HttpResponse:
 
 
 def event_detail(request: HttpRequest, pk: int) -> HttpResponse:
-    event = CommunityEvent.objects.select_related("district", "owner__ngo_profile").filter(pk=pk).first()
+    event = (
+        CommunityEvent.objects.select_related("district", "owner__ngo_profile")
+        .prefetch_related("images")
+        .filter(pk=pk)
+        .first()
+    )
     if event is None:
         raise Http404
     joined = request.user.is_authenticated and EventSignup.objects.filter(event=event, user=request.user).exists()
@@ -99,10 +105,12 @@ def subscribe(request: HttpRequest) -> HttpResponse:
 
 @login_required
 def create(request: AuthedRequest) -> HttpResponse:
-    form = EventForm(request.POST or None, initial={"district": request.user.district_id})
+    form = EventForm(request.POST or None, request.FILES or None, initial={"district": request.user.district_id})
     if request.method == "POST" and form.is_valid():
         try:
             event = services.create_event(request.user, form.to_input())
+            if form.cleaned_data.get("photos"):
+                services.add_images(request.user, event.pk, form.cleaned_data["photos"])
         except DomainError as exc:
             form.add_error(None, str(exc.message))
         else:
@@ -124,16 +132,30 @@ def _own_event(request: AuthedRequest, pk: int) -> CommunityEvent:
 @login_required
 def edit(request: AuthedRequest, pk: int) -> HttpResponse:
     event = _own_event(request, pk)
-    form = EventForm(request.POST or None, initial=EventForm.initial_from(event))
+    form = EventForm(request.POST or None, request.FILES or None, initial=EventForm.initial_from(event))
     if request.method == "POST" and form.is_valid():
         try:
             services.update_event(request.user, pk, form.to_input())
+            if form.cleaned_data.get("photos"):
+                services.add_images(request.user, pk, form.cleaned_data["photos"])
         except DomainError as exc:
             form.add_error(None, str(exc.message))
         else:
             messages.success(request, _("Saved."))
             return redirect("events:detail", pk=pk)
-    return render(request, "events/form.html", {"form": form, "event": event})
+    images = event.images.all()  # type: ignore[attr-defined]
+    return render(request, "events/form.html", {"form": form, "event": event, "images": images})
+
+
+@login_required
+@require_POST
+def remove_photo(request: AuthedRequest, pk: int, image_id: int) -> HttpResponse:
+    try:
+        services.remove_image(request.user, image_id)
+        messages.success(request, _("Photo removed."))
+    except DomainError as exc:
+        messages.error(request, str(exc.message))
+    return redirect("events:edit", pk=pk)
 
 
 @login_required
@@ -149,3 +171,14 @@ def cancel(request: AuthedRequest, pk: int) -> HttpResponse:
 def attendees(request: AuthedRequest, pk: int) -> HttpResponse:
     event = _own_event(request, pk)
     return render(request, "events/attendees.html", {"event": event, "signups": selectors.attendees(event)})
+
+
+def unsubscribe(request: HttpRequest) -> HttpResponse:
+    """The link at the bottom of every event email. Signed, so nobody can unsubscribe someone else."""
+    try:
+        email = signing.loads(request.GET.get("t", ""), salt="event-unsubscribe", max_age=60 * 60 * 24 * 365)
+    except signing.BadSignature:
+        raise Http404 from None
+    services.unsubscribe(email)
+    messages.success(request, _("You will no longer get event emails."))
+    return redirect("events:list")

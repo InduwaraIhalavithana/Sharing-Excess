@@ -6,6 +6,8 @@ import uuid
 
 from django.conf import settings
 
+from apps.core.metrics import observe_request
+
 request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
 log = logging.getLogger("sharing_excess.request")
 
@@ -42,6 +44,9 @@ class RequestIdMiddleware:
         finally:
             request_id_var.reset(token)
         response["X-Request-ID"] = rid
+        match = getattr(request, "resolver_match", None)
+        route = match.view_name if match and match.view_name else "unmatched"
+        observe_request(request.method or "GET", route, response.status_code, time.perf_counter() - start)
         if request.path != "/health/":
             log.info(
                 "request",

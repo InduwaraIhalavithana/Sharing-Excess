@@ -115,3 +115,21 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | S14 | The admin panel opens on numbers, work waiting and a 14-day chart | `test_signed_in.py::test_admin_dashboard_shows_numbers_work_and_a_chart` |
 | S15 | Every tour step points at something on the screen | `test_signed_in.py::test_every_tour_step_points_at_something_on_the_dashboard`, `tests/e2e/test_signed_in.py::test_the_tour_runs_once_and_can_be_shown_again` |
 | S16 | Two people, two browsers: post with photo and map point, request, accept, contact details appear | `tests/e2e/test_signed_in.py::test_donor_posts_food_and_a_recipient_gets_it` |
+
+## Background jobs and live updates (Phase 5)
+
+| # | Rule | Test |
+|---|---|---|
+| J1 | Important notifications are emailed in the reader's language; minor ones are not; food-alert emails follow the person's choice | `test_jobs_realtime.py::test_important_notifications_are_emailed_in_the_readers_language`, `::test_minor_notifications_are_not_emailed`, `::test_food_alert_emails_follow_the_persons_choice` |
+| J2 | A slow mail server never delays a page: every email, sign-up codes included, goes through the job queue | `test_jobs_realtime.py::test_sign_up_codes_go_through_the_email_queue` |
+| J3 | New food alerts people by chosen districts, distance or (by default) their own district, and by food type; never the donor or a pending NGO | `test_jobs_realtime.py::test_new_food_alerts_people_whose_choices_match` |
+| J4 | Browser push reaches each subscribed browser; subscriptions the push service reports gone (404/410) are removed | `test_jobs_realtime.py::test_push_goes_to_each_browser_and_dead_ones_are_removed`, `::test_saving_and_removing_a_browser_subscription` |
+| J5 | Push keys are created once and never replaced | `test_jobs_realtime.py::test_vapid_keys_are_added_once` |
+| J6 | Event subscribers get one email per new event, with a signed unsubscribe link | `test_jobs_realtime.py::test_subscribers_get_an_email_with_a_working_unsubscribe_link` |
+| J7 | Events have up to three photos, cleaned like listing photos | `test_jobs_realtime.py::test_event_photos_up_to_three` |
+| J8 | Listings expire every five minutes; donors are reminded once of requests waiting two hours; recipients once to collect food expiring within the hour | `test_jobs_realtime.py::test_expiry_job`, `::test_donors_are_reminded_once_about_waiting_requests`, `::test_recipients_are_reminded_once_to_collect` |
+| J9 | Event reminders an hour before and at the start, once each; no "starting" message more than 15 minutes late | `test_jobs_realtime.py::test_event_reminders_an_hour_before_and_at_the_start_once_each`, `::test_no_starting_message_for_an_event_long_started` |
+| J10 | Daily clean-up of old keys, never-confirmed accounts and long-read notifications; a nightly stock self-check reports drift | `test_jobs_realtime.py::test_daily_cleanup`, `::test_stock_self_check_reports_drift` |
+| J11 | Every scheduled job names a real task | `test_jobs_realtime.py::test_beat_schedule_names_real_tasks` |
+| J12 | Live updates: the bell and the donor's waiting requests, and the stock on a listing page, arrive without reloading | `test_jobs_realtime.py::test_listing_pages_receive_live_stock`, `::test_people_receive_their_bell_and_donors_their_dashboard`, `tests/e2e/test_live.py::test_requests_and_stock_arrive_live` |
+| J13 | Metrics are hidden without the token; traces are off without a collector | `test_jobs_realtime.py::test_metrics_need_the_token`, `::test_tracing_is_off_without_a_collector` |

@@ -106,7 +106,18 @@ def test_ngo_decisions_are_notified(make_ngo, admin_user, django_capture_on_comm
 
 @pytest.mark.parametrize("lang", ["en", "si", "ta"])
 def test_every_kind_renders_in_every_language(lang):
-    params = {"who": "Nimal", "qty": "2", "unit": "kg", "food": "Rice", "reason": "", "event": "Drive", "stars": 5}
+    params = {
+        "who": "Nimal",
+        "qty": "2",
+        "unit": "kg",
+        "food": "Rice",
+        "reason": "",
+        "event": "Drive",
+        "stars": 5,
+        "area": "Peradeniya",
+        "district": "kandy",
+        "place": "Town hall",
+    }
     with translation.override(lang):
         for kind in KINDS:
             text = render(kind, params)

@@ -1,5 +1,6 @@
 from typing import Any
 
+from django.db import transaction
 from django.db.models import QuerySet
 from django.utils import timezone
 
@@ -10,7 +11,16 @@ from apps.notifications.models import Notification
 def notify(user: Any, kind: str, link: str = "", **params: Any) -> Notification:
     if kind not in KINDS:
         raise ValueError(f"unknown notification kind {kind}")
-    return Notification.objects.create(user=user, kind=kind, link=link, params=params)
+    notification = Notification.objects.create(user=user, kind=kind, link=link, params=params)
+    # Email, browser push and the live bell happen in the background, after the change is saved.
+    transaction.on_commit(lambda: _deliver(notification.pk))
+    return notification
+
+
+def _deliver(notification_id: int) -> None:
+    from apps.notifications.tasks import deliver
+
+    deliver.delay(notification_id)
 
 
 def mark_read(user: Any, notification_id: int | None = None) -> int:

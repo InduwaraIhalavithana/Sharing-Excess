@@ -1,0 +1,12 @@
+{% autoescape off %}{{ event.title }}
+{{ event.owner.ngo_profile.org_name }} · {{ event.get_type_display }}
+{{ event.starts_at|date:"l j F Y, g:i A" }} · {{ event.location }}, {{ event.district.name }}
+
+නව ප්‍රජා වැඩසටහනක් · {{ event.district.name_si }}
+புதிய சமூக நிகழ்வு · {{ event.district.name_ta }}
+
+{{ url }}
+
+--
+You subscribed to event emails on Sharing Excess. Unsubscribe: {{ unsubscribe_url }}
+{% endautoescape %}

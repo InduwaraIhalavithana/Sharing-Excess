@@ -12,7 +12,8 @@ Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/); nothing
    go to the local inbox at <http://localhost:8026>, never to real addresses.
 3. Double-click **`stop-services.bat`** to stop. Your data is kept.
 
-Ports: site 8004, PostGIS 5433, Redis 6380, mail inbox 8026, so v3 runs beside the other projects.
+Ports: site 8004, PostGIS 5433, Redis 6380, mail inbox 8026, so v3 runs beside the other projects. Background jobs
+(emails, alerts, reminders) run in the `worker` and `beat` containers, which start with the site.
 
 Developer commands (run in this folder):
 
@@ -21,6 +22,7 @@ docker compose exec web python -m pytest tests/unit          # unit tests (real 
 docker compose --profile e2e run --rm e2e                    # browser tests (Playwright)
 docker compose exec web python scripts/build_translations.py # refresh Sinhala/Tamil catalogues
 docker compose exec web python manage.py seed_demo          # demo food, NGOs and events (local only)
+docker compose logs -f worker                                # background jobs (emails, alerts, reminders)
 ```
 
 

@@ -69,6 +69,24 @@ services:
       retries: 60
       start_period: 20s
 
+  worker:
+    <<: *app
+    restart: unless-stopped
+    command: ["celery", "-A", "config", "worker", "--loglevel", "info", "--concurrency", "2"]
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  beat:
+    <<: *app
+    restart: unless-stopped
+    command: ["celery", "-A", "config", "beat", "--loglevel", "info", "--schedule", "/tmp/celerybeat-schedule"]
+    depends_on:
+      redis:
+        condition: service_healthy
+
   css:
     <<: *app
     restart: unless-stopped

@@ -5,7 +5,7 @@ from apps.accounts.forms import DistrictChoiceField
 from apps.events.models import CommunityEvent
 from apps.events.services import EventInput
 from apps.geo.models import District
-from apps.listings.forms import LOCAL_INPUT, _local_input
+from apps.listings.forms import LOCAL_INPUT, MultipleFileInput, PhotosField, _local_input
 
 
 class EventForm(forms.Form):
@@ -34,6 +34,12 @@ class EventForm(forms.Form):
         widget=forms.TextInput(attrs={"type": "tel"}),
     )
     contact_email = forms.EmailField(label=_("Public contact email (optional)"), required=False)
+    photos = PhotosField(
+        label=_("Photos (optional)"),
+        required=False,
+        widget=MultipleFileInput(attrs={"accept": "image/*", "data-photo-input": ""}),
+        help_text=_("Up to 3. They are made smaller and location data is removed."),
+    )
 
     def to_input(self) -> EventInput:
         d = self.cleaned_data

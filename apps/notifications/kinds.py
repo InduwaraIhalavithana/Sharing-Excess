@@ -11,6 +11,7 @@ from typing import Any
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
+from apps.geo.models import District
 from apps.listings.models import Unit
 
 
@@ -44,7 +45,44 @@ KINDS: dict[str, tuple[Promise, Promise]] = {
     "event_cancelled": (_("An event you joined was cancelled"), _("%(event)s")),
     "rating_received": (_("You received a rating"), _("%(stars)s stars for %(food)s.")),
     "feedback_replied": (_("The admin replied to your feedback"), _("Open it to read the reply.")),
+    "food_alert": (
+        _("New food near you: %(food)s"),
+        _("%(qty)s %(unit)s in %(area)s, %(district)s. Request it before it is gone."),
+    ),
+    "answer_reminder": (
+        _("%(who)s is waiting for your answer"),
+        _("%(qty)s %(unit)s of %(food)s is held for them until you accept or decline."),
+    ),
+    "pickup_reminder": (
+        _("Collect your food soon"),
+        _("%(food)s expires in less than an hour. Arrange the pickup with the donor now."),
+    ),
+    "event_reminder": (_("Your event starts in an hour"), _("%(event)s at %(place)s.")),
+    "event_starting": (_("Your event is starting"), _("%(event)s at %(place)s.")),
 }
+
+# Kinds that also go out by email (food alerts only when the person chose email alerts).
+EMAIL_KINDS = frozenset(
+    {
+        "request_created",
+        "request_accepted",
+        "request_declined",
+        "request_cancelled",
+        "request_expired",
+        "request_no_show",
+        "request_completed",
+        "listing_removed",
+        "ngo_approved",
+        "ngo_rejected",
+        "event_cancelled",
+        "feedback_replied",
+        "food_alert",
+        "answer_reminder",
+        "pickup_reminder",
+        "event_reminder",
+        "event_starting",
+    }
+)
 
 
 def render(kind: str, params: dict[str, Any]) -> Text:
@@ -54,4 +92,7 @@ def render(kind: str, params: dict[str, Any]) -> Text:
         values["unit"] = Unit(values["unit"]).label
     if not values.get("reason"):
         values["reason"] = "-"
+    if "district" in values:  # stored as a slug, shown in the reader's language
+        district = District.objects.filter(slug=values["district"]).first()
+        values["district"] = district.label if district else values["district"]
     return Text(str(title) % values, str(body) % values)

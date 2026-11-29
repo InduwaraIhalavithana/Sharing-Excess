@@ -18,6 +18,7 @@ import allauth_si_ta  # noqa: E402
 import django_si_ta  # noqa: E402
 import domain_si_ta  # noqa: E402
 import en_overrides  # noqa: E402
+import jobs_si_ta  # noqa: E402
 import public_si_ta  # noqa: E402
 import site_si_ta  # noqa: E402
 
@@ -99,6 +100,7 @@ def main() -> None:
                     or domain_si_ta.TR.get(e.msgid)
                     or public_si_ta.TR.get(e.msgid)
                     or account_si_ta.TR.get(e.msgid)
+                    or jobs_si_ta.TR.get(e.msgid)
                     or allauth_si_ta.TR.get(e.msgid)
                     or django_si_ta.TR.get(e.msgid)
                 )

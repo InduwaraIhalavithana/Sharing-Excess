@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 11:26+0530\n"
+"POT-Creation-Date: 2026-11-29 12:08+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -106,7 +106,7 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: apps/accounts/models.py:35 apps/events/models.py:97 apps/pages/models.py:9
+#: apps/accounts/models.py:35 apps/events/models.py:99 apps/pages/models.py:9
 msgid "email address"
 msgstr ""
 
@@ -230,11 +230,11 @@ msgstr ""
 msgid "Email me new food that matches"
 msgstr ""
 
-#: apps/accounts/views.py:73
+#: apps/accounts/views.py:74
 msgid "Profile saved."
 msgstr ""
 
-#: apps/accounts/views.py:84
+#: apps/accounts/views.py:85
 msgid "Alert choices saved."
 msgstr ""
 
@@ -458,6 +458,14 @@ msgstr ""
 msgid "Public contact email (optional)"
 msgstr ""
 
+#: apps/events/forms.py:38
+msgid "Photos (optional)"
+msgstr ""
+
+#: apps/events/forms.py:41
+msgid "Up to 3. They are made smaller and location data is removed."
+msgstr ""
+
 #: apps/events/models.py:16
 msgid "Food drive"
 msgstr ""
@@ -542,121 +550,138 @@ msgstr ""
 msgid "events"
 msgstr ""
 
-#: apps/events/models.py:86
+#: apps/events/models.py:88
 msgid "event sign-up"
 msgstr ""
 
-#: apps/events/models.py:87
+#: apps/events/models.py:89
 msgid "event sign-ups"
 msgstr ""
 
-#: apps/events/models.py:101
+#: apps/events/models.py:103
 msgid "event email subscriber"
 msgstr ""
 
-#: apps/events/models.py:102
+#: apps/events/models.py:104
 msgid "event email subscribers"
 msgstr ""
 
-#: apps/events/services.py:36
+#: apps/events/services.py:37
 msgid "Only NGO accounts can do this."
 msgstr ""
 
-#: apps/events/services.py:38 apps/requests/services.py:44
+#: apps/events/services.py:39 apps/requests/services.py:44
 msgid "Your organisation is waiting for admin approval."
 msgstr ""
 
-#: apps/events/services.py:43
+#: apps/events/services.py:44
 msgid "Give the event a title."
 msgstr ""
 
-#: apps/events/services.py:45
+#: apps/events/services.py:46
 msgid "Choose an event type."
 msgstr ""
 
-#: apps/events/services.py:47
+#: apps/events/services.py:48
 msgid "The event must start in the future."
 msgstr ""
 
-#: apps/events/services.py:49
+#: apps/events/services.py:50
 msgid "The event must end after it starts."
 msgstr ""
 
-#: apps/events/services.py:52
+#: apps/events/services.py:53
 msgid "Places must be at least 1."
 msgstr ""
 
-#: apps/events/services.py:55
+#: apps/events/services.py:56
 #, python-format
 msgid "%(count)s people have already joined, so places cannot be fewer than that."
 msgstr ""
 
-#: apps/events/services.py:63 apps/events/services.py:136
+#: apps/events/services.py:64 apps/events/services.py:137
 msgid "Event not found."
 msgstr ""
 
-#: apps/events/services.py:65 apps/events/services.py:94
+#: apps/events/services.py:66 apps/events/services.py:95 apps/events/services.py:177
 msgid "You can only change your own events."
 msgstr ""
 
-#: apps/events/services.py:131
+#: apps/events/services.py:132
 msgid "Sign in to join events."
 msgstr ""
 
-#: apps/events/services.py:133
+#: apps/events/services.py:134
 msgid "The admin moderates events and does not join them."
 msgstr ""
 
-#: apps/events/services.py:138
+#: apps/events/services.py:139
 msgid "This event was cancelled."
 msgstr ""
 
-#: apps/events/services.py:140
+#: apps/events/services.py:141
 msgid "You are the organiser of this event."
 msgstr ""
 
-#: apps/events/services.py:142
+#: apps/events/services.py:143
 msgid "This event has already taken place."
 msgstr ""
 
-#: apps/events/services.py:147 templates/events/detail.html:50
+#: apps/events/services.py:148 templates/events/detail.html:53
 msgid "Sorry, this event is full."
 msgstr ""
 
-#: apps/events/services.py:162 apps/pages/views.py:66
+#: apps/events/services.py:163 apps/pages/views.py:66
 msgid "Enter a valid email address."
 msgstr ""
 
-#: apps/events/views.py:68
+#: apps/events/services.py:180
+#, python-format
+msgid "An event can have up to %(count)s photos."
+msgstr ""
+
+#: apps/events/services.py:191 apps/listings/services.py:268
+msgid "Photo not found."
+msgstr ""
+
+#: apps/events/views.py:72
 msgid "You have joined. See you there!"
 msgstr ""
 
-#: apps/events/views.py:78
+#: apps/events/views.py:82
 msgid "You have left this event."
 msgstr ""
 
-#: apps/events/views.py:87 apps/pages/views.py:70
+#: apps/events/views.py:91 apps/pages/views.py:70
 msgid "Too many attempts. Please try again in an hour."
 msgstr ""
 
-#: apps/events/views.py:91
+#: apps/events/views.py:95
 msgid "Subscribed. We will email you when an NGO publishes a new event."
 msgstr ""
 
-#: apps/events/views.py:109
+#: apps/events/views.py:115
 msgid "Your event is published."
 msgstr ""
 
-#: apps/events/views.py:112
+#: apps/events/views.py:118
 msgid "Only approved NGOs can publish events."
 msgstr ""
 
-#: apps/events/views.py:134 apps/listings/views.py:261 apps/requests/views.py:129
+#: apps/events/views.py:142 apps/listings/views.py:262 apps/requests/views.py:129
 msgid "Saved."
 msgstr ""
 
-#: apps/events/views.py:144
+#: apps/events/views.py:153 apps/listings/views.py:300
+msgid "Photo removed."
+msgstr ""
+
+#: apps/events/views.py:164
 msgid "Event cancelled. Everyone who joined has been told."
+msgstr ""
+
+#: apps/events/views.py:181
+msgid "You will no longer get event emails."
 msgstr ""
 
 #: apps/feedback/admin.py:29
@@ -679,7 +704,7 @@ msgstr ""
 msgid "from"
 msgstr ""
 
-#: apps/feedback/models.py:19 apps/ratings/models.py:11 apps/requests/models.py:38
+#: apps/feedback/models.py:19 apps/ratings/models.py:11 apps/requests/models.py:41
 msgid "food request"
 msgstr ""
 
@@ -800,7 +825,7 @@ msgstr ""
 msgid "Details (optional)"
 msgstr ""
 
-#: apps/listings/forms.py:65 templates/listings/edit.html:28 templates/listings/post.html:25
+#: apps/listings/forms.py:65 templates/events/form.html:34 templates/listings/edit.html:28 templates/listings/post.html:25
 msgid "Photos"
 msgstr ""
 
@@ -1068,166 +1093,200 @@ msgstr ""
 msgid "Someone has already requested this food. Close the listing instead."
 msgstr ""
 
-#: apps/listings/services.py:268
-msgid "Photo not found."
-msgstr ""
-
 #: apps/listings/services.py:273
 msgid "A listing needs at least one photo."
 msgstr ""
 
-#: apps/listings/views.py:179
+#: apps/listings/views.py:180
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr ""
 
-#: apps/listings/views.py:190 apps/requests/views.py:119
+#: apps/listings/views.py:191 apps/requests/views.py:119
 msgid "Request cancelled. The food is back on offer."
 msgstr ""
 
-#: apps/listings/views.py:228
+#: apps/listings/views.py:229
 msgid "Your food is live. People nearby can request it now."
 msgstr ""
 
-#: apps/listings/views.py:272
+#: apps/listings/views.py:273
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr ""
 
-#: apps/listings/views.py:285
+#: apps/listings/views.py:286
 msgid "Choose a photo first."
 msgstr ""
 
-#: apps/listings/views.py:287
+#: apps/listings/views.py:288
 msgid "Photo added."
-msgstr ""
-
-#: apps/listings/views.py:299
-msgid "Photo removed."
 msgstr ""
 
 #: apps/notifications/apps.py:8 templates/dashboard/home.html:117 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:35
 msgid "Notifications"
 msgstr ""
 
-#: apps/notifications/kinds.py:25
+#: apps/notifications/kinds.py:26
 #, python-format
 msgid "%(who)s requested your food"
 msgstr ""
 
-#: apps/notifications/kinds.py:26
+#: apps/notifications/kinds.py:27
 #, python-format
 msgid "%(qty)s %(unit)s of %(food)s. It is held for them until you answer."
 msgstr ""
 
-#: apps/notifications/kinds.py:29
+#: apps/notifications/kinds.py:30
 msgid "Your request was accepted"
 msgstr ""
 
-#: apps/notifications/kinds.py:30
+#: apps/notifications/kinds.py:31
 #, python-format
 msgid "%(qty)s %(unit)s of %(food)s is yours. You can now see the pickup details."
 msgstr ""
 
-#: apps/notifications/kinds.py:32
+#: apps/notifications/kinds.py:33
 msgid "Your request was declined"
 msgstr ""
 
-#: apps/notifications/kinds.py:32 apps/notifications/kinds.py:41
+#: apps/notifications/kinds.py:33 apps/notifications/kinds.py:42
 #, python-format
 msgid "%(food)s. Reason: %(reason)s"
 msgstr ""
 
-#: apps/notifications/kinds.py:33
+#: apps/notifications/kinds.py:34
 msgid "Your request expired"
 msgstr ""
 
-#: apps/notifications/kinds.py:33
+#: apps/notifications/kinds.py:34
 #, python-format
 msgid "%(food)s expired before the donor answered."
 msgstr ""
 
-#: apps/notifications/kinds.py:34
+#: apps/notifications/kinds.py:35
 #, python-format
 msgid "%(who)s cancelled the request"
 msgstr ""
 
-#: apps/notifications/kinds.py:34
+#: apps/notifications/kinds.py:35
 #, python-format
 msgid "%(qty)s %(unit)s of %(food)s is back on offer."
 msgstr ""
 
-#: apps/notifications/kinds.py:35
+#: apps/notifications/kinds.py:36
 #, python-format
 msgid "%(who)s marked the food as collected"
 msgstr ""
 
-#: apps/notifications/kinds.py:35
+#: apps/notifications/kinds.py:36
 #, python-format
 msgid "%(food)s"
 msgstr ""
 
-#: apps/notifications/kinds.py:36
+#: apps/notifications/kinds.py:37
 msgid "Handover completed"
 msgstr ""
 
-#: apps/notifications/kinds.py:36
+#: apps/notifications/kinds.py:37
 #, python-format
 msgid "%(food)s. Please rate how it went."
 msgstr ""
 
-#: apps/notifications/kinds.py:38
+#: apps/notifications/kinds.py:39
 msgid "You were marked as not collecting the food"
 msgstr ""
 
-#: apps/notifications/kinds.py:39
+#: apps/notifications/kinds.py:40
 #, python-format
 msgid "%(food)s. If this is a mistake, contact the donor."
 msgstr ""
 
-#: apps/notifications/kinds.py:41
+#: apps/notifications/kinds.py:42
 msgid "Your food listing was removed by the admin"
 msgstr ""
 
-#: apps/notifications/kinds.py:42
+#: apps/notifications/kinds.py:43
 msgid "Your organisation is approved"
 msgstr ""
 
-#: apps/notifications/kinds.py:42
+#: apps/notifications/kinds.py:43
 msgid "You can now request food and publish events."
 msgstr ""
 
-#: apps/notifications/kinds.py:43
+#: apps/notifications/kinds.py:44
 msgid "Your organisation was not approved"
 msgstr ""
 
-#: apps/notifications/kinds.py:43 templates/requests/detail.html:15
+#: apps/notifications/kinds.py:44 templates/requests/detail.html:15
 #, python-format
 msgid "Reason: %(reason)s"
 msgstr ""
 
-#: apps/notifications/kinds.py:44
+#: apps/notifications/kinds.py:45
 msgid "An event you joined was cancelled"
 msgstr ""
 
-#: apps/notifications/kinds.py:44
+#: apps/notifications/kinds.py:45
 #, python-format
 msgid "%(event)s"
 msgstr ""
 
-#: apps/notifications/kinds.py:45
+#: apps/notifications/kinds.py:46
 msgid "You received a rating"
 msgstr ""
 
-#: apps/notifications/kinds.py:45
+#: apps/notifications/kinds.py:46
 #, python-format
 msgid "%(stars)s stars for %(food)s."
 msgstr ""
 
-#: apps/notifications/kinds.py:46
+#: apps/notifications/kinds.py:47
 msgid "The admin replied to your feedback"
 msgstr ""
 
-#: apps/notifications/kinds.py:46
+#: apps/notifications/kinds.py:47
 msgid "Open it to read the reply."
+msgstr ""
+
+#: apps/notifications/kinds.py:49
+#, python-format
+msgid "New food near you: %(food)s"
+msgstr ""
+
+#: apps/notifications/kinds.py:50
+#, python-format
+msgid "%(qty)s %(unit)s in %(area)s, %(district)s. Request it before it is gone."
+msgstr ""
+
+#: apps/notifications/kinds.py:53
+#, python-format
+msgid "%(who)s is waiting for your answer"
+msgstr ""
+
+#: apps/notifications/kinds.py:54
+#, python-format
+msgid "%(qty)s %(unit)s of %(food)s is held for them until you accept or decline."
+msgstr ""
+
+#: apps/notifications/kinds.py:57
+msgid "Collect your food soon"
+msgstr ""
+
+#: apps/notifications/kinds.py:58
+#, python-format
+msgid "%(food)s expires in less than an hour. Arrange the pickup with the donor now."
+msgstr ""
+
+#: apps/notifications/kinds.py:60
+msgid "Your event starts in an hour"
+msgstr ""
+
+#: apps/notifications/kinds.py:60 apps/notifications/kinds.py:61
+#, python-format
+msgid "%(event)s at %(place)s."
+msgstr ""
+
+#: apps/notifications/kinds.py:61
+msgid "Your event is starting"
 msgstr ""
 
 #: apps/notifications/models.py:11
@@ -1240,6 +1299,14 @@ msgstr ""
 
 #: apps/notifications/models.py:20
 msgid "notifications"
+msgstr ""
+
+#: apps/notifications/models.py:39
+msgid "browser subscription"
+msgstr ""
+
+#: apps/notifications/models.py:40
+msgid "browser subscriptions"
 msgstr ""
 
 #: apps/organisations/admin.py:24
@@ -1488,11 +1555,11 @@ msgstr ""
 msgid "quantity"
 msgstr ""
 
-#: apps/requests/models.py:33
+#: apps/requests/models.py:36
 msgid "requested"
 msgstr ""
 
-#: apps/requests/models.py:39
+#: apps/requests/models.py:42
 msgid "food requests"
 msgstr ""
 
@@ -1544,15 +1611,15 @@ msgstr ""
 msgid "Thank you for rating."
 msgstr ""
 
-#: config/settings/base.py:155
+#: config/settings/base.py:190
 msgid "English"
 msgstr ""
 
-#: config/settings/base.py:155
+#: config/settings/base.py:190
 msgid "Sinhala"
 msgstr ""
 
-#: config/settings/base.py:155
+#: config/settings/base.py:190
 msgid "Tamil"
 msgstr ""
 
@@ -1630,43 +1697,67 @@ msgstr ""
 msgid "Save alerts"
 msgstr ""
 
-#: templates/accounts/settings.html:40
+#: templates/accounts/settings.html:41
+msgid "Turn off on this device"
+msgstr ""
+
+#: templates/accounts/settings.html:41
+msgid "Turn on for this device"
+msgstr ""
+
+#: templates/accounts/settings.html:42
+msgid "Notifications are blocked for this site in your browser settings."
+msgstr ""
+
+#: templates/accounts/settings.html:43
+msgid "This browser cannot show notifications. On iPhone, add the site to your home screen first."
+msgstr ""
+
+#: templates/accounts/settings.html:44
+msgid "Browser notifications"
+msgstr ""
+
+#: templates/accounts/settings.html:45
+msgid "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately."
+msgstr ""
+
+#: templates/accounts/settings.html:53
 msgid "Sign-in and security"
 msgstr ""
 
-#: templates/accounts/settings.html:41 templates/partials/header.html:38
+#: templates/accounts/settings.html:54 templates/partials/header.html:38
 msgid "Change password"
 msgstr ""
 
-#: templates/accounts/settings.html:42 templates/partials/header.html:39
+#: templates/accounts/settings.html:55 templates/partials/header.html:39
 msgid "Two-step sign-in"
 msgstr ""
 
-#: templates/accounts/settings.html:43 templates/events/list.html:49 templates/pages/contact.html:20 templates/partials/header.html:40
+#: templates/accounts/settings.html:56 templates/events/list.html:49 templates/pages/contact.html:20 templates/partials/header.html:40
 msgid "Email address"
 msgstr ""
 
-#: templates/accounts/settings.html:46
+#: templates/accounts/settings.html:59
 msgid "Look"
 msgstr ""
 
-#: templates/accounts/settings.html:47
+#: templates/accounts/settings.html:60
 msgid "Language and light or dark theme are at the top of every page and are remembered on this device."
 msgstr ""
 
-#: templates/accounts/settings.html:48 templates/dashboard/home.html:122
+#: templates/accounts/settings.html:61 templates/dashboard/home.html:122
 msgid "Show the tour again"
 msgstr ""
 
-#: templates/accounts/settings.html:51
+#: templates/accounts/settings.html:64
 msgid "Your data"
 msgstr ""
 
-#: templates/accounts/settings.html:52
+#: templates/accounts/settings.html:65
 msgid "To download or delete your data, write to the admin for now; these tools arrive in your settings soon."
 msgstr ""
 
-#: templates/accounts/settings.html:53 templates/dashboard/home.html:20 templates/pages/privacy.html:29
+#: templates/accounts/settings.html:66 templates/dashboard/home.html:20 templates/pages/privacy.html:29
 msgid "Contact the admin"
 msgstr ""
 
@@ -1694,7 +1785,7 @@ msgstr ""
 msgid "Share surplus food in Sri Lanka, nearest first."
 msgstr ""
 
-#: templates/base.html:30
+#: templates/base.html:32
 msgid "Skip to content"
 msgstr ""
 
@@ -1780,7 +1871,7 @@ msgstr ""
 msgid "All requests"
 msgstr ""
 
-#: templates/dashboard/home.html:57 templates/events/detail.html:45
+#: templates/dashboard/home.html:57 templates/events/detail.html:48
 msgid "Edit"
 msgstr ""
 
@@ -1865,12 +1956,43 @@ msgstr ""
 msgid "My public profile"
 msgstr ""
 
+#: templates/emails/digest.html:3 templates/emails/digest.txt:1
+#, python-format
+msgid "Thank you, %(name)s"
+msgstr ""
+
+#: templates/emails/digest.html:4 templates/emails/digest.txt:3
+#, python-format
+msgid "Last week you shared %(meals)s meals and %(kg)s kg of food with people nearby."
+msgstr ""
+
+#: templates/emails/digest.html:5
+msgid "Open your dashboard"
+msgstr ""
+
+#: templates/emails/digest.html:7 templates/emails/digest.txt:8 templates/emails/notification.html:8 templates/emails/notification.txt:9
+msgid "Choose which emails you get"
+msgstr ""
+
+#: templates/emails/digest_subject.txt:1
+#, python-format
+msgid "Sharing Excess · Your week: %(meals)s meals shared"
+msgstr ""
+
+#: templates/emails/notification.html:6
+msgid "Open Sharing Excess"
+msgstr ""
+
+#: templates/emails/notification.html:8 templates/emails/notification.txt:8
+msgid "You get this email because of your account on Sharing Excess."
+msgstr ""
+
 #: templates/events/_card.html:7
 #, python-format
 msgid "%(going)s of %(places)s joined"
 msgstr ""
 
-#: templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:45
+#: templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:48
 msgid "Who is coming"
 msgstr ""
 
@@ -1886,7 +2008,7 @@ msgstr[1] ""
 msgid "%(places)s places"
 msgstr ""
 
-#: templates/events/attendees.html:15 templates/events/detail.html:40 templates/listings/_request_panel.html:19 templates/pages/contact.html:35 templates/requests/detail.html:69
+#: templates/events/attendees.html:15 templates/events/detail.html:43 templates/listings/_request_panel.html:19 templates/pages/contact.html:35 templates/requests/detail.html:69
 msgid "Email"
 msgstr ""
 
@@ -1907,60 +2029,65 @@ msgstr ""
 msgid "see the organisation"
 msgstr ""
 
-#: templates/events/detail.html:27
+#: templates/events/detail.html:27 templates/events/form.html:37
+#, python-format
+msgid "Photo %(n)s of the event"
+msgstr ""
+
+#: templates/events/detail.html:30
 msgid "More upcoming events"
 msgstr ""
 
-#: templates/events/detail.html:34
+#: templates/events/detail.html:37
 msgid "When"
 msgstr ""
 
-#: templates/events/detail.html:35 templates/listings/post.html:31
+#: templates/events/detail.html:38 templates/listings/post.html:31
 msgid "Where"
 msgstr ""
 
-#: templates/events/detail.html:36
+#: templates/events/detail.html:39
 msgid "Places"
 msgstr ""
 
-#: templates/events/detail.html:36
+#: templates/events/detail.html:39
 #, python-format
 msgid "%(going)s of %(places)s joined, %(left)s left"
 msgstr ""
 
-#: templates/events/detail.html:38
+#: templates/events/detail.html:41
 msgid "Going"
 msgstr ""
 
-#: templates/events/detail.html:39 templates/listings/_request_panel.html:18 templates/requests/detail.html:68
+#: templates/events/detail.html:42 templates/listings/_request_panel.html:18 templates/requests/detail.html:68
 msgid "Phone"
 msgstr ""
 
-#: templates/events/detail.html:44
+#: templates/events/detail.html:47
 msgid "This is your event."
 msgstr ""
 
-#: templates/events/detail.html:47
+#: templates/events/detail.html:50
 msgid "You have joined this event."
 msgstr ""
 
-#: templates/events/detail.html:48
+#: templates/events/detail.html:51
 msgid "Leave this event"
 msgstr ""
 
-#: templates/events/detail.html:51
+#: templates/events/detail.html:54
 msgid "Join this event"
 msgstr ""
 
-#: templates/events/detail.html:53
+#: templates/events/detail.html:56
 msgid "Sign in to join"
 msgstr ""
 
-#: templates/events/detail.html:56
+#: templates/events/detail.html:59
 msgid "Who came"
 msgstr ""
 
-#: templates/events/detail.html:57 templates/listings/_request_panel.html:22 templates/requests/detail.html:74
+#: templates/events/detail.html:60 templates/listings/_request_panel.html:22 templates/requests/detail.html:74
 msgid "Directions"
 msgstr ""
 
@@ -1968,39 +2095,43 @@ msgstr ""
 msgid "Edit event"
 msgstr ""
 
-#: templates/events/form.html:18 templates/listings/edit.html:23
+#: templates/events/form.html:20 templates/listings/edit.html:23
 msgid "Save changes"
 msgstr ""
 
-#: templates/events/form.html:18
+#: templates/events/form.html:20
 msgid "Publish event"
 msgstr ""
 
-#: templates/events/form.html:23
+#: templates/events/form.html:25
 msgid "Good to know"
 msgstr ""
 
-#: templates/events/form.html:25
+#: templates/events/form.html:27
 msgid "Subscribers get an email when you publish."
 msgstr ""
 
-#: templates/events/form.html:26
+#: templates/events/form.html:28
 msgid "People who join are told if you cancel."
 msgstr ""
 
-#: templates/events/form.html:27
+#: templates/events/form.html:29
 msgid "The contact phone and email are public; leave them empty to keep yours private."
 msgstr ""
 
-#: templates/events/form.html:33
+#: templates/events/form.html:38 templates/listings/edit.html:34
+msgid "Remove"
+msgstr ""
+
+#: templates/events/form.html:46
 msgid "Cancel this event"
 msgstr ""
 
-#: templates/events/form.html:34
+#: templates/events/form.html:47
 msgid "It stays listed as cancelled and everyone who joined is told."
 msgstr ""
 
-#: templates/events/form.html:35
+#: templates/events/form.html:48
 msgid "Cancel event"
 msgstr ""
 
@@ -2308,10 +2439,6 @@ msgstr ""
 
 #: templates/listings/edit.html:19 templates/listings/post.html:40
 msgid "Private"
-msgstr ""
-
-#: templates/listings/edit.html:34
-msgid "Remove"
 msgstr ""
 
 #: templates/listings/edit.html:42

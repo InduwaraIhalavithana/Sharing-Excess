@@ -425,6 +425,63 @@
     runTour(new URLSearchParams(location.search).get("tour") === "1");
   }
 
+
+  // ---------- Phase 5: browser notifications (Web Push) ----------
+  function csrfToken() {
+    try { return JSON.parse(document.body.getAttribute("hx-headers"))["X-CSRFToken"]; } catch (e) { return ""; }
+  }
+  function keyBytes(base64) {
+    const padded = (base64 + "=".repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
+    return Uint8Array.from(atob(padded), (c) => c.charCodeAt(0));
+  }
+  async function bindPush() {
+    const box = document.querySelector("[data-push]");
+    if (!box) return;
+    const status = box.querySelector("[data-push-status]");
+    const button = box.querySelector("[data-push-toggle]");
+    const say = (text) => { status.textContent = text; };
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      say(box.dataset.labelUnsupported);
+      return;
+    }
+    const registration = await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    const post = (url, body) => fetch(url, {
+      method: "POST", credentials: "same-origin", body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken() },
+    });
+    const show = async () => {
+      const current = await registration.pushManager.getSubscription();
+      button.hidden = false;
+      button.textContent = current ? box.dataset.labelOn : box.dataset.labelOff;
+      button.setAttribute("aria-pressed", String(Boolean(current)));
+      if (Notification.permission === "denied") { say(box.dataset.labelDenied); button.hidden = true; }
+      return current;
+    };
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const current = await registration.pushManager.getSubscription();
+        if (current) {
+          await post(box.dataset.unsubscribeUrl, { endpoint: current.endpoint });
+          await current.unsubscribe();
+        } else {
+          const permission = await Notification.requestPermission();
+          if (permission === "granted") {
+            const sub = await registration.pushManager.subscribe({
+              userVisibleOnly: true, applicationServerKey: keyBytes(box.dataset.key),
+            });
+            await post(box.dataset.subscribeUrl, sub.toJSON());
+          }
+        }
+      } catch (e) {
+        say(box.dataset.labelDenied);
+      }
+      button.disabled = false;
+      await show();
+    });
+    await show();
+  }
+
   function enhance(root) {
     bindGeolocation(root);
     bindPhotoInputs(root);
@@ -450,6 +507,7 @@
     document.body.addEventListener("htmx:configRequest", dropEmptyFilters);
     trimToFullRows();
     bindTour();
+    bindPush();
     let resizeTimer = 0;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(trimToFullRows, 150); });
     window.addEventListener("popstate", syncLanguageLinks);
