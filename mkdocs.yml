@@ -4,7 +4,7 @@ site_description: Fighting hunger and poverty in Sri Lanka. Food and essentials,
 site_author: Induwara Ihalavithana
 repo_url: https://github.com/InduwaraIhalavithana/Sharing-Excess
 repo_name: Sharing-Excess
-edit_uri: edit/v3/docs/
+edit_uri: edit/master/docs/
 docs_dir: docs
 strict: true
 

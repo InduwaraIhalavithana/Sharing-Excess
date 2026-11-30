@@ -44,6 +44,7 @@ never changed.
 
 ## Done on 2026-11-30
 
-v2 held 2 accounts and no listings. The donor account came across with its photo, district and original join date; the
-v2 admin was skipped as designed. Backups: `Sharing Excess/backups/sharing_excess_2026-11-30_before-v3-import.dump`
+v2 held 2 accounts and no listings. The donor account came across with its photo, district and original join date. The
+v2 admin was skipped by the import as designed; because v3 had no admin yet, it was then copied by hand at the owner's
+request, keeping its v2 password hash (never shown). It sets up two-step sign-in on its first visit to the admin panel. Backups: `Sharing Excess/backups/sharing_excess_2026-11-30_before-v3-import.dump`
 (v2) and `backups/v3-dev_2026-11-30_before-v2-import.dump` (v3 dev).
