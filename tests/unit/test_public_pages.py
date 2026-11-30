@@ -453,3 +453,42 @@ def test_demo_seed_adds_and_clears_its_own_accounts(settings):
     assert Listing.objects.count() == 26 and CommunityEvent.objects.count() == 4
     call_command("seed_demo", "--clear", verbosity=0)
     assert not User.objects.filter(email__endswith="@demo.example.test").exists() and not Listing.objects.exists()
+
+
+# ---------- help and page tours ----------
+
+
+def test_every_page_tour_belongs_to_a_real_page():
+    """A renamed page would silently lose its tour."""
+    from django.urls import NoReverseMatch, reverse
+
+    from apps.pages.tours import TOURS
+
+    for name in TOURS:
+        for args in ([], [1]):
+            try:
+                assert reverse(name, args=args)
+                break
+            except NoReverseMatch:
+                continue
+        else:
+            pytest.fail(f"{name} is not a page")
+
+
+def test_pages_carry_a_tour_and_the_help_button(client):
+    for path in ("/en/", "/en/help/", "/en/no-such-page/"):
+        page = html(client.get(path))
+        assert 'id="tour-steps"' in page and "help-button" in page, path
+
+
+def test_help_page_links_tours_for_the_person(client, donor):
+    assert "/en/food/new/?tour=1" not in html(client.get("/en/help/"))
+    client.force_login(donor)
+    assert "/en/food/new/?tour=1" in html(client.get("/en/help/"))
+
+
+@pytest.mark.parametrize("key", ["", "BTestPublicKey"])
+def test_the_push_step_of_the_settings_tour_has_a_target_only_with_keys(client, donor, settings, key):
+    settings.VAPID_PUBLIC_KEY = key
+    client.force_login(donor)
+    assert ('id="push"' in html(client.get("/en/settings/"))) is bool(key)

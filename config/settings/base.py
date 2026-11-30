@@ -85,6 +85,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "apps.core.context_processors.ui",
                 "apps.notifications.context_processors.unread",
+                "apps.pages.context_processors.tour",
             ],
             "builtins": ["django.templatetags.i18n", "django.templatetags.static", "apps.core.templatetags.site"],
         },

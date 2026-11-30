@@ -5,6 +5,16 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Added (help and tours)
+
+- A Help button on every page: a short tour of that page, the Help and support page, feedback and contact.
+- A Help and support page in English, Sinhala and Tamil: short answers and a link that starts each page's tour.
+
+### Fixed (responsive)
+
+- Width checks now measure with the real Sinhala and Tamil fonts (a first visit draws a narrower fallback). This showed
+  the Tamil sign-in and password-reset pages sticking out on phones, and the home page at 360 px; both fixed.
+
 ### Changed (Phase 8: design refresh)
 
 - New look, approved by the owner (mock-ups in `docs/design/refresh/`): the original SE + dragon logo; one colour

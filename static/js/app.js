@@ -500,8 +500,10 @@
     const storageKey = "se-tour-" + tour.key;
     let seen = false;
     try { seen = localStorage.getItem(storageKey) === "done"; } catch (e) { /* storage blocked: show once per page */ }
-    if (seen && !force) return;
-    const steps = tour.steps.filter((s) => document.querySelector('[data-tour-target="' + s.target + '"]'));
+    if ((seen || !tour.auto) && !force) return;
+    if (document.querySelector(".tour-box")) return; // one tour at a time
+    const find = (s) => document.querySelector(s.selector || '[data-tour-target="' + s.target + '"]');
+    const steps = tour.steps.filter((s) => { const el = find(s); return el && el.getClientRects().length; });
     if (!steps.length) return;
     const L = tour.labels;
     let index = 0, focused = null;
@@ -519,7 +521,7 @@
     const show = () => {
       if (focused) focused.classList.remove("tour-focus");
       const step = steps[index];
-      focused = document.querySelector('[data-tour-target="' + step.target + '"]');
+      focused = find(step);
       focused.classList.add("tour-focus");
       focused.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
       const title = document.createElement("b");
@@ -549,7 +551,11 @@
   }
 
   function bindTour() {
-    document.querySelectorAll("[data-tour-start]").forEach((b) => b.addEventListener("click", () => runTour(true)));
+    document.querySelectorAll("[data-tour-start]").forEach((b) => b.addEventListener("click", () => {
+      const menu = b.closest("details");
+      if (menu) menu.open = false;
+      runTour(true);
+    }));
     runTour(new URLSearchParams(location.search).get("tour") === "1");
   }
 

@@ -10,19 +10,36 @@ import re
 import pytest
 from playwright.sync_api import Page
 
-from tests.e2e.conftest import BASE_URL, LANGS, overflow_report
+from tests.e2e.conftest import BASE_URL, LANGS, overflow_report, real_font_in_use
 from tests.e2e.test_signed_in import sign_up
 
-pytestmark = pytest.mark.e2e
+pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("warm_fonts")]
 
-ALL_WIDTHS = [360, 390, 430, 600, 768, 900, 1024, 1100, 1180, 1280, 1366, 1440, 1536, 1745, 1920]
+ALL_WIDTHS = [360, 390, 430, 600, 768, 900, 1024, 1100, 1180, 1280, 1366, 1440, 1536, 1745, 1920, 2560]
 MENU_MAX = 1023  # up to this width the header shows the menu button
 TABBAR_MAX = 760  # up to this width the tab bar shows too
+
+
+# The header can run past its column without leaving the window, which the overflow check alone would accept.
+HEADER_PAST_COLUMN_JS = """() => {
+  const row = document.querySelector('.top__row');
+  const right = row.getBoundingClientRect().right - parseFloat(getComputedStyle(row).paddingRight);
+  const kids = [...row.querySelectorAll('.nav a, .top__tools > *')].filter((e) => e.checkVisibility());
+  return Math.max(0, ...kids.map((e) => e.getBoundingClientRect().right - right));
+}"""
+SQUEEZED_JS = """() => [
+  ...[...document.querySelectorAll('.btn, .seg a, .kind-tabs a')]
+    .filter((e) => e.checkVisibility() && e.clientWidth > 2 && e.scrollWidth > e.clientWidth + 1),
+  ...[...document.querySelectorAll('.ticker li > :nth-child(2)')]
+    .filter((e) => e.checkVisibility() && e.getBoundingClientRect().width < 70),
+].map((e) => e.textContent.trim().slice(0, 40))"""
 
 
 def check_fits(page: Page, where: str) -> None:
     report = overflow_report(page)
     assert report["max"] <= 0, f"{where}: sticks out by {report['max']}px: {report['offenders']}"
+    past_column = page.evaluate(HEADER_PAST_COLUMN_JS)
+    assert past_column <= 1, f"{where}: the header runs {past_column:.0f}px past the page column"
     height = page.evaluate("document.querySelector('.top__row').getBoundingClientRect().height")
     assert height < 90, f"{where}: the header wrapped onto two lines ({height:.0f}px)"
     wrapped = page.evaluate(
@@ -150,3 +167,48 @@ def test_food_and_essentials_tabs_are_all_visible_on_a_phone(page: Page, lang):
     page.goto(f"{BASE_URL}/{lang}/food/")
     for box in page.locator(".kind-tabs a").evaluate_all("els => els.map(e => e.getBoundingClientRect().right)"):
         assert box <= 360
+
+
+@pytest.mark.parametrize(("lang", "family"), [("si", "Noto Sans Sinhala"), ("ta", "Noto Sans Tamil")])
+def test_the_checks_measure_the_real_fonts(page: Page, lang, family):
+    page.goto(f"{BASE_URL}/{lang}/accounts/login/")
+    assert real_font_in_use(page, family)
+
+
+# A long Sinhala or Tamil word that only just fits is broken mid-word by overflow-wrap instead of sticking out.
+SPLIT_WORD_JS = r"""() => [...document.querySelectorAll('h1, h2, .btn, .tile b')].filter((el) => {
+  if (!el.checkVisibility()) return false;
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    for (const m of walk.currentNode.data.matchAll(/[^\s\-­\/]+/g)) {
+      const r = document.createRange();
+      r.setStart(walk.currentNode, m.index);
+      r.setEnd(walk.currentNode, m.index + m[0].length);
+      const tops = new Set([...r.getClientRects()].filter((c) => c.width > 1).map((c) => Math.round(c.top)));
+      if (tops.size > 1) return true;
+    }
+  }
+  return false;
+}).map((el) => el.textContent.trim().slice(0, 40))"""
+
+EVERY_PAGE = ["", "food/", "food/?kind=essentials", "events/", "ngos/", "about/", "contact/", "help/", "privacy/"]
+EVERY_PAGE += ["terms/", "accounts/login/", "accounts/signup/", "accounts/password/reset/", "accounts/login/code/"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+@pytest.mark.parametrize("width", [360, 390, 768, 1280, 1536, 1920])
+def test_every_public_and_account_page_fits(page: Page, lang, width):
+    page.set_viewport_size({"width": width, "height": 800})
+    problems = []
+    for path in EVERY_PAGE:
+        page.goto(f"{BASE_URL}/{lang}/{path}")
+        report = overflow_report(page)
+        if report["max"] > 0:
+            problems.append((path, report["offenders"]))
+        split = page.evaluate(SPLIT_WORD_JS)
+        squeezed = page.evaluate(SQUEEZED_JS)
+        if squeezed:
+            problems.append((path, "cut off or squeezed", squeezed))
+        if split:
+            problems.append((path, "word broken in two", split))
+    assert not problems, f"{lang} at {width}px: {problems}"

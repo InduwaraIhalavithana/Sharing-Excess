@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Help and support" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "How to give, ask for and collect food and essentials, with a short tour of every page." %}{% endblock %}
+{% block main %}
+<section class="hero hero--find">
+  <div class="wrap stack">
+    <span class="hero__icon">{% icon "circle-help" %}</span>
+    <h1>{% translate "Help and support" %}</h1>
+    <p class="lede">{% translate "Short answers, a tour of every page, and a person to write to." %}</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap stack help-tours">
+    <h2>{% translate "Page tours" %}</h2>
+    <div class="tiles">
+      {% for tour_icon, label, url in tour_links %}<a class="tile" href="{{ url }}?tour=1">{% icon tour_icon %}<b>{{ label }}</b></a>{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="band band--alt">
+  <div class="wrap help-groups">
+    {% for group in groups %}
+    <div class="stack stack--tight">
+      <h2>{{ group.title }}</h2>
+      <div class="faq">
+        {% for question, answer in group.questions %}<details><summary>{{ question }}</summary><p>{{ answer }}</p></details>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="panel stack panel--accent">
+      <h2>{% translate "Still stuck?" %}</h2>
+      <p>{% translate "Write to us and the admin will read your message." %}</p>
+      <div class="row">
+        <a class="btn btn--leaf" href="{% url 'pages:contact' %}">{% icon "mail" %} {% translate "Contact us" %}</a>
+        {% if user.is_authenticated and not user.is_staff %}<a class="btn btn--ghost" href="{% url 'feedback:home' %}">{% icon "message-circle" %} {% translate "Feedback" %}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock main %}

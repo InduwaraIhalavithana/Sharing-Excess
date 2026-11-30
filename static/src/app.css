@@ -295,7 +295,11 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .auth__side .auth__map { position: absolute; right: -40px; bottom: -140px; width: min(300px, 50%); opacity: .35; pointer-events: none; }
 .auth__side .auth__map .district { fill: #1E4A37; stroke: #0E3B2B; stroke-width: 1.2; }
 .auth__side .auth__map .district.is-here { fill: var(--turmeric); }
-.auth__card { display: grid; gap: var(--s4); }
+.auth__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+.auth__card form, .auth__card .field { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 480px) { .auth__card .btn { white-space: normal; height: auto; min-height: 44px; } .auth__card .row { min-width: 0; } }
+@media (max-width: 380px) { :lang(ta) .home-hero h1 { font-size: 1.7rem; letter-spacing: 0; } }
+@media (max-width: 480px) { :lang(ta) .auth__card h1, :lang(si) .auth__card h1 { font-size: 1.35rem; letter-spacing: 0; } }
 .auth__card h1 { font-size: var(--t-2xl); }
 
 .form { display: grid; gap: var(--s4); }
@@ -590,6 +594,23 @@ html[data-low-data] { --font-body: system-ui, "Nirmala UI", "Iskoola Pota", "Lat
   border-radius: var(--r-md, 14px); background: color-mix(in oklab, var(--leaf) 8%, var(--card)); }
 .offline { min-height: 100vh; display: grid; place-items: center; padding: var(--s4); text-align: center; }
 
+/* Help on every page: above the phone tab bar, and room under the footer so it covers no links */
+.menu.help { position: fixed; right: 16px; bottom: 16px; z-index: 35; }
+.help .menu__panel { top: auto; bottom: calc(100% + 8px); max-width: calc(100vw - 32px); }
+.help-button { border-radius: 999px; box-shadow: var(--shadow-lg); }
+html:not(.js) .help [data-tour-start] { display: none; }
+.foot { padding-bottom: 72px; }
+@media (max-width: 760px) {
+  .menu.help { bottom: 92px; right: 12px; }
+  .help-button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .help-button { padding: 0; width: 44px; }
+  .messages { bottom: 148px; }
+}
+.help-groups { columns: 2 420px; column-gap: var(--s6); }
+.help-groups > div { break-inside: avoid; margin-bottom: var(--s5); }
+.help-groups .faq { max-width: none; }
+.help-tours .tile .icon { width: 30px; height: 30px; color: var(--leaf); }
+
 /* First-run tour */
 .tour-dim { position: fixed; inset: 0; z-index: 60; background: rgb(8 23 15 / .55); }
 .tour-focus { position: relative; z-index: 61; box-shadow: 0 0 0 4px var(--turmeric), 0 0 0 9999px rgb(8 23 15 / .55); border-radius: var(--r-card); }
@@ -795,10 +816,11 @@ html { overflow-x: clip; }
 .key--pin { background: var(--chilli); border-radius: 50%; }
 :root[data-theme="dark"] .key--pin { background: #FFD23A; }
 .key--provinces { background: linear-gradient(90deg, #7DB43A, #FFD84A, #F4A64A, #D98A3A); }
-.feed { display: grid; gap: 10px; align-content: start; margin: 0; padding: 0; list-style: none; }
+.feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; margin: 0; padding: 0; list-style: none; }
 .feed li > a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-decoration: none; transition: transform .2s; }
 .feed li > a:hover { transform: translateX(6px); }
 .feed__em { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; background: var(--card-2); flex: none; }
+.feed li > a > span:not(.feed__em) { min-width: 0; overflow-wrap: anywhere; }
 .feed small { color: var(--muted); display: block; }
 .feed time { margin-inline-start: auto; font-size: var(--t-xs); font-weight: 700; color: var(--leaf); white-space: nowrap; }
 .mapbox { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -891,7 +913,7 @@ html { overflow-x: clip; }
 
 /* ---------- Room in the header ----------
    Tablets and small laptops use the menu button, so nothing is squeezed. Sinhala and Tamil words are longer and get
-   their own limits. tests/e2e/test_responsive.py checks 15 widths in every language, signed in and out. */
+   their own limits. tests/e2e/test_responsive.py checks 16 widths in every language, signed in and out. */
 @media (max-width: 1023px) {
   .top .nav { display: none; }
   .menu--nav { display: block; }
@@ -916,6 +938,10 @@ html { overflow-x: clip; }
   .top .brand img { height: 28px; }
 }
 @media (max-width: 600px) { .kind-tabs { flex-wrap: wrap; width: 100%; border-radius: 24px; overflow: visible; } }
+/* Long Tamil and Sinhala words: labels wrap inside their button; the age of an item goes under its title. */
+.filters .btn, html:is([lang="si"], [lang="ta"]) main .btn { white-space: normal; max-width: 100%; min-width: 0; height: auto; overflow-wrap: anywhere; }
+html[lang="ta"] .top .brand__name { display: none; }
+html:is([lang="si"], [lang="ta"]) .ticker:not(.ticker--on-leaf) li > :nth-child(3) { grid-column: 2; }
 .foot__tools { min-width: 0; }
 .foot__tools .btn { white-space: normal; max-width: 100%; }
 .form .field, .form fieldset, .form-grid > * { min-width: 0; }

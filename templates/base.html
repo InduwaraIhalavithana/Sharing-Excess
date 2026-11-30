@@ -38,11 +38,13 @@
   {% include "partials/header.html" %}
   <main id="main" tabindex="-1">{% block main %}{% endblock main %}</main>
   {% include "partials/footer.html" %}
+  {% include "partials/help_button.html" %}
 </div>
 {% if messages %}
 <div class="messages" role="status" aria-live="polite">
   {% for message in messages %}<div class="toast{% if message.tags %} toast--{{ message.tags }}{% endif %}">{{ message }}</div>{% endfor %}
 </div>
 {% endif %}
+{{ tour|json_script:"tour-steps" }}
 </body>
 </html>

@@ -21,6 +21,7 @@ PAGES = [
     "/{lang}/ngos/",
     "/{lang}/about/",
     "/{lang}/contact/",
+    "/{lang}/help/",
     "/{lang}/privacy/",
     "/{lang}/terms/",
     "/{lang}/no-such-page/",
@@ -77,7 +78,19 @@ def test_every_translation_comes_from_our_dictionaries(lang):
     import sys
 
     sys.path.insert(0, str(LOCALE))
-    names = ["site", "domain", "public", "account", "jobs", "privacy", "quality", "refresh", "allauth", "django"]
+    names = [
+        "site",
+        "domain",
+        "public",
+        "account",
+        "jobs",
+        "privacy",
+        "quality",
+        "refresh",
+        "help",
+        "allauth",
+        "django",
+    ]
     singles: dict[str, tuple[str, str]] = {}
     for name in names:
         singles = {**importlib.import_module(f"{name}_si_ta").TR, **singles}  # earlier files win, as in the build

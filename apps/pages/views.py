@@ -18,6 +18,7 @@ from apps.events.selectors import happening_now
 from apps.listings.feed_cache import feed_version
 from apps.listings.models import CATEGORY_EMOJI, ESSENTIALS, FOOD, Category
 from apps.listings.selectors import DistrictRanking, available_by_district, feed, just_shared
+from apps.pages import help as help_content
 from apps.pages import selectors
 from apps.pages.models import ContactMessage
 from apps.pages.sitemaps import SITEMAPS
@@ -50,6 +51,12 @@ def home(request: HttpRequest) -> HttpResponse:
 @require_safe
 def about(request: HttpRequest) -> HttpResponse:
     return render(request, "pages/about.html", {"numbers": selectors.home_numbers()})
+
+
+@require_safe
+def help_page(request: HttpRequest) -> HttpResponse:
+    context = {"groups": help_content.groups(), "tour_links": help_content.tour_links(request.user)}
+    return render(request, "pages/help.html", context)
 
 
 @require_safe
