@@ -59,8 +59,43 @@ def set_theme(page: Page, theme: str) -> None:
     page.context.add_cookies([{"name": "theme", "value": theme, "url": BASE_URL}])
 
 
+# Visible elements that stick out past the window's left or right edge. The page clips sideways overflow
+# (html { overflow-x: clip }), so comparing scrollWidth with clientWidth alone would hide a cut-off header or card.
+# Elements inside their own scroll or clip area (chip rows, the marquee, the map) are judged by that area instead.
+OVERFLOW_JS = """() => {
+  const vw = document.documentElement.clientWidth;
+  const clipped = (el) => {
+    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+      const ox = getComputedStyle(a).overflowX;
+      if (ox !== 'visible') return true;
+    }
+    return false;
+  };
+  const out = [];
+  for (const el of document.body.querySelectorAll('*')) {
+    if (!el.checkVisibility({visibilityProperty: true, contentVisibilityAuto: true})) continue;
+    if (el.closest('.hp')) continue;  // the spam-trap field is parked off-screen on purpose
+    if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    const over = Math.max(r.right - vw, -r.left);
+    if (over > 1 && !clipped(el)) {
+      const name = [el.tagName.toLowerCase() + (el.id ? '#' + el.id : ''), ...el.classList].join('.');
+      out.push([Math.round(over), name]);
+    }
+  }
+  const page = document.documentElement.scrollWidth - vw;
+  return {max: Math.max(page, ...out.map(o => o[0]), 0), offenders: out.slice(0, 6)};
+}"""
+
+
+def overflow_report(page: Page) -> dict:
+    return page.evaluate(OVERFLOW_JS)
+
+
 def horizontal_overflow(page: Page) -> int:
-    return page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    """How many pixels the page or any visible element sticks out sideways (0 = everything fits)."""
+    return overflow_report(page)["max"]
 
 
 def latest_code(to: str, timeout: float = 15) -> str:

@@ -29,8 +29,8 @@ def test_sign_up_confirm_sign_out_and_sign_in_with_a_code(page: Page, base_url, 
     expect(page.locator("summary.avatar")).to_be_visible()
 
     page.click("summary.avatar")
-    page.click(".menu__panel form button[type=submit]")
-    expect(page.locator("a[href*='/accounts/login/']").first).to_be_visible()
+    page.click(".top__tools .menu__panel form button[type=submit]")
+    expect(page.locator(".top__tools > a[href*='/accounts/login/']")).to_be_visible()
 
     page.goto(f"{base_url}/{lang}/accounts/login/code/")
     page.fill("input[name=email]", email)

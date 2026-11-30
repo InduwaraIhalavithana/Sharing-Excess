@@ -369,7 +369,13 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 
 /* Header menu for phones (the nav row is hidden below 760 px) */
 .menu--nav { display: none; }
-.menu--nav .menu__panel { left: 0; right: auto; }
+/* Phones: the menu hangs from the header row, edge to edge, so it can never run off the screen */
+.menu.menu--nav { position: static; }
+.top__row { position: relative; }
+.menu--nav .menu__panel { left: var(--gutter); right: var(--gutter); min-width: 0; max-height: calc(100dvh - 180px); overflow-y: auto; }
+.menu__links { display: grid; gap: 2px; }
+.menu__panel .seg { display: flex; width: 100%; }
+.menu__panel .seg a, .menu__panel .seg button { width: auto; flex: 1; justify-content: center; }
 @media (max-width: 760px) { .menu--nav { display: block; } }
 
 /* Footer */
@@ -882,6 +888,39 @@ html { overflow-x: clip; }
   .top__tools > .seg, .top__tools > .btn--ghost { display: none; }
   .brand .brand__name { display: none; }
 }
+
+/* ---------- Room in the header ----------
+   Tablets and small laptops use the menu button, so nothing is squeezed. Sinhala and Tamil words are longer and get
+   their own limits. tests/e2e/test_responsive.py checks 15 widths in every language, signed in and out. */
+@media (max-width: 1023px) {
+  .top .nav { display: none; }
+  .menu--nav { display: block; }
+  .top__row { flex-wrap: nowrap; }
+  .top__tools { width: auto; margin-inline-start: auto; flex-wrap: nowrap; }
+  .top__tools > .seg, .top__tools > .btn--ghost { display: none; }
+}
+@media (max-width: 1360px) { .top .nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+@media (max-width: 1800px) {
+  html:is([lang="si"], [lang="ta"]) .top .brand__name { display: none; }
+  html:is([lang="si"], [lang="ta"]) .top .nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 1180px) { .top__row { gap: 10px; } .top .nav { margin-inline-start: 0; } }
+@media (max-width: 1180px) {
+  html:is([lang="si"], [lang="ta"]) .top .nav, html:is([lang="si"], [lang="ta"]) .top__tools > :is(.seg, .btn--ghost) { display: none; }
+  html:is([lang="si"], [lang="ta"]) .menu--nav { display: block; }
+}
+@media (max-width: 480px) {
+  .top__row { gap: 8px; }
+  .menu--nav > summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .menu--nav > summary, .top__tools .btn { padding-inline: 10px; }
+  .top .brand img { height: 28px; }
+}
+@media (max-width: 600px) { .kind-tabs { flex-wrap: wrap; width: 100%; border-radius: 24px; overflow: visible; } }
+.foot__tools { min-width: 0; }
+.foot__tools .btn { white-space: normal; max-width: 100%; }
+.form .field, .form fieldset, .form-grid > * { min-width: 0; }
+.form input[type="file"] { width: 100%; max-width: 100%; }
+.form .help { overflow-wrap: anywhere; }
 
 /* ---------- Motion: reveals on scroll, page transitions. All off for people who ask for less motion. ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(26px) scale(.98); transition: opacity .7s ease, transform .7s var(--ease); transition-delay: var(--d, 0s); }

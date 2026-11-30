@@ -17,7 +17,7 @@ def test_language_switch_keeps_query_typed_text_choices_and_theme(page: Page, ba
     page.mouse.wheel(0, 400)
     page.wait_for_timeout(200)
 
-    page.click("a[data-lang-link][hreflang=si]")
+    page.click(".top__tools a[data-lang-link][hreflang=si]")
     page.wait_for_url("**/si/accounts/signup/?from=e2e")
 
     expect(page.locator("#id_name")).to_have_value("Nimali Perera")
@@ -30,12 +30,12 @@ def test_language_switch_keeps_query_typed_text_choices_and_theme(page: Page, ba
 
 def test_theme_switch_applies_at_once_and_is_remembered(page: Page, base_url):
     page.goto(f"{base_url}/en/")
-    page.click("button[name=theme][value=dark]")
+    page.click(".top__tools button[name=theme][value=dark]")
     assert page.locator("html").get_attribute("data-theme") == "dark"
     page.wait_for_timeout(300)
     page.goto(f"{base_url}/ta/")
     assert page.locator("html").get_attribute("data-theme") == "dark"
-    page.click("button[name=theme][value=light]")
+    page.click(".top__tools button[name=theme][value=light]")
     page.wait_for_timeout(300)
     page.reload()
     assert page.locator("html").get_attribute("data-theme") == "light"
