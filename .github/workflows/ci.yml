@@ -88,7 +88,7 @@ jobs:
         run: uv run pytest tests/unit --cov=apps --cov-report=term-missing:skip-covered --cov-report=xml --cov-fail-under=85
       - name: SonarCloud (only when the SONAR_TOKEN secret is set)
         if: env.SONAR_TOKEN != ''
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v8.5.1
 
   browser:
     name: Browser tests (Playwright, Docker stack)
