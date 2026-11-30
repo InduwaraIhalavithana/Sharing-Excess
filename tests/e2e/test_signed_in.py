@@ -47,6 +47,22 @@ def sign_up(page: Page, role: str, lang: str = "en") -> str:
     return email
 
 
+def post_listing(donor: Page) -> str:
+    donor.click(".share-card")
+    donor.fill("#id_title", "E2E rice and curry")
+    donor.fill("#id_quantity", "6")
+    donor.fill("#id_area", "Peradeniya")
+    donor.set_input_files("#id_photos", files=[{"name": "food.png", "mimeType": "image/png", "buffer": PNG}])
+    donor.locator("[data-pickup-map]").click(position={"x": 120, "y": 120})
+    assert donor.input_value("[name=pickup_lat]")
+    donor.fill("#id_pickup_address", "12 E2E Road")
+    donor.fill("#id_contact_phone", "0771112222")
+    donor.check("#id_safety_confirmed")
+    donor.click("form.form button[type=submit]")
+    donor.wait_for_url(re.compile(r"/food/\d+/$"))
+    return donor.url
+
+
 def test_donor_posts_food_and_a_recipient_gets_it(browser: Browser):
     donor_ctx = browser.new_context(reduced_motion="reduce")
     recipient_ctx = browser.new_context(reduced_motion="reduce")
@@ -55,19 +71,7 @@ def test_donor_posts_food_and_a_recipient_gets_it(browser: Browser):
         p.route(re.compile(r"tile\.openstreetmap\.org"), lambda route: route.fulfill(status=204))
     try:
         sign_up(donor, "donor")
-        donor.click(".share-card")
-        donor.fill("#id_title", "E2E rice and curry")
-        donor.fill("#id_quantity", "6")
-        donor.fill("#id_area", "Peradeniya")
-        donor.set_input_files("#id_photos", files=[{"name": "food.png", "mimeType": "image/png", "buffer": PNG}])
-        donor.locator("[data-pickup-map]").click(position={"x": 120, "y": 120})
-        assert donor.input_value("[name=pickup_lat]")
-        donor.fill("#id_pickup_address", "12 E2E Road")
-        donor.fill("#id_contact_phone", "0771112222")
-        donor.check("#id_safety_confirmed")
-        donor.click("form.form button[type=submit]")
-        donor.wait_for_url(re.compile(r"/food/\d+/$"))
-        listing_url = donor.url
+        listing_url = post_listing(donor)
         expect(donor.locator(".gallery img")).to_have_count(1)
 
         sign_up(recipient, "recipient")

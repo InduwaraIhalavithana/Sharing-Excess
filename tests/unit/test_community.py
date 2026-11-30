@@ -338,3 +338,23 @@ def test_feedback_about_a_handover_once_and_only_when_completed(completed, recip
         submit_feedback(recipient, "Early", request_id=pending.pk)
     with pytest.raises(NotFound):
         submit_feedback(recipient, "Not mine", request_id=999_999)
+
+
+def test_tour_targets_on_the_organisers_event_pages(client, make_ngo, kandy):
+    """Only an approved NGO sees these pages, so the browser tour test cannot open them."""
+    from apps.pages.tours import TOURS
+
+    ngo = make_ngo()
+    event = create_event(ngo, event_input(kandy))
+    client.force_login(ngo)
+    for path, name, target in (
+        ("/en/events/new/", "create", ".form .panel"),
+        (f"/en/events/{event.pk}/edit/", "edit", ".form .panel"),
+        (f"/en/events/{event.pk}/attendees/", "attendees", "main h1"),
+    ):
+        assert [step[0] for step in TOURS[f"events:{name}"]] == [target]
+        page = client.get(path).content.decode()
+        if target == "main h1":
+            assert "<h1" in page.split("<main", 1)[1]
+        else:
+            assert 'class="panel' in page.split('class="form', 1)[1].split("</form>", 1)[0]

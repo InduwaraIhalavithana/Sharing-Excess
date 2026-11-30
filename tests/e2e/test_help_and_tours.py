@@ -4,10 +4,10 @@ import json
 import re
 
 import pytest
-from playwright.sync_api import Page, expect
+from playwright.sync_api import Browser, Page, expect
 
 from tests.e2e.conftest import BASE_URL, LANGS, overflow_report
-from tests.e2e.test_signed_in import sign_up
+from tests.e2e.test_signed_in import post_listing, sign_up
 
 pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("warm_fonts")]
 
@@ -91,3 +91,39 @@ def test_help_button_covers_no_footer_link_at_the_end_of_the_page(page: Page):
         page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
         covered = page.evaluate(COVERED_JS)
         assert covered == 0, f"the Help button covers a footer link at {width}px"
+
+
+def test_tours_of_pages_that_belong_to_two_people(browser: Browser):
+    """Editing a listing, asking for it, the request and the other person's profile, from both sides."""
+    contexts = [browser.new_context(reduced_motion="reduce") for _ in range(2)]
+    donor, recipient = (c.new_page() for c in contexts)
+    for p in (donor, recipient):
+        p.route(re.compile(r"tile\.openstreetmap\.org"), lambda route: route.fulfill(status=204))
+    try:
+        sign_up(donor, "donor")
+        listing = post_listing(donor)
+        sign_up(recipient, "recipient")
+        recipient.goto(listing)
+        expect(recipient.locator(".report")).to_be_visible()  # optional for others, never for a possible recipient
+        run_tour(recipient, "a listing, as a recipient")
+        recipient.fill("#quantity", "2")
+        recipient.click("[data-request-form] button[type=submit]")
+        expect(recipient.locator("#request-panel .held")).to_be_visible()
+        recipient.goto(f"{BASE_URL}/en/requests/")
+        request_path = re.search(r'href="(/en/requests/\d+/)"', recipient.content()).group(1)
+        profile_path = re.search(r'href="(/en/people/[^"?#]+)"', donor.content() + recipient.content())
+        listing_path = listing.removeprefix(BASE_URL)[3:]
+        for lang in LANGS:
+            donor.goto(f"{BASE_URL}/{lang}{listing_path}edit/")
+            run_tour(donor, f"edit listing in {lang}")
+            for person in (donor, recipient):
+                person.goto(f"{BASE_URL}/{lang}{request_path[3:]}")
+                run_tour(person, f"a request in {lang}")
+            if not profile_path:
+                profile_path = re.search(r'href="(/\w\w/people/[^"?#]+)"', recipient.content() + donor.content())
+            assert profile_path, "no link to a profile from the request page"
+            recipient.goto(f"{BASE_URL}/{lang}{profile_path.group(1)[3:]}")
+            run_tour(recipient, f"a profile in {lang}")
+    finally:
+        for c in contexts:
+            c.close()
