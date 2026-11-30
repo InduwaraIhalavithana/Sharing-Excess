@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:56+0530\n"
+"POT-Creation-Date: 2026-11-30 07:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2420,7 +2420,6 @@ msgid "Cancel my request"
 msgstr "எனது கோரிக்கையை ரத்து செய்யவும்"
 
 #: templates/listings/_request_panel.html:31
-#| msgid "This food has expired."
 msgid "This offer has ended."
 msgstr "இந்த வழங்கல் முடிந்துவிட்டது."
 
@@ -2429,7 +2428,6 @@ msgid "This food has expired."
 msgstr "இந்த உணவு காலாவதியாகிவிட்டது."
 
 #: templates/listings/_request_panel.html:31
-#| msgid "All of this food has been requested. Check again later: some may come back if a request is cancelled."
 msgid "All of it has been requested. Check again later: some may come back if a request is cancelled."
 msgstr "அனைத்தும் கோரப்பட்டுவிட்டன. பின்னர் மீண்டும் பாருங்கள்: ஒரு கோரிக்கை ரத்தானால் சில மீண்டும் கிடைக்கலாம்."
 
@@ -2438,7 +2436,6 @@ msgid "All of this food has been requested. Check again later: some may come bac
 msgstr "இந்த உணவு முழுவதும் கோரப்பட்டுவிட்டது. பின்னர் மீண்டும் பார்க்கவும்: ஒரு கோரிக்கை ரத்தானால் சில மீண்டும் கிடைக்கலாம்."
 
 #: templates/listings/_request_panel.html:32
-#| msgid "Find other food"
 msgid "Find other things"
 msgstr "வேறு பொருட்களைத் தேடுக"
 
@@ -2480,7 +2477,6 @@ msgid "Your organisation can request food once the admin approves it."
 msgstr "நிர்வாகி அங்கீகரித்த பின் உங்கள் நிறுவனம் உணவைக் கோரலாம்."
 
 #: templates/listings/_request_panel.html:54
-#| msgid "Sign in to request this food. It is held for you the moment you ask."
 msgid "Sign in to ask for this. It is held for you the moment you ask."
 msgstr "இதைக் கேட்க உள்நுழையவும். நீங்கள் கேட்டவுடன் அது உங்களுக்காக ஒதுக்கப்படும்."
 
@@ -2573,7 +2569,6 @@ msgstr "%(area)s, %(district)s இல் %(qty)s %(unit)s மீதம். Shari
 
 #: templates/listings/detail.html:12
 #, python-format
-#| msgid "Photos"
 msgid "Photo %(n)s"
 msgstr "புகைப்படம் %(n)s"
 
@@ -2592,7 +2587,6 @@ msgid "see profile"
 msgstr "சுயவிவரத்தைப் பார்க்கவும்"
 
 #: templates/listings/detail.html:27
-#| msgid "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted."
 msgid "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted."
 msgstr "இந்தப் பொருட்கள் சுத்தமாகவும் நல்ல நிலையிலும் உள்ளன என்று நன்கொடையாளர் உறுதிப்படுத்தினார். சரியான முகவரியும் தொலைபேசி எண்ணும் உங்கள் கோரிக்கை ஏற்கப்பட்ட பிறகே தோன்றும்."
 
@@ -3314,8 +3308,9 @@ msgid "Your account: name, email address, role, district and, if you add it, a p
 msgstr "உங்கள் கணக்கு: பெயர், மின்னஞ்சல் முகவரி, பங்கு, மாவட்டம், நீங்கள் சேர்த்தால் கைபேசி எண்."
 
 #: templates/pages/privacy.html:12
-msgid "What you post: food listings with photos, pickup address and phone; requests, ratings, reports and feedback."
-msgstr "நீங்கள் பதிவிடுபவை: புகைப்படங்கள், எடுக்கும் முகவரி, கைபேசியுடன் உணவு வழங்கல்கள்; கோரிக்கைகள், மதிப்பீடுகள், புகார்கள், கருத்துகள்."
+#| msgid "What you post: food listings with photos, pickup address and phone; requests, ratings, reports and feedback."
+msgid "What you post: listings of food or essentials with photos, pickup address and phone; requests, ratings, reports and feedback."
+msgstr "நீங்கள் பதிவிடுவது: புகைப்படங்கள், எடுக்கும் முகவரி, தொலைபேசியுடன் உணவு அல்லது அத்தியாவசியப் பொருள் வழங்கல்கள்; கோரிக்கைகள், மதிப்பீடுகள், புகார்கள், கருத்துகள்."
 
 #: templates/pages/privacy.html:13
 msgid "Your location only if you choose “Use my location”. It stays in the page address to sort food by distance and is not saved."
@@ -3353,13 +3348,15 @@ msgstr "உங்கள் தரவை நாங்கள் ஒருபோத
 msgid "How long we keep it"
 msgstr "எவ்வளவு காலம் வைத்திருக்கிறோம்"
 
-#: templates/pages/privacy.html:26 templates/privacy/home.html:54
-msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
-msgstr "எடுக்கும் முகவரிகளும் தொலைபேசி எண்களும்: ஒப்படைப்பு முடிந்து அல்லது உணவு இனி வழங்கப்படாத நிலையில் 30 நாட்களுக்குப் பின் நீக்கப்படும்."
+#: templates/pages/privacy.html:26
+#| msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered."
+msgstr "எடுக்கும் முகவரிகளும் தொலைபேசி எண்களும்: ஒப்படைப்பு நிறைவுற்ற பின் அல்லது வழங்கல் நிறுத்தப்பட்ட பின் 30 நாட்களில் நீக்கப்படும்."
 
-#: templates/pages/privacy.html:27 templates/privacy/home.html:55
-msgid "Food photos: removed 90 days after the listing expires or is closed."
-msgstr "உணவுப் படங்கள்: வழங்கல் காலாவதியாகி அல்லது மூடப்பட்டு 90 நாட்களுக்குப் பின் நீக்கப்படும்."
+#: templates/pages/privacy.html:27
+#| msgid "Food photos: removed 90 days after the listing expires or is closed."
+msgid "Listing photos: removed 90 days after the listing expires or is closed."
+msgstr "வழங்கல் புகைப்படங்கள்: வழங்கல் காலாவதியான அல்லது மூடப்பட்ட பின் 90 நாட்களில் நீக்கப்படும்."
 
 #: templates/pages/privacy.html:28 templates/privacy/home.html:56
 msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
@@ -3422,56 +3419,65 @@ msgid "Sharing Excess is a free place to offer and ask for food and essentials. 
 msgstr "Sharing Excess என்பது உணவையும் அத்தியாவசியப் பொருட்களையும் வழங்கவும் கேட்கவும் உள்ள இலவச இடம். பணப் பரிமாற்றம் எதுவும் இல்லை. இதைப் பயன்படுத்துவதன் மூலம் இந்த விதிகளுக்கு நீங்கள் ஒப்புக்கொள்கிறீர்கள்."
 
 #: templates/pages/terms.html:9
-msgid "Sharing food"
-msgstr "உணவைப் பகிர்தல்"
+#| msgid "Share food and essentials."
+msgid "Sharing food and essentials"
+msgstr "உணவையும் அத்தியாவசியப் பொருட்களையும் பகிர்தல்"
 
 #: templates/pages/terms.html:11
 msgid "Only post food that is safe to eat and not expired, and describe it honestly."
 msgstr "உண்பதற்குப் பாதுகாப்பான, காலாவதியாகாத உணவை மட்டும் பதிவிட்டு, அதை நேர்மையாக விவரிக்கவும்."
 
 #: templates/pages/terms.html:12
+msgid "Only give things that are clean, safe and in good condition."
+msgstr "சுத்தமான, பாதுகாப்பான, நல்ல நிலையில் உள்ள பொருட்களை மட்டுமே கொடுங்கள்."
+
+#: templates/pages/terms.html:13
 msgid "Set an expiry time you are sure of. Listings leave the site the moment they expire."
 msgstr "நீங்கள் உறுதியாக அறிந்த காலாவதி நேரத்தை அமைக்கவும். உணவு வழங்கல்கள் காலாவதியானவுடன் தளத்திலிருந்து நீங்கும்."
 
-#: templates/pages/terms.html:13
+#: templates/pages/terms.html:14
 msgid "Answer requests promptly, and give a reason when you decline."
 msgstr "கோரிக்கைகளுக்கு விரைவாகப் பதிலளிக்கவும், நிராகரிக்கும்போது காரணம் கொடுக்கவும்."
 
-#: templates/pages/terms.html:15
-msgid "Requesting food"
-msgstr "உணவைக் கோருதல்"
+#: templates/pages/terms.html:16
+#| msgid "Find other things"
+msgid "Asking for things"
+msgstr "பொருட்களைக் கேட்டல்"
 
-#: templates/pages/terms.html:17
+#: templates/pages/terms.html:18
 msgid "Request only what you will collect. If your plans change, cancel so others can have it."
 msgstr "நீங்கள் பெறப்போவதை மட்டும் கோரவும். திட்டம் மாறினால், மற்றவர்கள் பெறும்படி ரத்து செய்யவும்."
 
-#: templates/pages/terms.html:18
-msgid "Food is given free. Never sell food you received here."
-msgstr "உணவு இலவசமாக வழங்கப்படுகிறது. இங்கே பெற்ற உணவை ஒருபோதும் விற்காதீர்கள்."
-
 #: templates/pages/terms.html:19
-msgid "Check the food yourself before eating it."
-msgstr "உண்பதற்கு முன் உணவை நீங்களே சரிபார்க்கவும்."
+#| msgid "Food is given free. Never sell food you received here."
+msgid "Everything is given free. Never sell anything you received here."
+msgstr "அனைத்தும் இலவசமாக வழங்கப்படுகின்றன. இங்கு பெற்ற எதையும் ஒருபோதும் விற்காதீர்கள்."
 
-#: templates/pages/terms.html:21
+#: templates/pages/terms.html:20
+#| msgid "Check the food yourself before eating it."
+msgid "Check food and items yourself before you use them."
+msgstr "உணவையும் பொருட்களையும் பயன்படுத்தும் முன் நீங்களே சரிபார்க்கவும்."
+
+#: templates/pages/terms.html:22
 msgid "Everyone"
 msgstr "அனைவருக்கும்"
 
-#: templates/pages/terms.html:23
+#: templates/pages/terms.html:24
 msgid "Be respectful. Use contact details only to arrange the handover."
 msgstr "மரியாதையாக இருங்கள். தொடர்பு விவரங்களை ஒப்படைப்பை ஏற்பாடு செய்ய மட்டுமே பயன்படுத்தவும்."
 
-#: templates/pages/terms.html:24
+#: templates/pages/terms.html:25
 msgid "Report anything unsafe or abusive. The admin may close listings and suspend accounts that break these rules."
 msgstr "பாதுகாப்பற்ற அல்லது தவறான எதையும் புகாரளிக்கவும். இந்த விதிகளை மீறும் உணவு வழங்கல்களை மூடவும் கணக்குகளை இடைநிறுத்தவும் நிர்வாகிக்கு உரிமை உண்டு."
 
-#: templates/pages/terms.html:26
+#: templates/pages/terms.html:27
 msgid "Responsibility"
 msgstr "பொறுப்பு"
 
-#: templates/pages/terms.html:27
-msgid "Sharing Excess connects people; it does not prepare, inspect or deliver food and is not a party to any handover. Donors and recipients are responsible for the food they share and accept."
-msgstr "Sharing Excess மக்களை இணைக்கிறது; அது உணவைத் தயாரிப்பதோ சோதிப்பதோ விநியோகிப்பதோ இல்லை, எந்த ஒப்படைப்பிலும் பங்காளியல்ல. தாங்கள் பகிரும், ஏற்கும் உணவுக்கு நன்கொடையாளர்களும் பெறுநர்களுமே பொறுப்பு."
+#: templates/pages/terms.html:28
+#| msgid "Sharing Excess connects people; it does not prepare, inspect or deliver food and is not a party to any handover. Donors and recipients are responsible for the food they share and accept."
+msgid "Sharing Excess connects people; it does not prepare, inspect or deliver anything and is not a party to any handover. Donors and recipients are responsible for what they share and accept."
+msgstr "Sharing Excess மக்களை இணைக்கிறது; அது எதையும் தயாரிப்பதோ, ஆய்வு செய்வதோ, விநியோகிப்பதோ இல்லை; எந்த ஒப்படைப்பிலும் தரப்பாக இல்லை. தாங்கள் பகிர்வதற்கும் ஏற்பதற்கும் நன்கொடையாளர்களும் பெறுநர்களுமே பொறுப்பு."
 
 #: templates/partials/footer.html:7
 msgid "Food and essentials for people who need them most. Free, always."
@@ -3680,6 +3686,14 @@ msgstr "உங்கள் தனிப்பட்ட தரவு நிரந
 #: templates/privacy/home.html:52
 msgid "How long we keep things"
 msgstr "நாங்கள் எவ்வளவு காலம் வைத்திருக்கிறோம்"
+
+#: templates/privacy/home.html:54
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgstr "எடுக்கும் முகவரிகளும் தொலைபேசி எண்களும்: ஒப்படைப்பு முடிந்து அல்லது உணவு இனி வழங்கப்படாத நிலையில் 30 நாட்களுக்குப் பின் நீக்கப்படும்."
+
+#: templates/privacy/home.html:55
+msgid "Food photos: removed 90 days after the listing expires or is closed."
+msgstr "உணவுப் படங்கள்: வழங்கல் காலாவதியாகி அல்லது மூடப்பட்டு 90 நாட்களுக்குப் பின் நீக்கப்படும்."
 
 #: templates/privacy/home.html:59
 msgid "Read the privacy notice"

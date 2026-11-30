@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:56+0530\n"
+"POT-Creation-Date: 2026-11-30 07:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3308,7 +3308,7 @@ msgid "Your account: name, email address, role, district and, if you add it, a p
 msgstr ""
 
 #: templates/pages/privacy.html:12
-msgid "What you post: food listings with photos, pickup address and phone; requests, ratings, reports and feedback."
+msgid "What you post: listings of food or essentials with photos, pickup address and phone; requests, ratings, reports and feedback."
 msgstr ""
 
 #: templates/pages/privacy.html:13
@@ -3347,12 +3347,12 @@ msgstr ""
 msgid "How long we keep it"
 msgstr ""
 
-#: templates/pages/privacy.html:26 templates/privacy/home.html:54
-msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+#: templates/pages/privacy.html:26
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered."
 msgstr ""
 
-#: templates/pages/privacy.html:27 templates/privacy/home.html:55
-msgid "Food photos: removed 90 days after the listing expires or is closed."
+#: templates/pages/privacy.html:27
+msgid "Listing photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
 #: templates/pages/privacy.html:28 templates/privacy/home.html:56
@@ -3416,7 +3416,7 @@ msgid "Sharing Excess is a free place to offer and ask for food and essentials. 
 msgstr ""
 
 #: templates/pages/terms.html:9
-msgid "Sharing food"
+msgid "Sharing food and essentials"
 msgstr ""
 
 #: templates/pages/terms.html:11
@@ -3424,47 +3424,51 @@ msgid "Only post food that is safe to eat and not expired, and describe it hones
 msgstr ""
 
 #: templates/pages/terms.html:12
-msgid "Set an expiry time you are sure of. Listings leave the site the moment they expire."
+msgid "Only give things that are clean, safe and in good condition."
 msgstr ""
 
 #: templates/pages/terms.html:13
+msgid "Set an expiry time you are sure of. Listings leave the site the moment they expire."
+msgstr ""
+
+#: templates/pages/terms.html:14
 msgid "Answer requests promptly, and give a reason when you decline."
 msgstr ""
 
-#: templates/pages/terms.html:15
-msgid "Requesting food"
-msgstr ""
-
-#: templates/pages/terms.html:17
-msgid "Request only what you will collect. If your plans change, cancel so others can have it."
+#: templates/pages/terms.html:16
+msgid "Asking for things"
 msgstr ""
 
 #: templates/pages/terms.html:18
-msgid "Food is given free. Never sell food you received here."
+msgid "Request only what you will collect. If your plans change, cancel so others can have it."
 msgstr ""
 
 #: templates/pages/terms.html:19
-msgid "Check the food yourself before eating it."
+msgid "Everything is given free. Never sell anything you received here."
 msgstr ""
 
-#: templates/pages/terms.html:21
+#: templates/pages/terms.html:20
+msgid "Check food and items yourself before you use them."
+msgstr ""
+
+#: templates/pages/terms.html:22
 msgid "Everyone"
 msgstr ""
 
-#: templates/pages/terms.html:23
+#: templates/pages/terms.html:24
 msgid "Be respectful. Use contact details only to arrange the handover."
 msgstr ""
 
-#: templates/pages/terms.html:24
+#: templates/pages/terms.html:25
 msgid "Report anything unsafe or abusive. The admin may close listings and suspend accounts that break these rules."
 msgstr ""
 
-#: templates/pages/terms.html:26
+#: templates/pages/terms.html:27
 msgid "Responsibility"
 msgstr ""
 
-#: templates/pages/terms.html:27
-msgid "Sharing Excess connects people; it does not prepare, inspect or deliver food and is not a party to any handover. Donors and recipients are responsible for the food they share and accept."
+#: templates/pages/terms.html:28
+msgid "Sharing Excess connects people; it does not prepare, inspect or deliver anything and is not a party to any handover. Donors and recipients are responsible for what they share and accept."
 msgstr ""
 
 #: templates/partials/footer.html:7
@@ -3673,6 +3677,14 @@ msgstr ""
 
 #: templates/privacy/home.html:52
 msgid "How long we keep things"
+msgstr ""
+
+#: templates/privacy/home.html:54
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgstr ""
+
+#: templates/privacy/home.html:55
+msgid "Food photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
 #: templates/privacy/home.html:59

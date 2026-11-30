@@ -367,3 +367,26 @@ def test_command_needs_a_source_and_a_real_uploads_folder(fake_db, monkeypatch):
         call_command("import_v2", source="")
     with pytest.raises(CommandError, match="Uploads folder"):
         call_command("import_v2", source="postgresql://v2", uploads="/no/such/folder")
+
+
+def test_demo_sessions_sign_in_the_demo_accounts(kandy, settings, tmp_path):
+    import json
+
+    from django.contrib.sessions.backends.cached_db import SessionStore
+
+    settings.DEBUG = True
+    call_command("seed_demo")
+    out = tmp_path / "sessions.json"
+    call_command("demo_sessions", str(out))
+
+    sessions = json.loads(out.read_text())
+    assert set(sessions) == {"donor", "recipient", "ngo"}
+    donor = User.objects.get(email="hilltop@demo.example.test")
+    assert SessionStore(session_key=sessions["donor"]).load()["_auth_user_id"] == str(donor.pk)
+    assert FoodRequest.objects.filter(listing__donor=donor, status="pending").count() >= 1
+
+
+def test_demo_sessions_refuse_production(settings, tmp_path):
+    settings.DEBUG = False
+    with pytest.raises(CommandError, match="DEBUG"):
+        call_command("demo_sessions", str(tmp_path / "x.json"))

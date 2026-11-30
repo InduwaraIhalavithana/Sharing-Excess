@@ -5,8 +5,10 @@ v3 rebuilds every v2 feature on a new stack (Django, PostGIS, HTMX, Celery, Chan
 
 ## 1. Purpose
 
-Sharing Excess moves surplus food from donors to nearby people and organisations in Sri Lanka before it goes to waste. It
-does not check food quality or supervise handovers; it makes finding, holding and handing over food fast, fair and private.
+Sharing Excess fights hunger and poverty in Sri Lanka. People give food and everyday essentials (clothes, school
+supplies, household items, baby and hygiene items) to nearby people and organisations who need them most, free; no money
+changes hands. It does not check what is given or supervise handovers; it makes finding, holding and handing things
+over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at the owner's request.)
 
 ## 2. Stakeholders
 

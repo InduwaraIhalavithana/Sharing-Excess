@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 06:56+0530\n"
+"POT-Creation-Date: 2026-11-30 07:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2420,7 +2420,6 @@ msgid "Cancel my request"
 msgstr "මගේ ඉල්ලීම අවලංගු කරන්න"
 
 #: templates/listings/_request_panel.html:31
-#| msgid "This food has expired."
 msgid "This offer has ended."
 msgstr "මෙම පිරිනැමීම අවසන් වී ඇත."
 
@@ -2429,7 +2428,6 @@ msgid "This food has expired."
 msgstr "මෙම ආහාර කල් ඉකුත් වී ඇත."
 
 #: templates/listings/_request_panel.html:31
-#| msgid "All of this food has been requested. Check again later: some may come back if a request is cancelled."
 msgid "All of it has been requested. Check again later: some may come back if a request is cancelled."
 msgstr "සියල්ල ඉල්ලා ඇත. පසුව නැවත බලන්න: ඉල්ලීමක් අවලංගු වුවහොත් සමහරක් නැවත ලැබිය හැක."
 
@@ -2438,7 +2436,6 @@ msgid "All of this food has been requested. Check again later: some may come bac
 msgstr "මෙම ආහාර සියල්ල ඉල්ලා ඇත. පසුව නැවත බලන්න: ඉල්ලීමක් අවලංගු වුවහොත් කොටසක් නැවත ලැබිය හැක."
 
 #: templates/listings/_request_panel.html:32
-#| msgid "Find other food"
 msgid "Find other things"
 msgstr "වෙනත් දේ සොයන්න"
 
@@ -2480,7 +2477,6 @@ msgid "Your organisation can request food once the admin approves it."
 msgstr "පරිපාලක අනුමත කළ පසු ඔබගේ සංවිධානයට ආහාර ඉල්ලිය හැක."
 
 #: templates/listings/_request_panel.html:54
-#| msgid "Sign in to request this food. It is held for you the moment you ask."
 msgid "Sign in to ask for this. It is held for you the moment you ask."
 msgstr "මෙය ඉල්ලීමට පිවිසෙන්න. ඔබ ඉල්ලූ විගස එය ඔබ වෙනුවෙන් වෙන් කර තැබේ."
 
@@ -2573,7 +2569,6 @@ msgstr "%(area)s, %(district)s හි %(unit)s %(qty)sක් ඉතිරිය�
 
 #: templates/listings/detail.html:12
 #, python-format
-#| msgid "Photos"
 msgid "Photo %(n)s"
 msgstr "ඡායාරූපය %(n)s"
 
@@ -2592,7 +2587,6 @@ msgid "see profile"
 msgstr "පැතිකඩ බලන්න"
 
 #: templates/listings/detail.html:27
-#| msgid "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted."
 msgid "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted."
 msgstr "මෙම භාණ්ඩ පිරිසිදු සහ හොඳ තත්ත්වයේ ඇති බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙන්වන්නේ ඔබේ ඉල්ලීම පිළිගත් පසුව පමණි."
 
@@ -3314,8 +3308,9 @@ msgid "Your account: name, email address, role, district and, if you add it, a p
 msgstr "ඔබගේ ගිණුම: නම, ඊමේල් ලිපිනය, භූමිකාව, දිස්ත්‍රික්කය සහ ඔබ එක් කළහොත් දුරකථන අංකය."
 
 #: templates/pages/privacy.html:12
-msgid "What you post: food listings with photos, pickup address and phone; requests, ratings, reports and feedback."
-msgstr "ඔබ පළ කරන දේ: ඡායාරූප, ගැනීමේ ලිපිනය සහ දුරකථනය සහිත ආහාර දීමනා; ඉල්ලීම්, ඇගයීම්, වාර්තා සහ ප්‍රතිචාර."
+#| msgid "What you post: food listings with photos, pickup address and phone; requests, ratings, reports and feedback."
+msgid "What you post: listings of food or essentials with photos, pickup address and phone; requests, ratings, reports and feedback."
+msgstr "ඔබ පළ කරන දේ: ඡායාරූප, ගැනීමේ ලිපිනය සහ දුරකථන අංකය සහිත ආහාර හෝ අත්‍යවශ්‍ය භාණ්ඩ දීමනා; ඉල්ලීම්, ඇගයීම්, වාර්තා සහ ප්‍රතිචාර."
 
 #: templates/pages/privacy.html:13
 msgid "Your location only if you choose “Use my location”. It stays in the page address to sort food by distance and is not saved."
@@ -3353,13 +3348,15 @@ msgstr "අපි ඔබගේ දත්ත කිසි විටෙක වි�
 msgid "How long we keep it"
 msgstr "අප එය තබා ගන්නා කාලය"
 
-#: templates/pages/privacy.html:26 templates/privacy/home.html:54
-msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
-msgstr "ලබා ගන්නා ලිපින සහ දුරකථන අංක: භාරදීම නිම වී හෝ ආහාර තවදුරටත් ලබා නොදෙන විට දින 30කට පසු ඉවත් කෙරේ."
+#: templates/pages/privacy.html:26
+#| msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered."
+msgstr "ගැනීමේ ලිපින සහ දුරකථන අංක: භාරදීම සම්පූර්ණ වී හෝ දීමනාව තවදුරටත් ලබා නොදෙන විට දින 30කට පසු ඉවත් කෙරේ."
 
-#: templates/pages/privacy.html:27 templates/privacy/home.html:55
-msgid "Food photos: removed 90 days after the listing expires or is closed."
-msgstr "ආහාර ඡායාරූප: දීමනාව කල් ඉකුත් වී හෝ වසා දැමූ පසු දින 90කින් ඉවත් කෙරේ."
+#: templates/pages/privacy.html:27
+#| msgid "Food photos: removed 90 days after the listing expires or is closed."
+msgid "Listing photos: removed 90 days after the listing expires or is closed."
+msgstr "දීමනා ඡායාරූප: දීමනාව කල් ඉකුත් වී හෝ වසා දැමූ පසු දින 90කින් ඉවත් කෙරේ."
 
 #: templates/pages/privacy.html:28 templates/privacy/home.html:56
 msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
@@ -3422,56 +3419,65 @@ msgid "Sharing Excess is a free place to offer and ask for food and essentials. 
 msgstr "Sharing Excess යනු ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ පිරිනැමීමට සහ ඉල්ලීමට ඇති නොමිලේ ස්ථානයකි. කිසිදු මුදල් ගනුදෙනුවක් නැත. එය භාවිත කිරීමෙන් ඔබ මෙම නීතිවලට එකඟ වේ."
 
 #: templates/pages/terms.html:9
-msgid "Sharing food"
-msgstr "ආහාර බෙදාගැනීම"
+#| msgid "Share food and essentials."
+msgid "Sharing food and essentials"
+msgstr "ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ බෙදාගැනීම"
 
 #: templates/pages/terms.html:11
 msgid "Only post food that is safe to eat and not expired, and describe it honestly."
 msgstr "අනුභවයට ආරක්ෂිත සහ කල් ඉකුත් නොවූ ආහාර පමණක් පළ කර එය අවංකව විස්තර කරන්න."
 
 #: templates/pages/terms.html:12
+msgid "Only give things that are clean, safe and in good condition."
+msgstr "පිරිසිදු, ආරක්ෂිත සහ හොඳ තත්ත්වයේ ඇති දේ පමණක් දෙන්න."
+
+#: templates/pages/terms.html:13
 msgid "Set an expiry time you are sure of. Listings leave the site the moment they expire."
 msgstr "ඔබට විශ්වාස කල් ඉකුත්වන වේලාවක් සකසන්න. ආහාර දීමනා කල් ඉකුත් වූ සැණින් වෙබ් අඩවියෙන් ඉවත් වේ."
 
-#: templates/pages/terms.html:13
+#: templates/pages/terms.html:14
 msgid "Answer requests promptly, and give a reason when you decline."
 msgstr "ඉල්ලීම්වලට ඉක්මනින් පිළිතුරු දී, ප්‍රතික්ෂේප කරන විට හේතුවක් දෙන්න."
 
-#: templates/pages/terms.html:15
-msgid "Requesting food"
-msgstr "ආහාර ඉල්ලීම"
+#: templates/pages/terms.html:16
+#| msgid "Find other things"
+msgid "Asking for things"
+msgstr "දේවල් ඉල්ලීම"
 
-#: templates/pages/terms.html:17
+#: templates/pages/terms.html:18
 msgid "Request only what you will collect. If your plans change, cancel so others can have it."
 msgstr "ඔබ ලබා ගන්නා දේ පමණක් ඉල්ලන්න. සැලසුම් වෙනස් වුවහොත් අන් අයට ලබා ගත හැකි වන සේ අවලංගු කරන්න."
 
-#: templates/pages/terms.html:18
-msgid "Food is given free. Never sell food you received here."
-msgstr "ආහාර නොමිලේ දෙනු ලැබේ. මෙහිදී ලැබුණු ආහාර කිසි විටෙක විකුණන්න එපා."
-
 #: templates/pages/terms.html:19
-msgid "Check the food yourself before eating it."
-msgstr "අනුභව කිරීමට පෙර ආහාර ඔබම පරීක්ෂා කරන්න."
+#| msgid "Food is given free. Never sell food you received here."
+msgid "Everything is given free. Never sell anything you received here."
+msgstr "සියල්ල නොමිලේ දෙනු ලැබේ. මෙහිදී ලැබුණු කිසිවක් කිසිවිටෙක විකුණන්න එපා."
 
-#: templates/pages/terms.html:21
+#: templates/pages/terms.html:20
+#| msgid "Check the food yourself before eating it."
+msgid "Check food and items yourself before you use them."
+msgstr "ආහාර සහ භාණ්ඩ භාවිත කිරීමට පෙර ඔබම පරීක්ෂා කරන්න."
+
+#: templates/pages/terms.html:22
 msgid "Everyone"
 msgstr "සැමට"
 
-#: templates/pages/terms.html:23
+#: templates/pages/terms.html:24
 msgid "Be respectful. Use contact details only to arrange the handover."
 msgstr "ගෞරවනීය වන්න. සම්බන්ධතා විස්තර භාවිත කරන්නේ භාරදීම සකස් කිරීමට පමණි."
 
-#: templates/pages/terms.html:24
+#: templates/pages/terms.html:25
 msgid "Report anything unsafe or abusive. The admin may close listings and suspend accounts that break these rules."
 msgstr "අනාරක්ෂිත හෝ අපවාදාත්මක ඕනෑම දෙයක් වාර්තා කරන්න. මෙම නීති කඩන ආහාර දීමනා වසා දැමීමට සහ ගිණුම් අත්හිටුවීමට පරිපාලකට හැකිය."
 
-#: templates/pages/terms.html:26
+#: templates/pages/terms.html:27
 msgid "Responsibility"
 msgstr "වගකීම"
 
-#: templates/pages/terms.html:27
-msgid "Sharing Excess connects people; it does not prepare, inspect or deliver food and is not a party to any handover. Donors and recipients are responsible for the food they share and accept."
-msgstr "Sharing Excess මිනිසුන් සම්බන්ධ කරයි; එය ආහාර සකස් නොකරයි, පරීක්ෂා නොකරයි, බෙදා නොහරියි සහ කිසිදු භාරදීමක පාර්ශ්වයක් නොවේ. තමන් බෙදාගන්නා සහ පිළිගන්නා ආහාර සඳහා දායකයින් සහ ලබන්නන් වගකිව යුතුය."
+#: templates/pages/terms.html:28
+#| msgid "Sharing Excess connects people; it does not prepare, inspect or deliver food and is not a party to any handover. Donors and recipients are responsible for the food they share and accept."
+msgid "Sharing Excess connects people; it does not prepare, inspect or deliver anything and is not a party to any handover. Donors and recipients are responsible for what they share and accept."
+msgstr "Sharing Excess මිනිසුන් සම්බන්ධ කරයි; එය කිසිවක් සකස් කිරීම, පරීක්ෂා කිරීම හෝ බෙදා හැරීම නොකරන අතර කිසිදු භාරදීමක පාර්ශවයක් නොවේ. තමන් බෙදාගන්නා සහ පිළිගන්නා දේ පිළිබඳ වගකීම දායකයින් සහ ලබන්නන් සතුය."
 
 #: templates/partials/footer.html:7
 msgid "Food and essentials for people who need them most. Free, always."
@@ -3680,6 +3686,14 @@ msgstr "ඔබගේ පුද්ගලික දත්ත සදහටම ඉ�
 #: templates/privacy/home.html:52
 msgid "How long we keep things"
 msgstr "අප දේවල් තබා ගන්නා කාලය"
+
+#: templates/privacy/home.html:54
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgstr "ලබා ගන්නා ලිපින සහ දුරකථන අංක: භාරදීම නිම වී හෝ ආහාර තවදුරටත් ලබා නොදෙන විට දින 30කට පසු ඉවත් කෙරේ."
+
+#: templates/privacy/home.html:55
+msgid "Food photos: removed 90 days after the listing expires or is closed."
+msgstr "ආහාර ඡායාරූප: දීමනාව කල් ඉකුත් වී හෝ වසා දැමූ පසු දින 90කින් ඉවත් කෙරේ."
 
 #: templates/privacy/home.html:59
 msgid "Read the privacy notice"

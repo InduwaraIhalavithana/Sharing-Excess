@@ -212,6 +212,37 @@ TR: dict[str, tuple[str, str]] = {
         "இலங்கையில், ஆங்கிலம், சிங்களம், தமிழ் மொழிகளில் வடிவமைத்து உருவாக்கப்பட்டது.",
     ),
     "My other projects": ("මගේ අනෙක් ව්‍යාපෘති", "எனது மற்ற திட்டங்கள்"),
+    # ---- terms and privacy (essentials) ----
+    "Sharing food and essentials": ("ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ බෙදාගැනීම", "உணவையும் அத்தியாவசியப் பொருட்களையும் பகிர்தல்"),
+    "Only give things that are clean, safe and in good condition.": (
+        "පිරිසිදු, ආරක්ෂිත සහ හොඳ තත්ත්වයේ ඇති දේ පමණක් දෙන්න.",
+        "சுத்தமான, பாதுகாப்பான, நல்ல நிலையில் உள்ள பொருட்களை மட்டுமே கொடுங்கள்.",
+    ),
+    "Asking for things": ("දේවල් ඉල්ලීම", "பொருட்களைக் கேட்டல்"),
+    "Everything is given free. Never sell anything you received here.": (
+        "සියල්ල නොමිලේ දෙනු ලැබේ. මෙහිදී ලැබුණු කිසිවක් කිසිවිටෙක විකුණන්න එපා.",
+        "அனைத்தும் இலவசமாக வழங்கப்படுகின்றன. இங்கு பெற்ற எதையும் ஒருபோதும் விற்காதீர்கள்.",
+    ),
+    "Check food and items yourself before you use them.": (
+        "ආහාර සහ භාණ්ඩ භාවිත කිරීමට පෙර ඔබම පරීක්ෂා කරන්න.",
+        "உணவையும் பொருட்களையும் பயன்படுத்தும் முன் நீங்களே சரிபார்க்கவும்.",
+    ),
+    "Sharing Excess connects people; it does not prepare, inspect or deliver anything and is not a party to any handover. Donors and recipients are responsible for what they share and accept.": (
+        "Sharing Excess මිනිසුන් සම්බන්ධ කරයි; එය කිසිවක් සකස් කිරීම, පරීක්ෂා කිරීම හෝ බෙදා හැරීම නොකරන අතර කිසිදු භාරදීමක පාර්ශවයක් නොවේ. තමන් බෙදාගන්නා සහ පිළිගන්නා දේ පිළිබඳ වගකීම දායකයින් සහ ලබන්නන් සතුය.",
+        "Sharing Excess மக்களை இணைக்கிறது; அது எதையும் தயாரிப்பதோ, ஆய்வு செய்வதோ, விநியோகிப்பதோ இல்லை; எந்த ஒப்படைப்பிலும் தரப்பாக இல்லை. தாங்கள் பகிர்வதற்கும் ஏற்பதற்கும் நன்கொடையாளர்களும் பெறுநர்களுமே பொறுப்பு.",
+    ),
+    "What you post: listings of food or essentials with photos, pickup address and phone; requests, ratings, reports and feedback.": (
+        "ඔබ පළ කරන දේ: ඡායාරූප, ගැනීමේ ලිපිනය සහ දුරකථන අංකය සහිත ආහාර හෝ අත්‍යවශ්‍ය භාණ්ඩ දීමනා; ඉල්ලීම්, ඇගයීම්, වාර්තා සහ ප්‍රතිචාර.",
+        "நீங்கள் பதிவிடுவது: புகைப்படங்கள், எடுக்கும் முகவரி, தொலைபேசியுடன் உணவு அல்லது அத்தியாவசியப் பொருள் வழங்கல்கள்; கோரிக்கைகள், மதிப்பீடுகள், புகார்கள், கருத்துகள்.",
+    ),
+    "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered.": (
+        "ගැනීමේ ලිපින සහ දුරකථන අංක: භාරදීම සම්පූර්ණ වී හෝ දීමනාව තවදුරටත් ලබා නොදෙන විට දින 30කට පසු ඉවත් කෙරේ.",
+        "எடுக்கும் முகவரிகளும் தொலைபேசி எண்களும்: ஒப்படைப்பு நிறைவுற்ற பின் அல்லது வழங்கல் நிறுத்தப்பட்ட பின் 30 நாட்களில் நீக்கப்படும்.",
+    ),
+    "Listing photos: removed 90 days after the listing expires or is closed.": (
+        "දීමනා ඡායාරූප: දීමනාව කල් ඉකුත් වී හෝ වසා දැමූ පසු දින 90කින් ඉවත් කෙරේ.",
+        "வழங்கல் புகைப்படங்கள்: வழங்கல் காலாவதியான அல்லது மூடப்பட்ட பின் 90 நாட்களில் நீக்கப்படும்.",
+    ),
     # ---- terms ----
     "Sharing Excess is a free place to offer and ask for food and essentials. No money changes hands. By using it you agree to these rules.": (
         "Sharing Excess යනු ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ පිරිනැමීමට සහ ඉල්ලීමට ඇති නොමිලේ ස්ථානයකි. කිසිදු මුදල් ගනුදෙනුවක් නැත. එය භාවිත කිරීමෙන් ඔබ මෙම නීතිවලට එකඟ වේ.",

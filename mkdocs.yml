@@ -1,0 +1,82 @@
+# The documentation site (MkDocs Material). Preview:  pip install -r docs/requirements-docs.txt && mkdocs serve
+site_name: Sharing Excess
+site_description: Fighting hunger and poverty in Sri Lanka. Food and essentials, free, nearest first.
+site_author: Induwara Ihalavithana
+repo_url: https://github.com/InduwaraIhalavithana/Sharing-Excess
+repo_name: Sharing-Excess
+edit_uri: edit/v3/docs/
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  logo: design/refresh/assets/logo-mark.png
+  favicon: design/refresh/assets/logo-mark.png
+  font: false  # no Google Fonts: the system font keeps the site fast and private
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: light green
+      accent: amber
+      toggle: { icon: material/weather-night, name: Dark }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: light green
+      accent: amber
+      toggle: { icon: material/weather-sunny, name: Light }
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.instant
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Home: README.md
+  - Requirements: requirements.md
+  - Business rules: rules.md
+  - Diagrams: diagrams.md
+  - Architecture decisions:
+      - adr/README.md
+      - adr/0001-django-over-fastapi.md
+      - adr/0002-postgresql-postgis.md
+      - adr/0003-server-rendered-htmx.md
+      - adr/0004-celery-redis.md
+      - adr/0005-channels-htmx-websockets.md
+      - adr/0006-sessions-allauth.md
+      - adr/0007-modular-monolith.md
+      - adr/0008-web-push-vapid.md
+      - adr/0009-website-only.md
+  - Design: design/README.md
+  - Quality: quality.md
+  - Privacy and security: security.md
+  - Moving from v2: import-v2.md
+  - Glossary (EN / SI / TA): glossary.md
+  - Retrospectives: retros.md
+  - Changelog: changelog.md
+
+exclude_docs: |
+  adr/0000-template.md
+  design/*.py
+  design/*.html
+  design/refresh/*.py
+  design/assets/fonts/
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  links:
+    absolute_links: relative_to_docs
