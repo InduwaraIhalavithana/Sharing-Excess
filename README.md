@@ -96,7 +96,7 @@ docker compose exec web python manage.py import_v2 --help   # move data from the
 | [Moving from v2](docs/import-v2.md) | Importing the old app's accounts and records |
 | [Changelog](CHANGELOG.md) | What changed, release by release |
 
-v3 is a rebuild. The previous version (FastAPI + React) is kept at the [`v2-final`](../../tree/v2-final) tag.
+v3 is a rebuild. It replaced an earlier version built with FastAPI and React.
 
 ## Author
 
