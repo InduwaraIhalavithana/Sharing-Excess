@@ -2,16 +2,20 @@
 {% block title %}{% translate "Dashboard" %} · {% translate "Sharing Excess" %}{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block main %}
-<section class="band band--alt">
+<section class="hero dash-hero hero--{{ role }}">
   <div class="wrap stack">
-    <h1 class="detail__title">{% blocktranslate with name=user.name %}Welcome back, {{ name }}{% endblocktranslate %}</h1>
+    <div class="dash-hero__who" data-reveal>
+      {% if user.avatar %}<img class="avatar avatar--photo" src="{{ user.avatar.url }}" alt="">{% else %}<span class="avatar" aria-hidden="true">{{ user.name|slice:":1"|upper }}</span>{% endif %}
+      <div class="stack stack--tight"><span class="role-tag">{% if role == "donor" %}{% icon "hand-heart" %}{% elif role == "ngo" %}{% icon "building-2" %}{% else %}{% icon "hand-platter" %}{% endif %} {{ user.get_role_display }}</span>
+      <h1 class="detail__title">{% blocktranslate with name=user.name %}Welcome back, {{ name }}{% endblocktranslate %}</h1></div>
+    </div>
     {% if role == "donor" %}
-    <div class="stats" data-tour-target="stats">
-      <div class="stat"><span class="stat__num num">{{ live }}</span><span class="muted">{% translate "listings live" %}</span></div>
-      <div class="stat stat--warm"><span class="stat__num num">{{ waiting|length }}</span><span class="muted">{% translate "requests waiting" %}</span></div>
-      <div class="stat"><span class="stat__num num" data-count-up="{{ shared.meals }}">{{ shared.meals }}</span><span class="muted">{% translate "meals shared so far" %}</span></div>
-      <div class="stat stat--warm"><span class="stat__num num" data-count-up="{{ shared.kg }}">{{ shared.kg }}</span><span class="muted">{% translate "kg shared so far" %}</span></div>
-      <div class="stat stat--soon"><span class="stat__num num">{% if rating.count %}★ {{ rating.average }}{% else %}–{% endif %}</span><span class="muted">{% blocktranslate count n=rating.count %}from {{ n }} rating{% plural %}from {{ n }} ratings{% endblocktranslate %}</span></div>
+    <div class="dash-stats" data-tour-target="stats" data-stagger>
+      <div><span class="stat__num num">{{ live }}</span><span>{% translate "listings live" %}</span></div>
+      <div><span class="stat__num num">{{ waiting|length }}</span><span>{% translate "requests waiting" %}</span></div>
+      <div><span class="stat__num num" data-count-up="{{ shared.meals }}">{{ shared.meals }}</span><span>{% translate "meals shared so far" %}</span></div>
+      <div><span class="stat__num num" data-count-up="{{ shared.kg }}">{{ shared.kg }}</span><span>{% translate "kg shared so far" %}</span></div>
+      <div><span class="stat__num num">{% if rating.count %}★ {{ rating.average }}{% else %}–{% endif %}</span><span>{% blocktranslate count n=rating.count %}from {{ n }} rating{% plural %}from {{ n }} ratings{% endblocktranslate %}</span></div>
     </div>
     {% else %}
     {% if role == "ngo" and profile and profile.status != "approved" %}
@@ -20,15 +24,16 @@
         {% else %}{% blocktranslate with reason=profile.reject_reason %}Your organisation was not approved. Reason: {{ reason }}{% endblocktranslate %} <a href="{% url 'pages:contact' %}">{% translate "Contact the admin" %}</a>{% endif %}
       </div>
     {% endif %}
-    <div class="stats" data-tour-target="stats">
-      <div class="stat"><span class="stat__num num">{{ open|length }}</span><span class="muted">{% translate "open requests" %}</span></div>
-      <div class="stat stat--warm"><span class="stat__num num" data-count-up="{{ received.meals }}">{{ received.meals }}</span><span class="muted">{% translate "meals received" %}</span></div>
-      <div class="stat stat--soon"><span class="stat__num num">{% if rating.count %}★ {{ rating.average }}{% else %}–{% endif %}</span><span class="muted">{% blocktranslate count n=rating.count %}from {{ n }} rating{% plural %}from {{ n }} ratings{% endblocktranslate %}</span></div>
-      {% if role == "ngo" %}<div class="stat"><span class="stat__num num">{{ events|length }}</span><span class="muted">{% translate "upcoming events" %}</span></div>{% endif %}
+    <div class="dash-stats" data-tour-target="stats" data-stagger>
+      <div><span class="stat__num num">{{ open|length }}</span><span>{% translate "open requests" %}</span></div>
+      <div><span class="stat__num num" data-count-up="{{ received.meals }}">{{ received.meals }}</span><span>{% translate "meals received" %}</span></div>
+      <div><span class="stat__num num">{% if rating.count %}★ {{ rating.average }}{% else %}–{% endif %}</span><span>{% blocktranslate count n=rating.count %}from {{ n }} rating{% plural %}from {{ n }} ratings{% endblocktranslate %}</span></div>
+      {% if role == "ngo" %}<div><span class="stat__num num">{{ events|length }}</span><span>{% translate "upcoming events" %}</span></div>{% endif %}
     </div>
     {% endif %}
   </div>
 </section>
+<svg class="wave wave--{{ role }}" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 C 240 66 480 0 720 24 C 960 48 1200 6 1440 32 V56 H0Z" fill="currentColor"/></svg>
 
 <section class="band">
   <div class="wrap split split--dash">
@@ -102,7 +107,7 @@
       {% if role == "donor" %}
       <a class="share-card" href="{% url 'listings:post' %}" data-tour-target="post-button">
         <span class="share-card__plus" aria-hidden="true">＋</span>
-        <b>{% translate "Share surplus food" %}</b>
+        <b>{% translate "Share something" %}</b>
         <span class="muted text-sm">{% translate "Photo, quantity, expiry. Live in under a minute." %}</span>
       </a>
       {% else %}

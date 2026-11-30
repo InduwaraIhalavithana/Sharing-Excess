@@ -132,7 +132,7 @@ def _check_expiry(expires_at: datetime) -> None:
     if expires_at <= now:
         raise DomainError(_("The expiry time must be in the future."))
     if expires_at > now + timedelta(days=MAX_DAYS_AHEAD):
-        raise DomainError(_("Surplus food should be shared within %(days)s days.") % {"days": MAX_DAYS_AHEAD})
+        raise DomainError(_("Share it within %(days)s days.") % {"days": MAX_DAYS_AHEAD})
 
 
 def _ensure_donor(user: User) -> None:

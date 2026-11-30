@@ -13,7 +13,7 @@ def steps_for(role: str, ngo_approved: bool = False) -> list[dict[str, str]]:
                 "target": "post-button",
                 "title": _("Share food"),
                 "body": _(
-                    "Post surplus food with a photo, how much there is and when it expires. It goes live at once."
+                    "Share food or essentials with a photo, how much there is and until when. It goes live at once."
                 ),
             },
             {

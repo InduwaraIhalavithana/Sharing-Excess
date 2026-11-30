@@ -1,4 +1,4 @@
 <a class="bell" id="bell" href="{% url 'notifications:list' %}" hx-get="{% url 'notifications:bell' %}" hx-trigger="every 60s" hx-swap="outerHTML"
    aria-label="{% blocktranslate count n=unread %}Notifications, {{ n }} unread{% plural %}Notifications, {{ n }} unread{% endblocktranslate %}">
-  <span aria-hidden="true">🔔</span>{% if unread %}<span class="bell__count">{{ unread }}</span>{% endif %}
+  {% icon "bell" %}{% if unread %}<span class="bell__count">{{ unread }}</span>{% endif %}
 </a>

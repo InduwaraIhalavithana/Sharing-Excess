@@ -1,6 +1,7 @@
 {% with section=request.resolver_match.app_name name=request.resolver_match.url_name %}
-<a href="{% url 'listings:find' %}"{% if section == "listings" and name != "post" and name != "edit" %} aria-current="page"{% endif %}>{% translate "Find food" %}</a>
-<a href="{% url 'events:list' %}"{% if section == "events" and name == "list" or section == "events" and name == "detail" %} aria-current="page"{% endif %}>{% translate "Events" %}</a>
-<a href="{% url 'organisations:list' %}"{% if section == "organisations" %} aria-current="page"{% endif %}>{% translate "NGOs" %}</a>
-<a href="{% url 'pages:about' %}"{% if section == "pages" and name == "about" %} aria-current="page"{% endif %}>{% translate "About" %}</a>
+<a href="{% url 'pages:home' %}"{% if section == "pages" and name == "home" %} aria-current="page"{% endif %}>{% icon "house" %}<span>{% translate "Home" %}</span></a>
+<a href="{% url 'listings:find' %}"{% if section == "listings" and name != "post" and name != "edit" %} aria-current="page"{% endif %}>{% icon "search" %}<span>{% translate "Find" %}</span></a>
+<a href="{% url 'events:list' %}"{% if section == "events" and name == "list" or section == "events" and name == "detail" %} aria-current="page"{% endif %}>{% icon "calendar-heart" %}<span>{% translate "Events" %}</span></a>
+<a href="{% url 'organisations:list' %}"{% if section == "organisations" %} aria-current="page"{% endif %}>{% icon "users" %}<span>{% translate "NGOs" %}</span></a>
+<a href="{% url 'pages:about' %}"{% if section == "pages" and name == "about" %} aria-current="page"{% endif %}>{% icon "info" %}<span>{% translate "About" %}</span></a>
 {% endwith %}

@@ -174,6 +174,7 @@
       const title = path.querySelector("title");
       if (title) title.textContent = title.textContent.split(" · ")[0] + " · " + n + " " + label;
       if (map.dataset.here === path.dataset.district) path.classList.add("is-here");
+      if (n) addPin(svg, path, n);
       if (findUrl) {
         path.setAttribute("tabindex", "0");
         path.setAttribute("role", "link");
@@ -182,6 +183,46 @@
         path.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
       }
     });
+  }
+
+  // A pin with the number of things on offer, in the middle of the district.
+  function addPin(svg, path, n) {
+    const NS = "http://www.w3.org/2000/svg";
+    const box = path.getBBox();
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "pin");
+    g.setAttribute("aria-hidden", "true");
+    const r = String(Math.min(20, 10 + n));
+    for (const cls of ["halo", ""]) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", String(box.x + box.width / 2));
+      c.setAttribute("cy", String(box.y + box.height / 2));
+      c.setAttribute("r", r);
+      if (cls) c.setAttribute("class", cls);
+      g.appendChild(c);
+    }
+    const t = document.createElementNS(NS, "text");
+    t.setAttribute("x", String(box.x + box.width / 2));
+    t.setAttribute("y", String(box.y + box.height / 2));
+    t.textContent = String(n);
+    g.appendChild(t);
+    svg.appendChild(g);
+  }
+
+  // Sections slide in as they scroll into view; children of [data-stagger] follow one after another.
+  function reveal(root) {
+    root.querySelectorAll("[data-stagger]").forEach((group) => [...group.children].forEach((child, i) => {
+      if (!child.hasAttribute("data-reveal")) child.setAttribute("data-reveal", "");
+      child.style.setProperty("--d", `${Math.min(i, 8) * 70}ms`);
+    }));
+    const items = root.querySelectorAll("[data-reveal]:not(.is-in)");
+    if (reduceMotion || !("IntersectionObserver" in window)) { items.forEach((el) => el.classList.add("is-in")); return; }
+    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      seen.unobserve(entry.target);
+    }), { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+    items.forEach((el) => seen.observe(el));
   }
 
   // Numbers count up once when they come into view.
@@ -599,9 +640,10 @@
     document.documentElement.classList.add("js");
     tintHomeMap();
     countUp();
+    reveal(document);
     enhance(document);
     setInterval(tick, 1000);
-    document.body.addEventListener("htmx:afterSettle", (e) => enhance(e.target));
+    document.body.addEventListener("htmx:afterSettle", (e) => { enhance(e.target); reveal(e.target); });
     document.body.addEventListener("htmx:pushedIntoHistory", syncLanguageLinks);
     document.body.addEventListener("htmx:configRequest", dropEmptyFilters);
     trimToFullRows();

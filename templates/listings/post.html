@@ -7,7 +7,7 @@
   <div class="wrap split split--dash">
     <form class="form stack" method="post" enctype="multipart/form-data" data-keep-form data-tour-target="post-form">
       {% csrf_token %}
-      <h1 class="detail__title">{% translate "Share surplus food" %}</h1>
+      <h1 class="detail__title">{% translate "Share something" %}</h1>
       <p class="lede">{% translate "It goes live at once, nearest people first. Takes under a minute." %}</p>
       {% if form.non_field_errors %}<div class="alert alert--error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
 

@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ICONS = (HERE / "assets" / "icons.svg").read_text(encoding="utf-8")
+ICONS = (HERE / "assets" / "icons.svg").read_text(encoding="utf-8").replace("<svg ", "<svg style=\"display:none\" ", 1)  # inline sprite: hidden
 HERO = (HERE / "assets" / "hero.svg").read_text(encoding="utf-8")
 MAP = (HERE.parent / "assets" / "sri-lanka-districts.svg").read_text(encoding="utf-8")
 

@@ -1,10 +1,23 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}{% translate "Find food" %} · {% translate "Sharing Excess" %}{% endblock %}
-{% block description %}{% translate "Surplus food shared near you in Sri Lanka: meals, bread, vegetables and more, nearest first." %}{% endblock %}
-{% block og_title %}{% translate "Find food" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block title %}{% translate "Find food and essentials" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% translate "Free food and essentials near you in Sri Lanka: meals, groceries, clothes, school supplies and more, nearest first." %}{% endblock %}
+{% block og_title %}{% translate "Find food and essentials" %} · {% translate "Sharing Excess" %}{% endblock %}
 
 {% block main %}
+<section class="hero hero--find">
+  <div class="wrap stack">
+    <span class="hero__icon" data-reveal="zoom">{% icon "search" %}</span>
+    <h1 data-reveal>{% translate "Find food and essentials" %}</h1>
+    <p class="lede" data-reveal>{% translate "Free, nearest first. Ask for what you need and it is held for you." %}</p>
+    <nav class="kind-tabs" aria-label="{% translate 'What to show' %}" data-reveal>
+      <a href="{% query kind=None page=None category=None %}"{% if not filters.kind %} aria-current="true"{% endif %}>{% icon "sparkles" %} {% translate "Everything" %}</a>
+      <a href="{% query kind="food" page=None category=None %}"{% if filters.kind == "food" %} aria-current="true"{% endif %}>{% icon "soup" %} {% translate "Food" %}</a>
+      <a href="{% query kind="essentials" page=None category=None %}"{% if filters.kind == "essentials" %} aria-current="true"{% endif %}>{% icon "gift" %} {% translate "Essentials" %}</a>
+    </nav>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 C 240 66 480 0 720 24 C 960 48 1200 6 1440 32 V56 H0Z" fill="currentColor"/></svg>
 <section class="band">
   <div class="wrap split split--rail">
     <aside class="stack" aria-label="{% translate 'Filters' %}">
@@ -13,7 +26,7 @@
             hx-trigger="change, submit, input changed delay:450ms from:find input[name=q]">
         <div class="field">
           <label for="q">{% translate "Search" %}</label>
-          <input id="q" name="q" type="search" class="input" value="{{ filters.query }}" placeholder="{% translate 'Rice, bread, vegetables…' %}" maxlength="80" autocomplete="off">
+          <input id="q" name="q" type="search" class="input" value="{{ filters.query }}" placeholder="{% translate 'Rice, bread, school books…' %}" maxlength="80" autocomplete="off">
         </div>
         <fieldset class="field">
           <legend>{% translate "Near" %}</legend>
@@ -36,14 +49,15 @@
             {% for r in radii %}<option value="{{ r }}"{% if filters.radius == r %} selected{% endif %}>{% blocktranslate %}{{ r }} km{% endblocktranslate %}</option>{% endfor %}
           </select>
         </div>
+        {% for group, choices in category_groups %}
         <fieldset class="field">
-          <legend>{% translate "Food" %}</legend>
+          <legend>{{ group }}</legend>
           <div class="chips">
-            {% for value, label in categories %}
+            {% for value, label in choices %}
             <label class="chip-check"><input type="checkbox" name="category" value="{{ value }}"{% if value in filters.categories %} checked{% endif %}><span>{{ label }}</span></label>
             {% endfor %}
           </div>
-        </fieldset>
+        </fieldset>{% endfor %}
         <fieldset class="field">
           <legend>{% translate "How" %}</legend>
           <div class="chips">
@@ -54,8 +68,9 @@
           </div>
         </fieldset>
         <input type="hidden" name="view" value="{{ filters.view }}">
+        <input type="hidden" name="kind" value="{{ filters.kind }}">
         <div class="row">
-          <button type="submit" class="btn btn--leaf btn--sm" data-no-js-only>{% translate "Show food" %}</button>
+          <button type="submit" class="btn btn--leaf btn--sm" data-no-js-only>{% translate "Show" %}</button>
           {% if filters.active or filters.near or filters.point %}<a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% translate "Clear filters" %}</a>{% endif %}
         </div>
       </form>

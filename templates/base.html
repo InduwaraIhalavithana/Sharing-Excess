@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false, "allowScriptTags": false, "selfRequestsOnly": true}'>
   <title>{% block title %}{% translate "Sharing Excess" %}{% endblock %}</title>
-  <meta name="description" content="{% block description %}{% translate "Share surplus food in Sri Lanka, nearest first." %}{% endblock %}">
+  <meta name="description" content="{% block description %}{% translate "Free food and essentials for people who need them most in Sri Lanka, nearest first." %}{% endblock %}">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <meta property="og:site_name" content="{% translate 'Sharing Excess' %}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:title" content="{% block og_title %}{% translate 'Sharing Excess' %}{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}{% translate "Share surplus food in Sri Lanka, nearest first." %}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% translate "Free food and essentials for people who need them most in Sri Lanka, nearest first." %}{% endblock %}">
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
   <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/icon-512.png' %}{% endblock %}">
   <meta property="og:locale" content="{% if LANGUAGE_CODE == 'si' %}si_LK{% elif LANGUAGE_CODE == 'ta' %}ta_LK{% else %}en_GB{% endif %}">

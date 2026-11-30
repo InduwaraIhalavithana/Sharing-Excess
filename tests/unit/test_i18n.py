@@ -28,6 +28,7 @@ PAGES = [
 # Text that is the same in every language: brand, numbers, units, map credits, language names in the switcher.
 ALLOWED = {
     "Sharing Excess",
+    "Induwara Ihalavithana",  # the creator's name (About page), written the same in every language
     "you@example.com",
     "Leaflet",
     "EN",
@@ -76,7 +77,7 @@ def test_every_translation_comes_from_our_dictionaries(lang):
     import sys
 
     sys.path.insert(0, str(LOCALE))
-    names = ["site", "domain", "public", "account", "jobs", "privacy", "quality", "allauth", "django"]
+    names = ["site", "domain", "public", "account", "jobs", "privacy", "quality", "refresh", "allauth", "django"]
     singles: dict[str, tuple[str, str]] = {}
     for name in names:
         singles = {**importlib.import_module(f"{name}_si_ta").TR, **singles}  # earlier files win, as in the build

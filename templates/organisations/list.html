@@ -1,13 +1,19 @@
 {% extends "base.html" %}
 {% block title %}{% translate "NGOs" %} · {% translate "Sharing Excess" %}{% endblock %}
-{% block description %}{% translate "Approved organisations that collect and share surplus food across Sri Lanka." %}{% endblock %}
+{% block description %}{% translate "Approved organisations fighting hunger and poverty across Sri Lanka." %}{% endblock %}
 {% block og_title %}{% translate "NGOs" %} · {% translate "Sharing Excess" %}{% endblock %}
 {% block main %}
+<section class="hero hero--ngos">
+  <div class="wrap stack">
+    <span class="hero__icon" data-reveal="zoom">{% icon "users" %}</span>
+    <h1 data-reveal>{% translate "Organisations" %}</h1>
+    <p class="lede" data-reveal>{% translate "Approved groups fighting hunger and poverty, and the people they serve." %}</p>
+  </div>
+</section>
+<svg class="wave wave--ngo" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 C 240 66 480 0 720 24 C 960 48 1200 6 1440 32 V56 H0Z" fill="currentColor"/></svg>
 <section class="band">
   <div class="wrap split split--dash">
   <div class="stack">
-    <h1>{% translate "Organisations" %}</h1>
-    <p class="lede">{% translate "NGOs approved by the admin. They request food for the people they serve and run community events." %}</p>
     <form class="row filters-inline" method="get" hx-get="{% url 'organisations:list' %}" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true"
           hx-trigger="change, input changed delay:450ms from:find input[name=q]">
       <label class="sr-only" for="ngo-q">{% translate "Search" %}</label>

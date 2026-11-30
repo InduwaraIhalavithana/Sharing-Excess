@@ -86,7 +86,7 @@ def manifest(request: HttpRequest) -> JsonResponse:
     data = {
         "name": _("Sharing Excess"),
         "short_name": _("Sharing Excess"),
-        "description": _("Share surplus food in Sri Lanka, nearest first."),
+        "description": _("Free food and essentials for people who need them most in Sri Lanka, nearest first."),
         "id": "/",
         "start_url": "/?source=app",
         "scope": "/",

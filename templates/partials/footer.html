@@ -1,24 +1,30 @@
-<footer class="band band--leaf foot">
+{% load static %}
+<footer class="foot">
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 C 240 66 480 0 720 24 C 960 48 1200 6 1440 32 V56 H0Z" fill="currentColor"/></svg>
   <div class="wrap foot__grid">
     <div class="stack stack--tight">
-      <p class="foot__brand">{% translate "Sharing Excess" %}</p>
-      <p class="on-leaf-muted">{% translate "Surplus food, shared nearest first, across Sri Lanka." %}</p>
+      <p class="foot__brand"><img src="{% static 'img/logo-mark.webp' %}" alt="" width="88" height="30"> {% translate "Sharing Excess" %}</p>
+      <p class="on-leaf-muted">{% translate "Food and essentials for people who need them most. Free, always." %}</p>
     </div>
     <nav class="foot__links" aria-label="{% translate 'Site' %}">
-      <a href="{% url 'listings:find' %}">{% translate "Find food" %}</a>
-      <a href="{% url 'events:list' %}">{% translate "Events" %}</a>
-      <a href="{% url 'organisations:list' %}">{% translate "NGOs" %}</a>
-      <a href="{% url 'pages:about' %}">{% translate "About" %}</a>
-      <a href="{% url 'pages:contact' %}">{% translate "Contact" %}</a>
-      <a href="{% url 'pages:privacy' %}">{% translate "Privacy" %}</a>
-      <a href="{% url 'pages:terms' %}">{% translate "Terms" %}</a>
+      <a href="{% url 'listings:find' %}">{% icon "search" %} {% translate "Find" %}</a>
+      <a href="{% url 'events:list' %}">{% icon "calendar-heart" %} {% translate "Events" %}</a>
+      <a href="{% url 'organisations:list' %}">{% icon "users" %} {% translate "NGOs" %}</a>
+      <a href="{% url 'pages:about' %}">{% icon "info" %} {% translate "About" %}</a>
+      <a href="{% url 'pages:contact' %}">{% icon "mail" %} {% translate "Contact" %}</a>
+      <a href="{% url 'pages:privacy' %}">{% icon "shield-check" %} {% translate "Privacy" %}</a>
+      <a href="{% url 'pages:terms' %}">{% icon "flag" %} {% translate "Terms" %}</a>
     </nav>
     <div class="stack stack--tight foot__tools">
       <div class="row">
         {% include "partials/low_data_form.html" %}
-        <button type="button" class="btn btn--on-leaf btn--sm" data-install hidden>{% translate "Install the app" %}</button>
+        <button type="button" class="btn btn--on-leaf btn--sm" data-install hidden>{% icon "download" %} {% translate "Install the app" %}</button>
       </div>
-      <p class="text-sm on-leaf-muted">{% translate "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL." %}</p>
     </div>
   </div>
+  <div class="wrap foot__base">
+    <span>© {% now "Y" %} {% translate "Sharing Excess" %} · {% translate "Made in Sri Lanka" %}</span>
+    <span>{% translate "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL." %}</span>
+  </div>
 </footer>
+{% include "partials/tabbar.html" %}
