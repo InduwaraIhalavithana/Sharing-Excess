@@ -54,7 +54,7 @@ def test_filters_update_results_and_survive_a_language_switch(page: Page, base_u
     page.locator("label.chip-check", has=page.locator("input[value=bakery]")).click()
     page.wait_for_url(re.compile(r"category=bakery"))
     assert "lat=" not in page.url and "q=" not in page.url  # empty filters stay out of the address
-    page.locator("[data-lang-link][hreflang=si]").click()
+    page.locator(".top__tools [data-lang-link][hreflang=si]").click()
     page.wait_for_url(re.compile(r"/si/food/\?.*category=bakery"))
     expect(page.locator("input[name=category][value=bakery]")).to_be_checked()
     expect(page.locator("html")).to_have_attribute("lang", "si")

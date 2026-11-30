@@ -5,21 +5,18 @@
     <nav class="nav" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
     <details class="menu menu--nav" data-menu>
       <summary class="btn btn--ghost btn--sm" aria-label="{% translate 'Menu' %}">{% icon "menu" %} <span>{% translate "Menu" %}</span></summary>
-      <nav class="menu__panel" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
+      <div class="menu__panel">
+        <nav class="menu__links" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
+        {# Phones hide these from the header row, so the menu carries them #}
+        <hr>
+        {% include "partials/lang_switch.html" %}
+        {% include "partials/theme_switch.html" %}
+        {% if not user.is_authenticated %}<a href="{% url 'account_login' %}?next={{ request.get_full_path|urlencode }}">{% icon "log-in" %} {% translate "Sign in" %}</a>{% endif %}
+      </div>
     </details>
     <div class="top__tools">
-      <nav class="seg" aria-label="{% translate 'Language' %}" data-lang-switch>
-        {% for lang in ui_languages %}
-        <a href="{{ lang.url }}" lang="{{ lang.code }}" hreflang="{{ lang.code }}" title="{{ lang.native }}"
-           class="seg__item"{% if lang.current %} aria-current="true"{% endif %} data-lang-link>{{ lang.short }}</a>
-        {% endfor %}
-      </nav>
-      <form class="seg" method="post" action="{% url 'set_theme' %}" aria-label="{% translate 'Theme' %}">
-        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <button type="submit" name="theme" value="light" aria-pressed="{% if theme == 'light' %}true{% else %}false{% endif %}" aria-label="{% translate 'Light' %}" title="{% translate 'Light' %}">{% icon "sun" %}</button>
-        <button type="submit" name="theme" value="dark" aria-pressed="{% if theme == 'dark' %}true{% else %}false{% endif %}" aria-label="{% translate 'Dark' %}" title="{% translate 'Dark' %}">{% icon "moon" %}</button>
-        <button type="submit" name="theme" value="system" aria-pressed="{% if theme == 'system' %}true{% else %}false{% endif %}" aria-label="{% translate 'Auto' %}" title="{% translate 'Follow my device' %}">{% icon "sun-moon" %}</button>
-      </form>
+      {% include "partials/lang_switch.html" %}
+      {% include "partials/theme_switch.html" %}
       {% if user.is_authenticated %}
       {% if user.role == "donor" %}<a class="btn btn--mango btn--sm hide-narrow" href="{% url 'listings:post' %}">{% icon "plus" %} {% translate "Share something" %}</a>{% endif %}
       {% include "notifications/_bell.html" with unread=unread_notifications %}

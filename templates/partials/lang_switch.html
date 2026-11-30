@@ -1,0 +1,6 @@
+<nav class="seg" aria-label="{% translate 'Language' %}" data-lang-switch>
+  {% for lang in ui_languages %}
+  <a href="{{ lang.url }}" lang="{{ lang.code }}" hreflang="{{ lang.code }}" title="{{ lang.native }}"
+     class="seg__item"{% if lang.current %} aria-current="true"{% endif %} data-lang-link>{{ lang.short }}</a>
+  {% endfor %}
+</nav>
