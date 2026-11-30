@@ -113,7 +113,7 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | S12 | Feedback with an optional photo (cleaned like listing photos), and the admin's reply shown | `test_signed_in.py::test_feedback_and_the_admins_reply` |
 | S13 | Settings: profile, photo (cleaned), language, food alert choices | `test_signed_in.py::test_settings_profile_photo_and_alerts` |
 | S14 | The admin panel opens on numbers, work waiting and a 14-day chart | `test_signed_in.py::test_admin_dashboard_shows_numbers_work_and_a_chart` |
-| S15 | Every tour step points at something on the screen | `test_signed_in.py::test_every_tour_step_points_at_something_on_the_dashboard`, `tests/e2e/test_signed_in.py::test_the_tour_runs_once_and_can_be_shown_again` |
+| S15 | Every tour step, on every page, points at something on the screen; page tours start only when asked | `test_signed_in.py::test_every_tour_step_points_at_something_on_the_dashboard`, `tests/e2e/test_signed_in.py::test_the_tour_runs_once_and_can_be_shown_again`, `tests/e2e/test_help_and_tours.py` |
 | S16 | Two people, two browsers: post with photo and map point, request, accept, contact details appear | `tests/e2e/test_signed_in.py::test_donor_posts_food_and_a_recipient_gets_it` |
 
 ## Background jobs and live updates (Phase 5)

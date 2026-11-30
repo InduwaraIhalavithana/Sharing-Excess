@@ -228,6 +228,9 @@ Format: role, priority (Must/Should/Could), size (S/M/L), phase, acceptance crit
 - Priority: Must · Size: S · Phase: 4
 - [ ] Tours match the current screens in all three languages
 
+As anyone, I want help on every page. A Help button starts a tour of the page I am on and links to Help and support,
+which has short answers and a tour for each page.
+
 ### US-28 Home page
 - **As** a visitor **I want** a lively home page with live numbers, nearby food, how it works and an FAQ **so that** I trust the platform.
 - Priority: Must · Size: M · Phase: 3

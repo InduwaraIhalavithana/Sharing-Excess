@@ -1,0 +1,9 @@
+<details class="menu help" data-menu>
+  <summary class="btn btn--leaf help-button" aria-label="{% translate 'Help' %}">{% icon "circle-help" %}<span>{% translate "Help" %}</span></summary>
+  <div class="menu__panel">
+    <button type="button" data-tour-start>{% icon "sparkles" %} {% translate "Show me around this page" %}</button>
+    <a href="{% url 'pages:help' %}">{% icon "info" %} {% translate "Help and support" %}</a>
+    {% if user.is_authenticated and not user.is_staff %}<a href="{% url 'feedback:home' %}">{% icon "message-circle" %} {% translate "Feedback" %}</a>{% endif %}
+    <a href="{% url 'pages:contact' %}">{% icon "mail" %} {% translate "Contact us" %}</a>
+  </div>
+</details>

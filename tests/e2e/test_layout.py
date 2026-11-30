@@ -5,7 +5,7 @@ from playwright.sync_api import Page
 
 from tests.e2e.conftest import LANGS, THEMES, WIDTHS, horizontal_overflow, set_theme
 
-pytestmark = pytest.mark.e2e
+pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("warm_fonts")]
 
 PAGES = [
     "/{lang}/",
@@ -18,6 +18,7 @@ PAGES = [
     "/{lang}/ngos/",
     "/{lang}/about/",
     "/{lang}/contact/",
+    "/{lang}/help/",
     "/{lang}/privacy/",
     "/{lang}/terms/",
 ]

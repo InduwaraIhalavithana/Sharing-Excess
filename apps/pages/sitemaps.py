@@ -26,6 +26,7 @@ class StaticSitemap(_I18nSitemap):
             "organisations:list",
             "pages:about",
             "pages:contact",
+            "pages:help",
             "pages:privacy",
             "pages:terms",
         ]

@@ -116,3 +116,25 @@ def latest_code(to: str, timeout: float = 15) -> str:
 
 
 import urllib.parse  # noqa: E402  (used above; kept at the end to group test helpers)
+
+
+@pytest.fixture
+def warm_fonts(page: Page):
+    """A returning visitor. The Sinhala and Tamil fonts are font-display: optional, so a first visit shows a fallback
+    font and only later visits show the real, wider one. Width checks on a first visit measure the wrong letters."""
+    for lang in LANGS:
+        page.goto(f"{BASE_URL}/{lang}/")
+        page.evaluate("Promise.all([...document.fonts].map((f) => f.load()))")
+    page.context.clear_cookies()
+    page.goto("about:blank")
+
+
+def real_font_in_use(page: Page, family: str) -> bool:
+    """Whether text really renders in this font: document.fonts.status alone says 'loaded' for the fallback too."""
+    client = page.context.new_cdp_session(page)
+    client.send("DOM.enable")
+    client.send("CSS.enable")
+    root = client.send("DOM.getDocument")["root"]["nodeId"]
+    node = client.send("DOM.querySelector", {"nodeId": root, "selector": "h1"})["nodeId"]
+    fonts = client.send("CSS.getPlatformFontsForNode", {"nodeId": node})["fonts"]
+    return any(f["familyName"].startswith(family) and f["isCustomFont"] for f in fonts)

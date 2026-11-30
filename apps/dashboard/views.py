@@ -1,13 +1,13 @@
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
-from django.utils.translation import gettext as _
 from django.views.decorators.http import require_safe
 
 from apps.accounts.models import User
 from apps.accounts.typing import AuthedRequest
 from apps.dashboard import selectors
 from apps.dashboard.tours import steps_for
+from apps.pages.tours import labels
 
 
 @login_required
@@ -28,13 +28,8 @@ def home(request: AuthedRequest) -> HttpResponse:
     approved = bool(context.get("profile")) and context["profile"].status == "approved"
     context["tour"] = {
         "key": f"dashboard-{user.role}",
+        "auto": True,
         "steps": steps_for(user.role, approved),
-        "labels": {
-            "next": _("Next"),
-            "back": _("Back"),
-            "done": _("Done"),
-            "skip": _("Skip the tour"),
-            "count": _("Step {n} of {total}"),
-        },
+        "labels": labels(),
     }
     return render(request, "dashboard/home.html", context)
