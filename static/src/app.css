@@ -558,6 +558,8 @@ progress.steps::-moz-progress-bar { background: var(--leaf); }
 /* Settings */
 .chips--scroll { max-height: 220px; overflow-y: auto; padding: 4px; }
 .avatar--photo { object-fit: cover; padding: 0; }
+.avatar--has-photo { padding: 0; overflow: hidden; }
+.avatar--has-photo > .avatar { width: 100%; height: 100%; }
 
 /* Privacy */
 .consents { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }

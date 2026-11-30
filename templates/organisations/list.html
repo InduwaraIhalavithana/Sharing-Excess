@@ -23,7 +23,7 @@
     <div class="grid-cards">
       {% for ngo in ngos %}
       <article class="org-card">
-        <span class="org-card__mark" aria-hidden="true">{{ ngo.org_name|slice:":1"|upper }}</span>
+        {% if ngo.user.avatar %}<img class="org-card__mark avatar--photo" src="{{ ngo.user.avatar.url }}" alt="" loading="lazy">{% else %}<span class="org-card__mark" aria-hidden="true">{{ ngo.org_name|slice:":1"|upper }}</span>{% endif %}
         <div class="stack stack--tight">
           <h2 class="h3"><a href="{% url 'organisations:detail' ngo.pk %}" class="stretched">{{ ngo.org_name }}</a></h2>
           {% if ngo.user.district %}<p class="muted text-sm">{{ ngo.user.district.label }}</p>{% endif %}

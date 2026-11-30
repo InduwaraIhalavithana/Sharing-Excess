@@ -28,7 +28,10 @@ class ProfileForm(forms.Form):
     )
     language = forms.ChoiceField(label=_("Language for emails and alerts"), choices=LANGUAGES)
     avatar = forms.ImageField(
-        label=_("Photo (optional)"), required=False, widget=forms.FileInput(attrs={"accept": "image/*"})
+        label=_("Photo (optional)"),
+        required=False,
+        widget=forms.FileInput(attrs={"accept": "image/*"}),
+        help_text=_("Shown with your name on your profile and to people you share food with."),
     )
     remove_avatar = forms.BooleanField(label=_("Remove my photo"), required=False)
 

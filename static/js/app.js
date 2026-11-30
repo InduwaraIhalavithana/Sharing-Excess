@@ -578,12 +578,23 @@
     tick();
   }
 
+  // After the server sends a form back with a mistake, show and focus the first field that needs fixing, so nobody
+  // is left at the top of a long form wondering why nothing happened.
+  function focusFirstError() {
+    const group = document.querySelector("main [data-invalid]");
+    if (!group) return;
+    const input = group.querySelector("input:not([type=hidden]), select, textarea");
+    group.scrollIntoView({ block: "center" });
+    if (input) input.focus({ preventScroll: true });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-lang-link]").forEach((a) => a.addEventListener("click", () => rememberBeforeLanguageSwitch(a)));
     document.querySelectorAll("form[action$='/set-theme/']").forEach(bindThemeForm);
     bindMenus();
     bindSignupRole();
     restoreAfterLanguageSwitch();
+    focusFirstError();
     dismissToasts();
     document.documentElement.classList.add("js");
     tintHomeMap();

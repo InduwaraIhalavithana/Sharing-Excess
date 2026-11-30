@@ -3,7 +3,7 @@
   <ul class="req-list">
     {% for r in waiting %}
     <li class="req-row req-row--actions">
-      <span class="avatar" aria-hidden="true">{{ r.recipient.name|slice:":1"|upper }}</span>
+      {% include "partials/avatar.html" with person=r.recipient %}
       <span class="stack stack--tight">
         <b>{% blocktranslate with who=r.recipient.name qty=r.quantity.normalize unit=r.listing.get_unit_display food=r.listing.title %}{{ who }} asks for {{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</b>
         {% if r.message %}<span class="muted text-sm">“{{ r.message }}”</span>{% endif %}

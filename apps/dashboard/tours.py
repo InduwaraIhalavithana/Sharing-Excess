@@ -46,6 +46,14 @@ def steps_for(role: str, ngo_approved: bool = False) -> list[dict[str, str]]:
             "body": _("Follow each request here. The pickup address and phone appear once the donor accepts."),
         },
     ]
+    if role == User.Role.NGO and ngo_approved:
+        steps.append(
+            {
+                "target": "my-events",
+                "title": _("Your events"),
+                "body": _("Publish food drives and volunteer days here. People can join, and you see who is coming."),
+            }
+        )
     if role == User.Role.NGO and not ngo_approved:
         steps.insert(
             0,

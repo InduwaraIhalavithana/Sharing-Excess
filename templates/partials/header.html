@@ -24,7 +24,7 @@
       {% if user.role == "donor" %}<a class="btn btn--leaf btn--sm hide-narrow" href="{% url 'listings:post' %}">＋ {% translate "Post food" %}</a>{% endif %}
       {% include "notifications/_bell.html" with unread=unread_notifications %}
       <details class="menu" data-menu>
-        <summary class="avatar" aria-label="{% translate 'Account menu' %}">{{ user.name|default:user.email|slice:":1"|upper }}</summary>
+        <summary class="avatar{% if user.avatar %} avatar--has-photo{% endif %}" aria-label="{% translate 'Account menu' %}">{% if user.avatar %}<img class="avatar avatar--photo" src="{{ user.avatar.url }}" alt="">{% else %}{{ user.name|default:user.email|slice:":1"|upper }}{% endif %}</summary>
         <div class="menu__panel">
           <p class="px-3 py-2 text-sm"><b>{{ user.name|default:user.email }}</b><br><span class="muted">{{ user.email }}</span></p>
           <hr>

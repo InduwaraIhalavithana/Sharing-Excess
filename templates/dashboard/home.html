@@ -90,7 +90,7 @@
       <div class="grid-food" data-full-rows>{% for listing in nearby %}{% include "listings/_card.html" %}{% endfor %}</div>
       {% endif %}
       {% if role == "ngo" and profile.status == "approved" %}
-      <div class="row row--spread"><h2>{% translate "Your events" %}</h2>
+      <div class="row row--spread" data-tour-target="my-events"><h2>{% translate "Your events" %}</h2>
       <a class="btn btn--leaf btn--sm" href="{% url 'events:create' %}">{% translate "New event" %}</a></div>
       {% if events %}<div class="grid-cards">{% for event in events %}{% include "events/_card.html" %}{% endfor %}</div>
       {% else %}<p class="muted">{% translate "No upcoming events. Publish one so volunteers and families can join." %}</p>{% endif %}
