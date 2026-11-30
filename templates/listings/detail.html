@@ -9,7 +9,7 @@
   <div class="wrap split split--detail">
     <article class="stack">
       <div class="gallery{% if images|length > 1 %} gallery--many{% endif %}">
-        {% for img in images %}<img {% if low_data %}data-src{% else %}src{% endif %}="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }} of the food{% endblocktranslate %}" {% if not forloop.first %}loading="lazy" {% endif %}decoding="async"{% if low_data %} hidden{% endif %}>
+        {% for img in images %}<img {% if low_data %}data-src{% else %}src{% endif %}="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }}{% endblocktranslate %}" {% if not forloop.first %}loading="lazy" {% endif %}decoding="async"{% if low_data %} hidden{% endif %}>
         {% empty %}<div class="gallery__empty food__media--{{ listing.category }}" aria-hidden="true">{{ listing.emoji }}</div>{% endfor %}
         {% if low_data and images %}<button type="button" class="btn btn--ghost btn--sm" data-show-photos>{% blocktranslate count n=images|length %}Show the photo{% plural %}Show {{ n }} photos{% endblocktranslate %}</button>{% endif %}
       </div>
@@ -24,7 +24,7 @@
         {% blocktranslate with name=listing.donor.name %}shared by {{ name }}{% endblocktranslate %}
         (<a href="{% url 'people:profile' listing.donor_id %}">{% translate "see profile" %}</a>){% if donor_rating.count %} · ★ {{ donor_rating.average }} ({{ donor_rating.count }}){% endif %}</p>
       {% if listing.description %}<p class="prose">{{ listing.description|linebreaksbr }}</p>{% endif %}
-      <p class="muted text-sm">{% translate "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted." %}</p>
+      <p class="muted text-sm">{% if listing.is_essential %}{% translate "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted." %}{% else %}{% translate "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted." %}{% endif %}</p>
     </article>
 
     <aside class="stack" data-expires-at="{{ listing.expires_at|date:'c' }}" data-window="{{ listing.shelf_minutes }}">

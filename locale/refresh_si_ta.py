@@ -53,6 +53,22 @@ TR: dict[str, tuple[str, str]] = {
         "ඡායාරූපයක්, ප්‍රමාණය සහ කවදා දක්වාද යන්න සමඟ ආහාර හෝ අත්‍යවශ්‍ය භාණ්ඩ බෙදාගන්න. එය වහාම පළ වේ.",
         "புகைப்படம், அளவு, எதுவரை என்பவற்றுடன் உணவையோ அத்தியாவசியப் பொருட்களையோ பகிரவும். அது உடனே வெளியாகும்.",
     ),
+    # ---- the listing page, for essentials ----
+    "This offer has ended.": ("මෙම පිරිනැමීම අවසන් වී ඇත.", "இந்த வழங்கல் முடிந்துவிட்டது."),
+    "All of it has been requested. Check again later: some may come back if a request is cancelled.": (
+        "සියල්ල ඉල්ලා ඇත. පසුව නැවත බලන්න: ඉල්ලීමක් අවලංගු වුවහොත් සමහරක් නැවත ලැබිය හැක.",
+        "அனைத்தும் கோரப்பட்டுவிட்டன. பின்னர் மீண்டும் பாருங்கள்: ஒரு கோரிக்கை ரத்தானால் சில மீண்டும் கிடைக்கலாம்.",
+    ),
+    "Find other things": ("වෙනත් දේ සොයන්න", "வேறு பொருட்களைத் தேடுக"),
+    "Sign in to ask for this. It is held for you the moment you ask.": (
+        "මෙය ඉල්ලීමට පිවිසෙන්න. ඔබ ඉල්ලූ විගස එය ඔබ වෙනුවෙන් වෙන් කර තැබේ.",
+        "இதைக் கேட்க உள்நுழையவும். நீங்கள் கேட்டவுடன் அது உங்களுக்காக ஒதுக்கப்படும்.",
+    ),
+    "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted.": (
+        "මෙම භාණ්ඩ පිරිසිදු සහ හොඳ තත්ත්වයේ ඇති බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙන්වන්නේ ඔබේ ඉල්ලීම පිළිගත් පසුව පමණි.",
+        "இந்தப் பொருட்கள் சுத்தமாகவும் நல்ல நிலையிலும் உள்ளன என்று நன்கொடையாளர் உறுதிப்படுத்தினார். சரியான முகவரியும் தொலைபேசி எண்ணும் உங்கள் கோரிக்கை ஏற்கப்பட்ட பிறகே தோன்றும்.",
+    ),
+    "Photo %(n)s": ("ඡායාරූපය %(n)s", "புகைப்படம் %(n)s"),
     # ---- find, events, NGOs ----
     "Find food and essentials": ("ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ සොයන්න", "உணவையும் அத்தியாவசியப் பொருட்களையும் தேடுக"),
     "Free food and essentials near you in Sri Lanka: meals, groceries, clothes, school supplies and more, nearest first.": (

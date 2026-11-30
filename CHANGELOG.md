@@ -5,6 +5,24 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
 
 ## [Unreleased]
 
+### Changed (Phase 8: design refresh)
+
+- New look, approved by the owner (mock-ups in `docs/design/refresh/`): the original SE + dragon logo; one colour
+  family from the logo with a warm "sunlit harvest" light theme and a "golden night" dark theme; Lucide icons; a hero
+  illustration of two hands passing on a basket; a coloured band and character for each page and role; a colourful
+  district map with a count pin per district; scroll reveals and page transitions (off with reduced motion); a compact
+  footer and a phone tab bar.
+- The mission is now "fighting world hunger and poverty": food and essentials, free, no money involved. Wording about
+  "surplus" and "waste" is gone.
+- One page width for every page: Windows at 100-150 % scaling (1920 to 1280 CSS px) uses 90-95 % of the window.
+
+### Added (Phase 8)
+
+- Essentials: clothes, school supplies, household items, baby and hygiene, with the same request and handover flow,
+  a Food / Essentials switch on the find page, and two new units (sets, bags).
+- `manage.py import_v2`: moves v2 accounts (passwords keep working), photos and records into v3; dry run by default.
+- The creator's photo and a short note on the About page; profile photos next to names across the site.
+
 ### Added (Phase 7: quality)
 
 - Installable app: web manifest, "Install the app" button, offline page in the visitor's language, cached CSS,

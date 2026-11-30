@@ -102,6 +102,20 @@ Rules carried over from the earlier audits:
 | Low-data mode | අඩු දත්ත ප්‍රකාරය | குறைந்த தரவு முறை | new |
 | Light / dark theme | ආලෝක / අඳුරු තේමාව | ஒளி / இருள் தோற்றம் | kept |
 
+## Essentials and the mission (design refresh, 2026-11-30)
+
+| English | Sinhala | Tamil | Status |
+|---|---|---|---|
+| Essentials (non-food things people go without) | අත්‍යවශ්‍ය භාණ්ඩ | அத்தியாவசியப் பொருட்கள் | new |
+| Clothes | ඇඳුම් | ஆடைகள் | new |
+| School supplies | පාසල් උපකරණ | பள்ளிப் பொருட்கள் | new |
+| Household items | ගෘහ භාණ්ඩ | வீட்டுப் பொருட்கள் | new |
+| Baby and hygiene | ළදරු සහ සනීපාරක්ෂක භාණ්ඩ | குழந்தை மற்றும் சுகாதாரப் பொருட்கள் | new |
+| Hunger | කුසගින්න | பசி | new |
+| Poverty | දරිද්‍රතාව | வறுமை | new |
+| Share something (button) | යමක් බෙදාගන්න | ஏதாவது பகிரவும் | new |
+| No money involved | මුදල් ගනුදෙනු නැත | பணப் பரிமாற்றம் இல்லை | new |
+
 ## Open questions for the native-speaker read (Phase 7)
 
 1. "Food listing": ආහාර දීමනාව / உணவு வழங்கல் reads as "food offer". Is that natural, or should it be "ආහාර පළකිරීම" / "உணவுப் பதிவு"?

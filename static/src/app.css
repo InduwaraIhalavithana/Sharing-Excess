@@ -627,7 +627,9 @@ html { overflow-x: clip; }
 .bell__count { animation: pop 2.4s infinite; }
 .avatar { background: linear-gradient(135deg, var(--leaf), var(--pistachio)); color: #fff; }
 @media (max-width: 1440px) { .top .brand__name { display: none; } }
-@media (max-width: 1180px) { .nav a span { display: none; } .nav a { padding: 9px 11px; } }
+@media (max-width: 1180px) { .nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .nav a { padding: 9px 11px; } }
+/* Sinhala and Tamil words are longer: icons only until there is room for the labels */
+@media (max-width: 1500px) { html:is([lang="si"], [lang="ta"]) .nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } html:is([lang="si"], [lang="ta"]) .nav a { padding: 9px 11px; } }
 
 /* ---------- Buttons and chips ---------- */
 .btn { position: relative; overflow: hidden; font-weight: 750; transition: transform .2s var(--ease), box-shadow .2s, background .2s; }
@@ -870,7 +872,7 @@ html { overflow-x: clip; }
   .tabbar { display: flex; position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 40; justify-content: space-around; align-items: end; padding: 8px; border-radius: 24px;
     background: color-mix(in oklab, var(--card) 94%, transparent); backdrop-filter: blur(14px); box-shadow: var(--shadow-lg); view-transition-name: tabbar; }
   .tabbar a { display: grid; justify-items: center; gap: 2px; font-size: .7rem; font-weight: 750; text-decoration: none; color: var(--muted); padding: 4px 8px; border-radius: 14px; }
-  .tabbar a[aria-current="page"] { color: var(--leaf); background: color-mix(in oklab, var(--leaf) 14%, transparent); }
+  .tabbar a[aria-current="page"] { color: var(--on-primary); background: var(--primary); }
   .tabbar .icon { width: 22px; height: 22px; }
   .tabbar__plus { width: 50px; height: 50px; border-radius: 18px; display: grid; place-items: center; color: var(--on-primary); background: linear-gradient(135deg, var(--primary), var(--mango-2)); margin-top: -24px; box-shadow: var(--shadow-lg); }
   body { padding-bottom: 88px; }
