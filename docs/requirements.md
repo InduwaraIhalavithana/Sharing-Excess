@@ -53,7 +53,7 @@ over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at t
 | NFR-3 Correctness | No food promised twice | 50 concurrent requests for one listing → zero oversold portions; property-based tests of stock invariants |
 | NFR-4 Accessibility | WCAG 2.2 AA | axe clean on every page; keyboard and screen-reader checks; Lighthouse Accessibility ≥ 95 |
 | NFR-5 Layout | Works at every common size | No sideways scroll at 390, 1280, 1536, 1745 and 1920 px |
-| NFR-6 Languages | Natural Sinhala and Tamil | Every message translated (test); glossary followed; native-speaker read before launch |
+| NFR-6 Languages | Natural Sinhala and Tamil | Every message translated (test); glossary followed |
 | NFR-7 Privacy | Sri Lanka PDPA | Consents, export, erasure, retention rules; no exact location or contact in public responses |
 | NFR-8 Security | OWASP Top 10 | ZAP baseline with no high findings; admin MFA; Argon2 hashes; rate limits |
 | NFR-9 Reliability | Recoverable | Nightly backups with a tested restore; health checks; restart policies |

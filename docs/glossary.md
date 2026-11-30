@@ -1,8 +1,8 @@
 # Translation glossary (EN / SI / TA)
 
 Agreed **before** any page is translated (lesson 4 in the remake lessons: a wrong word spreads everywhere).
-Every Sinhala and Tamil string in v3 uses these terms. A test checks that no message is missing in any language;
-a native-speaker read happens in Phase 7.
+Every Sinhala and Tamil string in v3 uses these terms. A test checks that no message is missing in any language.
+The owner decided (2026-11-30) that no separate native-speaker read is needed; these terms are final.
 
 **Status column:** *kept* = already used in v2 and reviewed in the 2026-10-23/25 audits; *new* = proposed for v3,
 please confirm or correct.
@@ -116,7 +116,7 @@ Rules carried over from the earlier audits:
 | Share something (button) | යමක් බෙදාගන්න | ஏதாவது பகிரவும் | new |
 | No money involved | මුදල් ගනුදෙනු නැත | பணப் பரிமாற்றம் இல்லை | new |
 
-## Open questions for the native-speaker read (Phase 7)
+## Earlier open questions (settled: the current wording stays)
 
 1. "Food listing": ආහාර දීමනාව / உணவு வழங்கல் reads as "food offer". Is that natural, or should it be "ආහාර පළකිරීම" / "உணவுப் பதிவு"?
 2. "Handover" (භාරදීම / ஒப்படைப்பு) in status messages: natural, or too formal?

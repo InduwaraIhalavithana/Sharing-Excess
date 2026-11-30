@@ -22,7 +22,7 @@ versions follow [Semantic Versioning](https://semver.org/). v2 history is in the
   a Food / Essentials switch on the find page, and two new units (sets, bags).
 - `manage.py import_v2`: moves v2 accounts (passwords keep working), photos and records into v3; dry run by default.
 - The creator's photo and a short note on the About page; profile photos next to names across the site.
-- A documentation site (MkDocs Material, `mkdocs.yml`) built in CI; new README and screenshots
+- A documentation site (MkDocs Material, `mkdocs.yml`), checked in CI and read locally with `mkdocs serve`; new README and screenshots
   (`tests/e2e/test_screenshots.py`, `manage.py demo_sessions`).
 - Privacy notice and terms cover essentials.
 
