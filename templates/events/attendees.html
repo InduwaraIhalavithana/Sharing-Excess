@@ -10,7 +10,7 @@
     {% if signups %}
     <ul class="req-list">
       {% for s in signups %}
-      <li class="req-row"><span class="avatar" aria-hidden="true">{{ s.user.name|slice:":1"|upper }}</span>
+      <li class="req-row">{% include "partials/avatar.html" with person=s.user %}
         <span class="stack stack--tight"><b>{{ s.user.name }}</b><span class="muted text-sm">{{ s.user.get_role_display }}{% if s.user.district %} · {{ s.user.district.label }}{% endif %} · {{ s.created_at|when:"day" }}</span></span>
         <a class="btn btn--ghost btn--sm" href="mailto:{{ s.user.email }}">{% translate "Email" %}</a></li>
       {% endfor %}

@@ -8,7 +8,7 @@
   <div class="wrap split split--dash">
     <div class="stack">
       <div class="row">
-        <span class="org-card__mark org-card__mark--big" aria-hidden="true">{{ ngo.org_name|slice:":1"|upper }}</span>
+        {% if ngo.user.avatar %}<img class="org-card__mark org-card__mark--big avatar--photo" src="{{ ngo.user.avatar.url }}" alt="">{% else %}<span class="org-card__mark org-card__mark--big" aria-hidden="true">{{ ngo.org_name|slice:":1"|upper }}</span>{% endif %}
         <div class="stack stack--tight">
           <h1 class="detail__title">{{ ngo.org_name }}</h1>
           <p class="muted">{% translate "Approved organisation" %}{% if ngo.user.district %} · {{ ngo.user.district.label }}{% endif %}{% if rating.count %} · ★ {{ rating.average }} ({{ rating.count }}){% endif %}</p>

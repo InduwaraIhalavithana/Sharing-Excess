@@ -72,3 +72,5 @@ coverage.xml
 /.lighthouseci/
 /loadtests/out/
 /translation-review/
+.screenshot-sessions.json
+site/

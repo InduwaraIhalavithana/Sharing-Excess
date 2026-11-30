@@ -4,11 +4,17 @@
 {% block description %}{% translate "Food drives, distributions and volunteering days run by approved NGOs across Sri Lanka." %}{% endblock %}
 {% block og_title %}{% translate "Events" %} · {% translate "Sharing Excess" %}{% endblock %}
 {% block main %}
+<section class="hero hero--events">
+  <div class="wrap stack">
+    <span class="hero__icon" data-reveal="zoom">{% icon "calendar-heart" %}</span>
+    <h1 data-reveal>{% translate "Community events" %}</h1>
+    <p class="lede" data-reveal>{% translate "Food drives and volunteer days near you. Join one, or get an email about the next." %}</p>
+  </div>
+</section>
+<svg class="wave wave--events" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 C 240 66 480 0 720 24 C 960 48 1200 6 1440 32 V56 H0Z" fill="currentColor"/></svg>
 <section class="band">
   <div class="wrap split split--dash">
     <div class="stack">
-      <h1>{% translate "Community events" %}</h1>
-      <p class="lede">{% translate "Food drives, distributions and volunteering days run by approved NGOs. Join one, or get an email when a new one is published." %}</p>
       <form class="row filters-inline" method="get" hx-get="{% url 'events:list' %}" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true" hx-trigger="change">
         <label class="sr-only" for="ev-district">{% translate "District" %}</label>
         <select id="ev-district" name="district" class="select select--auto">

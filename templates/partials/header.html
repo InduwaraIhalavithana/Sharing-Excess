@@ -1,10 +1,10 @@
 {% load static %}
 <header class="top">
   <div class="wrap top__row">
-    <a class="brand" href="{% url 'pages:home' %}"><img src="{% static 'img/logo.png' %}" alt="" width="38" height="38"> {% translate "Sharing Excess" %}</a>
+    <a class="brand" href="{% url 'pages:home' %}"><img src="{% static 'img/logo-mark.webp' %}" alt="{% translate 'Sharing Excess' %}" width="100" height="34"><span class="brand__name" aria-hidden="true">Sharing Excess</span></a>
     <nav class="nav" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
     <details class="menu menu--nav" data-menu>
-      <summary class="btn btn--ghost btn--sm" aria-label="{% translate 'Menu' %}">☰ <span>{% translate "Menu" %}</span></summary>
+      <summary class="btn btn--ghost btn--sm" aria-label="{% translate 'Menu' %}">{% icon "menu" %} <span>{% translate "Menu" %}</span></summary>
       <nav class="menu__panel" aria-label="{% translate 'Main' %}">{% include "partials/nav_links.html" %}</nav>
     </details>
     <div class="top__tools">
@@ -16,35 +16,35 @@
       </nav>
       <form class="seg" method="post" action="{% url 'set_theme' %}" aria-label="{% translate 'Theme' %}">
         {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <button type="submit" name="theme" value="light" aria-pressed="{% if theme == 'light' %}true{% else %}false{% endif %}">{% translate "Light" %}</button>
-        <button type="submit" name="theme" value="dark" aria-pressed="{% if theme == 'dark' %}true{% else %}false{% endif %}">{% translate "Dark" %}</button>
-        <button type="submit" name="theme" value="system" aria-pressed="{% if theme == 'system' %}true{% else %}false{% endif %}" title="{% translate 'Follow my device' %}">{% translate "Auto" %}</button>
+        <button type="submit" name="theme" value="light" aria-pressed="{% if theme == 'light' %}true{% else %}false{% endif %}" aria-label="{% translate 'Light' %}" title="{% translate 'Light' %}">{% icon "sun" %}</button>
+        <button type="submit" name="theme" value="dark" aria-pressed="{% if theme == 'dark' %}true{% else %}false{% endif %}" aria-label="{% translate 'Dark' %}" title="{% translate 'Dark' %}">{% icon "moon" %}</button>
+        <button type="submit" name="theme" value="system" aria-pressed="{% if theme == 'system' %}true{% else %}false{% endif %}" aria-label="{% translate 'Auto' %}" title="{% translate 'Follow my device' %}">{% icon "sun-moon" %}</button>
       </form>
       {% if user.is_authenticated %}
-      {% if user.role == "donor" %}<a class="btn btn--leaf btn--sm hide-narrow" href="{% url 'listings:post' %}">＋ {% translate "Post food" %}</a>{% endif %}
+      {% if user.role == "donor" %}<a class="btn btn--mango btn--sm hide-narrow" href="{% url 'listings:post' %}">{% icon "plus" %} {% translate "Share something" %}</a>{% endif %}
       {% include "notifications/_bell.html" with unread=unread_notifications %}
       <details class="menu" data-menu>
-        <summary class="avatar" aria-label="{% translate 'Account menu' %}">{{ user.name|default:user.email|slice:":1"|upper }}</summary>
+        <summary class="avatar{% if user.avatar %} avatar--has-photo{% endif %}" aria-label="{% translate 'Account menu' %}">{% if user.avatar %}<img class="avatar avatar--photo" src="{{ user.avatar.url }}" alt="">{% else %}{{ user.name|default:user.email|slice:":1"|upper }}{% endif %}</summary>
         <div class="menu__panel">
           <p class="px-3 py-2 text-sm"><b>{{ user.name|default:user.email }}</b><br><span class="muted">{{ user.email }}</span></p>
           <hr>
-          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Admin panel" %}</a>{% else %}
-          <a href="{% url 'dashboard:home' %}">{% translate "Dashboard" %}</a>
-          {% if user.role == "donor" %}<a href="{% url 'listings:post' %}">{% translate "Post food" %}</a>{% endif %}
-          <a href="{% url 'requests:list' %}">{% translate "Requests" %}</a>
-          <a href="{% url 'notifications:list' %}">{% translate "Notifications" %}</a>
-          <a href="{% url 'settings' %}">{% translate "Settings" %}</a>
-          <a href="{% url 'feedback:home' %}">{% translate "Feedback" %}</a>{% endif %}
-          <a href="{% url 'account_change_password' %}">{% translate "Change password" %}</a>
-          <a href="{% url 'mfa_index' %}">{% translate "Two-step sign-in" %}</a>
-          <a href="{% url 'account_email' %}">{% translate "Email address" %}</a>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% icon "shield-check" %} {% translate "Admin panel" %}</a>{% else %}
+          <a href="{% url 'dashboard:home' %}">{% icon "layout-dashboard" %} {% translate "Dashboard" %}</a>
+          {% if user.role == "donor" %}<a href="{% url 'listings:post' %}">{% icon "plus" %} {% translate "Share something" %}</a>{% endif %}
+          <a href="{% url 'requests:list' %}">{% icon "inbox" %} {% translate "Requests" %}</a>
+          <a href="{% url 'notifications:list' %}">{% icon "bell" %} {% translate "Notifications" %}</a>
+          <a href="{% url 'settings' %}">{% icon "sliders-horizontal" %} {% translate "Settings" %}</a>
+          <a href="{% url 'feedback:home' %}">{% icon "message-circle" %} {% translate "Feedback" %}</a>{% endif %}
+          <a href="{% url 'account_change_password' %}">{% icon "settings" %} {% translate "Change password" %}</a>
+          <a href="{% url 'mfa_index' %}">{% icon "shield-check" %} {% translate "Two-step sign-in" %}</a>
+          <a href="{% url 'account_email' %}">{% icon "mail" %} {% translate "Email address" %}</a>
           <hr>
-          <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button type="submit">{% translate "Sign out" %}</button></form>
+          <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button type="submit">{% icon "log-out" %} {% translate "Sign out" %}</button></form>
         </div>
       </details>
       {% else %}
-      <a class="btn btn--ghost btn--sm" href="{% url 'account_login' %}?next={{ request.get_full_path|urlencode }}">{% translate "Sign in" %}</a>
-      <a class="btn btn--leaf btn--sm" href="{% url 'account_signup' %}">{% translate "Sign up" %}</a>
+      <a class="btn btn--ghost btn--sm" href="{% url 'account_login' %}?next={{ request.get_full_path|urlencode }}">{% icon "log-in" %} {% translate "Sign in" %}</a>
+      <a class="btn btn--leaf btn--sm" href="{% url 'account_signup' %}">{% icon "user-plus" %} {% translate "Sign up" %}</a>
       {% endif %}
     </div>
   </div>

@@ -6,7 +6,7 @@ from django.db.models import Count, Q, Sum
 from apps.events.models import CommunityEvent
 from apps.events.selectors import happening_now, upcoming
 from apps.geo.models import District
-from apps.listings.models import Unit
+from apps.listings.models import ESSENTIALS, Unit
 from apps.listings.selectors import available_by_district
 from apps.organisations.models import NgoProfile
 from apps.requests.models import FoodRequest
@@ -19,7 +19,8 @@ class Numbers:
     listings_now: int
     districts_now: int
     meals_shared: int
-    kg_shared: int
+    families_helped: int  # different people who received something
+    essentials_shared: int
     ngos: int
 
 
@@ -32,15 +33,15 @@ def home_numbers() -> Numbers:
     done = FoodRequest.objects.filter(status=FoodRequest.Status.COMPLETED)
     sums = done.aggregate(
         meals=Sum("quantity", filter=Q(listing__unit__in=MEAL_UNITS)),
-        kg=Sum("quantity", filter=Q(listing__unit=Unit.KG)),
-        g=Sum("quantity", filter=Q(listing__unit=Unit.G)),
+        essentials=Sum("quantity", filter=Q(listing__category__in=ESSENTIALS)),
+        people=Count("recipient", distinct=True),
     )
-    kg = (sums["kg"] or Decimal(0)) + (sums["g"] or Decimal(0)) / 1000
     return Numbers(
         listings_now=sum(by_district.values()),
         districts_now=len(by_district),
         meals_shared=int(sums["meals"] or 0),
-        kg_shared=int(kg),
+        families_helped=int(sums["people"] or 0),
+        essentials_shared=int(sums["essentials"] or Decimal(0)),
         ngos=NgoProfile.objects.filter(status=NgoProfile.Status.APPROVED, user__is_active=True).count(),
     )
 

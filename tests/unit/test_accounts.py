@@ -143,3 +143,9 @@ def test_the_admin_account_cannot_be_deleted_from_the_panel(rf, make_user):
     model_admin = site._registry[User]
     assert not model_admin.has_delete_permission(request, admin)
     assert model_admin.has_delete_permission(request, donor)
+
+
+def test_names_come_from_the_single_name_field(make_user):
+    user = make_user(email="names@e2e.example.test", name="Nimal Perera")
+    assert user.get_full_name() == "Nimal Perera"
+    assert user.get_short_name() == "Nimal"

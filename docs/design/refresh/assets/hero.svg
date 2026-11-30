@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" role="img" aria-labelledby="hero-t">
+  <title id="hero-t">Two hands passing on a basket of food, books and clothes, with a heart above</title>
+  <defs>
+    <radialGradient id="h-sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFE68A"/><stop offset=".55" stop-color="#FFB547" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h-basket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0A35A"/><stop offset="1" stop-color="#A3612A"/></linearGradient>
+    <linearGradient id="h-mango" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD43B"/><stop offset=".55" stop-color="#F58A1F"/><stop offset="1" stop-color="#E0453A"/></linearGradient>
+    <linearGradient id="h-heart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2553A"/><stop offset="1" stop-color="#E8901E"/></linearGradient>
+    <clipPath id="h-body"><path d="M150 300 L450 300 L425 425 Q300 452 175 425 Z"/></clipPath>
+  </defs>
+  <circle class="sun" cx="300" cy="235" r="215" fill="url(#h-sun)"/>
+  <ellipse cx="300" cy="500" rx="210" ry="14" fill="#5A2E0A" opacity=".12"/>
+
+  <g class="floaty" style="animation-delay:-1s">
+    <path d="M70 170 C 95 140 140 140 160 168 C 135 195 95 196 70 170 Z" fill="#62A115"/>
+    <path d="M70 170 L160 168" stroke="#0F8A5F" stroke-width="3"/>
+  </g>
+  <g class="floaty" style="animation-delay:-3s">
+    <path d="M470 120 C 492 92 535 92 552 118 C 528 146 490 146 470 120 Z" fill="#ACCC6E"/>
+    <path d="M470 120 L552 118" stroke="#0F8A5F" stroke-width="3"/>
+  </g>
+
+  <g class="heart">
+    <path d="M300 160 C 300 160 238 118 238 80 C 238 50 270 38 300 66 C 330 38 362 50 362 80 C 362 118 300 160 300 160 Z" fill="url(#h-heart)"/>
+    <ellipse cx="268" cy="74" rx="12" ry="7" fill="#fff" opacity=".55" transform="rotate(-30 268 74)"/>
+  </g>
+  <path class="spark" d="M200 110 l5 -13 5 13 13 5 -13 5 -5 13 -5 -13 -13 -5Z" fill="#FFD25A"/>
+  <path class="spark" d="M410 70 l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4Z" fill="#fff"/>
+  <path class="spark" d="M440 200 l5 -12 5 12 12 5 -12 5 -5 12 -5 -12 -12 -5Z" fill="#FFD25A"/>
+  <path class="spark" d="M130 250 l4 -10 4 10 10 4 -10 4 -4 10 -4 -10 -10 -4Z" fill="#fff"/>
+
+  <!-- handle, behind the contents -->
+  <path d="M188 300 C 186 170 414 170 412 300" fill="none" stroke="#A3612A" stroke-width="13" stroke-linecap="round"/>
+
+  <!-- what is being shared: books, clothes, bread, rice and curry, mango, bananas -->
+  <g transform="rotate(-14 185 255)">
+    <rect x="150" y="208" width="72" height="94" rx="7" fill="#2F5A8A"/>
+    <rect x="157" y="214" width="8" height="82" rx="2" fill="#fff" opacity=".85"/>
+    <rect x="174" y="230" width="38" height="9" rx="4" fill="#FFD25A"/>
+    <rect x="174" y="246" width="26" height="6" rx="3" fill="#fff" opacity=".7"/>
+  </g>
+  <g transform="rotate(11 422 262)">
+    <rect x="382" y="226" width="82" height="74" rx="11" fill="#3D6A9E"/>
+    <path d="M384 246 H462 M384 266 H462 M384 286 H462" stroke="#86B3E8" stroke-width="6"/>
+    <path d="M406 228 L423 246 L440 228" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <g transform="rotate(-8 305 228)">
+    <rect x="238" y="196" width="134" height="64" rx="32" fill="#D58A3B"/>
+    <rect x="244" y="200" width="122" height="22" rx="11" fill="#E9A55C"/>
+    <path d="M268 214 l10 16 M300 212 l10 16 M332 212 l10 16" stroke="#FAD7A0" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="240" cy="276" rx="66" ry="36" fill="#FFF7E8" stroke="#EAD5B4" stroke-width="3"/>
+  <ellipse cx="258" cy="264" rx="27" ry="14" fill="#E8861E"/>
+  <circle cx="226" cy="260" r="9" fill="#6CCB95"/>
+  <path d="M360 244 C 340 232 330 246 336 252" fill="none" stroke="#0F8A5F" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="354" cy="274" rx="36" ry="29" fill="url(#h-mango)"/>
+  <ellipse cx="342" cy="262" rx="9" ry="5" fill="#fff" opacity=".5" transform="rotate(-25 342 262)"/>
+  <path d="M392 262 Q 440 318 492 262 Q 440 296 392 262 Z" fill="#FFD447" stroke="#C99A06" stroke-width="3"/>
+  <path d="M398 248 Q 446 300 494 246 Q 446 280 398 248 Z" fill="#FFE27A" stroke="#C99A06" stroke-width="3"/>
+
+  <!-- basket -->
+  <path d="M150 300 L450 300 L425 425 Q300 452 175 425 Z" fill="url(#h-basket)"/>
+  <g clip-path="url(#h-body)" stroke="#8A4E20" stroke-width="5" opacity=".55">
+    <path d="M140 330 H460 M140 358 H460 M140 386 H460 M140 414 H460"/>
+    <path d="M200 300 L210 450 M250 300 L255 450 M300 300 V450 M350 300 L345 450 M400 300 L390 450"/>
+  </g>
+  <rect x="134" y="284" width="332" height="32" rx="16" fill="#B8742F"/>
+  <rect x="150" y="289" width="300" height="9" rx="4.5" fill="#E0A35A" opacity=".8"/>
+
+  <!-- two hands passing it on -->
+  <g>
+    <path d="M0 520 L112 438 Q146 414 186 426 L246 444 Q264 451 257 467 Q250 479 232 475 L178 467 L96 520 Z" fill="#C68457"/>
+    <path d="M196 430 Q232 424 250 440" fill="none" stroke="#A86A42" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 520 L58 476 L104 520 Z" fill="#D9661A"/>
+  </g>
+  <g transform="translate(600 0) scale(-1 1)">
+    <path d="M0 520 L112 438 Q146 414 186 426 L246 444 Q264 451 257 467 Q250 479 232 475 L178 467 L96 520 Z" fill="#8D5634"/>
+    <path d="M196 430 Q232 424 250 440" fill="none" stroke="#6E4027" stroke-width="4" stroke-linecap="round"/>
+    <path d="M0 520 L58 476 L104 520 Z" fill="#3F7A0E"/>
+  </g>
+</svg>

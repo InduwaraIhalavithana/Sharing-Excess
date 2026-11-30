@@ -2,6 +2,19 @@
 scripts/build_translations.py; terms follow docs/glossary.md."""
 
 TR: dict[str, tuple[str, str]] = {
+    # Phase 8: profile photos are shown with names; the approved NGO's tour shows events
+    "Publish food drives and volunteer days here. People can join, and you see who is coming.": (
+        "ආහාර එකතු කිරීම් සහ ස්වේච්ඡා සේවා දින මෙහි ප්‍රකාශ කරන්න. අයට සම්බන්ධ විය හැකි අතර, එන්නේ කවුදැයි ඔබට පෙනේ.",
+        "உணவு சேகரிப்புகளையும் தன்னார்வப் பணி நாட்களையும் இங்கே வெளியிடுங்கள். மக்கள் இணையலாம்; யார் வருகிறார்கள் என்பதை நீங்கள் காண்பீர்கள்.",
+    ),
+    "Shown with your name on your profile and to people you share food with.": (
+        "ඔබගේ පැතිකඩෙහි සහ ඔබ සමඟ ආහාර බෙදා ගන්නා අයට ඔබගේ නම සමඟ පෙන්වයි.",
+        "உங்கள் சுயவிவரத்திலும் நீங்கள் உணவு பகிர்ந்துகொள்பவர்களுக்கும் உங்கள் பெயருடன் காட்டப்படும்.",
+    ),
+    "Your profile photo, if you add one, is shown with your name wherever your name appears.": (
+        "ඔබ පැතිකඩ ඡායාරූපයක් එක් කළහොත්, ඔබගේ නම පෙන්වන සෑම තැනකම එය ඔබගේ නම සමඟ පෙන්වයි.",
+        "நீங்கள் சுயவிவரப் புகைப்படம் சேர்த்தால், உங்கள் பெயர் தோன்றும் எல்லா இடங்களிலும் அது உங்கள் பெயருடன் காட்டப்படும்.",
+    ),
     "Install the app": ("යෙදුම ස්ථාපනය කරන්න", "செயலியை நிறுவவும்"),
     "Low-data mode: on": ("අඩු දත්ත ප්‍රකාරය: සක්‍රියයි", "குறைந்த தரவுப் பயன்முறை: இயக்கத்தில்"),
     "Low-data mode: off": ("අඩු දත්ත ප්‍රකාරය: අක්‍රියයි", "குறைந்த தரவுப் பயன்முறை: அணைக்கப்பட்டது"),

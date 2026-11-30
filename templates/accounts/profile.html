@@ -7,7 +7,7 @@
   <div class="wrap split split--dash">
     <div class="stack">
       <div class="row">
-        <span class="avatar avatar--big" aria-hidden="true">{{ person.name|slice:":1"|upper }}</span>
+        {% include "partials/avatar.html" with person=person cls="avatar--big" %}
         <div class="stack stack--tight">
           <h1 class="detail__title">{{ person.name }}</h1>
           <p class="muted">{{ person.get_role_display }}{% if person.district %} · {{ person.district.label }}{% endif %} · {% blocktranslate with since=person.date_joined|when:"day" year=person.date_joined.year %}member since {{ since }} {{ year }}{% endblocktranslate %}</p>

@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.forms import DistrictChoiceField
 from apps.geo.models import District
-from apps.listings.models import MAX_DAYS_AHEAD, MAX_IMAGES, Category, Fulfilment, Unit
+from apps.listings.models import MAX_DAYS_AHEAD, MAX_IMAGES, Fulfilment, Unit, grouped_categories
 from apps.listings.services import ListingInput
 
 LOCAL_INPUT = "%Y-%m-%dT%H:%M"
@@ -37,7 +37,7 @@ class ListingForm(forms.Form):
         max_length=120,
         widget=forms.TextInput(attrs={"placeholder": _("e.g. Rice and curry, 5 curries")}),
     )
-    category = forms.ChoiceField(label=_("Food type"), choices=Category.choices)
+    category = forms.ChoiceField(label=_("What kind?"), choices=grouped_categories)
     quantity = forms.DecimalField(
         label=_("Quantity"),
         min_value=0.01,
@@ -50,7 +50,7 @@ class ListingForm(forms.Form):
         label=_("Good until"),
         input_formats=[LOCAL_INPUT],
         widget=_local_input(),
-        help_text=_("When it should no longer be eaten. At most 30 days ahead."),
+        help_text=_("When it should be gone by. At most 30 days ahead."),
     )
     prepared_at = forms.DateTimeField(
         label=_("Prepared at (optional)"), required=False, input_formats=[LOCAL_INPUT], widget=_local_input()
@@ -85,7 +85,10 @@ class ListingForm(forms.Form):
         widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
         help_text=_("Private, like the address."),
     )
-    safety_confirmed = forms.BooleanField(label=_("This food is safe to eat and not expired"), required=True)
+    safety_confirmed = forms.BooleanField(
+        label=_("It is safe to use: food is fresh and not expired, items are clean and in good condition"),
+        required=True,
+    )
 
     def __init__(self, *args, require_photos: bool = True, **kwargs):
         super().__init__(*args, **kwargs)
@@ -106,9 +109,7 @@ class ListingForm(forms.Form):
         if value <= timezone.now():
             raise forms.ValidationError(_("The expiry time must be in the future."))
         if value > timezone.now() + timedelta(days=MAX_DAYS_AHEAD):
-            raise forms.ValidationError(
-                _("Surplus food should be shared within %(days)s days.") % {"days": MAX_DAYS_AHEAD}
-            )
+            raise forms.ValidationError(_("Share it within %(days)s days.") % {"days": MAX_DAYS_AHEAD})
         return value
 
     def point(self) -> Point | None:

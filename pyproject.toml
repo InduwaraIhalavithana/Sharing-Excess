@@ -65,6 +65,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+# The mock-up builder writes long HTML strings with emoji; it is a design sketch, not app code.
+"docs/design/refresh/build.py" = ["E501", "B905", "RUF001"]
 "tests/**" = ["S105", "S106", "S107", "PT018"]  # throwaway test passwords; readable combined asserts
 "locale/*.py" = ["E501", "RUF001"]  # translation tables: long natural sentences, Sinhala/Tamil script
 "docs/design/build_mockups.py" = ["E501", "RUF001"]  # static HTML mock-up generator
@@ -84,7 +86,10 @@ django_settings_module = "config.settings.test"
 DJANGO_SETTINGS_MODULE = "config.settings.test"
 testpaths = ["tests"]
 addopts = "-q --strict-markers --ds=config.settings.test"
-markers = ["e2e: browser tests (Playwright), run against a running site"]
+markers = [
+    "e2e: browser tests (Playwright), run against a running site",
+    "screenshots: README and docs screenshots (run on purpose, not in CI)",
+]
 asyncio_default_fixture_loop_scope = "function"
 
 [tool.djlint]

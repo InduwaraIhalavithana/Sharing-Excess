@@ -1,34 +1,74 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{% translate "About" %} · {% translate "Sharing Excess" %}{% endblock %}
-{% block description %}{% translate "Why Sharing Excess exists and how it works: surplus food in Sri Lanka, shared nearest first." %}{% endblock %}
+{% block description %}{% translate "Sharing Excess fights hunger and poverty in Sri Lanka: food and essentials, given free to the people who need them most, nearest first." %}{% endblock %}
 {% block og_title %}{% translate "About" %} · {% translate "Sharing Excess" %}{% endblock %}
 {% block main %}
+<section class="home-hero">
+  <div class="wrap home-hero__grid">
+    <div class="stack stack--roomy">
+      <p class="mission" data-reveal><i>{% icon "earth" %}</i> {% translate "Fighting world hunger and poverty" %}</p>
+      <h1 data-reveal>{% translate "No one should go without" %}<span>{% translate "food or the basics." %}</span></h1>
+      <p class="lede" data-reveal>{% translate "We connect people who can give with people who need it most. Free, nearby, person to person." %}</p>
+    </div>
+    <div class="art art--small" data-reveal="zoom">{% include "partials/hero_art.html" %}</div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap stats stats--icons" data-stagger>
+    <div class="stat stat--icon c-mango"><span class="stat__icon">{% icon "earth" %}</span><div><span class="stat__num">{% translate "1 in 11" %}</span><span class="muted">{% translate "people in the world face hunger (UN, 2024)" %}</span></div></div>
+    <div class="stat stat--icon c-leaf"><span class="stat__icon">{% icon "utensils" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.meals_shared }}">{{ numbers.meals_shared }}</span><span class="muted">{% translate "meals shared here" %}</span></div></div>
+    <div class="stat stat--icon c-sky"><span class="stat__icon">{% icon "map-pin" %}</span><div><span class="stat__num num">25</span><span class="muted">{% translate "districts covered" %}</span></div></div>
+    <div class="stat stat--icon c-gold"><span class="stat__icon">{% icon "hand-coins" %}</span><div><span class="stat__num">{% translate "Rs 0" %}</span><span class="muted">{% translate "no money, ever" %}</span></div></div>
+  </div>
+</section>
+
 <section class="band">
-  <div class="wrap split split--detail">
-    <article class="stack prose-page">
-      <h1>{% translate "About Sharing Excess" %}</h1>
-      <p class="lede">{% translate "Good food is thrown away every day in Sri Lanka while people nearby go without. Sharing Excess connects the two, nearest first, before the food spoils." %}</p>
-      <h2>{% translate "How it works" %}</h2>
-      <p>{% translate "Restaurants, hotels, bakeries, temples and homes post surplus food with a photo, how much there is and when it expires. People nearby see it first: in their own district, then neighbouring districts. When someone requests food it is held for them at once, so nobody is promised the same portion twice." %}</p>
-      <p>{% translate "The donor accepts or declines. Only after acceptance do the two see each other's phone number and the pickup address, and arrange pickup or delivery. Afterwards each rates the other, so reliable people stand out." %}</p>
-      <h2>{% translate "Organisations" %}</h2>
-      <p>{% translate "NGOs register like everyone else; the admin checks each one before it can request food or publish community events such as food drives and distributions." %}</p>
-      <h2>{% translate "What Sharing Excess does not do" %}</h2>
-      <p>{% translate "It does not inspect food, transport it or take part in handovers. Donors confirm their food is safe; recipients use their own judgement. Anyone can report a listing, person or event that looks wrong." %}</p>
-      <h2>{% translate "In three languages" %}</h2>
-      <p>{% translate "Everything works in English, Sinhala and Tamil, on phones and computers, in light and dark themes." %}</p>
-    </article>
-    <aside class="stack">
-      <div class="stats stats--column">
-        <div class="stat"><span class="stat__num num" data-count-up="{{ numbers.listings_now }}">{{ numbers.listings_now }}</span><span class="muted">{% translate "listings on offer now" %}</span></div>
-        <div class="stat stat--warm"><span class="stat__num num" data-count-up="{{ numbers.meals_shared }}">{{ numbers.meals_shared }}</span><span class="muted">{% translate "meals shared" %}</span></div>
-        <div class="stat stat--soon"><span class="stat__num num" data-count-up="{{ numbers.ngos }}">{{ numbers.ngos }}</span><span class="muted">{% translate "approved NGOs" %}</span></div>
+  <div class="wrap stack">
+    <div class="head" data-reveal><div class="stack stack--tight"><p class="kicker">{% icon "heart" %} {% translate "What we stand for" %}</p><h2>{% translate "Four promises" %}</h2>
+</div></div>
+    <div class="values" data-stagger>
+      <div class="value c-mango"><i>{% icon "map-pin" %}</i><h3>{% translate "Nearest first" %}</h3>
+<p>{% translate "Less travel, fresher food." %}</p></div>
+      <div class="value c-leaf"><i>{% icon "hand-platter" %}</i><h3>{% translate "Fair for all" %}</h3>
+<p>{% translate "Held for you the moment you ask." %}</p></div>
+      <div class="value c-gold"><i>{% icon "hand-coins" %}</i><h3>{% translate "Free" %}</h3>
+<p>{% translate "No money involved, ever." %}</p></div>
+      <div class="value c-sky"><i>{% icon "shield-check" %}</i><h3>{% translate "Private" %}</h3>
+<p>{% translate "Contact details only after a yes." %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap stack">
+    <div class="head" data-reveal><div class="stack stack--tight"><p class="kicker">{% icon "handshake" %} {% translate "How it works" %}</p><h2>{% translate "Three steps. No money." %}</h2>
+</div></div>
+    <ol class="steps3" data-stagger>
+      <li class="c-mango"><i>{% icon "camera" %}</i><h3>{% translate "Post it" %}</h3>
+<p>{% translate "A photo, how much, until when." %}</p></li>
+      <li class="c-leaf"><i>{% icon "hand-platter" %}</i><h3>{% translate "Ask for it" %}</h3>
+<p>{% translate "It is held for you at once." %}</p></li>
+      <li class="c-gold"><i>{% icon "heart-handshake" %}</i><h3>{% translate "Pass it on" %}</h3>
+<p>{% translate "Meet, hand it over, say thanks." %}</p></li>
+    </ol>
+    <p class="muted text-sm" data-reveal>{% translate "Sharing Excess does not inspect, carry or hand over anything. Donors confirm things are safe; anyone can report what looks wrong." %}</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="creator" data-reveal>
+      <img class="creator__photo" src="{% static 'img/developer.webp' %}" alt="{% translate 'Induwara Ihalavithana, who created Sharing Excess' %}" width="168" height="168" loading="lazy">
+      <div class="stack">
+        <p class="kicker">{% icon "sparkles" %} {% translate "Created by" %}</p>
+        <h2>Induwara Ihalavithana</h2>
+        <p class="creator__quote">{% translate "“Hunger and poverty shrink when neighbours share.”" %}</p>
+        <p class="muted">{% translate "Designed and built in Sri Lanka, in English, Sinhala and Tamil." %}</p>
+        <div class="row"><a class="btn btn--ghost btn--sm" href="{% url 'pages:contact' %}">{% icon "mail" %} {% translate "Contact us" %}</a><a class="btn btn--ghost btn--sm" href="https://induwara-ihalavithana.vercel.app" rel="noopener">{% icon "arrow-right" %} {% translate "My other projects" %}</a></div>
       </div>
-      <div class="panel stack stack--tight">
-        <h2 class="h3">{% translate "Questions or ideas?" %}</h2>
-        <a class="btn btn--ghost btn--sm" href="{% url 'pages:contact' %}">{% translate "Contact us" %}</a>
-      </div>
-    </aside>
+    </div>
   </div>
 </section>
 {% endblock main %}

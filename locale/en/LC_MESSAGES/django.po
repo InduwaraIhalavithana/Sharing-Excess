@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 20:58+0530\n"
+"POT-Creation-Date: 2026-11-30 07:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,7 +58,7 @@ msgstr ""
 msgid "I want to"
 msgstr ""
 
-#: apps/accounts/forms.py:26 apps/accounts/settings_forms.py:27 apps/events/forms.py:19 apps/listings/forms.py:71 templates/events/list.html:13 templates/listings/find_food.html:21 templates/organisations/list.html:15
+#: apps/accounts/forms.py:26 apps/accounts/settings_forms.py:27 apps/events/forms.py:19 apps/listings/forms.py:71 templates/events/list.html:19 templates/listings/find_food.html:33 templates/organisations/list.html:21
 msgid "District"
 msgstr ""
 
@@ -118,7 +118,7 @@ msgstr ""
 msgid "role"
 msgstr ""
 
-#: apps/accounts/models.py:39 apps/events/models.py:34 apps/listings/models.py:79
+#: apps/accounts/models.py:39 apps/events/models.py:34 apps/listings/models.py:104
 msgid "district"
 msgstr ""
 
@@ -134,7 +134,7 @@ msgstr ""
 msgid "suspended"
 msgstr ""
 
-#: apps/accounts/models.py:44 apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:144
+#: apps/accounts/models.py:44 apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:173
 msgid "photo"
 msgstr ""
 
@@ -178,7 +178,7 @@ msgstr ""
 msgid "The admin account cannot be changed here."
 msgstr ""
 
-#: apps/accounts/services.py:71 apps/pages/views.py:72
+#: apps/accounts/services.py:71 apps/pages/views.py:79
 msgid "Tell us your name."
 msgstr ""
 
@@ -206,27 +206,31 @@ msgstr ""
 msgid "Photo (optional)"
 msgstr ""
 
-#: apps/accounts/settings_forms.py:33
+#: apps/accounts/settings_forms.py:34
+msgid "Shown with your name on your profile and to people you share food with."
+msgstr ""
+
+#: apps/accounts/settings_forms.py:36
 msgid "Remove my photo"
 msgstr ""
 
-#: apps/accounts/settings_forms.py:38
+#: apps/accounts/settings_forms.py:41
 msgid "Districts"
 msgstr ""
 
-#: apps/accounts/settings_forms.py:41
+#: apps/accounts/settings_forms.py:44
 msgid "Or within"
 msgstr ""
 
-#: apps/accounts/settings_forms.py:44
+#: apps/accounts/settings_forms.py:47
 msgid "Food types"
 msgstr ""
 
-#: apps/accounts/settings_forms.py:48
+#: apps/accounts/settings_forms.py:51
 msgid "Leave all empty for every kind of food."
 msgstr ""
 
-#: apps/accounts/settings_forms.py:50
+#: apps/accounts/settings_forms.py:53
 msgid "Email me new food that matches"
 msgstr ""
 
@@ -287,50 +291,50 @@ msgstr ""
 msgid "audit log"
 msgstr ""
 
-#: apps/core/templatetags/site.py:108 apps/core/templatetags/site.py:141 apps/listings/models.py:66 apps/requests/models.py:18 templates/listings/_card.html:17 templates/listings/_request_panel.html:6 templates/listings/detail.html:20
+#: apps/core/templatetags/site.py:110 apps/core/templatetags/site.py:143 apps/listings/models.py:91 apps/requests/models.py:18 templates/listings/_card.html:17 templates/listings/_request_panel.html:6 templates/listings/detail.html:20
 msgid "Expired"
 msgstr ""
 
-#: apps/core/templatetags/site.py:112 apps/core/templatetags/site.py:141
+#: apps/core/templatetags/site.py:114 apps/core/templatetags/site.py:143
 #, python-brace-format
 msgid "{d}d {h}h"
 msgstr ""
 
-#: apps/core/templatetags/site.py:114 apps/core/templatetags/site.py:141
+#: apps/core/templatetags/site.py:116 apps/core/templatetags/site.py:143
 #, python-brace-format
 msgid "{h}h {m}m"
 msgstr ""
 
-#: apps/core/templatetags/site.py:115 apps/core/templatetags/site.py:141
+#: apps/core/templatetags/site.py:117 apps/core/templatetags/site.py:143
 #, python-brace-format
 msgid "{m}m {s}s"
 msgstr ""
 
-#: apps/core/templatetags/site.py:129
-msgid "just now"
-msgstr ""
-
 #: apps/core/templatetags/site.py:131
-#, python-brace-format
-msgid "{m}m ago"
+msgid "just now"
 msgstr ""
 
 #: apps/core/templatetags/site.py:133
 #, python-brace-format
+msgid "{m}m ago"
+msgstr ""
+
+#: apps/core/templatetags/site.py:135
+#, python-brace-format
 msgid "{h}h ago"
 msgstr ""
 
-#: apps/core/templatetags/site.py:134
+#: apps/core/templatetags/site.py:136
 #, python-brace-format
 msgid "{d}d ago"
 msgstr ""
 
-#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:2 templates/pages/about.html:4 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:4 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr ""
 
 #: apps/core/views.py:89 templates/base.html:8 templates/base.html:13
-msgid "Share surplus food in Sri Lanka, nearest first."
+msgid "Free food and essentials for people who need them most in Sri Lanka, nearest first."
 msgstr ""
 
 #: apps/dashboard/apps.py:8 templates/dashboard/home.html:2 templates/listings/_request_panel.html:35 templates/partials/header.html:32
@@ -342,7 +346,7 @@ msgid "Share food"
 msgstr ""
 
 #: apps/dashboard/tours.py:16
-msgid "Post surplus food with a photo, how much there is and when it expires. It goes live at once."
+msgid "Share food or essentials with a photo, how much there is and until when. It goes live at once."
 msgstr ""
 
 #: apps/dashboard/tours.py:21
@@ -353,7 +357,7 @@ msgstr ""
 msgid "Requests arrive here by themselves. Accept to share contact details, or decline with a reason."
 msgstr ""
 
-#: apps/dashboard/tours.py:28 templates/dashboard/home.html:50
+#: apps/dashboard/tours.py:28 templates/dashboard/home.html:55
 msgid "Your listings"
 msgstr ""
 
@@ -369,7 +373,7 @@ msgstr ""
 msgid "Meals and kilograms you have shared, and how people rate you."
 msgstr ""
 
-#: apps/dashboard/tours.py:40 templates/404.html:10 templates/dashboard/home.html:111 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/pages/home.html:13 templates/partials/footer.html:8 templates/partials/nav_links.html:2 templates/requests/list.html:24
+#: apps/dashboard/tours.py:40 templates/404.html:10 templates/dashboard/home.html:116 templates/requests/list.html:24
 msgid "Find food"
 msgstr ""
 
@@ -377,7 +381,7 @@ msgstr ""
 msgid "Food nearest to you comes first. Ask for what you need: it is held for you at once."
 msgstr ""
 
-#: apps/dashboard/tours.py:45 templates/dashboard/home.html:65
+#: apps/dashboard/tours.py:45 templates/dashboard/home.html:70
 msgid "Your requests"
 msgstr ""
 
@@ -385,15 +389,23 @@ msgstr ""
 msgid "Follow each request here. The pickup address and phone appear once the donor accepts."
 msgstr ""
 
-#: apps/dashboard/tours.py:54 apps/organisations/models.py:10
+#: apps/dashboard/tours.py:53 templates/dashboard/home.html:98
+msgid "Your events"
+msgstr ""
+
+#: apps/dashboard/tours.py:54
+msgid "Publish food drives and volunteer days here. People can join, and you see who is coming."
+msgstr ""
+
+#: apps/dashboard/tours.py:62 apps/organisations/models.py:10
 msgid "Waiting for approval"
 msgstr ""
 
-#: apps/dashboard/tours.py:55
+#: apps/dashboard/tours.py:63
 msgid "The admin checks each organisation. You will get a notification when it is done."
 msgstr ""
 
-#: apps/dashboard/views.py:33 templates/events/list.html:37 templates/notifications/list.html:31 templates/requests/list.html:18
+#: apps/dashboard/views.py:33 templates/events/list.html:43 templates/notifications/list.html:31 templates/requests/list.html:18
 msgid "Next"
 msgstr ""
 
@@ -418,7 +430,7 @@ msgstr ""
 msgid "Cancel the selected events"
 msgstr ""
 
-#: apps/events/apps.py:8 templates/events/list.html:3 templates/events/list.html:5 templates/partials/footer.html:9 templates/partials/nav_links.html:3
+#: apps/events/apps.py:8 templates/events/list.html:3 templates/events/list.html:5 templates/partials/footer.html:11 templates/partials/nav_links.html:4 templates/partials/tabbar.html:6
 msgid "Events"
 msgstr ""
 
@@ -426,7 +438,7 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: apps/events/forms.py:13 templates/events/list.html:18
+#: apps/events/forms.py:13 templates/events/list.html:24
 msgid "Type"
 msgstr ""
 
@@ -494,7 +506,7 @@ msgstr ""
 msgid "Workshop"
 msgstr ""
 
-#: apps/events/models.py:21 apps/listings/models.py:24
+#: apps/events/models.py:21 apps/listings/models.py:30 apps/listings/models.py:42
 msgid "Other"
 msgstr ""
 
@@ -514,7 +526,7 @@ msgstr ""
 msgid "title"
 msgstr ""
 
-#: apps/events/models.py:31 apps/listings/models.py:73
+#: apps/events/models.py:31 apps/listings/models.py:98
 msgid "description"
 msgstr ""
 
@@ -538,7 +550,7 @@ msgstr ""
 msgid "places"
 msgstr ""
 
-#: apps/events/models.py:41 apps/listings/models.py:85
+#: apps/events/models.py:41 apps/listings/models.py:110
 msgid "contact phone"
 msgstr ""
 
@@ -546,7 +558,7 @@ msgstr ""
 msgid "contact email"
 msgstr ""
 
-#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:92 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
+#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:117 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
 msgid "status"
 msgstr ""
 
@@ -639,7 +651,7 @@ msgstr ""
 msgid "Sorry, this event is full."
 msgstr ""
 
-#: apps/events/services.py:163 apps/pages/views.py:76
+#: apps/events/services.py:163 apps/pages/views.py:83
 msgid "Enter a valid email address."
 msgstr ""
 
@@ -648,7 +660,7 @@ msgstr ""
 msgid "An event can have up to %(count)s photos."
 msgstr ""
 
-#: apps/events/services.py:191 apps/listings/services.py:268
+#: apps/events/services.py:191 apps/listings/services.py:270
 msgid "Photo not found."
 msgstr ""
 
@@ -660,7 +672,7 @@ msgstr ""
 msgid "You have left this event."
 msgstr ""
 
-#: apps/events/views.py:95 apps/pages/views.py:80
+#: apps/events/views.py:95 apps/pages/views.py:87
 msgid "Too many attempts. Please try again in an hour."
 msgstr ""
 
@@ -676,11 +688,11 @@ msgstr ""
 msgid "Only approved NGOs can publish events."
 msgstr ""
 
-#: apps/events/views.py:146 apps/listings/views.py:277 apps/requests/views.py:131
+#: apps/events/views.py:146 apps/listings/views.py:291 apps/requests/views.py:131
 msgid "Saved."
 msgstr ""
 
-#: apps/events/views.py:157 apps/listings/views.py:315
+#: apps/events/views.py:157 apps/listings/views.py:329
 msgid "Photo removed."
 msgstr ""
 
@@ -802,7 +814,7 @@ msgid "e.g. Rice and curry, 5 curries"
 msgstr ""
 
 #: apps/listings/forms.py:40
-msgid "Food type"
+msgid "What kind?"
 msgstr ""
 
 #: apps/listings/forms.py:42
@@ -818,14 +830,14 @@ msgid "Good until"
 msgstr ""
 
 #: apps/listings/forms.py:53
-msgid "When it should no longer be eaten. At most 30 days ahead."
+msgid "When it should be gone by. At most 30 days ahead."
 msgstr ""
 
 #: apps/listings/forms.py:56
 msgid "Prepared at (optional)"
 msgstr ""
 
-#: apps/listings/forms.py:59 apps/listings/models.py:57
+#: apps/listings/forms.py:59 apps/listings/models.py:82
 msgid "Pickup or delivery"
 msgstr ""
 
@@ -833,7 +845,7 @@ msgstr ""
 msgid "Details (optional)"
 msgstr ""
 
-#: apps/listings/forms.py:65 templates/events/form.html:34 templates/listings/edit.html:28 templates/listings/post.html:25
+#: apps/listings/forms.py:65 templates/events/form.html:34 templates/listings/edit.html:28 templates/listings/post.html:24
 msgid "Photos"
 msgstr ""
 
@@ -865,169 +877,201 @@ msgstr ""
 msgid "Private, like the address."
 msgstr ""
 
-#: apps/listings/forms.py:88
-msgid "This food is safe to eat and not expired"
+#: apps/listings/forms.py:89
+msgid "It is safe to use: food is fresh and not expired, items are clean and in good condition"
 msgstr ""
 
-#: apps/listings/forms.py:99 apps/listings/services.py:162
+#: apps/listings/forms.py:102 apps/listings/services.py:162
 msgid "Add at least one photo of the food."
 msgstr ""
 
-#: apps/listings/forms.py:101 apps/listings/services.py:164 apps/listings/services.py:259
+#: apps/listings/forms.py:104 apps/listings/services.py:164 apps/listings/services.py:259
 #, python-format
 msgid "You can add up to %(count)s photos."
 msgstr ""
 
-#: apps/listings/forms.py:107 apps/listings/services.py:133
+#: apps/listings/forms.py:110 apps/listings/services.py:133
 msgid "The expiry time must be in the future."
 msgstr ""
 
-#: apps/listings/forms.py:110 apps/listings/services.py:135
+#: apps/listings/forms.py:112 apps/listings/services.py:135
 #, python-format
-msgid "Surplus food should be shared within %(days)s days."
+msgid "Share it within %(days)s days."
 msgstr ""
 
-#: apps/listings/forms.py:145
+#: apps/listings/forms.py:146
 msgid "Total quantity"
 msgstr ""
 
-#: apps/listings/models.py:17
+#: apps/listings/models.py:18
 msgid "Cooked meals"
 msgstr ""
 
-#: apps/listings/models.py:18
+#: apps/listings/models.py:19
 msgid "Rice and grains"
 msgstr ""
 
-#: apps/listings/models.py:19
+#: apps/listings/models.py:20
 msgid "Vegetables and fruit"
 msgstr ""
 
-#: apps/listings/models.py:20
+#: apps/listings/models.py:21
 msgid "Bakery"
 msgstr ""
 
-#: apps/listings/models.py:21
+#: apps/listings/models.py:22
 msgid "Dairy and eggs"
 msgstr ""
 
-#: apps/listings/models.py:22
+#: apps/listings/models.py:23
 msgid "Packaged food"
 msgstr ""
 
-#: apps/listings/models.py:23
+#: apps/listings/models.py:24
 msgid "Drinks"
 msgstr ""
 
-#: apps/listings/models.py:45
+#: apps/listings/models.py:26
+msgid "Clothes"
+msgstr ""
+
+#: apps/listings/models.py:27
+msgid "School supplies"
+msgstr ""
+
+#: apps/listings/models.py:28
+msgid "Household items"
+msgstr ""
+
+#: apps/listings/models.py:29
+msgid "Baby and hygiene"
+msgstr ""
+
+#: apps/listings/models.py:40 templates/listings/find_food.html:15 templates/pages/home.html:49
+msgid "Food"
+msgstr ""
+
+#: apps/listings/models.py:41 templates/listings/find_food.html:16 templates/pages/home.html:51
+msgid "Essentials"
+msgstr ""
+
+#: apps/listings/models.py:68
 msgid "packs"
 msgstr ""
 
-#: apps/listings/models.py:46
+#: apps/listings/models.py:69
 msgid "packets"
 msgstr ""
 
-#: apps/listings/models.py:47
+#: apps/listings/models.py:70
 msgid "portions"
 msgstr ""
 
-#: apps/listings/models.py:48
+#: apps/listings/models.py:71
 msgid "pieces"
 msgstr ""
 
-#: apps/listings/models.py:49
+#: apps/listings/models.py:72
 msgid "boxes"
 msgstr ""
 
-#: apps/listings/models.py:50
+#: apps/listings/models.py:73
 msgid "loaves"
 msgstr ""
 
-#: apps/listings/models.py:51
+#: apps/listings/models.py:74
 msgid "meals"
 msgstr ""
 
-#: apps/listings/models.py:55
-msgid "Pickup"
-msgstr ""
-
-#: apps/listings/models.py:56
-msgid "Delivery"
-msgstr ""
-
-#: apps/listings/models.py:64
-msgid "Available"
-msgstr ""
-
-#: apps/listings/models.py:65
-msgid "All requested"
-msgstr ""
-
-#: apps/listings/models.py:67
-msgid "Closed"
-msgstr ""
-
-#: apps/listings/models.py:70 apps/requests/machine.py:75
-msgid "donor"
-msgstr ""
-
-#: apps/listings/models.py:72
-msgid "food"
-msgstr ""
-
-#: apps/listings/models.py:74
-msgid "category"
-msgstr ""
-
 #: apps/listings/models.py:75
-msgid "unit"
+msgid "sets"
 msgstr ""
 
 #: apps/listings/models.py:76
-msgid "total quantity"
+msgid "bags"
 msgstr ""
 
-#: apps/listings/models.py:77
-msgid "quantity left"
+#: apps/listings/models.py:80
+msgid "Pickup"
 msgstr ""
 
 #: apps/listings/models.py:81
-msgid "town or area"
-msgstr ""
-
-#: apps/listings/models.py:83
-msgid "pickup point"
-msgstr ""
-
-#: apps/listings/models.py:84
-msgid "pickup address"
-msgstr ""
-
-#: apps/listings/models.py:88
-msgid "prepared at"
+msgid "Delivery"
 msgstr ""
 
 #: apps/listings/models.py:89
-msgid "expires at"
+msgid "Available"
 msgstr ""
 
 #: apps/listings/models.py:90
+msgid "All requested"
+msgstr ""
+
+#: apps/listings/models.py:92
+msgid "Closed"
+msgstr ""
+
+#: apps/listings/models.py:95 apps/requests/machine.py:75
+msgid "donor"
+msgstr ""
+
+#: apps/listings/models.py:97
+msgid "food"
+msgstr ""
+
+#: apps/listings/models.py:99
+msgid "category"
+msgstr ""
+
+#: apps/listings/models.py:100
+msgid "unit"
+msgstr ""
+
+#: apps/listings/models.py:101
+msgid "total quantity"
+msgstr ""
+
+#: apps/listings/models.py:102
+msgid "quantity left"
+msgstr ""
+
+#: apps/listings/models.py:106
+msgid "town or area"
+msgstr ""
+
+#: apps/listings/models.py:108
+msgid "pickup point"
+msgstr ""
+
+#: apps/listings/models.py:109
+msgid "pickup address"
+msgstr ""
+
+#: apps/listings/models.py:113
+msgid "prepared at"
+msgstr ""
+
+#: apps/listings/models.py:114
+msgid "expires at"
+msgstr ""
+
+#: apps/listings/models.py:115
 msgid "pickup or delivery"
 msgstr ""
 
-#: apps/listings/models.py:91
+#: apps/listings/models.py:116
 msgid "safe and not expired"
 msgstr ""
 
-#: apps/listings/models.py:93
+#: apps/listings/models.py:118
 msgid "posted"
 msgstr ""
 
-#: apps/listings/models.py:104 apps/requests/models.py:24
+#: apps/listings/models.py:129 apps/requests/models.py:24
 msgid "food listing"
 msgstr ""
 
-#: apps/listings/models.py:105
+#: apps/listings/models.py:130
 msgid "food listings"
 msgstr ""
 
@@ -1084,7 +1128,7 @@ msgstr ""
 msgid "The preparation time cannot be in the future."
 msgstr ""
 
-#: apps/listings/services.py:197 apps/listings/services.py:237 apps/listings/services.py:256 apps/listings/services.py:271 apps/requests/services.py:149
+#: apps/listings/services.py:197 apps/listings/services.py:237 apps/listings/services.py:256 apps/listings/services.py:273 apps/requests/services.py:149
 msgid "You can only change your own listings."
 msgstr ""
 
@@ -1101,39 +1145,39 @@ msgstr ""
 msgid "Someone has already requested this food. Close the listing instead."
 msgstr ""
 
-#: apps/listings/services.py:273
+#: apps/listings/services.py:275
 msgid "A listing needs at least one photo."
 msgstr ""
 
-#: apps/listings/views.py:184
+#: apps/listings/views.py:198
 msgid "Too many requests in a short time. Please try again later."
 msgstr ""
 
-#: apps/listings/views.py:195
+#: apps/listings/views.py:209
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr ""
 
-#: apps/listings/views.py:206 apps/requests/views.py:121
+#: apps/listings/views.py:220 apps/requests/views.py:121
 msgid "Request cancelled. The food is back on offer."
 msgstr ""
 
-#: apps/listings/views.py:244
+#: apps/listings/views.py:258
 msgid "Your food is live. People nearby can request it now."
 msgstr ""
 
-#: apps/listings/views.py:288
+#: apps/listings/views.py:302
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr ""
 
-#: apps/listings/views.py:301
+#: apps/listings/views.py:315
 msgid "Choose a photo first."
 msgstr ""
 
-#: apps/listings/views.py:303
+#: apps/listings/views.py:317
 msgid "Photo added."
 msgstr ""
 
-#: apps/notifications/apps.py:8 templates/dashboard/home.html:117 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:35
+#: apps/notifications/apps.py:8 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:35
 msgid "Notifications"
 msgstr ""
 
@@ -1389,15 +1433,15 @@ msgstr ""
 msgid "contact messages"
 msgstr ""
 
-#: apps/pages/views.py:78
+#: apps/pages/views.py:85
 msgid "Write a little more so we can help."
 msgstr ""
 
-#: apps/pages/views.py:83
+#: apps/pages/views.py:90
 msgid "Thank you. Your message reached the admin, who replies by email."
 msgstr ""
 
-#: apps/privacy/apps.py:8 templates/pages/privacy.html:2 templates/pages/privacy.html:7 templates/partials/footer.html:13
+#: apps/privacy/apps.py:8 templates/pages/privacy.html:2 templates/pages/privacy.html:7 templates/partials/footer.html:15
 msgid "Privacy"
 msgstr ""
 
@@ -1739,7 +1783,7 @@ msgstr ""
 msgid "The food may have been handed over or the link may be old. Fresh food is shared all day."
 msgstr ""
 
-#: templates/404.html:10
+#: templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
 msgid "Home"
 msgstr ""
 
@@ -1769,11 +1813,11 @@ msgstr ""
 msgid "member since %(since)s %(year)s"
 msgstr ""
 
-#: templates/accounts/profile.html:17 templates/pages/home.html:48
+#: templates/accounts/profile.html:17
 msgid "Food on offer now"
 msgstr ""
 
-#: templates/accounts/profile.html:21
+#: templates/accounts/profile.html:21 templates/pages/home.html:65
 msgid "Nothing on offer right now."
 msgstr ""
 
@@ -1829,7 +1873,7 @@ msgstr ""
 msgid "Two-step sign-in"
 msgstr ""
 
-#: templates/accounts/settings.html:56 templates/events/list.html:49 templates/pages/contact.html:20 templates/partials/header.html:40
+#: templates/accounts/settings.html:56 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:40
 msgid "Email address"
 msgstr ""
 
@@ -1845,7 +1889,7 @@ msgstr ""
 msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
 msgstr ""
 
-#: templates/accounts/settings.html:63 templates/dashboard/home.html:122
+#: templates/accounts/settings.html:63 templates/dashboard/home.html:127
 msgid "Show the tour again"
 msgstr ""
 
@@ -1857,16 +1901,16 @@ msgstr ""
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr ""
 
-#: templates/accounts/settings.html:68 templates/pages/privacy.html:38 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: templates/accounts/settings.html:68 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr ""
 
-#: templates/allauth/layouts/entrance.html:5 templates/pages/home.html:10
+#: templates/allauth/layouts/entrance.html:5
 msgid "Good food, nearest first."
 msgstr ""
 
-#: templates/allauth/layouts/entrance.html:6 templates/pages/home.html:11
-msgid "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask."
+#: templates/allauth/layouts/entrance.html:6
+msgid "Food and essentials, given free to the people who need them most. Nearest first, and held for you the moment you ask."
 msgstr ""
 
 #: templates/allauth/layouts/entrance.html:8
@@ -1881,11 +1925,11 @@ msgstr ""
 msgid "Vegetable box, 8 kg"
 msgstr ""
 
-#: templates/base.html:35
+#: templates/base.html:36
 msgid "Skip to content"
 msgstr ""
 
-#: templates/dashboard/_incoming.html:8 templates/dashboard/home.html:44 templates/requests/_row.html:8
+#: templates/dashboard/_incoming.html:8 templates/dashboard/home.html:49 templates/requests/_row.html:8
 #, python-format
 msgid "%(who)s asks for %(qty)s %(unit)s of %(food)s"
 msgstr ""
@@ -1902,157 +1946,153 @@ msgstr ""
 msgid "No requests waiting. New ones appear here by themselves."
 msgstr ""
 
-#: templates/dashboard/home.html:7
+#: templates/dashboard/home.html:10
 #, python-format
 msgid "Welcome back, %(name)s"
 msgstr ""
 
-#: templates/dashboard/home.html:10
+#: templates/dashboard/home.html:14
 msgid "listings live"
 msgstr ""
 
-#: templates/dashboard/home.html:11
+#: templates/dashboard/home.html:15
 msgid "requests waiting"
 msgstr ""
 
-#: templates/dashboard/home.html:12
+#: templates/dashboard/home.html:16
 msgid "meals shared so far"
 msgstr ""
 
-#: templates/dashboard/home.html:13
+#: templates/dashboard/home.html:17
 msgid "kg shared so far"
 msgstr ""
 
-#: templates/dashboard/home.html:14 templates/dashboard/home.html:26
+#: templates/dashboard/home.html:18 templates/dashboard/home.html:30
 #, python-format
 msgid "from %(n)s rating"
 msgid_plural "from %(n)s ratings"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/dashboard/home.html:19
+#: templates/dashboard/home.html:23
 msgid "Your organisation is waiting for admin approval. Until then you can browse, but not request food or publish events."
 msgstr ""
 
-#: templates/dashboard/home.html:20
+#: templates/dashboard/home.html:24
 #, python-format
 msgid "Your organisation was not approved. Reason: %(reason)s"
 msgstr ""
 
-#: templates/dashboard/home.html:20 templates/pages/privacy.html:42
+#: templates/dashboard/home.html:24 templates/pages/privacy.html:43
 msgid "Contact the admin"
 msgstr ""
 
-#: templates/dashboard/home.html:24
+#: templates/dashboard/home.html:28
 msgid "open requests"
 msgstr ""
 
-#: templates/dashboard/home.html:25
+#: templates/dashboard/home.html:29
 msgid "meals received"
 msgstr ""
 
-#: templates/dashboard/home.html:27
+#: templates/dashboard/home.html:31
 msgid "upcoming events"
 msgstr ""
 
-#: templates/dashboard/home.html:37
+#: templates/dashboard/home.html:42
 msgid "Requests waiting for you"
 msgstr ""
 
-#: templates/dashboard/home.html:40
+#: templates/dashboard/home.html:45
 msgid "Handovers to finish"
 msgstr ""
 
-#: templates/dashboard/home.html:45
+#: templates/dashboard/home.html:50
 msgid "Mark it handed over when they have the food."
 msgstr ""
 
-#: templates/dashboard/home.html:51
+#: templates/dashboard/home.html:56
 msgid "All requests"
 msgstr ""
 
-#: templates/dashboard/home.html:57 templates/events/detail.html:49
+#: templates/dashboard/home.html:62 templates/events/detail.html:49
 msgid "Edit"
 msgstr ""
 
-#: templates/dashboard/home.html:62
+#: templates/dashboard/home.html:67
 msgid "You have not shared food yet."
 msgstr ""
 
-#: templates/dashboard/home.html:62
+#: templates/dashboard/home.html:67
 msgid "Post your first listing: it takes under a minute."
 msgstr ""
 
-#: templates/dashboard/home.html:72 templates/requests/_row.html:5 templates/requests/detail.html:10
+#: templates/dashboard/home.html:77 templates/requests/_row.html:5 templates/requests/detail.html:10
 #, python-format
 msgid "%(qty)s %(unit)s of %(food)s"
 msgstr ""
 
-#: templates/dashboard/home.html:81
+#: templates/dashboard/home.html:86
 msgid "No open requests."
 msgstr ""
 
-#: templates/dashboard/home.html:81
+#: templates/dashboard/home.html:86
 msgid "Find food near you and request what you need. It is held for you at once."
 msgstr ""
 
-#: templates/dashboard/home.html:84
+#: templates/dashboard/home.html:89
 msgid "Rate your handovers"
 msgstr ""
 
-#: templates/dashboard/home.html:85
+#: templates/dashboard/home.html:90
 msgid "Rate"
 msgstr ""
 
-#: templates/dashboard/home.html:88
+#: templates/dashboard/home.html:93
 msgid "Food near you now"
 msgstr ""
 
-#: templates/dashboard/home.html:89
+#: templates/dashboard/home.html:94
 msgid "See all"
 msgstr ""
 
-#: templates/dashboard/home.html:93
-msgid "Your events"
-msgstr ""
-
-#: templates/dashboard/home.html:94 templates/events/form.html:2 templates/events/form.html:9
+#: templates/dashboard/home.html:99 templates/events/form.html:2 templates/events/form.html:9
 msgid "New event"
 msgstr ""
 
-#: templates/dashboard/home.html:96
+#: templates/dashboard/home.html:101
 msgid "No upcoming events. Publish one so volunteers and families can join."
 msgstr ""
 
-#: templates/dashboard/home.html:105 templates/listings/post.html:11 templates/pages/home.html:14
-msgid "Share surplus food"
+#: templates/dashboard/home.html:110 templates/listings/post.html:10 templates/pages/home.html:13 templates/pages/home.html:111 templates/partials/header.html:24 templates/partials/header.html:33 templates/partials/tabbar.html:5
+msgid "Share something"
 msgstr ""
 
-#: templates/dashboard/home.html:106
+#: templates/dashboard/home.html:111
 msgid "Photo, quantity, expiry. Live in under a minute."
 msgstr ""
 
-#: templates/dashboard/home.html:112
+#: templates/dashboard/home.html:117
 msgid "Nearest first. Requests are held for you at once."
 msgstr ""
 
-#: templates/dashboard/home.html:116
+#: templates/dashboard/home.html:121
 msgid "Your account"
 msgstr ""
 
-#: templates/dashboard/home.html:118 templates/partials/header.html:34 templates/requests/list.html:2 templates/requests/list.html:8
+#: templates/dashboard/home.html:123 templates/partials/header.html:34 templates/requests/list.html:2 templates/requests/list.html:8
 msgid "Requests"
 msgstr ""
 
-#: templates/dashboard/home.html:119
+#: templates/dashboard/home.html:124
 msgid "Settings and alerts"
 msgstr ""
 
-#: templates/dashboard/home.html:120 templates/feedback/home.html:9
+#: templates/dashboard/home.html:125 templates/feedback/home.html:9
 msgid "Feedback to the admin"
 msgstr ""
 
-#: templates/dashboard/home.html:121
+#: templates/dashboard/home.html:126
 msgid "My public profile"
 msgstr ""
 
@@ -2149,7 +2189,7 @@ msgstr ""
 msgid "When"
 msgstr ""
 
-#: templates/events/detail.html:39 templates/listings/post.html:31
+#: templates/events/detail.html:39 templates/listings/post.html:30
 msgid "Where"
 msgstr ""
 
@@ -2246,75 +2286,75 @@ msgstr ""
 msgid "Food drives, distributions and volunteering days run by approved NGOs across Sri Lanka."
 msgstr ""
 
-#: templates/events/list.html:10 templates/organisations/list.html:48 templates/pages/home.html:70
+#: templates/events/list.html:10 templates/organisations/list.html:54 templates/pages/home.html:129
 msgid "Community events"
 msgstr ""
 
 #: templates/events/list.html:11
-msgid "Food drives, distributions and volunteering days run by approved NGOs. Join one, or get an email when a new one is published."
+msgid "Food drives and volunteer days near you. Join one, or get an email about the next."
 msgstr ""
 
-#: templates/events/list.html:15 templates/organisations/list.html:17
+#: templates/events/list.html:21 templates/organisations/list.html:23
 msgid "All districts"
 msgstr ""
 
-#: templates/events/list.html:20
+#: templates/events/list.html:26
 msgid "All types"
 msgstr ""
 
-#: templates/events/list.html:23 templates/organisations/list.html:20
+#: templates/events/list.html:29 templates/listings/find_food.html:73 templates/organisations/list.html:26
 msgid "Show"
 msgstr ""
 
-#: templates/events/list.html:28 templates/pages/home.html:63
+#: templates/events/list.html:34 templates/pages/home.html:122
 msgid "Happening now"
 msgstr ""
 
-#: templates/events/list.html:35 templates/notifications/list.html:29 templates/requests/list.html:16
+#: templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
 msgid "Pages"
 msgstr ""
 
-#: templates/events/list.html:36 templates/notifications/list.html:30 templates/requests/list.html:17
+#: templates/events/list.html:42 templates/notifications/list.html:30 templates/requests/list.html:17
 msgid "Previous"
 msgstr ""
 
-#: templates/events/list.html:41
+#: templates/events/list.html:47
 msgid "No upcoming events here yet."
 msgstr ""
 
-#: templates/events/list.html:41
+#: templates/events/list.html:47
 msgid "Subscribe and we will email you when an NGO publishes one."
 msgstr ""
 
-#: templates/events/list.html:47
+#: templates/events/list.html:53
 msgid "Get event emails"
 msgstr ""
 
-#: templates/events/list.html:48
+#: templates/events/list.html:54
 msgid "One email when an NGO publishes a new event. Unsubscribe any time."
 msgstr ""
 
-#: templates/events/list.html:50
+#: templates/events/list.html:56
 msgid "you@example.com"
 msgstr ""
 
-#: templates/events/list.html:51 templates/pages/contact.html:29 templates/partials/report.html:10
+#: templates/events/list.html:57 templates/pages/contact.html:29 templates/partials/report.html:10
 msgid "Leave this empty"
 msgstr ""
 
-#: templates/events/list.html:52
+#: templates/events/list.html:58
 msgid "Subscribe"
 msgstr ""
 
-#: templates/events/list.html:55 templates/organisations/list.html:43
+#: templates/events/list.html:61 templates/organisations/list.html:49
 msgid "Run an organisation?"
 msgstr ""
 
-#: templates/events/list.html:56
+#: templates/events/list.html:62
 msgid "Approved NGOs publish events here and can request food for the people they serve."
 msgstr ""
 
-#: templates/events/list.html:57 templates/organisations/list.html:37 templates/organisations/list.html:45
+#: templates/events/list.html:63 templates/organisations/list.html:43 templates/organisations/list.html:51
 msgid "Register your NGO"
 msgstr ""
 
@@ -2358,7 +2398,7 @@ msgstr ""
 msgid "left"
 msgstr ""
 
-#: templates/listings/_cards.html:5
+#: templates/listings/_cards.html:7
 msgid "Show more"
 msgstr ""
 
@@ -2380,11 +2420,23 @@ msgid "Cancel my request"
 msgstr ""
 
 #: templates/listings/_request_panel.html:31
+msgid "This offer has ended."
+msgstr ""
+
+#: templates/listings/_request_panel.html:31
 msgid "This food has expired."
 msgstr ""
 
 #: templates/listings/_request_panel.html:31
+msgid "All of it has been requested. Check again later: some may come back if a request is cancelled."
+msgstr ""
+
+#: templates/listings/_request_panel.html:31
 msgid "All of this food has been requested. Check again later: some may come back if a request is cancelled."
+msgstr ""
+
+#: templates/listings/_request_panel.html:32
+msgid "Find other things"
 msgstr ""
 
 #: templates/listings/_request_panel.html:32
@@ -2412,12 +2464,20 @@ msgstr ""
 msgid "Message to the donor (optional)"
 msgstr ""
 
+#: templates/listings/_request_panel.html:49 templates/pages/about.html:44 templates/pages/home.html:75
+msgid "Ask for it"
+msgstr ""
+
 #: templates/listings/_request_panel.html:49
 msgid "Request food"
 msgstr ""
 
 #: templates/listings/_request_panel.html:52
 msgid "Your organisation can request food once the admin approves it."
+msgstr ""
+
+#: templates/listings/_request_panel.html:54
+msgid "Sign in to ask for this. It is held for you the moment you ask."
 msgstr ""
 
 #: templates/listings/_request_panel.html:54
@@ -2428,7 +2488,7 @@ msgstr ""
 msgid "Sign in to request"
 msgstr ""
 
-#: templates/listings/_request_panel.html:57 templates/listings/find_food.html:80 templates/pages/design.html:7
+#: templates/listings/_request_panel.html:57 templates/listings/find_food.html:94 templates/pages/design.html:7
 msgid "Create an account"
 msgstr ""
 
@@ -2469,7 +2529,7 @@ msgstr ""
 msgid "Whatever expires soonest comes first. Choose a district or share your location to see the nearest food first."
 msgstr ""
 
-#: templates/listings/_results.html:12 templates/listings/post.html:35
+#: templates/listings/_results.html:12 templates/listings/post.html:34
 msgid "Load the map (uses data)"
 msgstr ""
 
@@ -2493,7 +2553,7 @@ msgstr ""
 msgid "Try another district, a wider distance or fewer filters. New food is shared through the day."
 msgstr ""
 
-#: templates/listings/_results.html:21 templates/listings/find_food.html:60
+#: templates/listings/_results.html:21 templates/listings/find_food.html:74
 msgid "Clear filters"
 msgstr ""
 
@@ -2507,9 +2567,9 @@ msgstr ""
 msgid "%(qty)s %(unit)s left in %(area)s, %(district)s. Request it free on Sharing Excess."
 msgstr ""
 
-#: templates/listings/detail.html:12 templates/listings/edit.html:32
+#: templates/listings/detail.html:12
 #, python-format
-msgid "Photo %(n)s of the food"
+msgid "Photo %(n)s"
 msgstr ""
 
 #: templates/listings/detail.html:19
@@ -2524,6 +2584,10 @@ msgstr ""
 
 #: templates/listings/detail.html:25 templates/requests/detail.html:12
 msgid "see profile"
+msgstr ""
+
+#: templates/listings/detail.html:27
+msgid "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted."
 msgstr ""
 
 #: templates/listings/detail.html:27
@@ -2548,8 +2612,13 @@ msgstr ""
 msgid "%(held)s %(unit)s already requested or handed over"
 msgstr ""
 
-#: templates/listings/edit.html:19 templates/listings/post.html:40
+#: templates/listings/edit.html:19 templates/listings/post.html:39 templates/pages/about.html:34
 msgid "Private"
+msgstr ""
+
+#: templates/listings/edit.html:32
+#, python-format
+msgid "Photo %(n)s of the food"
 msgstr ""
 
 #: templates/listings/edit.html:42
@@ -2576,140 +2645,148 @@ msgstr ""
 msgid "Close listing"
 msgstr ""
 
+#: templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/find_food.html:11 templates/pages/home.html:12 templates/pages/home.html:101
+msgid "Find food and essentials"
+msgstr ""
+
 #: templates/listings/find_food.html:4
-msgid "Surplus food shared near you in Sri Lanka: meals, bread, vegetables and more, nearest first."
+msgid "Free food and essentials near you in Sri Lanka: meals, groceries, clothes, school supplies and more, nearest first."
 msgstr ""
 
-#: templates/listings/find_food.html:11
-msgid "Filters"
+#: templates/listings/find_food.html:12
+msgid "Free, nearest first. Ask for what you need and it is held for you."
 msgstr ""
 
-#: templates/listings/find_food.html:16 templates/organisations/list.html:13
-msgid "Search"
+#: templates/listings/find_food.html:13
+msgid "What to show"
 msgstr ""
 
-#: templates/listings/find_food.html:17
-msgid "Rice, bread, vegetables…"
-msgstr ""
-
-#: templates/listings/find_food.html:20
-msgid "Near"
+#: templates/listings/find_food.html:14
+msgid "Everything"
 msgstr ""
 
 #: templates/listings/find_food.html:23
+msgid "Filters"
+msgstr ""
+
+#: templates/listings/find_food.html:28 templates/organisations/list.html:19
+msgid "Search"
+msgstr ""
+
+#: templates/listings/find_food.html:29
+msgid "Rice, bread, school books…"
+msgstr ""
+
+#: templates/listings/find_food.html:32
+msgid "Near"
+msgstr ""
+
+#: templates/listings/find_food.html:35
 msgid "Any district"
 msgstr ""
 
-#: templates/listings/find_food.html:29
+#: templates/listings/find_food.html:41
 msgid "Finding you…"
 msgstr ""
 
-#: templates/listings/find_food.html:29
+#: templates/listings/find_food.html:41
 msgid "Location not available. Choose a district instead."
 msgstr ""
 
-#: templates/listings/find_food.html:30
+#: templates/listings/find_food.html:42
 msgid "Using my location"
 msgstr ""
 
-#: templates/listings/find_food.html:30
+#: templates/listings/find_food.html:42
 msgid "Use my location"
 msgstr ""
 
-#: templates/listings/find_food.html:31
+#: templates/listings/find_food.html:43
 msgid "Your location stays in this page's address; it is not saved."
 msgstr ""
 
-#: templates/listings/find_food.html:34
+#: templates/listings/find_food.html:46
 msgid "Within"
 msgstr ""
 
-#: templates/listings/find_food.html:36
+#: templates/listings/find_food.html:48
 msgid "Any distance"
 msgstr ""
 
-#: templates/listings/find_food.html:37
+#: templates/listings/find_food.html:49
 #, python-format
 msgid "%(r)s km"
 msgstr ""
 
-#: templates/listings/find_food.html:41
-msgid "Food"
-msgstr ""
-
-#: templates/listings/find_food.html:49
+#: templates/listings/find_food.html:62
 msgid "How"
 msgstr ""
 
-#: templates/listings/find_food.html:51
+#: templates/listings/find_food.html:64
 msgid "Any"
 msgstr ""
 
-#: templates/listings/find_food.html:59
-msgid "Show food"
-msgstr ""
-
-#: templates/listings/find_food.html:67 templates/listings/find_food.html:69 templates/pages/home.html:22
+#: templates/listings/find_food.html:81 templates/listings/find_food.html:83 templates/pages/home.html:26
 msgid "Just shared"
 msgstr ""
 
-#: templates/listings/find_food.html:74
+#: templates/listings/find_food.html:88
 msgid "Nothing yet today."
 msgstr ""
 
-#: templates/listings/find_food.html:78
+#: templates/listings/find_food.html:92
 msgid "Never miss food nearby"
 msgstr ""
 
-#: templates/listings/find_food.html:79
+#: templates/listings/find_food.html:93
 msgid "Create a free account to request food and get alerts for your district."
 msgstr ""
 
-#: templates/listings/post.html:2 templates/listings/post.html:48 templates/partials/header.html:24 templates/partials/header.html:33 templates/requests/list.html:23
+#: templates/listings/post.html:2 templates/listings/post.html:47 templates/requests/list.html:23
 msgid "Post food"
 msgstr ""
 
-#: templates/listings/post.html:12
+#: templates/listings/post.html:11
 msgid "It goes live at once, nearest people first. Takes under a minute."
 msgstr ""
 
-#: templates/listings/post.html:16
+#: templates/listings/post.html:15
 msgid "The food"
 msgstr ""
 
-#: templates/listings/post.html:34
+#: templates/listings/post.html:33
 msgid "Pickup point (optional)"
 msgstr ""
 
-#: templates/listings/post.html:35
+#: templates/listings/post.html:34
 msgid "Map: tap to mark the pickup point"
 msgstr ""
 
-#: templates/listings/post.html:36
+#: templates/listings/post.html:35
 msgid "Tap the map to mark the spot. Others only ever see the area within about 1 km."
 msgstr ""
 
-#: templates/listings/post.html:40
+#: templates/listings/post.html:39
 msgid "Shown only after you accept a request."
 msgstr ""
 
-#: templates/listings/post.html:53
+#: templates/listings/post.html:52
 msgid "Tips for quick pickups"
 msgstr ""
 
-#: templates/listings/post.html:55
+#: templates/listings/post.html:54
 msgid "A clear photo gets food collected sooner."
 msgstr ""
 
-#: templates/listings/post.html:56
+#: templates/listings/post.html:55
 msgid "Give an honest expiry time. The listing leaves the site when it passes."
 msgstr ""
 
-#: templates/listings/post.html:57
+#: templates/listings/post.html:56
 msgid "Say if people should bring containers."
 msgstr ""
 
-#: templates/listings/post.html:58
+#: templates/listings/post.html:57
 msgid "Answer requests quickly: food is held for each person until you do."
 msgstr ""
 
@@ -2761,119 +2838,191 @@ msgstr ""
 msgid "No upcoming events right now."
 msgstr ""
 
-#: templates/organisations/list.html:2 templates/organisations/list.html:4 templates/partials/footer.html:10 templates/partials/nav_links.html:4
+#: templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/home.html:113 templates/partials/footer.html:12 templates/partials/nav_links.html:5
 msgid "NGOs"
 msgstr ""
 
 #: templates/organisations/list.html:3
-msgid "Approved organisations that collect and share surplus food across Sri Lanka."
+msgid "Approved organisations fighting hunger and poverty across Sri Lanka."
 msgstr ""
 
-#: templates/organisations/list.html:9 templates/pages/about.html:14
+#: templates/organisations/list.html:9
 msgid "Organisations"
 msgstr ""
 
 #: templates/organisations/list.html:10
-msgid "NGOs approved by the admin. They request food for the people they serve and run community events."
+msgid "Approved groups fighting hunger and poverty, and the people they serve."
 msgstr ""
 
-#: templates/organisations/list.html:14
+#: templates/organisations/list.html:20
 msgid "Search organisations"
 msgstr ""
 
-#: templates/organisations/list.html:36
+#: templates/organisations/list.html:42
 msgid "No organisations here yet."
 msgstr ""
 
-#: templates/organisations/list.html:36
+#: templates/organisations/list.html:42
 msgid "Try another district, or register your own organisation."
 msgstr ""
 
-#: templates/organisations/list.html:41
+#: templates/organisations/list.html:47
 msgid "approved organisations"
 msgstr ""
 
-#: templates/organisations/list.html:44
+#: templates/organisations/list.html:50
 msgid "Register as an NGO. Once the admin approves you, you can request food for the people you serve and publish events."
 msgstr ""
 
-#: templates/organisations/list.html:49
+#: templates/organisations/list.html:55
 msgid "Food drives, distributions and volunteering days run by these organisations."
 msgstr ""
 
-#: templates/organisations/list.html:50 templates/pages/home.html:72
+#: templates/organisations/list.html:56 templates/pages/home.html:131
 msgid "See events"
 msgstr ""
 
-#: templates/pages/about.html:2 templates/pages/about.html:4 templates/partials/footer.html:11 templates/partials/nav_links.html:5
+#: templates/pages/about.html:3 templates/pages/about.html:5 templates/partials/footer.html:13 templates/partials/nav_links.html:6
 msgid "About"
 msgstr ""
 
-#: templates/pages/about.html:3
-msgid "Why Sharing Excess exists and how it works: surplus food in Sri Lanka, shared nearest first."
+#: templates/pages/about.html:4
+msgid "Sharing Excess fights hunger and poverty in Sri Lanka: food and essentials, given free to the people who need them most, nearest first."
 msgstr ""
 
-#: templates/pages/about.html:9
-msgid "About Sharing Excess"
+#: templates/pages/about.html:10 templates/pages/home.html:8
+msgid "Fighting world hunger and poverty"
 msgstr ""
 
-#: templates/pages/about.html:10
-msgid "Good food is thrown away every day in Sri Lanka while people nearby go without. Sharing Excess connects the two, nearest first, before the food spoils."
+#: templates/pages/about.html:11
+msgid "No one should go without"
 msgstr ""
 
-#: templates/pages/about.html:11 templates/pages/home.html:76
-msgid "How it works"
+#: templates/pages/about.html:11
+msgid "food or the basics."
 msgstr ""
 
 #: templates/pages/about.html:12
-msgid "Restaurants, hotels, bakeries, temples and homes post surplus food with a photo, how much there is and when it expires. People nearby see it first: in their own district, then neighbouring districts. When someone requests food it is held for them at once, so nobody is promised the same portion twice."
+msgid "We connect people who can give with people who need it most. Free, nearby, person to person."
 msgstr ""
 
-#: templates/pages/about.html:13
-msgid "The donor accepts or declines. Only after acceptance do the two see each other's phone number and the pickup address, and arrange pickup or delivery. Afterwards each rates the other, so reliable people stand out."
+#: templates/pages/about.html:20
+msgid "1 in 11"
 msgstr ""
 
-#: templates/pages/about.html:15
-msgid "NGOs register like everyone else; the admin checks each one before it can request food or publish community events such as food drives and distributions."
+#: templates/pages/about.html:20
+msgid "people in the world face hunger (UN, 2024)"
 msgstr ""
 
-#: templates/pages/about.html:16
-msgid "What Sharing Excess does not do"
+#: templates/pages/about.html:21
+msgid "meals shared here"
 msgstr ""
 
-#: templates/pages/about.html:17
-msgid "It does not inspect food, transport it or take part in handovers. Donors confirm their food is safe; recipients use their own judgement. Anyone can report a listing, person or event that looks wrong."
+#: templates/pages/about.html:22
+msgid "districts covered"
 msgstr ""
 
-#: templates/pages/about.html:18
-msgid "In three languages"
-msgstr ""
-
-#: templates/pages/about.html:19
-msgid "Everything works in English, Sinhala and Tamil, on phones and computers, in light and dark themes."
+#: templates/pages/about.html:23 templates/pages/home.html:39
+msgid "Rs 0"
 msgstr ""
 
 #: templates/pages/about.html:23
-msgid "listings on offer now"
+msgid "no money, ever"
 msgstr ""
 
-#: templates/pages/about.html:24 templates/pages/home.html:17
-msgid "meals shared"
+#: templates/pages/about.html:29
+msgid "What we stand for"
 msgstr ""
 
-#: templates/pages/about.html:25 templates/pages/home.html:19
-msgid "approved NGOs"
+#: templates/pages/about.html:29
+msgid "Four promises"
 msgstr ""
 
-#: templates/pages/about.html:28
-msgid "Questions or ideas?"
+#: templates/pages/about.html:31 templates/pages/home.html:19
+msgid "Nearest first"
 msgstr ""
 
-#: templates/pages/about.html:29 templates/pages/contact.html:9
+#: templates/pages/about.html:31
+msgid "Less travel, fresher food."
+msgstr ""
+
+#: templates/pages/about.html:32
+msgid "Fair for all"
+msgstr ""
+
+#: templates/pages/about.html:32
+msgid "Held for you the moment you ask."
+msgstr ""
+
+#: templates/pages/about.html:33
+msgid "Free"
+msgstr ""
+
+#: templates/pages/about.html:33
+msgid "No money involved, ever."
+msgstr ""
+
+#: templates/pages/about.html:34
+msgid "Contact details only after a yes."
+msgstr ""
+
+#: templates/pages/about.html:41 templates/pages/home.html:72
+msgid "How it works"
+msgstr ""
+
+#: templates/pages/about.html:41 templates/pages/home.html:72
+msgid "Three steps. No money."
+msgstr ""
+
+#: templates/pages/about.html:43 templates/pages/home.html:74
+msgid "Post it"
+msgstr ""
+
+#: templates/pages/about.html:43 templates/pages/home.html:74
+msgid "A photo, how much, until when."
+msgstr ""
+
+#: templates/pages/about.html:44 templates/pages/home.html:75
+msgid "It is held for you at once."
+msgstr ""
+
+#: templates/pages/about.html:45 templates/pages/home.html:76
+msgid "Pass it on"
+msgstr ""
+
+#: templates/pages/about.html:45 templates/pages/home.html:76
+msgid "Meet, hand it over, say thanks."
+msgstr ""
+
+#: templates/pages/about.html:47
+msgid "Sharing Excess does not inspect, carry or hand over anything. Donors confirm things are safe; anyone can report what looks wrong."
+msgstr ""
+
+#: templates/pages/about.html:54
+msgid "Induwara Ihalavithana, who created Sharing Excess"
+msgstr ""
+
+#: templates/pages/about.html:56
+msgid "Created by"
+msgstr ""
+
+#: templates/pages/about.html:58
+msgid "“Hunger and poverty shrink when neighbours share.”"
+msgstr ""
+
+#: templates/pages/about.html:59
+msgid "Designed and built in Sri Lanka, in English, Sinhala and Tamil."
+msgstr ""
+
+#: templates/pages/about.html:60 templates/pages/contact.html:9
 msgid "Contact us"
 msgstr ""
 
-#: templates/pages/contact.html:2 templates/pages/contact.html:4 templates/partials/footer.html:12 templates/requests/detail.html:64
+#: templates/pages/about.html:60
+msgid "My other projects"
+msgstr ""
+
+#: templates/pages/contact.html:2 templates/pages/contact.html:4 templates/partials/footer.html:14 templates/requests/detail.html:64
 msgid "Contact"
 msgstr ""
 
@@ -2910,163 +3059,220 @@ msgid "Sign out"
 msgstr ""
 
 #: templates/pages/home.html:2
-msgid "Sharing Excess · Good food, nearest first"
+msgid "Sharing Excess · Food and essentials for people who need them most"
 msgstr ""
 
 #: templates/pages/home.html:9
+msgid "Share food and essentials."
+msgstr ""
+
+#: templates/pages/home.html:9
+msgid "Fight hunger and poverty."
+msgstr ""
+
+#: templates/pages/home.html:10
+msgid "Give what you can spare to the people who need it most, close to home. No money involved, ever."
+msgstr ""
+
+#: templates/pages/home.html:18
 #, python-format
 msgid "<b class=\"num\">%(n)s</b> listing shared right now across %(d)s districts"
 msgid_plural "<b class=\"num\">%(n)s</b> listings shared right now across %(d)s districts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/pages/home.html:18
-msgid "kg kept from waste"
+#: templates/pages/home.html:19
+msgid "Your district, then next door"
 msgstr ""
 
-#: templates/pages/home.html:27
-msgid "Nothing yet today. Be the first to share."
+#: templates/pages/home.html:20
+#, python-format
+msgid "100%% free"
 msgstr ""
 
-#: templates/pages/home.html:31
-msgid "listings now"
-msgstr ""
-
-#: templates/pages/home.html:31 templates/pages/home.html:34
-msgid "Food available now"
-msgstr ""
-
-#: templates/pages/home.html:35
-msgid "Most"
+#: templates/pages/home.html:20
+msgid "No money involved"
 msgstr ""
 
 #: templates/pages/home.html:36
-msgid "Some"
+msgid "meals shared"
 msgstr ""
 
 #: templates/pages/home.html:37
-msgid "None yet"
+msgid "families helped"
 msgstr ""
 
 #: templates/pages/home.html:38
-#, python-format
-msgid "You (%(d)s)"
+msgid "essentials passed on"
 msgstr ""
 
 #: templates/pages/home.html:39
-msgid "Tap a district to see its food."
+msgid "money changes hands"
 msgstr ""
 
-#: templates/pages/home.html:48
+#: templates/pages/home.html:46
+msgid "What people share"
+msgstr ""
+
+#: templates/pages/home.html:46
+msgid "Something for every home"
+msgstr ""
+
+#: templates/pages/home.html:47
+msgid "See everything"
+msgstr ""
+
+#: templates/pages/home.html:59
 #, python-format
-msgid "Food near %(d)s"
+msgid "Near %(d)s"
 msgstr ""
 
-#: templates/pages/home.html:49
+#: templates/pages/home.html:59
+msgid "On offer now"
+msgstr ""
+
+#: templates/pages/home.html:60
 #, python-format
 msgid "See %(n)s listing"
 msgid_plural "See all %(n)s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/pages/home.html:54
-msgid "No food on offer right now."
+#: templates/pages/home.html:65
+msgid "People share through the day. Create an account to get alerts for your district."
 msgstr ""
 
-#: templates/pages/home.html:54
-msgid "Donors share through the day. Create an account to get alerts for your district."
+#: templates/pages/home.html:83
+msgid "Across the island"
 msgstr ""
 
-#: templates/pages/home.html:63
-msgid "Next event"
+#: templates/pages/home.html:83
+msgid "Shared near you, right now"
 msgstr ""
 
-#: templates/pages/home.html:66
-msgid "See the event"
+#: templates/pages/home.html:86
+msgid "listings now"
 msgstr ""
 
-#: templates/pages/home.html:66
-msgid "All events"
-msgstr ""
-
-#: templates/pages/home.html:71
-msgid "NGOs run food drives and distributions here. Subscribe to hear about the next one."
-msgstr ""
-
-#: templates/pages/home.html:78
-msgid "A donor posts food"
-msgstr ""
-
-#: templates/pages/home.html:78
-msgid "Photo, quantity and when it expires. Takes under a minute."
-msgstr ""
-
-#: templates/pages/home.html:79
-msgid "You request what you need"
-msgstr ""
-
-#: templates/pages/home.html:79
-msgid "It is held for you at once; nobody else can take it."
-msgstr ""
-
-#: templates/pages/home.html:80
-msgid "The donor accepts"
-msgstr ""
-
-#: templates/pages/home.html:80
-msgid "Only then do you see the address and phone number."
-msgstr ""
-
-#: templates/pages/home.html:81
-msgid "Pick it up, then rate each other"
-msgstr ""
-
-#: templates/pages/home.html:81
-msgid "Ratings help reliable people stand out."
+#: templates/pages/home.html:86
+msgid "Food available now"
 msgstr ""
 
 #: templates/pages/home.html:89
+msgid "Things to share now"
+msgstr ""
+
+#: templates/pages/home.html:90
+msgid "Provinces"
+msgstr ""
+
+#: templates/pages/home.html:91
+#, python-format
+msgid "You (%(d)s)"
+msgstr ""
+
+#: templates/pages/home.html:92
+msgid "Tap a district to see what is there."
+msgstr ""
+
+#: templates/pages/home.html:100
+msgid "Nothing yet today. Be the first to share."
+msgstr ""
+
+#: templates/pages/home.html:109
+msgid "Join in"
+msgstr ""
+
+#: templates/pages/home.html:109
+msgid "Which one are you?"
+msgstr ""
+
+#: templates/pages/home.html:111
+msgid "I can give"
+msgstr ""
+
+#: templates/pages/home.html:111
+msgid "Food, clothes, books, things for home."
+msgstr ""
+
+#: templates/pages/home.html:112
+msgid "I need help"
+msgstr ""
+
+#: templates/pages/home.html:112
+msgid "Free, near you, nothing to pay."
+msgstr ""
+
+#: templates/pages/home.html:112 templates/partials/footer.html:10 templates/partials/nav_links.html:3 templates/partials/tabbar.html:4
+msgid "Find"
+msgstr ""
+
+#: templates/pages/home.html:113
+msgid "We're an NGO"
+msgstr ""
+
+#: templates/pages/home.html:113
+msgid "Food drives, volunteers, reaching more people."
+msgstr ""
+
+#: templates/pages/home.html:122
+msgid "Next event"
+msgstr ""
+
+#: templates/pages/home.html:125
+msgid "See the event"
+msgstr ""
+
+#: templates/pages/home.html:125
+msgid "All events"
+msgstr ""
+
+#: templates/pages/home.html:130
+msgid "NGOs run food drives and distributions here. Subscribe to hear about the next one."
+msgstr ""
+
+#: templates/pages/home.html:135
 msgid "Questions people ask"
 msgstr ""
 
-#: templates/pages/home.html:91
+#: templates/pages/home.html:137
 msgid "Does it cost anything?"
 msgstr ""
 
-#: templates/pages/home.html:91
-msgid "No. Food on Sharing Excess is free, and so is the account."
+#: templates/pages/home.html:137
+msgid "No. Everything on Sharing Excess is free, and so is the account. No money changes hands."
 msgstr ""
 
-#: templates/pages/home.html:92
-msgid "Who can request food?"
+#: templates/pages/home.html:138
+msgid "Who can ask for things?"
 msgstr ""
 
-#: templates/pages/home.html:92
+#: templates/pages/home.html:138
 msgid "Anyone with a recipient account, and NGOs once the admin has approved them."
 msgstr ""
 
-#: templates/pages/home.html:93
+#: templates/pages/home.html:139
 msgid "Is my address shown to everyone?"
 msgstr ""
 
-#: templates/pages/home.html:93
+#: templates/pages/home.html:139
 msgid "No. Donors' exact pickup places and phone numbers are shown only to the person whose request they accept. Maps show an area of about 1 km."
 msgstr ""
 
-#: templates/pages/home.html:94
-msgid "Who checks that the food is safe?"
+#: templates/pages/home.html:140
+msgid "Who checks that things are safe?"
 msgstr ""
 
-#: templates/pages/home.html:94
-msgid "Donors confirm their food is safe to eat and not expired. Sharing Excess does not inspect food, so use your own judgement and report anything unsafe."
+#: templates/pages/home.html:140
+msgid "Donors confirm that food is safe to eat and items are clean and in good condition. Sharing Excess does not inspect anything, so use your own judgement and report anything unsafe."
 msgstr ""
 
-#: templates/pages/home.html:95
+#: templates/pages/home.html:141
 msgid "What if I can't collect it?"
 msgstr ""
 
-#: templates/pages/home.html:95
-msgid "Cancel your request so the food goes back on offer for someone else."
+#: templates/pages/home.html:141
+msgid "Cancel your request so it goes back on offer for someone else."
 msgstr ""
 
 #: templates/pages/offline.html:7 templates/pages/offline.html:15
@@ -3102,7 +3308,7 @@ msgid "Your account: name, email address, role, district and, if you add it, a p
 msgstr ""
 
 #: templates/pages/privacy.html:12
-msgid "What you post: food listings with photos, pickup address and phone; requests, ratings, reports and feedback."
+msgid "What you post: listings of food or essentials with photos, pickup address and phone; requests, ratings, reports and feedback."
 msgstr ""
 
 #: templates/pages/privacy.html:13
@@ -3122,74 +3328,78 @@ msgid "Everyone sees listings with their town and district, a map area of about 
 msgstr ""
 
 #: templates/pages/privacy.html:19
-msgid "A donor's exact pickup address and phone number, and a recipient's phone number and email, are shared only between the two people in an accepted request."
+msgid "Your profile photo, if you add one, is shown with your name wherever your name appears."
 msgstr ""
 
 #: templates/pages/privacy.html:20
-msgid "The admin sees accounts and records to approve NGOs, handle reports and keep the platform safe. Admin actions are logged."
+msgid "A donor's exact pickup address and phone number, and a recipient's phone number and email, are shared only between the two people in an accepted request."
 msgstr ""
 
 #: templates/pages/privacy.html:21
+msgid "The admin sees accounts and records to approve NGOs, handle reports and keep the platform safe. Admin actions are logged."
+msgstr ""
+
+#: templates/pages/privacy.html:22
 msgid "We never sell your data or share it with advertisers."
 msgstr ""
 
-#: templates/pages/privacy.html:23
+#: templates/pages/privacy.html:24
 msgid "How long we keep it"
 msgstr ""
 
-#: templates/pages/privacy.html:25 templates/privacy/home.html:54
-msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+#: templates/pages/privacy.html:26
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered."
 msgstr ""
 
-#: templates/pages/privacy.html:26 templates/privacy/home.html:55
-msgid "Food photos: removed 90 days after the listing expires or is closed."
+#: templates/pages/privacy.html:27
+msgid "Listing photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
-#: templates/pages/privacy.html:27 templates/privacy/home.html:56
+#: templates/pages/privacy.html:28 templates/privacy/home.html:56
 msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
 msgstr ""
 
-#: templates/pages/privacy.html:28 templates/privacy/home.html:57
+#: templates/pages/privacy.html:29 templates/privacy/home.html:57
 msgid "Your data download: 48 hours, then the file is deleted."
 msgstr ""
 
-#: templates/pages/privacy.html:29
+#: templates/pages/privacy.html:30
 msgid "Your account: until you delete it."
 msgstr ""
 
-#: templates/pages/privacy.html:31
+#: templates/pages/privacy.html:32
 msgid "Your rights"
 msgstr ""
 
-#: templates/pages/privacy.html:33
+#: templates/pages/privacy.html:34
 msgid "Correct: change your name, phone, district and photo in your settings at any time."
 msgstr ""
 
-#: templates/pages/privacy.html:34
+#: templates/pages/privacy.html:35
 msgid "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once."
 msgstr ""
 
-#: templates/pages/privacy.html:35
+#: templates/pages/privacy.html:36
 msgid "Download: get everything we hold about you as a file, usually within a minute."
 msgstr ""
 
-#: templates/pages/privacy.html:36
+#: templates/pages/privacy.html:37
 msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."
 msgstr ""
 
-#: templates/pages/privacy.html:39
+#: templates/pages/privacy.html:40
 msgid "Sign in and open Settings, then “Privacy and your data”."
 msgstr ""
 
-#: templates/pages/privacy.html:40
+#: templates/pages/privacy.html:41
 msgid "Cookies"
 msgstr ""
 
-#: templates/pages/privacy.html:41
+#: templates/pages/privacy.html:42
 msgid "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies."
 msgstr ""
 
-#: templates/pages/terms.html:2 templates/partials/footer.html:14
+#: templates/pages/terms.html:2 templates/partials/footer.html:16
 msgid "Terms"
 msgstr ""
 
@@ -3202,11 +3412,11 @@ msgid "Terms of use"
 msgstr ""
 
 #: templates/pages/terms.html:8
-msgid "Sharing Excess is a free place to offer and request surplus food. By using it you agree to these rules."
+msgid "Sharing Excess is a free place to offer and ask for food and essentials. No money changes hands. By using it you agree to these rules."
 msgstr ""
 
 #: templates/pages/terms.html:9
-msgid "Sharing food"
+msgid "Sharing food and essentials"
 msgstr ""
 
 #: templates/pages/terms.html:11
@@ -3214,62 +3424,70 @@ msgid "Only post food that is safe to eat and not expired, and describe it hones
 msgstr ""
 
 #: templates/pages/terms.html:12
-msgid "Set an expiry time you are sure of. Listings leave the site the moment they expire."
+msgid "Only give things that are clean, safe and in good condition."
 msgstr ""
 
 #: templates/pages/terms.html:13
+msgid "Set an expiry time you are sure of. Listings leave the site the moment they expire."
+msgstr ""
+
+#: templates/pages/terms.html:14
 msgid "Answer requests promptly, and give a reason when you decline."
 msgstr ""
 
-#: templates/pages/terms.html:15
-msgid "Requesting food"
-msgstr ""
-
-#: templates/pages/terms.html:17
-msgid "Request only what you will collect. If your plans change, cancel so others can have it."
+#: templates/pages/terms.html:16
+msgid "Asking for things"
 msgstr ""
 
 #: templates/pages/terms.html:18
-msgid "Food is given free. Never sell food you received here."
+msgid "Request only what you will collect. If your plans change, cancel so others can have it."
 msgstr ""
 
 #: templates/pages/terms.html:19
-msgid "Check the food yourself before eating it."
+msgid "Everything is given free. Never sell anything you received here."
 msgstr ""
 
-#: templates/pages/terms.html:21
+#: templates/pages/terms.html:20
+msgid "Check food and items yourself before you use them."
+msgstr ""
+
+#: templates/pages/terms.html:22
 msgid "Everyone"
 msgstr ""
 
-#: templates/pages/terms.html:23
+#: templates/pages/terms.html:24
 msgid "Be respectful. Use contact details only to arrange the handover."
 msgstr ""
 
-#: templates/pages/terms.html:24
+#: templates/pages/terms.html:25
 msgid "Report anything unsafe or abusive. The admin may close listings and suspend accounts that break these rules."
 msgstr ""
 
-#: templates/pages/terms.html:26
+#: templates/pages/terms.html:27
 msgid "Responsibility"
 msgstr ""
 
-#: templates/pages/terms.html:27
-msgid "Sharing Excess connects people; it does not prepare, inspect or deliver food and is not a party to any handover. Donors and recipients are responsible for the food they share and accept."
-msgstr ""
-
-#: templates/partials/footer.html:5
-msgid "Surplus food, shared nearest first, across Sri Lanka."
+#: templates/pages/terms.html:28
+msgid "Sharing Excess connects people; it does not prepare, inspect or deliver anything and is not a party to any handover. Donors and recipients are responsible for what they share and accept."
 msgstr ""
 
 #: templates/partials/footer.html:7
+msgid "Food and essentials for people who need them most. Free, always."
+msgstr ""
+
+#: templates/partials/footer.html:9
 msgid "Site"
 msgstr ""
 
-#: templates/partials/footer.html:19
+#: templates/partials/footer.html:21
 msgid "Install the app"
 msgstr ""
 
-#: templates/partials/footer.html:21
+#: templates/partials/footer.html:26
+msgid "Made in Sri Lanka"
+msgstr ""
+
+#: templates/partials/footer.html:27
 msgid "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL."
 msgstr ""
 
@@ -3298,11 +3516,11 @@ msgid "Dark"
 msgstr ""
 
 #: templates/partials/header.html:21
-msgid "Follow my device"
+msgid "Auto"
 msgstr ""
 
 #: templates/partials/header.html:21
-msgid "Auto"
+msgid "Follow my device"
 msgstr ""
 
 #: templates/partials/header.html:27
@@ -3315,6 +3533,10 @@ msgstr ""
 
 #: templates/partials/header.html:47
 msgid "Sign up"
+msgstr ""
+
+#: templates/partials/hero_art.html:2
+msgid "Two hands passing on a basket of food, books and clothes, with a heart above"
 msgstr ""
 
 #: templates/partials/low_data_form.html:4
@@ -3339,6 +3561,14 @@ msgstr ""
 
 #: templates/partials/report.html:12
 msgid "Send report"
+msgstr ""
+
+#: templates/partials/tabbar.html:2
+msgid "Quick links"
+msgstr ""
+
+#: templates/partials/tabbar.html:7
+msgid "Me"
 msgstr ""
 
 #: templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:47 templates/privacy/home.html:49
@@ -3447,6 +3677,14 @@ msgstr ""
 
 #: templates/privacy/home.html:52
 msgid "How long we keep things"
+msgstr ""
+
+#: templates/privacy/home.html:54
+msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
+msgstr ""
+
+#: templates/privacy/home.html:55
+msgid "Food photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
 #: templates/privacy/home.html:59

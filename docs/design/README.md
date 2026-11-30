@@ -1,4 +1,13 @@
-# Design (Phase 0, for approval)
+# Design
+
+**Current design: [`refresh/`](refresh/index.html) (approved 2026-11-30).** It replaced the Phase 0 direction below after
+the owner's review: the original logo and its colours, a distinct light and dark personality, essentials next to food,
+the hunger-and-poverty mission, icons, motion and one page width for Windows scaling. Build the mock-ups with
+`python docs/design/refresh/build.py`; previews are in `refresh/preview/`. Icons: Lucide (ISC licence).
+
+---
+
+## Phase 0 design (superseded)
 
 Open **`index.html`** in this folder in a browser. Every screen has the language (EN / සිං / தமி) and theme
 (Light / Dark) switches at the top; resize the window to see phone and wide layouts. Add `?theme=dark&lang=si` to a

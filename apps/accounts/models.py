@@ -65,6 +65,13 @@ class User(AbstractUser):
     def __str__(self) -> str:
         return self.name or self.email
 
+    # There are no first and last names (AbstractUser's versions would print "None None" in the admin panel).
+    def get_full_name(self) -> str:
+        return self.name
+
+    def get_short_name(self) -> str:
+        return self.name.split(" ")[0] if self.name else ""
+
     @property
     def is_admin(self) -> bool:
         return self.role == self.Role.ADMIN

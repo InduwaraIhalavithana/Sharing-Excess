@@ -1,42 +1,110 @@
 {% extends "base.html" %}
-{% block title %}{% translate "Sharing Excess · Good food, nearest first" %}{% endblock %}
+{% block title %}{% translate "Sharing Excess · Food and essentials for people who need them most" %}{% endblock %}
 {% block head %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context": "https://schema.org", "@type": "WebSite", "name": "Sharing Excess", "url": "{{ request.scheme }}://{{ request.get_host }}/", "inLanguage": ["en", "si", "ta"], "potentialAction": {"@type": "SearchAction", "target": "{{ request.scheme }}://{{ request.get_host }}{% url 'listings:find' %}?q={query}", "query-input": "required name=query"}}</script>{% endblock %}
 {% block main %}
-<section class="band">
-  <div class="wrap split split--hero">
+<section class="home-hero">
+  <div class="wrap home-hero__grid">
     <div class="stack stack--roomy">
-      <p class="row muted font-semibold"><span class="live-dot" aria-hidden="true"></span>
-        <span>{% blocktranslate count n=numbers.listings_now with d=numbers.districts_now %}<b class="num">{{ n }}</b> listing shared right now across {{ d }} districts{% plural %}<b class="num">{{ n }}</b> listings shared right now across {{ d }} districts{% endblocktranslate %}</span></p>
-      <h1>{% translate "Good food, nearest first." %}</h1>
-      <p class="lede">{% translate "Restaurants, homes and temples share what they can't use. You see it before it spoils, and it is held for you the moment you ask." %}</p>
-      <div class="row">
-        <a class="btn btn--leaf" href="{% url 'listings:find' %}">{% translate "Find food" %}</a>
-        {% if not user.is_authenticated %}<a class="btn btn--turmeric" href="{% url 'account_signup' %}">{% translate "Share surplus food" %}</a>{% endif %}
-      </div>
-      <div class="stats">
-        <div class="stat"><span class="stat__num num" data-count-up="{{ numbers.meals_shared }}">{{ numbers.meals_shared }}</span><span class="muted">{% translate "meals shared" %}</span></div>
-        <div class="stat stat--warm"><span class="stat__num num" data-count-up="{{ numbers.kg_shared }}">{{ numbers.kg_shared }}</span><span class="muted">{% translate "kg kept from waste" %}</span></div>
-        <div class="stat stat--soon"><span class="stat__num num" data-count-up="{{ numbers.ngos }}">{{ numbers.ngos }}</span><span class="muted">{% translate "approved NGOs" %}</span></div>
-      </div>
-      <div class="panel stack stack--tight panel--snug">
-        <b class="row"><span class="live-dot" aria-hidden="true"></span> {% translate "Just shared" %}</b>
-        {% if just_shared %}
-        <ul class="ticker">
-          {% for x in just_shared %}<li><span aria-hidden="true">{{ x.emoji }}</span><a href="{% url 'listings:detail' x.pk %}">{{ x.title }}, {{ x.district.label }}</a><span class="muted">{{ x.created_at|ago }}</span></li>{% endfor %}
-        </ul>
-        {% else %}<p class="muted">{% translate "Nothing yet today. Be the first to share." %}</p>{% endif %}
+      <p class="mission" data-reveal><i>{% icon "earth" %}</i> {% translate "Fighting world hunger and poverty" %}</p>
+      <h1 data-reveal>{% translate "Share food and essentials." %}<span>{% translate "Fight hunger and poverty." %}</span></h1>
+      <p class="lede" data-reveal>{% translate "Give what you can spare to the people who need it most, close to home. No money involved, ever." %}</p>
+      <div class="row" data-reveal>
+        <a class="btn btn--leaf btn--lg" href="{% url 'listings:find' %}">{% icon "search" %} {% translate "Find food and essentials" %}</a>
+        <a class="btn btn--mango btn--lg" href="{% if user.is_authenticated %}{% url 'listings:post' %}{% else %}{% url 'account_signup' %}{% endif %}">{% icon "hand-heart" %} {% translate "Share something" %}</a>
       </div>
     </div>
-    <div class="panel panel--snug lk-map" data-food-by-district="{{ food_by_district }}"{% if my_district %} data-here="{{ my_district.slug }}"{% endif %}
-         data-label-listings="{% translate 'listings now' %}" data-label-map="{% translate 'Food available now' %}">
-      {% include "partials/map.svg" %}
-      <div class="stack stack--tight text-sm">
-        <b>{% translate "Food available now" %}</b>
-        <span class="row"><i class="key key--most"></i> {% translate "Most" %}</span>
-        <span class="row"><i class="key key--some"></i> {% translate "Some" %}</span>
-        <span class="row"><i class="key key--none"></i> {% translate "None yet" %}</span>
-        {% if my_district %}<span class="row"><i class="key key--here"></i> {% blocktranslate with d=my_district.label %}You ({{ d }}){% endblocktranslate %}</span>{% endif %}
-        <span class="muted">{% translate "Tap a district to see its food." %}</span>
+    <div class="art" data-reveal="zoom">
+      {% include "partials/hero_art.html" %}
+      <p class="float-badge fb1"><i>{% icon "sparkles" %}</i><span>{% blocktranslate count n=numbers.listings_now with d=numbers.districts_now %}<b class="num">{{ n }}</b> listing shared right now across {{ d }} districts{% plural %}<b class="num">{{ n }}</b> listings shared right now across {{ d }} districts{% endblocktranslate %}</span></p>
+      <p class="float-badge float-badge--warm fb2"><i>{% icon "map-pin" %}</i><span>{% translate "Nearest first" %}<small>{% translate "Your district, then next door" %}</small></span></p>
+      <p class="float-badge fb3"><i>{% icon "hand-coins" %}</i><span>{% translate "100% free" %}<small>{% translate "No money involved" %}</small></span></p>
+    </div>
+  </div>
+</section>
+
+{% if just_shared %}
+<div class="marquee" aria-label="{% translate 'Just shared' %}">
+  <ul class="marquee__track">
+    {% for x in just_shared %}<li><span aria-hidden="true">{{ x.emoji }}</span><a href="{% url 'listings:detail' x.pk %}">{{ x.title }}</a> <em>{{ x.district.label }}</em></li>{% endfor %}
+    {% for x in just_shared %}<li aria-hidden="true"><span>{{ x.emoji }}</span><span>{{ x.title }}</span> <em>{{ x.district.label }}</em></li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<section class="band">
+  <div class="wrap stats stats--icons" data-stagger>
+    <div class="stat stat--icon c-mango"><span class="stat__icon">{% icon "utensils" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.meals_shared }}">{{ numbers.meals_shared }}</span><span class="muted">{% translate "meals shared" %}</span></div></div>
+    <div class="stat stat--icon c-leaf"><span class="stat__icon">{% icon "heart-handshake" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.families_helped }}">{{ numbers.families_helped }}</span><span class="muted">{% translate "families helped" %}</span></div></div>
+    <div class="stat stat--icon c-sky"><span class="stat__icon">{% icon "backpack" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.essentials_shared }}">{{ numbers.essentials_shared }}</span><span class="muted">{% translate "essentials passed on" %}</span></div></div>
+    <div class="stat stat--icon c-gold"><span class="stat__icon">{% icon "hand-coins" %}</span><div><span class="stat__num">{% translate "Rs 0" %}</span><span class="muted">{% translate "money changes hands" %}</span></div></div>
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap stack">
+    <div class="head" data-reveal>
+      <div class="stack stack--tight"><p class="kicker">{% icon "sparkles" %} {% translate "What people share" %}</p><h2>{% translate "Something for every home" %}</h2>
+</div>
+      <a class="btn btn--ghost" href="{% url 'listings:find' %}">{% translate "See everything" %} {% icon "arrow-right" %}</a>
+    </div>
+    <p class="tiles-label" data-reveal>{% icon "soup" %} {% translate "Food" %}</p>
+    <div class="tiles" data-stagger>{% for value, emoji, label in food_kinds %}<a class="tile tile--{{ value }}" href="{% url 'listings:find' %}?category={{ value }}"><span class="tile__emoji" aria-hidden="true">{{ emoji }}</span><b>{{ label }}</b></a>{% endfor %}</div>
+    <p class="tiles-label" data-reveal>{% icon "gift" %} {% translate "Essentials" %}</p>
+    <div class="tiles" data-stagger>{% for value, emoji, label in essential_kinds %}<a class="tile tile--essential" href="{% url 'listings:find' %}?category={{ value }}"><span class="tile__emoji" aria-hidden="true">{{ emoji }}</span><b>{{ label }}</b></a>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack">
+    <div class="head" data-reveal>
+      <h2>{% if my_district %}{% blocktranslate with d=my_district.label %}Near {{ d }}{% endblocktranslate %}{% else %}{% translate "On offer now" %}{% endif %}</h2>
+      <a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% blocktranslate count n=numbers.listings_now %}See {{ n }} listing{% plural %}See all {{ n }}{% endblocktranslate %}</a>
+    </div>
+    {% if nearby %}
+      {% load cache %}{% cache 30 home_cards feed_version LANGUAGE_CODE low_data my_district.pk %}<div class="grid-food" data-full-rows data-stagger>{% for listing in nearby %}{% include "listings/_card.html" %}{% endfor %}</div>{% endcache %}
+    {% else %}
+      <div class="empty"><b>{% translate "Nothing on offer right now." %}</b><p class="muted">{% translate "People share through the day. Create an account to get alerts for your district." %}</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="band band--alt">
+  <div class="wrap stack stack--roomy">
+    <div class="head" data-reveal><div class="stack stack--tight"><p class="kicker">{% icon "handshake" %} {% translate "How it works" %}</p><h2>{% translate "Three steps. No money." %}</h2>
+</div></div>
+    <ol class="steps3" data-stagger>
+      <li class="c-mango"><i>{% icon "camera" %}</i><h3>{% translate "Post it" %}</h3>
+<p>{% translate "A photo, how much, until when." %}</p></li>
+      <li class="c-leaf"><i>{% icon "hand-platter" %}</i><h3>{% translate "Ask for it" %}</h3>
+<p>{% translate "It is held for you at once." %}</p></li>
+      <li class="c-gold"><i>{% icon "heart-handshake" %}</i><h3>{% translate "Pass it on" %}</h3>
+<p>{% translate "Meet, hand it over, say thanks." %}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap stack">
+    <div class="head" data-reveal><div class="stack stack--tight"><p class="kicker">{% icon "map" %} {% translate "Across the island" %}</p><h2>{% translate "Shared near you, right now" %}</h2>
+</div></div>
+    <div class="mapbox">
+      <div class="panel panel--snug lk-map" data-reveal="left" data-food-by-district="{{ food_by_district }}"{% if my_district %} data-here="{{ my_district.slug }}"{% endif %}
+           data-label-listings="{% translate 'listings now' %}" data-label-map="{% translate 'Food available now' %}">
+        {% include "partials/map.svg" %}
+        <div class="stack stack--tight text-sm">
+          <span class="row"><i class="key key--pin"></i> {% translate "Things to share now" %}</span>
+          <span class="row"><i class="key key--provinces"></i> {% translate "Provinces" %}</span>
+          {% if my_district %}<span class="row"><i class="key key--here"></i> {% blocktranslate with d=my_district.label %}You ({{ d }}){% endblocktranslate %}</span>{% endif %}
+          <span class="muted">{% translate "Tap a district to see what is there." %}</span>
+        </div>
+      </div>
+      <div class="stack">
+        {% if just_shared %}
+        <ul class="feed" data-stagger>
+          {% for x in just_shared|slice:":6" %}<li><a href="{% url 'listings:detail' x.pk %}"><span class="feed__em" aria-hidden="true">{{ x.emoji }}</span><span><b>{{ x.title }}</b><small>{{ x.area }}, {{ x.district.label }}</small></span><time datetime="{{ x.created_at|date:'c' }}">{{ x.created_at|ago }}</time></a></li>{% endfor %}
+        </ul>
+        {% else %}<p class="muted">{% translate "Nothing yet today. Be the first to share." %}</p>{% endif %}
+        <a class="btn btn--leaf" href="{% url 'listings:find' %}">{% icon "search" %} {% translate "Find food and essentials" %}</a>
       </div>
     </div>
   </div>
@@ -44,55 +112,44 @@
 
 <section class="band band--alt">
   <div class="wrap stack">
-    <div class="row row--spread">
-      <h2>{% if my_district %}{% blocktranslate with d=my_district.label %}Food near {{ d }}{% endblocktranslate %}{% else %}{% translate "Food on offer now" %}{% endif %}</h2>
-      <a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% blocktranslate count n=numbers.listings_now %}See {{ n }} listing{% plural %}See all {{ n }}{% endblocktranslate %}</a>
+    <div class="head" data-reveal><div class="stack stack--tight"><p class="kicker">{% icon "users" %} {% translate "Join in" %}</p><h2>{% translate "Which one are you?" %}</h2>
+</div></div>
+    <div class="roles" data-stagger>
+      <a class="role role--give" href="{% if user.is_authenticated %}{% url 'listings:post' %}{% else %}{% url 'account_signup' %}{% endif %}">{% icon "hand-heart" "role__big" %}<div class="stack stack--tight"><h3>{% translate "I can give" %}</h3>
+<p>{% translate "Food, clothes, books, things for home." %}</p></div><span class="role__go">{% translate "Share something" %} {% icon "arrow-right" %}</span></a>
+      <a class="role role--need" href="{% url 'listings:find' %}">{% icon "hand-platter" "role__big" %}<div class="stack stack--tight"><h3>{% translate "I need help" %}</h3>
+<p>{% translate "Free, near you, nothing to pay." %}</p></div><span class="role__go">{% translate "Find" %} {% icon "arrow-right" %}</span></a>
+      <a class="role role--ngo" href="{% url 'organisations:list' %}">{% icon "building-2" "role__big" %}<div class="stack stack--tight"><h3>{% translate "We're an NGO" %}</h3>
+<p>{% translate "Food drives, volunteers, reaching more people." %}</p></div><span class="role__go">{% translate "NGOs" %} {% icon "arrow-right" %}</span></a>
     </div>
-    {% if nearby %}
-      {% load cache %}{% cache 30 home_cards feed_version LANGUAGE_CODE low_data my_district.pk %}<div class="grid-food" data-full-rows>{% for listing in nearby %}{% include "listings/_card.html" %}{% endfor %}</div>{% endcache %}
-    {% else %}
-      <div class="empty"><b>{% translate "No food on offer right now." %}</b><p class="muted">{% translate "Donors share through the day. Create an account to get alerts for your district." %}</p></div>
-    {% endif %}
   </div>
 </section>
 
 <section class="band">
   <div class="wrap split split--detail">
     {% if event %}
-    <div class="panel stack panel--accent">
+    <div class="panel stack panel--accent" data-reveal="left">
       <p class="row">{% if event_is_now %}<span class="chip chip--warm"><span class="live-dot" aria-hidden="true"></span> {% translate "Happening now" %}</span>{% else %}<span class="chip">{% translate "Next event" %}</span>{% endif %}</p>
       <h2>{{ event.title }}</h2>
       <p class="muted">{{ event.owner.ngo_profile.org_name }} · {{ event.starts_at|when:"datetime" }} · {{ event.location }}, {{ event.district.label }}</p>
       <div class="row"><a class="btn btn--leaf btn--sm" href="{% url 'events:detail' event.pk %}">{% translate "See the event" %}</a><a class="btn btn--ghost btn--sm" href="{% url 'events:list' %}">{% translate "All events" %}</a></div>
     </div>
     {% else %}
-    <div class="panel stack panel--accent">
+    <div class="panel stack panel--accent" data-reveal="left">
       <h2>{% translate "Community events" %}</h2>
       <p class="muted">{% translate "NGOs run food drives and distributions here. Subscribe to hear about the next one." %}</p>
       <a class="btn btn--ghost btn--sm" href="{% url 'events:list' %}">{% translate "See events" %}</a>
     </div>
     {% endif %}
-    <div class="stack">
-      <h2>{% translate "How it works" %}</h2>
-      <ol class="timeline">
-        <li data-done><div><b>{% translate "A donor posts food" %}</b><p class="muted">{% translate "Photo, quantity and when it expires. Takes under a minute." %}</p></div></li>
-        <li data-done><div><b>{% translate "You request what you need" %}</b><p class="muted">{% translate "It is held for you at once; nobody else can take it." %}</p></div></li>
-        <li data-done><div><b>{% translate "The donor accepts" %}</b><p class="muted">{% translate "Only then do you see the address and phone number." %}</p></div></li>
-        <li data-now><div><b>{% translate "Pick it up, then rate each other" %}</b><p class="muted">{% translate "Ratings help reliable people stand out." %}</p></div></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="band band--alt">
-  <div class="wrap stack">
-    <h2>{% translate "Questions people ask" %}</h2>
-    <div class="faq">
-      <details><summary>{% translate "Does it cost anything?" %}</summary><p>{% translate "No. Food on Sharing Excess is free, and so is the account." %}</p></details>
-      <details><summary>{% translate "Who can request food?" %}</summary><p>{% translate "Anyone with a recipient account, and NGOs once the admin has approved them." %}</p></details>
-      <details><summary>{% translate "Is my address shown to everyone?" %}</summary><p>{% translate "No. Donors' exact pickup places and phone numbers are shown only to the person whose request they accept. Maps show an area of about 1 km." %}</p></details>
-      <details><summary>{% translate "Who checks that the food is safe?" %}</summary><p>{% translate "Donors confirm their food is safe to eat and not expired. Sharing Excess does not inspect food, so use your own judgement and report anything unsafe." %}</p></details>
-      <details><summary>{% translate "What if I can't collect it?" %}</summary><p>{% translate "Cancel your request so the food goes back on offer for someone else." %}</p></details>
+    <div class="stack" data-reveal="right">
+      <h2>{% translate "Questions people ask" %}</h2>
+      <div class="faq">
+        <details><summary>{% translate "Does it cost anything?" %}</summary><p>{% translate "No. Everything on Sharing Excess is free, and so is the account. No money changes hands." %}</p></details>
+        <details><summary>{% translate "Who can ask for things?" %}</summary><p>{% translate "Anyone with a recipient account, and NGOs once the admin has approved them." %}</p></details>
+        <details><summary>{% translate "Is my address shown to everyone?" %}</summary><p>{% translate "No. Donors' exact pickup places and phone numbers are shown only to the person whose request they accept. Maps show an area of about 1 km." %}</p></details>
+        <details><summary>{% translate "Who checks that things are safe?" %}</summary><p>{% translate "Donors confirm that food is safe to eat and items are clean and in good condition. Sharing Excess does not inspect anything, so use your own judgement and report anything unsafe." %}</p></details>
+        <details><summary>{% translate "What if I can't collect it?" %}</summary><p>{% translate "Cancel your request so it goes back on offer for someone else." %}</p></details>
+      </div>
     </div>
   </div>
 </section>

@@ -1,0 +1,2 @@
+{# A person's photo, or the first letter of their name. Pass person, and optionally cls ("avatar--big") and letter. #}
+{% if person.avatar %}<img class="avatar avatar--photo {{ cls }}" src="{{ person.avatar.url }}" alt="" loading="lazy" decoding="async">{% else %}<span class="avatar {{ cls }}" aria-hidden="true">{{ letter|default:person.name|slice:":1"|upper }}</span>{% endif %}

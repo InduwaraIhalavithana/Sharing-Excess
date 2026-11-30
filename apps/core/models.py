@@ -41,3 +41,18 @@ class AuditLog(models.Model):
 
     def __str__(self) -> str:
         return f"{self.action} {self.target_repr}"
+
+
+class ImportedRecord(models.Model):
+    """Which v2 row became which v3 row (`manage.py import_v2`). Lets the import run again without making copies."""
+
+    source = models.CharField(max_length=40)  # the v2 table
+    source_id = models.PositiveBigIntegerField()
+    target_id = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["source", "source_id"], name="imported_once")]
+
+    def __str__(self) -> str:
+        return f"{self.source}#{self.source_id} -> {self.target_id}"

@@ -16,6 +16,7 @@ from django.views.decorators.http import require_GET, require_safe
 from apps.core.ratelimit import allow, client_ip
 from apps.events.selectors import happening_now
 from apps.listings.feed_cache import feed_version
+from apps.listings.models import CATEGORY_EMOJI, ESSENTIALS, FOOD, Category
 from apps.listings.selectors import DistrictRanking, available_by_district, feed, just_shared
 from apps.pages import selectors
 from apps.pages.models import ContactMessage
@@ -33,7 +34,9 @@ def home(request: HttpRequest) -> HttpResponse:
         {
             "districts": selectors.districts_for_map(),
             "food_by_district": json.dumps(by_district),
-            "numbers": cache.get_or_set("home:numbers", selectors.home_numbers, 600),
+            "numbers": cache.get_or_set("home:numbers:v2", selectors.home_numbers, 600),
+            "food_kinds": [(c, CATEGORY_EMOJI[c], c.label) for c in Category if c in FOOD],
+            "essential_kinds": [(c, CATEGORY_EMOJI[c], c.label) for c in Category if c in ESSENTIALS],
             "nearby": feed(DistrictRanking(district))[:12],  # trimmed to whole rows in the browser
             "feed_version": version,
             "just_shared": just_shared(),

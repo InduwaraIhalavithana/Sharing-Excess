@@ -56,6 +56,10 @@ FOOD = [
         60,
         "Served at 1 pm, kept covered.",
     ),
+    ("Exercise books and pens", "school_supplies", "sets", 30, "New, for the school term. One set per child."),
+    ("Children's clothes, ages 4 to 8", "clothes", "pieces", 25, "Washed and folded, good condition."),
+    ("Kitchen pots and plates", "household", "sets", 4, "From a family that moved abroad."),
+    ("Baby nappies, sealed packs", "baby_hygiene", "packs", 8, "Size 3, unopened."),
 ]
 PLACES = {
     "kandy": ["Peradeniya", "Katugastota", "Kandy town"],

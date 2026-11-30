@@ -1,4 +1,5 @@
 from decimal import Decimal
+from typing import Any
 
 from django.conf import settings
 from django.contrib.gis.db import models
@@ -21,7 +22,25 @@ class Category(models.TextChoices):
     DAIRY_EGGS = "dairy_eggs", _("Dairy and eggs")
     PACKAGED = "packaged", _("Packaged food")
     BEVERAGES = "beverages", _("Drinks")
+    # Essentials: everyday things people go without in poverty. Same request and handover flow as food.
+    CLOTHES = "clothes", _("Clothes")
+    SCHOOL_SUPPLIES = "school_supplies", _("School supplies")
+    HOUSEHOLD = "household", _("Household items")
+    BABY_HYGIENE = "baby_hygiene", _("Baby and hygiene")
     OTHER = "other", _("Other")
+
+
+ESSENTIALS = frozenset({Category.CLOTHES, Category.SCHOOL_SUPPLIES, Category.HOUSEHOLD, Category.BABY_HYGIENE})
+FOOD = frozenset(Category.values) - ESSENTIALS - {Category.OTHER}
+
+
+def grouped_categories() -> list[tuple[Any, list[tuple[str, Any]]]]:
+    """Category choices in two groups, for <optgroup> and the find-page tabs."""
+    return [
+        (_("Food"), [(c.value, c.label) for c in Category if c in FOOD]),
+        (_("Essentials"), [(c.value, c.label) for c in Category if c in ESSENTIALS]),
+        (_("Other"), [(Category.OTHER.value, Category.OTHER.label)]),
+    ]
 
 
 # Shown on a card when the donor's photo is still loading or missing.
@@ -33,7 +52,11 @@ CATEGORY_EMOJI: dict[str, str] = {
     Category.DAIRY_EGGS: "🥚",
     Category.PACKAGED: "📦",
     Category.BEVERAGES: "🥤",
-    Category.OTHER: "🍽️",
+    Category.CLOTHES: "👕",
+    Category.SCHOOL_SUPPLIES: "📚",
+    Category.HOUSEHOLD: "🍳",
+    Category.BABY_HYGIENE: "🍼",
+    Category.OTHER: "🎁",
 }
 
 
@@ -49,6 +72,8 @@ class Unit(models.TextChoices):
     BOXES = "boxes", _("boxes")
     LOAVES = "loaves", _("loaves")
     MEALS = "meals", _("meals")
+    SETS = "sets", _("sets")
+    BAGS = "bags", _("bags")
 
 
 class Fulfilment(models.TextChoices):
@@ -58,7 +83,7 @@ class Fulfilment(models.TextChoices):
 
 
 class Listing(models.Model):
-    """One post of surplus food. `quantity_available` is what nobody holds yet; requests hold the rest."""
+    """One post of food or essentials. `quantity_available` is what nobody holds yet; requests hold the rest."""
 
     class Status(models.TextChoices):
         ACTIVE = "active", _("Available")
@@ -130,7 +155,11 @@ class Listing(models.Model):
 
     @property
     def emoji(self) -> str:
-        return CATEGORY_EMOJI.get(self.category, "🍽️")
+        return CATEGORY_EMOJI.get(self.category, "🎁")
+
+    @property
+    def is_essential(self) -> bool:
+        return self.category in ESSENTIALS
 
     @property
     def shelf_minutes(self) -> int:

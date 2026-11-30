@@ -13,7 +13,7 @@ def steps_for(role: str, ngo_approved: bool = False) -> list[dict[str, str]]:
                 "target": "post-button",
                 "title": _("Share food"),
                 "body": _(
-                    "Post surplus food with a photo, how much there is and when it expires. It goes live at once."
+                    "Share food or essentials with a photo, how much there is and until when. It goes live at once."
                 ),
             },
             {
@@ -46,6 +46,14 @@ def steps_for(role: str, ngo_approved: bool = False) -> list[dict[str, str]]:
             "body": _("Follow each request here. The pickup address and phone appear once the donor accepts."),
         },
     ]
+    if role == User.Role.NGO and ngo_approved:
+        steps.append(
+            {
+                "target": "my-events",
+                "title": _("Your events"),
+                "body": _("Publish food drives and volunteer days here. People can join, and you see who is coming."),
+            }
+        )
     if role == User.Role.NGO and not ngo_approved:
         steps.insert(
             0,

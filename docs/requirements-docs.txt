@@ -1,0 +1,2 @@
+# Documentation site (mkdocs.yml). Kept apart from the app's locked dependencies.
+mkdocs-material==9.8.2

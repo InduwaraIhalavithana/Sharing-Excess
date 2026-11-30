@@ -1,7 +1,9 @@
 import json
 
 from django import template
+from django.templatetags.static import static
 from django.utils import timezone
+from django.utils.html import escape
 from django.utils.safestring import mark_safe
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
@@ -142,3 +144,11 @@ def time_units() -> str:
         ensure_ascii=False,
     )
     return mark_safe(data.replace("<", "\\u003c"))  # noqa: S308  our own strings, "<" escaped for <script>
+
+
+# ---------- Icons ----------
+# Lucide icons (ISC licence, static/img/LICENSE-lucide.txt) in one cached sprite file.
+@register.simple_tag
+def icon(name: str, cls: str = "icon") -> str:
+    href = f"{static('img/icons.svg')}#i-{escape(name)}"
+    return mark_safe(f'<svg class="{escape(cls)}" aria-hidden="true" focusable="false"><use href="{href}"/></svg>')  # noqa: S308

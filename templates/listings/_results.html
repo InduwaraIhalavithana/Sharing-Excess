@@ -1,6 +1,6 @@
 <div id="results" class="stack" aria-live="polite">
   <div class="row row--spread">
-    <h1 class="results__title">{% blocktranslate count n=total %}{{ n }} listing{% plural %}{{ n }} listings{% endblocktranslate %}{% if filters.radius %} · {% blocktranslate with km=filters.radius %}within {{ km }} km{% endblocktranslate %}{% endif %}</h1>
+    <h2 class="results__title">{% blocktranslate count n=total %}{{ n }} listing{% plural %}{{ n }} listings{% endblocktranslate %}{% if filters.radius %} · {% blocktranslate with km=filters.radius %}within {{ km }} km{% endblocktranslate %}{% endif %}</h2>
     <nav class="seg" aria-label="{% translate 'View' %}">
       <a class="seg__item" href="{% query view="list" page=None %}"{% if filters.view == "list" %} aria-current="true"{% endif %}>{% translate "List" %}</a>
       <a class="seg__item" href="{% query view="map" page=None %}"{% if filters.view == "map" %} aria-current="true"{% endif %}>{% translate "Map" %}</a>

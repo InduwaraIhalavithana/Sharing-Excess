@@ -27,7 +27,7 @@ from apps.geo.models import District
 from apps.listings import selectors
 from apps.listings.feed_cache import feed_version
 from apps.listings.forms import LOCAL_INPUT, ListingEditForm, ListingForm
-from apps.listings.models import Category, Fulfilment, Listing
+from apps.listings.models import ESSENTIALS, FOOD, Category, Fulfilment, Listing, grouped_categories
 from apps.listings.services import add_image, create_listing, remove_image, update_listing
 from apps.organisations.selectors import can_request_food
 from apps.privacy import services as privacy
@@ -51,12 +51,14 @@ class Filters:
     fulfilment: str = ""
     query: str = ""
     view: str = "list"
+    kind: str = ""  # "food", "essentials" or "" for everything
 
     @classmethod
     def from_request(cls, request: HttpRequest) -> "Filters":
         get = request.GET
         f = cls(view="map" if get.get("view") == "map" else "list", query=get.get("q", "").strip()[:80])
         f.categories = [c for c in get.getlist("category") if c in Category.values]
+        f.kind = get.get("kind", "") if get.get("kind") in ("food", "essentials") else ""
         f.fulfilment = get.get("fulfilment", "") if get.get("fulfilment") in Fulfilment.values else ""
         try:
             lat, lng = float(get.get("lat", "")), float(get.get("lng", ""))
@@ -75,13 +77,14 @@ class Filters:
 
     def queryset(self):
         ranking = selectors.ranking_for(point=self.point, district=self.near, radius_km=self.radius)
-        return selectors.feed(
-            ranking, category=self.categories or None, fulfilment=self.fulfilment or None, query=self.query
-        )
+        categories = self.categories or None
+        if categories is None and self.kind:
+            categories = sorted(FOOD if self.kind == "food" else ESSENTIALS)
+        return selectors.feed(ranking, category=categories, fulfilment=self.fulfilment or None, query=self.query)
 
     @property
     def active(self) -> bool:
-        return bool(self.categories or self.fulfilment or self.query or self.radius)
+        return bool(self.categories or self.fulfilment or self.query or self.radius or self.kind)
 
 
 @require_safe
@@ -103,6 +106,7 @@ def find_food(request: HttpRequest) -> HttpResponse:
         "total": page.paginator.count,
         "districts": District.objects.only("slug", "name", "name_si", "name_ta"),
         "categories": Category.choices,
+        "category_groups": grouped_categories(),
         "fulfilments": [(Fulfilment.PICKUP, Fulfilment.PICKUP.label), (Fulfilment.DELIVERY, Fulfilment.DELIVERY.label)],
         "radii": RADII,
         "just_shared": selectors.just_shared(),
