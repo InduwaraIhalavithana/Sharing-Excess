@@ -1,6 +1,6 @@
 # Moving from v2
 
-`manage.py import_v2` copies the old app's data (FastAPI + PostgreSQL, tag `v2-final`) into v3. People keep their
+`manage.py import_v2` copies the old app's data (FastAPI + PostgreSQL) into v3. People keep their
 accounts and passwords; nobody signs up again.
 
 ## What moves

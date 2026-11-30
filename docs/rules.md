@@ -1,6 +1,6 @@
 # Business rules and the tests that prove them
 
-Phase 2 is done when every v2 rule is proved by a test. The rules below were read from v2's code (`v2-final`:
+Phase 2 is done when every v2 rule is proved by a test. The rules below were read from v2's code (commit `27f7952`:
 `backend/app/services/stock.py`, `routers/*.py`, `dependencies.py`); each row names the v3 test that proves it.
 Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a deliberate difference from v2.
 

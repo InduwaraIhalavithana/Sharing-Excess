@@ -1,4 +1,4 @@
-"""v2's hand-written border table (backend/app/constants.py at tag v2-final) and the corrections found in Phase 0.
+"""v2's hand-written border table (backend/app/constants.py in v2) and the corrections found in Phase 0.
 PostGIS-derived neighbours must match."""
 
 BORDERS = {
