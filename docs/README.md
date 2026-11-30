@@ -16,7 +16,7 @@ These pages are also a website: `pip install -r docs/requirements-docs.txt`, the
 | [security.md](security.md) | Privacy rights, retention periods, security checks in CI and accepted findings |
 | [retros.md](retros.md) | Short notes after each phase |
 | [diagrams.md](diagrams.md) | Context, containers, use cases, data model, request flow, request states, alert fan-out, deployment |
-| [design/](design/README.md) | The approved design (mock-ups in `design/refresh/`) and the earlier Phase 0 direction |
+| [design/](design/README.md) | The approved design and its clickable mock-ups (`design/refresh/`) |
 | [import-v2.md](import-v2.md) | Moving accounts and records from v2 |
 | [changelog.md](changelog.md) | What changed, release by release |
 | Phase 0 spikes | Removed in Phase 1; their findings live in the code and in PR #67 |
