@@ -26,18 +26,6 @@ if exist "%ROOT%.env" (
     echo        Created .env with new random secrets.
 )
 
-if /i "%~1"=="/q" goto :build
-findstr /r /c:"^ADMIN_PASSWORD=..*" "%ROOT%.env" >nul 2>&1
-if not errorlevel 1 goto :build
-echo.
-echo        The site has one admin account. Choose its email and password now
-echo        ^(the password is saved only in your local .env file^).
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$email = Read-Host '        Admin email';" ^
-  "do { $s = Read-Host '        Admin password (12+ characters)' -AsSecureString; $p = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)) } while ($p.Length -lt 12);" ^
-  "(Get-Content '%ROOT%.env') -replace '^ADMIN_EMAIL=.*$', ('ADMIN_EMAIL=' + $email.Trim()) -replace '^ADMIN_PASSWORD=.*$', ('ADMIN_PASSWORD=' + $p) | Set-Content -Encoding ascii '%ROOT%.env'"
-if errorlevel 1 goto :fail
-
 :build
 echo  [2/5] Building the app image ^(the first time takes several minutes^)...
 docker compose build web || goto :fail
@@ -49,13 +37,27 @@ echo  [4/5] Database, districts, push keys, translations and styles...
 docker compose run --rm web sh -c "python manage.py migrate --noinput && python manage.py load_districts && python manage.py vapid_keys && python manage.py compilemessages -v0 && tailwindcss -i static/src/app.css -o static/css/app.css --minify" || goto :fail
 
 echo  [5/5] Admin account...
+REM -- One admin only: if the site already has one (for example moved from v2), keep it and ask nothing.
+docker compose run --rm web python manage.py create_admin --exists 2>nul
+if not errorlevel 1 goto :finished
 findstr /r /c:"^ADMIN_PASSWORD=..*" "%ROOT%.env" >nul 2>&1
-if errorlevel 1 (
+if not errorlevel 1 goto :make_admin
+if /i "%~1"=="/q" (
     echo        Skipped: set ADMIN_EMAIL and ADMIN_PASSWORD in .env, then run setup.bat again.
-) else (
-    docker compose run --rm web python manage.py create_admin || goto :fail
+    goto :finished
 )
+echo.
+echo        The site has one admin account. Choose its email and password now
+echo        ^(the password is saved only in your local .env file^).
+powershell -NoProfile -ExecutionPolicy Bypass -Command ^
+  "$email = Read-Host '        Admin email';" ^
+  "do { $s = Read-Host '        Admin password (12+ characters)' -AsSecureString; $p = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)) } while ($p.Length -lt 12);" ^
+  "(Get-Content '%ROOT%.env') -replace '^ADMIN_EMAIL=.*$', ('ADMIN_EMAIL=' + $email.Trim()) -replace '^ADMIN_PASSWORD=.*$', ('ADMIN_PASSWORD=' + $p) | Set-Content -Encoding ascii '%ROOT%.env'"
+if errorlevel 1 goto :fail
+:make_admin
+docker compose run --rm web python manage.py create_admin || goto :fail
 
+:finished
 echo.
 echo  Setup finished. Double-click start-services.bat to start the site.
 echo.

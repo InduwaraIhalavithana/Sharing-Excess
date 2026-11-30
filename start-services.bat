@@ -19,8 +19,10 @@ if not exist "%ROOT%.env" (
 call :ensure_docker_running || goto :fail
 
 REM -- Port 8004 must be free, unless it is already this project's site.
-docker compose ps --status running --services 2>nul | findstr /x "web" >nul
-if errorlevel 1 (
+REM    (Docker prints Unix line endings, which findstr /x never matches, so ask Docker for the container id instead.)
+set "SITE_RUNNING="
+for /f %%i in ('docker compose ps -q --status running web 2^>nul') do set "SITE_RUNNING=1"
+if not defined SITE_RUNNING (
     netstat -ano 2>nul | findstr /L ":8004 " | findstr /L "LISTENING" >nul
     if not errorlevel 1 (
         echo  [!] Port 8004 is used by another program. Close it, then try again.

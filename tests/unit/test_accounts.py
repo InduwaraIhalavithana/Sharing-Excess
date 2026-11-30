@@ -133,6 +133,20 @@ def test_create_admin_reads_env_and_never_prints_the_password(monkeypatch, capsy
         call_command("create_admin")
 
 
+def test_create_admin_keeps_one_admin_and_reports_it(monkeypatch, capsys, settings, make_user):
+    with pytest.raises(CommandError, match="no admin"):
+        call_command("create_admin", exists=True)
+    make_user(email="first-admin@example.com", role=User.Role.ADMIN, is_staff=True, is_superuser=True)
+    call_command("create_admin", exists=True)
+    assert "first-admin@example.com" in capsys.readouterr().out
+
+    settings.ADMIN_EMAIL = "second-admin@example.com"
+    monkeypatch.setenv("ADMIN_PASSWORD", "a-long-throwaway-admin-pass")
+    with pytest.raises(CommandError, match="one admin account"):
+        call_command("create_admin")
+    assert User.objects.filter(role=User.Role.ADMIN).count() == 1
+
+
 def test_the_admin_account_cannot_be_deleted_from_the_panel(rf, make_user):
     from django.contrib.admin.sites import site
 
