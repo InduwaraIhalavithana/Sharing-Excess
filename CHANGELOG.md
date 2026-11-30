@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to Sharing Excess v3. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
-versions follow [Semantic Versioning](https://semver.org/). v2 history is in the `v2-final` tag.
+versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
