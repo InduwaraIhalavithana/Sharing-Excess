@@ -120,7 +120,7 @@ def header(nav_key, who) -> str:
         else '<a class="btn btn--ghost btn--sm" href="recipient.html">' + i("log-in") + ' Sign in</a><a class="btn btn--mango btn--sm" href="donor.html">' + i("user-plus") + " Join</a>"
     )
     return f"""<header class="top"><div class="wrap top__in">
-  <a class="brand" href="home.html"><span class="brand__mark">{i("heart-handshake")}</span><span>Sharing <b>Excess</b></span></a>
+  <a class="brand" href="home.html" aria-label="Sharing Excess, home"><img class="brand__mark" src="assets/logo-mark.png" alt="" width="100" height="34"><span class="brand__name">Sharing <b>Excess</b></span></a>
   <nav class="nav" aria-label="Main">{links}</nav>
   <div class="tools">
     <div class="seg lang" aria-label="Language"><a aria-pressed="true" href="#">EN</a><a href="#">සිං</a><a href="#">தமி</a></div>
@@ -137,8 +137,8 @@ TABBAR = f"""<nav class="tabbar" aria-label="Quick">
 
 FOOTER = f"""<footer class="foot"><svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 240 80 480 0 720 30 C 960 60 1200 10 1440 40 V70 H0Z" fill="currentColor"/></svg>
 <div class="wrap foot__in">
-  <div><a class="brand" href="home.html"><span class="brand__mark">{i("heart-handshake")}</span><span>Sharing <b>Excess</b></span></a>
-    <p>Share extra. End hunger. Nearest first, across Sri Lanka.</p></div>
+  <div><a class="brand" href="home.html" aria-label="Sharing Excess, home"><img class="brand__mark" src="assets/logo-mark.png" alt="" width="100" height="34"><span class="brand__name">Sharing <b>Excess</b></span></a>
+    <p>Food and essentials for people who need them most. Free, always: no money changes hands.</p></div>
   <nav aria-label="Footer"><a href="find.html">{i("search")}Find</a><a href="events.html">{i("calendar-heart")}Events</a><a href="ngos.html">{i("users")}NGOs</a>
     <a href="about.html">{i("info")}About</a><a href="#">{i("mail")}Contact</a><a href="#">{i("shield-check")}Privacy</a><a href="#">{i("flag")}Terms</a></nav>
   <div class="stack" style="justify-items:end"><div class="seg"><a aria-pressed="true" href="#">EN</a><a href="#">සිං</a><a href="#">தமி</a></div>
@@ -172,24 +172,24 @@ def home() -> str:
     return f"""
 <section class="home-hero"><div class="wrap home-hero__grid">
   <div>
-    <p class="mission" data-reveal><i>{i("earth")}</i> Together against world hunger</p>
-    <h1 data-reveal style="--d:.05s">Share extra.<span>End hunger.</span></h1>
-    <p class="lede" data-reveal style="--d:.12s">Extra food and everyday essentials, passed to neighbours who need them. Nearest first.</p>
+    <p class="mission" data-reveal><i>{i("earth")}</i> Fighting world hunger and poverty</p>
+    <h1 data-reveal style="--d:.05s">Share food and essentials.<span>Fight hunger and poverty.</span></h1>
+    <p class="lede" data-reveal style="--d:.12s">Give what you can spare to the people who need it most, close to home. No money involved, ever.</p>
     <div class="cta" data-reveal style="--d:.2s"><a class="btn btn--lg" href="find.html">{i("search")} Find food & essentials</a>
       <a class="btn btn--lg btn--mango" href="donor.html">{i("hand-heart")} Share something</a></div>
   </div>
   <div class="art" data-reveal="zoom">{HERO}
     <div class="float-badge fb1" style="--c:var(--leaf)"><i>{i("sparkles")}</i><span><span data-count="34">34</span> shared now<small>across 9 districts</small></span></div>
     <div class="float-badge fb2" style="--c:var(--mango)"><i>{i("map-pin")}</i><span>Nearest first<small>your district, then next door</small></span></div>
-    <div class="float-badge fb3" style="--c:var(--lotus)"><i>{i("heart")}</i><span>Held for you<small>the moment you ask</small></span></div>
+    <div class="float-badge fb3" style="--c:var(--leaf)"><i>{i("hand-coins")}</i><span>100% free<small>no money involved</small></span></div>
   </div></div></section>
 <div class="ticker" aria-label="Just shared"><div class="ticker__track">{ticker_items}</div></div>
 
 <section class="band"><div class="wrap"><div class="stats" data-stagger>
   <div class="stat" style="--c:var(--mango)"><i>{i("utensils")}</i><div><b data-count="12480">12,480</b><span>meals shared</span></div></div>
-  <div class="stat" style="--c:var(--leaf)"><i>{i("scale")}</i><div><b data-count="3920">3,920</b><span>kg saved for people</span></div></div>
+  <div class="stat" style="--c:var(--leaf)"><i>{i("scale")}</i><div><b data-count="2140">2,140</b><span>families helped</span></div></div>
   <div class="stat" style="--c:var(--indigo)"><i>{i("backpack")}</i><div><b data-count="860">860</b><span>essentials passed on</span></div></div>
-  <div class="stat" style="--c:var(--lagoon)"><i>{i("users")}</i><div><b data-count="42">42</b><span>NGOs helping</span></div></div>
+  <div class="stat" style="--c:var(--turmeric)"><i>{i("hand-coins")}</i><div><b>Rs 0</b><span>money changes hands</span></div></div>
 </div></div></section>
 
 <section class="band band--alt"><div class="wrap">
@@ -199,7 +199,7 @@ def home() -> str:
 </div></section>
 
 <section class="band"><div class="wrap">
-  <div class="head" data-reveal><div><p class="kicker">{i("handshake")} How it works</p><h2>Three steps. No cost.</h2></div></div>
+  <div class="head" data-reveal><div><p class="kicker">{i("handshake")} How it works</p><h2>Three steps. No money.</h2></div></div>
   <div class="steps" data-stagger>
     <div class="step" style="--c:var(--mango)"><i>{i("camera")}</i><h3>Post it</h3><p>A photo, how much, until when.</p></div>
     <div class="step" style="--c:var(--leaf)"><i>{i("hand-platter")}</i><h3>Ask for it</h3><p>It's held for you at once.</p></div>
@@ -209,16 +209,16 @@ def home() -> str:
 <section class="band band--alt"><div class="wrap">
   <div class="head" data-reveal><div><p class="kicker">{i("map")} Across the island</p><h2>Shared near you, right now</h2></div><a class="btn btn--ghost" href="find.html">{i("map")} Open the map</a></div>
   <div class="mapbox"><div class="map" data-reveal="left">{sri_lanka_map()}
-      <div class="legend"><span><b style="background:var(--chilli);border-radius:50%"></b>Things to share now</span><span><b style="background:linear-gradient(90deg,#FFB15E,#6CCB95,#6ED3DD,#F59BC3)"></b>Provinces</span></div></div>
+      <div class="legend"><span><b class="pin-dot"></b>Things to share now</span><span><b style="background:linear-gradient(90deg,#7DB43A,#FFD84A,#F4A64A,#D98A3A)"></b>Provinces</span></div></div>
     <div class="feed" data-stagger>{feed}<a class="btn" href="find.html" style="justify-content:center">{i("search")} See all 34</a></div></div>
 </div></section>
 
 <section class="band"><div class="wrap">
   <div class="head" data-reveal><div><p class="kicker">{i("users")} Join in</p><h2>Which one are you?</h2></div></div>
   <div class="roles" data-stagger>
-    <a class="role" href="donor.html" style="--c:var(--mango)">{i("hand-heart", "big")}<div><h3>I have extra</h3><p>Homes, hotels, shops, temples.</p></div><span class="go">Share {i("arrow-right")}</span></a>
-    <a class="role" href="recipient.html" style="--c:var(--leaf)">{i("hand-platter", "big")}<div><h3>I need some</h3><p>Families and neighbours.</p></div><span class="go">Find {i("arrow-right")}</span></a>
-    <a class="role" href="ngo.html" style="--c:var(--lagoon)">{i("building-2", "big")}<div><h3>We're an NGO</h3><p>Food drives and volunteers.</p></div><span class="go">Register {i("arrow-right")}</span></a>
+    <a class="role" href="donor.html" style="--c:var(--mango)">{i("hand-heart", "big")}<div><h3>I can give</h3><p>Food, clothes, books, things for home.</p></div><span class="go">Share {i("arrow-right")}</span></a>
+    <a class="role" href="recipient.html" style="--c:var(--leaf)">{i("hand-platter", "big")}<div><h3>I need help</h3><p>Free, near you, no questions about money.</p></div><span class="go">Find {i("arrow-right")}</span></a>
+    <a class="role" href="ngo.html" style="--c:var(--lagoon)">{i("building-2", "big")}<div><h3>We're an NGO</h3><p>Drives, volunteers, reaching more people.</p></div><span class="go">Register {i("arrow-right")}</span></a>
   </div></div></section>"""
 
 
@@ -230,7 +230,7 @@ def find() -> str:
       <button aria-pressed="false" data-kind="food">{i("soup")} Food</button><button aria-pressed="false" data-kind="essentials">{i("gift")} Essentials</button></div>"""
     search = f"""<form class="search" onsubmit="return false"><label>{i("search")}<input placeholder="Rice, bread, school books…" aria-label="Search"></label>
       <button class="btn" type="button">{i("map-pin")} Near me</button></form>"""
-    return page_hero("Find food & essentials", "Your district first, then next door.", "search", "🍛🥕📚🍞", tabs + search) + f"""
+    return page_hero("Find food & essentials", "Free food and essentials. Your district first.", "search", "🍛🥕📚🍞", tabs + search) + f"""
 <section class="wrap" style="padding-bottom:40px">
   <div class="chips" data-choice>{chips}</div>
   <div class="toolbar"><p class="muted"><b style="color:var(--ink)">34 things</b> near Kandy · sorted by distance</p>
@@ -293,30 +293,30 @@ def ngos() -> str:
         <p class="where">{i("map-pin")} {d}</p><div class="row"><span class="chip">{i("calendar-heart")} {k + 2} events</span><span class="chip" style="--c:var(--mango)">{i("utensils")} {120 + k * 37} meals</span></div></a>"""
         for k, (n, d, c, e) in enumerate(orgs)
     )
-    return page_hero("NGOs", "Approved groups fighting hunger in every province.", "users", "🤝🏔️🌊🍲") + f"""
+    return page_hero("NGOs", "Approved groups fighting hunger and poverty.", "users", "🤝🏔️🌊🍲") + f"""
 <section class="wrap" style="padding-bottom:40px"><div class="values" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))" data-stagger>{cards}</div></section>"""
 
 
 def about() -> str:
     return f"""<section class="home-hero"><div class="wrap home-hero__grid">
-  <div><p class="mission" data-reveal><i>{i("earth")}</i> Our mission</p>
-    <h1 data-reveal>No one should go hungry <span>while food goes spare.</span></h1>
-    <p class="lede" data-reveal>We connect people who have extra with people who need it, district by district.</p></div>
+  <div><p class="mission" data-reveal><i>{i("earth")}</i> Fighting world hunger and poverty</p>
+    <h1 data-reveal>No one should go without <span>food or the basics.</span></h1>
+    <p class="lede" data-reveal>We connect people who can give with people who need it most. Free, nearby, person to person.</p></div>
   <div class="art" data-reveal="zoom" style="max-width:440px;justify-self:center">{HERO}</div></div></section>
 <section class="band band--alt"><div class="wrap"><div class="stats" data-stagger>
-  <div class="stat" style="--c:var(--chilli)"><i>{i("earth")}</i><div><b>1 in 11</b><span>people worldwide face hunger</span></div></div>
+  <div class="stat" style="--c:var(--chilli)"><i>{i("earth")}</i><div><b>1 in 11</b><span>people face hunger (UN, 2024)</span></div></div>
   <div class="stat" style="--c:var(--mango)"><i>{i("utensils")}</i><div><b data-count="12480">12,480</b><span>meals shared here</span></div></div>
   <div class="stat" style="--c:var(--leaf)"><i>{i("map-pin")}</i><div><b>25</b><span>districts covered</span></div></div>
-  <div class="stat" style="--c:var(--indigo)"><i>{i("hand-coins")}</i><div><b>Rs 0</b><span>always free</span></div></div></div></div></section>
+  <div class="stat" style="--c:var(--indigo)"><i>{i("hand-coins")}</i><div><b>Rs 0</b><span>no money, ever</span></div></div></div></div></section>
 <section class="band"><div class="wrap">
   <div class="head" data-reveal><div><p class="kicker">{i("heart")} What we stand for</p><h2>Four promises</h2></div></div>
   <div class="values" data-stagger>
     <div class="value" style="--c:var(--mango)"><i>{i("map-pin")}</i><h3>Nearest first</h3><p>Less travel, fresher food.</p></div>
     <div class="value" style="--c:var(--leaf)"><i>{i("hand-platter")}</i><h3>Fair for all</h3><p>Held the moment you ask.</p></div>
-    <div class="value" style="--c:var(--lagoon)"><i>{i("shield-check")}</i><h3>Private</h3><p>Contacts shared only on yes.</p></div>
-    <div class="value" style="--c:var(--lotus)"><i>{i("languages")}</i><h3>For everyone</h3><p>English, සිංහල, தமிழ்.</p></div></div></div></section>
+    <div class="value" style="--c:var(--turmeric)"><i>{i("hand-coins")}</i><h3>Free</h3><p>No money involved, ever.</p></div>
+    <div class="value" style="--c:var(--indigo)"><i>{i("languages")}</i><h3>For everyone</h3><p>English, සිංහල, தமிழ்.</p></div></div></div></section>
 <section class="band band--alt"><div class="wrap row spread" data-reveal>
-  <p class="quote">“Sharing what's extra is the simplest way to fight hunger.”</p>
+  <p class="quote">“Hunger and poverty shrink when neighbours share.”</p>
   <div class="row"><span class="av av--lg" style="--c:var(--leaf)">I</span><div><b>Induwara Ihalavithana</b><p class="muted">Built it, in Sri Lanka</p></div></div></div></section>"""
 
 
@@ -339,7 +339,7 @@ def dash(role: str, who: str) -> str:
         <div class="head" data-reveal style="margin:28px 0 14px"><h2>Your items</h2><a class="btn btn--mango" href="#">{i("plus")} Share more</a></div>
         <div class="grid" data-stagger>{card(ITEMS[0])}{card(ITEMS[1], 1)}{card(ITEMS[4], 2)}</div>"""
         side = f"""<div class="box" data-reveal><h2>{i("award")} Your impact</h2>
-          <svg class="ring" viewBox="0 0 150 150"><defs><linearGradient id="ringgrad"><stop offset="0" stop-color="#F07F12"/><stop offset="1" stop-color="#D63F86"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="60"/><circle class="fg" cx="75" cy="75" r="60" style="--v:310"/><text x="75" y="84">412</text></svg>
+          <svg class="ring" viewBox="0 0 150 150"><defs><linearGradient id="ringgrad"><stop offset="0" stop-color="#3F7A0E"/><stop offset="1" stop-color="#F2C200"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="60"/><circle class="fg" cx="75" cy="75" r="60" style="--v:310"/><text x="75" y="84">412</text></svg>
           <p class="muted" style="text-align:center">meals shared · 82% to your 500 goal</p>
           <div class="badges"><span class="badge c-meal" title="First share">🌱</span><span class="badge c-veg" title="100 meals">🍛</span><span class="badge c-pack" title="Five-star">⭐</span><span class="badge off c-school">🎓</span><span class="badge off c-home">🏆</span></div></div>"""
     elif role == "recipient":
