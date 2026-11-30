@@ -485,3 +485,10 @@ def test_help_page_links_tours_for_the_person(client, donor):
     assert "/en/food/new/?tour=1" not in html(client.get("/en/help/"))
     client.force_login(donor)
     assert "/en/food/new/?tour=1" in html(client.get("/en/help/"))
+
+
+@pytest.mark.parametrize("key", ["", "BTestPublicKey"])
+def test_the_push_step_of_the_settings_tour_has_a_target_only_with_keys(client, donor, settings, key):
+    settings.VAPID_PUBLIC_KEY = key
+    client.force_login(donor)
+    assert ('id="push"' in html(client.get("/en/settings/"))) is bool(key)

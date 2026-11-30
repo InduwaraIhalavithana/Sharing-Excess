@@ -13,8 +13,9 @@ pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("warm_fonts")]
 
 PUBLIC = ["", "food/", "events/", "ngos/", "about/", "contact/", "help/", "privacy/", "terms/", "accounts/login/"]
 SIGNED_IN = ["food/new/", "requests/", "notifications/", "settings/", "settings/privacy/", "feedback/"]
-# Steps that are only there for some visitors (the report link is hidden on your own listing).
-OPTIONAL = {".report"}
+# Steps that are not always there, and that the tour skips: the report link is hidden on your own listing, and the push
+# section needs VAPID keys (tests/unit/test_public_pages.py checks it appears with them).
+OPTIONAL = {".report", "#push"}
 COVERED_JS = """() => {
   const h = document.querySelector('.help-button').getBoundingClientRect();
   return [...document.querySelectorAll('.foot a, .foot button')].filter((e) => {
@@ -36,7 +37,8 @@ def run_tour(page: Page, where: str) -> None:
     page.click(".help-button")
     page.click(".help [data-tour-start]")
     box = page.locator(".tour-box")
-    for _ in range(len(tour["steps"])):
+    present = [s for s in tour["steps"] if page.locator(s["selector"]).first.is_visible()]
+    for _ in present:
         expect(box).to_be_visible()
         report = overflow_report(page)
         assert report["max"] <= 0, f"{where}: something sticks out during the tour: {report['offenders']}"
