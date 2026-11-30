@@ -65,6 +65,8 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
+# The mock-up builder writes long HTML strings with emoji; it is a design sketch, not app code.
+"docs/design/refresh/build.py" = ["E501", "B905", "RUF001"]
 "tests/**" = ["S105", "S106", "S107", "PT018"]  # throwaway test passwords; readable combined asserts
 "locale/*.py" = ["E501", "RUF001"]  # translation tables: long natural sentences, Sinhala/Tamil script
 "docs/design/build_mockups.py" = ["E501", "RUF001"]  # static HTML mock-up generator

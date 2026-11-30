@@ -10,7 +10,9 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ICONS = (HERE / "assets" / "icons.svg").read_text(encoding="utf-8").replace("<svg ", "<svg style=\"display:none\" ", 1)  # inline sprite: hidden
+ICONS = (
+    (HERE / "assets" / "icons.svg").read_text(encoding="utf-8").replace("<svg ", '<svg style="display:none" ', 1)
+)  # inline sprite: hidden
 HERO = (HERE / "assets" / "hero.svg").read_text(encoding="utf-8")
 MAP = (HERE.parent / "assets" / "sri-lanka-districts.svg").read_text(encoding="utf-8")
 
@@ -21,18 +23,174 @@ def i(name: str, cls: str = "icon") -> str:
 
 # ---------------------------------------------------------------- sample data
 ITEMS = [  # emoji, category class, kind, title, district, town, left, total, unit, seconds left, donor, distance
-    ("🍛", "c-meal", "food", "Rice and curry, 5 curries", "Kandy", "Peradeniya", 9, 12, "portions", 2 * 3600 + 840, "Hilltop Guest House", "1.2 km"),
-    ("🍞", "c-bake", "food", "Fresh bread loaves", "Kandy", "Katugastota", 14, 20, "loaves", 7 * 3600, "Sunrise Bakery", "2.4 km"),
-    ("📚", "c-school", "essentials", "Exercise books and pens", "Kandy", "Kandy town", 30, 40, "sets", 5 * 86400, "Bodhi Book Shop", "3.0 km"),
-    ("🥕", "c-veg", "food", "Vegetable box: beans, carrots, leeks", "Matale", "Ukuwela", 6, 8, "kg", 26 * 3600, "Upcountry Farm", "11 km"),
-    ("👕", "c-clothes", "essentials", "Children's clothes, ages 4 to 8", "Kandy", "Peradeniya", 18, 25, "pieces", 9 * 86400, "Family Perera", "1.5 km"),
-    ("🍌", "c-veg", "food", "Ripe ambul bananas", "Kurunegala", "Kurunegala town", 5, 6, "kg", 40 * 60 + 12, "Green Grocer", "38 km"),
-    ("🥛", "c-dairy", "food", "Curd and treacle pots", "Kandy", "Kandy town", 7, 10, "pots", 5 * 3600, "Lake View Hotel", "2.9 km"),
-    ("🍳", "c-home", "essentials", "Kitchen pots and plates", "Colombo", "Dehiwala", 4, 4, "sets", 12 * 86400, "Ocean Flats", "96 km"),
-    ("🧃", "c-drink", "food", "King coconuts", "Galle", "Hikkaduwa", 12, 12, "pieces", 30 * 3600, "Coral Garden", "140 km"),
-    ("🍼", "c-baby", "essentials", "Baby nappies, sealed packs", "Gampaha", "Negombo", 6, 8, "packs", 20 * 86400, "Lagoon Pharmacy", "80 km"),
-    ("🌾", "c-rice", "food", "Red rice, 5 kg bags", "Jaffna", "Nallur", 4, 6, "bags", 6 * 86400, "Nallur Stores", "290 km"),
-    ("🍪", "c-pack", "food", "Biscuits and tea packets", "Colombo", "Colombo 05", 24, 24, "packets", 10 * 86400, "Office Pantry", "98 km"),
+    (
+        "🍛",
+        "c-meal",
+        "food",
+        "Rice and curry, 5 curries",
+        "Kandy",
+        "Peradeniya",
+        9,
+        12,
+        "portions",
+        2 * 3600 + 840,
+        "Hilltop Guest House",
+        "1.2 km",
+    ),
+    (
+        "🍞",
+        "c-bake",
+        "food",
+        "Fresh bread loaves",
+        "Kandy",
+        "Katugastota",
+        14,
+        20,
+        "loaves",
+        7 * 3600,
+        "Sunrise Bakery",
+        "2.4 km",
+    ),
+    (
+        "📚",
+        "c-school",
+        "essentials",
+        "Exercise books and pens",
+        "Kandy",
+        "Kandy town",
+        30,
+        40,
+        "sets",
+        5 * 86400,
+        "Bodhi Book Shop",
+        "3.0 km",
+    ),
+    (
+        "🥕",
+        "c-veg",
+        "food",
+        "Vegetable box: beans, carrots, leeks",
+        "Matale",
+        "Ukuwela",
+        6,
+        8,
+        "kg",
+        26 * 3600,
+        "Upcountry Farm",
+        "11 km",
+    ),
+    (
+        "👕",
+        "c-clothes",
+        "essentials",
+        "Children's clothes, ages 4 to 8",
+        "Kandy",
+        "Peradeniya",
+        18,
+        25,
+        "pieces",
+        9 * 86400,
+        "Family Perera",
+        "1.5 km",
+    ),
+    (
+        "🍌",
+        "c-veg",
+        "food",
+        "Ripe ambul bananas",
+        "Kurunegala",
+        "Kurunegala town",
+        5,
+        6,
+        "kg",
+        40 * 60 + 12,
+        "Green Grocer",
+        "38 km",
+    ),
+    (
+        "🥛",
+        "c-dairy",
+        "food",
+        "Curd and treacle pots",
+        "Kandy",
+        "Kandy town",
+        7,
+        10,
+        "pots",
+        5 * 3600,
+        "Lake View Hotel",
+        "2.9 km",
+    ),
+    (
+        "🍳",
+        "c-home",
+        "essentials",
+        "Kitchen pots and plates",
+        "Colombo",
+        "Dehiwala",
+        4,
+        4,
+        "sets",
+        12 * 86400,
+        "Ocean Flats",
+        "96 km",
+    ),
+    (
+        "🧃",
+        "c-drink",
+        "food",
+        "King coconuts",
+        "Galle",
+        "Hikkaduwa",
+        12,
+        12,
+        "pieces",
+        30 * 3600,
+        "Coral Garden",
+        "140 km",
+    ),
+    (
+        "🍼",
+        "c-baby",
+        "essentials",
+        "Baby nappies, sealed packs",
+        "Gampaha",
+        "Negombo",
+        6,
+        8,
+        "packs",
+        20 * 86400,
+        "Lagoon Pharmacy",
+        "80 km",
+    ),
+    (
+        "🌾",
+        "c-rice",
+        "food",
+        "Red rice, 5 kg bags",
+        "Jaffna",
+        "Nallur",
+        4,
+        6,
+        "bags",
+        6 * 86400,
+        "Nallur Stores",
+        "290 km",
+    ),
+    (
+        "🍪",
+        "c-pack",
+        "food",
+        "Biscuits and tea packets",
+        "Colombo",
+        "Colombo 05",
+        24,
+        24,
+        "packets",
+        10 * 86400,
+        "Office Pantry",
+        "98 km",
+    ),
 ]
 CATS_FOOD = [("🍛", "Cooked meals", "c-meal"), ("🌾", "Rice and grains", "c-rice"), ("🥕", "Vegetables and fruit", "c-veg"),
              ("🍞", "Bakery", "c-bake"), ("🥛", "Dairy and eggs", "c-dairy"), ("🍪", "Packaged food", "c-pack"),
@@ -44,7 +202,17 @@ PROVINCE = {
     "n": "jaffna kilinochchi mannar vavuniya mullaitivu", "e": "trincomalee batticaloa ampara",
     "nw": "kurunegala puttalam", "nc": "anuradhapura polonnaruwa", "u": "badulla monaragala", "sb": "ratnapura kegalle",
 }  # fmt: skip
-PIN = {"kandy": 9, "colombo": 6, "gampaha": 4, "galle": 3, "matale": 2, "jaffna": 2, "kurunegala": 2, "nuwara-eliya": 1, "batticaloa": 1}
+PIN = {
+    "kandy": 9,
+    "colombo": 6,
+    "gampaha": 4,
+    "galle": 3,
+    "matale": 2,
+    "jaffna": 2,
+    "kurunegala": 2,
+    "nuwara-eliya": 1,
+    "batticaloa": 1,
+}
 
 
 def fmt_left(s: int) -> str:
@@ -63,10 +231,14 @@ def card(it, n: int = 0) -> str:
         if soon
         else f'<span class="muted">{i("clock")} {fmt_left(secs)}</span>'
     )
-    tag = '<span class="chip" style="--c:var(--leaf)">' + i("map-pin") + " Your district</span>" if dist == "Kandy" else f'<span class="chip">{km}</span>'
+    tag = (
+        '<span class="chip" style="--c:var(--leaf)">' + i("map-pin") + " Your district</span>"
+        if dist == "Kandy"
+        else f'<span class="chip">{km}</span>'
+    )
     return f"""<a class="card {c}" href="listing.html" data-kind-of="{kind}">
   <div class="card__pic"><div class="pat" aria-hidden="true">{pat}</div><span class="emoji" aria-hidden="true">{emo}</span>
-    <div class="card__tags">{tag}{'<span class="chip chip--solid" style="--c:var(--indigo)">Essentials</span>' if kind == 'essentials' else ''}</div></div>
+    <div class="card__tags">{tag}{'<span class="chip chip--solid" style="--c:var(--indigo)">Essentials</span>' if kind == "essentials" else ""}</div></div>
   <div class="card__body"><h3>{escape(title)}</h3>
     <p class="where">{i("map-pin")} {town}, {dist}</p>
     <div class="meter"><b style="--w:{round(100 * left / total)}%"></b></div>
@@ -79,7 +251,9 @@ def sri_lanka_map() -> str:
     svg = MAP
     for prov, names in PROVINCE.items():
         for d in names.split():
-            svg = svg.replace(f'class="district" data-district="{d}"', f'class="district pv-{prov}" data-district="{d}"')
+            svg = svg.replace(
+                f'class="district" data-district="{d}"', f'class="district pv-{prov}" data-district="{d}"'
+            )
     pins = []
     for d, count in PIN.items():
         m = re.search(rf'data-district="{d}" d="([^"]+)"', svg)
@@ -112,12 +286,17 @@ NAV = [("home", "home.html", "house", "Home"), ("find", "find.html", "search", "
 
 def header(nav_key, who) -> str:
     links = "".join(
-        f'<a href="{href}"{" aria-current=page" if key == nav_key else ""}>{i(ic)}<span>{label}</span></a>' for key, href, ic, label in NAV
+        f'<a href="{href}"{" aria-current=page" if key == nav_key else ""}>{i(ic)}<span>{label}</span></a>'
+        for key, href, ic, label in NAV
     )
     right = (
         f'<button class="iconbtn" aria-label="Notifications, 3 unread">{i("bell")}<span class="dot">3</span></button><span class="me" title="{who}">{who[0]}</span>'
         if who
-        else '<a class="btn btn--ghost btn--sm" href="recipient.html">' + i("log-in") + ' Sign in</a><a class="btn btn--mango btn--sm" href="donor.html">' + i("user-plus") + " Join</a>"
+        else '<a class="btn btn--ghost btn--sm" href="recipient.html">'
+        + i("log-in")
+        + ' Sign in</a><a class="btn btn--mango btn--sm" href="donor.html">'
+        + i("user-plus")
+        + " Join</a>"
     )
     return f"""<header class="top"><div class="wrap top__in">
   <a class="brand" href="home.html" aria-label="Sharing Excess, home"><img class="brand__mark" src="assets/logo-mark.png" alt="" width="100" height="34"><span class="brand__name">Sharing <b>Excess</b></span></a>
@@ -150,7 +329,10 @@ WAVE = '<svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-
 
 
 def pattern(emojis: str) -> str:
-    texts = "".join(f"<text x='{x}' y='{y}' font-size='26'>{e}</text>" for (x, y), e in zip([(8, 34), (64, 70), (20, 108), (78, 116)], emojis))
+    texts = "".join(
+        f"<text x='{x}' y='{y}' font-size='26'>{e}</text>"
+        for (x, y), e in zip([(8, 34), (64, 70), (20, 108), (78, 116)], emojis)
+    )
     return f"--pattern:url(&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'>{texts}</svg>&quot;)"
 
 
@@ -162,8 +344,14 @@ def page_hero(title, lede, icon, emojis, extra="") -> str:
 
 # ---------------------------------------------------------------- pages
 def home() -> str:
-    tiles_f = "".join(f'<a class="tile {c}" href="find.html"><span class="emoji">{e}</span><b>{n}</b><small>{3 + k * 2} now</small></a>' for k, (e, n, c) in enumerate(CATS_FOOD))
-    tiles_e = "".join(f'<a class="tile {c}" href="find.html"><span class="emoji">{e}</span><b>{n}</b><small>{2 + k} now</small></a>' for k, (e, n, c) in enumerate(CATS_ESS))
+    tiles_f = "".join(
+        f'<a class="tile {c}" href="find.html"><span class="emoji">{e}</span><b>{n}</b><small>{3 + k * 2} now</small></a>'
+        for k, (e, n, c) in enumerate(CATS_FOOD)
+    )
+    tiles_e = "".join(
+        f'<a class="tile {c}" href="find.html"><span class="emoji">{e}</span><b>{n}</b><small>{2 + k} now</small></a>'
+        for k, (e, n, c) in enumerate(CATS_ESS)
+    )
     feed = "".join(
         f'<a href="listing.html" class="{it[1]}"><span class="em">{it[0]}</span><span><b>{escape(it[3])}</b><small>{it[5]}, {it[4]}</small></span><time>{m} min ago</time></a>'
         for it, m in zip(ITEMS[:5], [2, 6, 11, 18, 25])
@@ -223,20 +411,32 @@ def home() -> str:
 
 
 def find() -> str:
-    chips = '<button class="chip" aria-pressed="true">' + i("sparkles") + " All</button>" + "".join(
-        f'<button class="chip {c}" aria-pressed="false">{e} {n}</button>' for e, n, c in CATS_FOOD + CATS_ESS
+    chips = (
+        '<button class="chip" aria-pressed="true">'
+        + i("sparkles")
+        + " All</button>"
+        + "".join(f'<button class="chip {c}" aria-pressed="false">{e} {n}</button>' for e, n, c in CATS_FOOD + CATS_ESS)
     )
     tabs = f"""<div class="tabs" data-choice><button aria-pressed="true" data-kind="all">{i("sparkles")} Everything</button>
       <button aria-pressed="false" data-kind="food">{i("soup")} Food</button><button aria-pressed="false" data-kind="essentials">{i("gift")} Essentials</button></div>"""
     search = f"""<form class="search" onsubmit="return false"><label>{i("search")}<input placeholder="Rice, bread, school books…" aria-label="Search"></label>
       <button class="btn" type="button">{i("map-pin")} Near me</button></form>"""
-    return page_hero("Find food & essentials", "Free food and essentials. Your district first.", "search", "🍛🥕📚🍞", tabs + search) + f"""
+    return (
+        page_hero(
+            "Find food & essentials",
+            "Free food and essentials. Your district first.",
+            "search",
+            "🍛🥕📚🍞",
+            tabs + search,
+        )
+        + f"""
 <section class="wrap" style="padding-bottom:40px">
   <div class="chips" data-choice>{chips}</div>
   <div class="toolbar"><p class="muted"><b style="color:var(--ink)">34 things</b> near Kandy · sorted by distance</p>
     <div class="seg"><button aria-pressed="true">{i("list")} List</button><button aria-pressed="false">{i("map")} Map</button></div></div>
   <div class="grid" data-stagger>{"".join(card(it, n) for n, it in enumerate(ITEMS))}</div>
 </section>"""
+    )
 
 
 def listing() -> str:
@@ -278,11 +478,21 @@ def events() -> str:
         <div class="row spread"><span class="spots"><span class="av">A</span><span class="av" style="--c:var(--leaf)">K</span><span class="av" style="--c:var(--lagoon)">S</span></span><b>{j} of {cap} joined</b></div></div></a>"""
         for d, m, t, w, c, j, cap in evs
     )
-    chips = "".join(f'<button class="chip" aria-pressed="{str(k == 0).lower()}">{e} {n}</button>' for k, (e, n) in enumerate([("✨", "All"), ("🍲", "Food drives"), ("🙌", "Volunteering"), ("📦", "Distributions"), ("🎓", "Workshops")]))
+    chips = "".join(
+        f'<button class="chip" aria-pressed="{str(k == 0).lower()}">{e} {n}</button>'
+        for k, (e, n) in enumerate(
+            [("✨", "All"), ("🍲", "Food drives"), ("🙌", "Volunteering"), ("📦", "Distributions"), ("🎓", "Workshops")]
+        )
+    )
     lanterns = '<div class="lanterns" aria-hidden="true"><span></span><span></span><span></span></div>'
-    return page_hero("Events", "Food drives and volunteer days near you.", "calendar-heart", "🏮🙌🍲🎉", lanterns).replace('<div class="wrap stack">', '<div class="wrap stack" style="position:relative">', 1) + f"""
+    return (
+        page_hero("Events", "Food drives and volunteer days near you.", "calendar-heart", "🏮🙌🍲🎉", lanterns).replace(
+            '<div class="wrap stack">', '<div class="wrap stack" style="position:relative">', 1
+        )
+        + f"""
 <section class="wrap" style="padding-bottom:40px"><div class="chips" data-choice>{chips}</div>
 <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));margin-top:16px" data-stagger>{cards}</div></section>"""
+    )
 
 
 def ngos() -> str:
@@ -293,8 +503,11 @@ def ngos() -> str:
         <p class="where">{i("map-pin")} {d}</p><div class="row"><span class="chip">{i("calendar-heart")} {k + 2} events</span><span class="chip" style="--c:var(--mango)">{i("utensils")} {120 + k * 37} meals</span></div></a>"""
         for k, (n, d, c, e) in enumerate(orgs)
     )
-    return page_hero("NGOs", "Approved groups fighting hunger and poverty.", "users", "🤝🏔️🌊🍲") + f"""
+    return (
+        page_hero("NGOs", "Approved groups fighting hunger and poverty.", "users", "🤝🏔️🌊🍲")
+        + f"""
 <section class="wrap" style="padding-bottom:40px"><div class="values" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))" data-stagger>{cards}</div></section>"""
+    )
 
 
 def about() -> str:
@@ -322,17 +535,66 @@ def about() -> str:
 
 def dash(role: str, who: str) -> str:
     cfg = {
-        "donor": ("Donor", "hand-heart", "🍛🍞🥕📚", [("utensils", 412, "meals shared"), ("inbox", 3, "requests waiting"), ("package", 4, "items live"), ("star", "4.9", "rating")]),
-        "recipient": ("Recipient", "hand-platter", "🧺🍌🍞🥛", [("hand-platter", 2, "requests open"), ("utensils", 26, "meals received"), ("bell", 5, "alerts today"), ("star", "5.0", "rating")]),
-        "ngo": ("Approved NGO", "building-2", "🤝🍲📦🙌", [("calendar-heart", 3, "upcoming events"), ("users", 86, "volunteers joined"), ("utensils", 640, "meals moved"), ("star", "4.8", "rating")]),
-        "admin": ("Admin", "shield-check", "🛡️📊🤝🌏", [("users", 214, "members"), ("package", 34, "items live"), ("flag", 2, "open reports"), ("building-2", 1, "NGO waiting")]),
+        "donor": (
+            "Donor",
+            "hand-heart",
+            "🍛🍞🥕📚",
+            [
+                ("utensils", 412, "meals shared"),
+                ("inbox", 3, "requests waiting"),
+                ("package", 4, "items live"),
+                ("star", "4.9", "rating"),
+            ],
+        ),
+        "recipient": (
+            "Recipient",
+            "hand-platter",
+            "🧺🍌🍞🥛",
+            [
+                ("hand-platter", 2, "requests open"),
+                ("utensils", 26, "meals received"),
+                ("bell", 5, "alerts today"),
+                ("star", "5.0", "rating"),
+            ],
+        ),
+        "ngo": (
+            "Approved NGO",
+            "building-2",
+            "🤝🍲📦🙌",
+            [
+                ("calendar-heart", 3, "upcoming events"),
+                ("users", 86, "volunteers joined"),
+                ("utensils", 640, "meals moved"),
+                ("star", "4.8", "rating"),
+            ],
+        ),
+        "admin": (
+            "Admin",
+            "shield-check",
+            "🛡️📊🤝🌏",
+            [
+                ("users", 214, "members"),
+                ("package", 34, "items live"),
+                ("flag", 2, "open reports"),
+                ("building-2", 1, "NGO waiting"),
+            ],
+        ),
     }[role]
     label, icon, emo, stats = cfg
     stat_html = "".join(f"<div><b>{v}</b><span>{i(ic)} {t}</span></div>" for ic, v, t in stats)
     hero = f"""<section class="hero dash-hero" style="{pattern(emo)}"><div class="wrap">
   <div class="who" data-reveal><span class="av av--lg">{who[0]}</span><div><span class="role-tag">{i(icon)} {label}</span><h1 style="font-size:clamp(1.7rem,3vw,2.4rem);margin-top:6px">Hello, {who.split()[0] if role in ("recipient", "admin") else who} 👋</h1></div></div>
   <div class="dash-stats" data-stagger>{stat_html}</div></div></section>{WAVE}"""
-    side_links = "".join(f'<a href="#">{i(ic)} {t}</a>' for ic, t in [("bell", "Notifications"), ("inbox", "Requests"), ("sliders-horizontal", "Settings and alerts"), ("message-circle", "Feedback"), ("circle-user", "My public profile")])
+    side_links = "".join(
+        f'<a href="#">{i(ic)} {t}</a>'
+        for ic, t in [
+            ("bell", "Notifications"),
+            ("inbox", "Requests"),
+            ("sliders-horizontal", "Settings and alerts"),
+            ("message-circle", "Feedback"),
+            ("circle-user", "My public profile"),
+        ]
+    )
     if role == "donor":
         main = f"""<div class="box" data-reveal><div class="row spread"><h2>{i("inbox")} Waiting for you</h2><span class="chip" style="--c:var(--chilli)">3 new</span></div>
           {"".join(f'<div class="req"><span class="av" style="--c:{c}">{n[0]}</span><div class="grow"><b>{n}</b> asks for {q}<small>{t} · “{msg}”</small></div><button class="btn btn--sm">{i("circle-check")} Accept</button><button class="btn btn--ghost btn--sm">{i("x")}</button></div>' for n, q, t, msg, c in [("Nimali Perera", "2 portions", "Rice and curry", "For my two kids, thank you!", "var(--leaf)"), ("Hill Country Food Bank", "6 portions", "Rice and curry", "For the evening kitchen", "var(--lagoon)"), ("Kasun Silva", "3 loaves", "Fresh bread", "Can pick up at 5", "var(--indigo)")])}</div>
@@ -348,7 +610,7 @@ def dash(role: str, who: str) -> str:
         <div class="head" data-reveal style="margin:28px 0 14px"><h2>Near you now</h2><a class="btn" href="find.html">{i("search")} Find more</a></div>
         <div class="grid" data-stagger>{card(ITEMS[1], 1)}{card(ITEMS[4], 2)}{card(ITEMS[6], 3)}</div>"""
         side = f"""<div class="box" data-reveal><h2>{i("bell")} Alerts</h2><p class="muted">Tell me about:</p>
-          <div class="row">{''.join(f'<span class="chip {c}">{e} {n}</span>' for e, n, c in [("🍛", "Cooked meals", "c-meal"), ("📚", "School supplies", "c-school"), ("🍞", "Bakery", "c-bake")])}</div>
+          <div class="row">{"".join(f'<span class="chip {c}">{e} {n}</span>' for e, n, c in [("🍛", "Cooked meals", "c-meal"), ("📚", "School supplies", "c-school"), ("🍞", "Bakery", "c-bake")])}</div>
           <p class="chip" style="--c:var(--lagoon)">{i("map-pin")} Kandy + next door</p></div>"""
     elif role == "ngo":
         main = f"""<div class="head" data-reveal style="margin-bottom:14px"><h2>Your events</h2><a class="btn btn--lagoon" href="#">{i("plus")} New event</a></div>
@@ -365,8 +627,11 @@ def dash(role: str, who: str) -> str:
           <div class="bars">{"".join(f'<span style="--h:{h}%"></span>' for h in [20, 35, 30, 50, 44, 62, 58, 70, 66, 80, 74, 92, 85, 100])}</div></div>
           <div class="box" data-reveal style="margin-top:20px"><h2>{i("building-2")} NGO to approve</h2><div class="req"><span class="av" style="--c:var(--lagoon)">D</span><div class="grow"><b>Dry Zone Aid</b><small>Anuradhapura · signed up today</small></div><button class="btn btn--sm">{i("circle-check")} Approve</button><button class="btn btn--ghost btn--sm">Reject</button></div></div>"""
         side = f"""<div class="box" data-reveal><h2>{i("shield-check")} Admin panel</h2><div class="links">{"".join(f'<a href="#">{i(ic)} {t}</a>' for ic, t in [("users", "People"), ("package", "Listings"), ("calendar-heart", "Events"), ("flag", "Reports"), ("eye", "Audit log")])}</div></div>"""
-    return hero + f"""<section class="wrap" style="padding-bottom:40px"><div class="dash"><div>{main}</div>
+    return (
+        hero
+        + f"""<section class="wrap" style="padding-bottom:40px"><div class="dash"><div>{main}</div>
   <aside class="stack">{side}<div class="box" data-reveal><h2>{i("circle-user")} Your account</h2><div class="links">{side_links}</div></div></aside></div></section>"""
+    )
 
 
 def index() -> str:
@@ -374,8 +639,30 @@ def index() -> str:
         f'<a class="role" href="{f}" style="--c:{c};min-height:150px">{i(ic, "big")}<h3>{t}</h3><span class="go">Open {i("arrow-right")}</span></a>'
         for (f, t, *_), c, ic in zip(
             PAGES,
-            ["var(--mango)", "var(--leaf)", "var(--leaf)", "var(--lotus)", "var(--lagoon)", "var(--turmeric)", "var(--mango)", "var(--leaf)", "var(--lagoon)", "var(--indigo)"],
-            ["house", "search", "package", "calendar-heart", "users", "info", "hand-heart", "hand-platter", "building-2", "shield-check"],
+            [
+                "var(--mango)",
+                "var(--leaf)",
+                "var(--leaf)",
+                "var(--lotus)",
+                "var(--lagoon)",
+                "var(--turmeric)",
+                "var(--mango)",
+                "var(--leaf)",
+                "var(--lagoon)",
+                "var(--indigo)",
+            ],
+            [
+                "house",
+                "search",
+                "package",
+                "calendar-heart",
+                "users",
+                "info",
+                "hand-heart",
+                "hand-platter",
+                "building-2",
+                "shield-check",
+            ],
         )
     )
     return f"""<section class="band"><div class="wrap stack">
@@ -392,7 +679,14 @@ def render(fname, title, body_cls, nav_key, who, content) -> None:
 
 
 if __name__ == "__main__":
-    makers = {"home.html": home, "find.html": find, "listing.html": listing, "events.html": events, "ngos.html": ngos, "about.html": about}
+    makers = {
+        "home.html": home,
+        "find.html": find,
+        "listing.html": listing,
+        "events.html": events,
+        "ngos.html": ngos,
+        "about.html": about,
+    }
     for fname, title, cls, nav, who in PAGES:
         content = makers[fname]() if fname in makers else dash(fname.split(".")[0], who)
         render(fname, title, cls, nav, who, content)
