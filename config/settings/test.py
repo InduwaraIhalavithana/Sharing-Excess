@@ -2,7 +2,7 @@ import os
 
 os.environ.setdefault("SECRET_KEY", "test-only-not-a-secret-0123456789abcdefghijklmnop")
 # Local test database only (same default as compose.yaml); CI and Docker set DATABASE_URL themselves.
-os.environ.setdefault("DATABASE_URL", "postgis://sharing:sharing-local@localhost:5433/sharing_excess")  # NOSONAR
+os.environ.setdefault("DATABASE_URL", "postgis://sharing:sharing-local@localhost:8201/sharing_excess")  # NOSONAR
 
 from .base import *  # noqa: F403
 

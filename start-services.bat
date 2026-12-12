@@ -18,14 +18,14 @@ if not exist "%ROOT%.env" (
 )
 call :ensure_docker_running || goto :fail
 
-REM -- Port 8004 must be free, unless it is already this project's site.
+REM -- Port 8200 must be free, unless it is already this project's site.
 REM    (Docker prints Unix line endings, which findstr /x never matches, so ask Docker for the container id instead.)
 set "SITE_RUNNING="
 for /f %%i in ('docker compose ps -q --status running web 2^>nul') do set "SITE_RUNNING=1"
 if not defined SITE_RUNNING (
-    netstat -ano 2>nul | findstr /L ":8004 " | findstr /L "LISTENING" >nul
+    netstat -ano 2>nul | findstr /L ":8200 " | findstr /L "LISTENING" >nul
     if not errorlevel 1 (
-        echo  [!] Port 8004 is used by another program. Close it, then try again.
+        echo  [!] Port 8200 is used by another program. Close it, then try again.
         goto :fail
     )
 )
@@ -43,15 +43,15 @@ echo.
 echo  ============================================================
 echo    Sharing Excess is running.
 echo.
-echo    Website      :  http://localhost:8004
-echo    Mail inbox   :  http://localhost:8026   ^(sign-up codes land here^)
-echo    Health       :  http://localhost:8004/health/
+echo    Website      :  http://localhost:8200
+echo    Mail inbox   :  http://localhost:8203   ^(sign-up codes land here^)
+echo    Health       :  http://localhost:8200/health/
 echo.
 echo    Double-click stop-services.bat to stop everything.
 echo  ============================================================
 echo.
 if /i "%~1"=="/q" exit /b 0
-start "" "http://localhost:8004/"
+start "" "http://localhost:8200/"
 pause
 exit /b 0
 

@@ -70,11 +70,11 @@ Needs [Docker Desktop](https://www.docker.com/products/docker-desktop/) and noth
 
 1. Double-click **`setup.bat`** once. It creates `.env` with random secrets, asks for the admin email and password
    (kept only in your local `.env`), builds the app and fills the database.
-2. Double-click **`start-services.bat`**. The site opens at <http://localhost:8004>; emails go to a local inbox at
-   <http://localhost:8026>.
+2. Double-click **`start-services.bat`**. The site opens at <http://localhost:8200>; emails go to a local inbox at
+   <http://localhost:8203>.
 3. Double-click **`stop-services.bat`** to stop. Your data is kept.
 
-Ports: site 8004, PostGIS 5433, Redis 6380, mail inbox 8026.
+Ports: site 8200, PostGIS 8201, Redis 8202, mail inbox 8203.
 
 ```bash
 docker compose exec web python manage.py seed_demo      # demo donors, NGOs, food, essentials and events

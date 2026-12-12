@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (local ports)
+
+- On this computer the site is now on 8200, PostGIS on 8201, Redis on 8202, the mail inbox on 8203, mail sending on
+  8204 and the production-like test on 8205, so all local projects can run side by side.
+
 ### Added (help and tours)
 
 - A Help button on every page: a short tour of that page, the Help and support page, feedback and contact.
