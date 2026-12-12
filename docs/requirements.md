@@ -55,7 +55,7 @@ over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at t
 | NFR-5 Layout | Works at every common size | No sideways scroll at 390, 1280, 1536, 1745 and 1920 px |
 | NFR-6 Languages | Natural Sinhala and Tamil | Every message translated (test); glossary followed |
 | NFR-7 Privacy | Sri Lanka PDPA | Consents, export, erasure, retention rules; no exact location or contact in public responses |
-| NFR-8 Security | OWASP Top 10 | ZAP baseline with no high findings; admin MFA; Argon2 hashes; rate limits |
+| NFR-8 Security | OWASP Top 10 | ZAP baseline with no high findings; Argon2 hashes; rate limits |
 | NFR-9 Reliability | Recoverable | Nightly backups with a tested restore; health checks; restart policies |
 | NFR-10 Maintainability | Clean, layered code | Ruff, mypy, import-linter layer contracts and SonarCloud quality gate in CI; coverage ≥ 85% |
 | NFR-11 Operability | Easy to run | `setup.bat`, `start-services.bat`, `stop-services.bat` work from a real double-click; ports 8200 / 8201 / 8202 |
@@ -64,7 +64,7 @@ over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at t
 
 ## 5. Scope (MoSCoW)
 
-- **Must:** parity with v2, fresh design, EN/SI/TA, light/dark, PostGIS nearest-first, live updates, PDPA features, admin MFA, launchers.
+- **Must:** parity with v2, fresh design, EN/SI/TA, light/dark, PostGIS nearest-first, live updates, PDPA features, launchers.
 - **Should:** Web Push, PWA install + offline page, impact page, MCP server, Helm chart on kind, supply-chain security, property-based tests, feature flags, open-source readiness, write-ups, accessibility statement.
 - **Could:** Google sign-in, Cloudflare CDN, privacy-friendly analytics.
 - **Won't (this version):** AI features, payments, microservices, real-world pilot.
@@ -88,11 +88,8 @@ Format: role, priority (Must/Should/Could), size (S/M/L), phase, acceptance crit
 - [ ] Password reset by emailed link; other sessions end when the password changes
 - [ ] v2 accounts sign in with their old passwords, which are upgraded to Argon2
 
-### US-03 Admin two-factor sign-in
-- **As** the admin **I want** a second factor **so that** a stolen password cannot open the admin panel.
-- Priority: Must · Size: S · Phase: 1
-- [ ] The admin must set up TOTP before using the admin; recovery codes are shown once
-- [ ] Members can turn on TOTP optionally
+### US-03 Admin two-factor sign-in (dropped)
+Removed on 2026-12-12 by the owner's decision. The admin signs in like every other account.
 
 ### US-04 Choose language and theme
 - **As** anyone **I want** to switch between English, Sinhala and Tamil and between light and dark **so that** I can read comfortably.

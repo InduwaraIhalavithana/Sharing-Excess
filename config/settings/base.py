@@ -32,7 +32,6 @@ INSTALLED_APPS = [
     "django.forms",
     "allauth",
     "allauth.account",
-    "allauth.mfa",
     "django_cotton",
     "channels",
     "apps.core",
@@ -64,7 +63,6 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "allauth.account.middleware.AccountMiddleware",
-    "apps.accounts.middleware.AdminRequiresMfaMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -188,8 +186,6 @@ ACCOUNT_RATE_LIMITS = {
     "change_password": "5/m/user",  # NOSONAR
     "request_login_code": "20/m/ip,3/m/key",
 }
-MFA_SUPPORTED_TYPES = ["totp", "recovery_codes"]
-MFA_TOTP_ISSUER = "Sharing Excess"
 
 # ---------- Languages ----------
 LANG_INFO["si"] = {"bidi": False, "code": "si", "name": "Sinhala", "name_local": "සිංහල"}  # not built into Django

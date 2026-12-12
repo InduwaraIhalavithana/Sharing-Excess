@@ -236,7 +236,6 @@ def erase_account(user: User) -> None:
     Personal data is removed; ratings and reports stay for everyone else's history but point to an anonymous
     "Deleted member". The admin account cannot be deleted here."""
     from allauth.account.models import EmailAddress
-    from allauth.mfa.models import Authenticator
 
     from apps.events.models import CommunityEvent, EventSignup
     from apps.events.services import cancel_event
@@ -283,7 +282,6 @@ def erase_account(user: User) -> None:
         remove_export_file(export)
     DataExport.objects.filter(user=user).delete()
     EmailAddress.objects.filter(user=user).delete()
-    Authenticator.objects.filter(user=user).delete()
     for session in Session.objects.all().iterator():
         if str(session.get_decoded().get("_auth_user_id")) == str(user.pk):
             session.delete()

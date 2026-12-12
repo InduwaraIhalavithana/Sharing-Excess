@@ -93,26 +93,6 @@ TR: dict[str, tuple[str, str]] = {
     "key": ("යතුර", "திறவுகோல்"),
     "email confirmation": ("ඊමේල් තහවුරු කිරීම", "மின்னஞ்சல் உறுதிப்படுத்தல்"),
     "email confirmations": ("ඊමේල් තහවුරු කිරීම්", "மின்னஞ்சல் உறுதிப்படுத்தல்கள்"),
-    "You cannot add an email address to an account protected by two-factor authentication.": (
-        "ද්විපියවර පිවිසුමෙන් ආරක්ෂිත ගිණුමකට ඊමේල් ලිපිනයක් එක් කළ නොහැක.",
-        "இரு-படி உள்நுழைவால் பாதுகாக்கப்பட்ட கணக்கில் மின்னஞ்சல் முகவரியைச் சேர்க்க முடியாது.",
-    ),
-    "You cannot deactivate two-factor authentication.": (
-        "ඔබට ද්විපියවර පිවිසුම අක්‍රිය කළ නොහැක.",
-        "இரு-படி உள்நுழைவை நீங்கள் முடக்க முடியாது.",
-    ),
-    "You cannot generate recovery codes without having two-factor authentication enabled.": (
-        "ද්විපියවර පිවිසුම ක්‍රියාත්මක නොකර ප්‍රතිසාධන කේත සෑදිය නොහැක.",
-        "இரு-படி உள்நுழைவை இயக்காமல் மீட்புக் குறியீடுகளை உருவாக்க முடியாது.",
-    ),
-    "You cannot activate two-factor authentication until you have verified your email address.": (
-        "ඔබගේ ඊමේල් ලිපිනය සත්‍යාපනය කරන තුරු ද්විපියවර පිවිසුම ක්‍රියාත්මක කළ නොහැක.",
-        "உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்க்கும் வரை இரு-படி உள்நுழைவை இயக்க முடியாது.",
-    ),
-    "MFA": ("ද්විපියවර පිවිසුම", "இரு-படி உள்நுழைவு"),
-    "Recovery codes": ("ප්‍රතිසාධන කේත", "மீட்புக் குறியீடுகள்"),
-    "TOTP Authenticator": ("සත්‍යාපන යෙදුම", "அங்கீகரிப்புச் செயலி"),
-    "Authenticator code": ("සත්‍යාපන යෙදුමේ කේතය", "அங்கீகரிப்புச் செயலியின் குறியீடு"),
     "Cancel": ("අවලංගු කරන්න", "ரத்து செய்யவும்"),
     "Account Inactive": ("ගිණුම අක්‍රියයි", "கணக்கு செயலில் இல்லை"),
     "This account is inactive.": ("මෙම ගිණුම අක්‍රියයි.", "இந்தக் கணக்கு செயலில் இல்லை."),
@@ -346,93 +326,12 @@ TR: dict[str, tuple[str, str]] = {
         '<strong>குறிப்பு:</strong> நீங்கள் இன்னும் <a href="%(email_url)s">மின்னஞ்சல் முகவரியை மாற்றலாம்</a>.',
     ),
     "Two-Factor Authentication": ("ද්විපියවර පිවිසුම", "இரு-படி உள்நுழைவு"),
-    "Your account is protected by two-factor authentication. Please enter an authenticator code:": (
-        "ඔබගේ ගිණුම ද්විපියවර පිවිසුමෙන් ආරක්ෂිතයි. කරුණාකර සත්‍යාපන යෙදුමේ කේතය ඇතුළත් කරන්න:",
-        "உங்கள் கணக்கு இரு-படி உள்நுழைவால் பாதுகாக்கப்பட்டுள்ளது. அங்கீகரிப்புச் செயலியின் குறியீட்டை உள்ளிடவும்:",
-    ),
-    "A new set of Two-Factor Authentication recovery codes has been generated.": (
-        "ද්විපියවර පිවිසුම සඳහා නව ප්‍රතිසාධන කේත කට්ටලයක් සෑදුවා.",
-        "இரு-படி உள்நுழைவுக்கான புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன.",
-    ),
-    "New Recovery Codes Generated": ("නව ප්‍රතිසාධන කේත සෑදුවා", "புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன"),
-    "Authenticator app activated.": ("සත්‍යාපන යෙදුම ක්‍රියාත්මක කළා.", "அங்கீகரிப்புச் செயலி இயக்கப்பட்டது."),
-    "Authenticator App Activated": ("සත්‍යාපන යෙදුම ක්‍රියාත්මකයි", "அங்கீகரிப்புச் செயலி இயக்கப்பட்டது"),
-    "Authenticator app deactivated.": ("සත්‍යාපන යෙදුම අක්‍රිය කළා.", "அங்கீகரிப்புச் செயலி முடக்கப்பட்டது."),
-    "Authenticator App Deactivated": ("සත්‍යාපන යෙදුම අක්‍රියයි", "அங்கீகரிப்புச் செயலி முடக்கப்பட்டது"),
-    "Authenticator App": ("සත්‍යාපන යෙදුම", "அங்கீகரிப்புச் செயலி"),
-    "Authentication using an authenticator app is active.": (
-        "සත්‍යාපන යෙදුමෙන් පිවිසීම ක්‍රියාත්මකයි.",
-        "அங்கீகரிப்புச் செயலி மூலம் உள்நுழைவு இயக்கத்தில் உள்ளது.",
-    ),
-    "An authenticator app is not active.": ("සත්‍යාපන යෙදුමක් ක්‍රියාත්මක නැත.", "அங்கீகரிப்புச் செயலி இயக்கத்தில் இல்லை."),
-    "Deactivate": ("අක්‍රිය කරන්න", "முடக்கவும்"),
-    "Activate": ("ක්‍රියාත්මක කරන්න", "இயக்கவும்"),
-    "Manage": ("කළමනාකරණය", "நிர்வகிக்கவும்"),
-    "Add": ("එක් කරන්න", "சேர்க்கவும்"),
-    "Recovery Codes": ("ප්‍රතිසාධන කේත", "மீட்புக் குறியீடுகள்"),
-    "There is %(unused_count)s out of %(total_count)s recovery codes available.": (
-        "ප්‍රතිසාධන කේත %(total_count)sන් %(unused_count)sක් භාවිතයට ඇත.",
-        "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கின்றன.",
-    ),
-    "No recovery codes set up.": ("ප්‍රතිසාධන කේත සකසා නැත.", "மீட்புக் குறியீடுகள் அமைக்கப்படவில்லை."),
     "View": ("බලන්න", "பார்க்கவும்"),
     "Download": ("බාගන්න", "பதிவிறக்கவும்"),
-    "Generate": ("සාදන්න", "உருவாக்கவும்"),
-    "A new set of recovery codes has been generated.": (
-        "නව ප්‍රතිසාධන කේත කට්ටලයක් සෑදුවා.",
-        "புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன.",
-    ),
-    "Enter an authenticator code:": ("සත්‍යාපන යෙදුමේ කේතය ඇතුළත් කරන්න:", "அங்கீகரிப்புச் செயலியின் குறியீட்டை உள்ளிடவும்:"),
-    "You are about to generate a new set of recovery codes for your account.": (
-        "ඔබ ඔබගේ ගිණුම සඳහා නව ප්‍රතිසාධන කේත කට්ටලයක් සෑදීමට යයි.",
-        "உங்கள் கணக்கிற்குப் புதிய மீட்புக் குறியீடுகளை உருவாக்கப் போகிறீர்கள்.",
-    ),
-    "This action will invalidate your existing codes.": (
-        "මෙයින් ඔබගේ පවතින කේත අවලංගු වේ.",
-        "இது உங்கள் தற்போதைய குறியீடுகளைச் செல்லாததாக்கும்.",
-    ),
-    "Are you sure?": ("ඔබට විශ්වාසද?", "உறுதியாக உள்ளீர்களா?"),
-    "Unused codes": ("භාවිත නොකළ කේත", "பயன்படுத்தாத குறியீடுகள்"),
-    "Download codes": ("කේත බාගන්න", "குறியீடுகளைப் பதிவிறக்கவும்"),
-    "Generate new codes": ("නව කේත සාදන්න", "புதிய குறியீடுகளை உருவாக்கவும்"),
-    "I have saved my recovery codes": ("මම මගේ ප්‍රතිසාධන කේත සුරක්ෂිතව තබා ගත්තා", "என் மீட்புக் குறியீடுகளைச் சேமித்துவிட்டேன்"),
-    "Activate Authenticator App": ("සත්‍යාපන යෙදුම ක්‍රියාත්මක කරන්න", "அங்கீகரிப்புச் செயலியை இயக்கவும்"),
-    "To protect your account with two-factor authentication, scan the QR code below with your authenticator app. Then, input the verification code generated by the app below.": (
-        "ද්විපියවර පිවිසුමෙන් ඔබගේ ගිණුම ආරක්ෂා කිරීමට, පහත QR කේතය ඔබගේ සත්‍යාපන යෙදුමෙන් ස්කෑන් කරන්න. ඉන්පසු යෙදුම පෙන්වන කේතය පහත ඇතුළත් කරන්න.",
-        "இரு-படி உள்நுழைவால் உங்கள் கணக்கைப் பாதுகாக்க, கீழே உள்ள QR குறியீட்டை உங்கள் அங்கீகரிப்புச் செயலியால் ஸ்கேன் செய்யவும். பின்னர் செயலி காட்டும் குறியீட்டைக் கீழே உள்ளிடவும்.",
-    ),
-    "Authenticator secret": ("සත්‍යාපන යෙදුමේ රහස් යතුර", "அங்கீகரிப்புச் செயலியின் இரகசியத் திறவுகோல்"),
-    "You can store this secret and use it to reinstall your authenticator app at a later time.": (
-        "පසුව සත්‍යාපන යෙදුම නැවත ස්ථාපනය කිරීමට මෙම රහස් යතුර සුරක්ෂිතව තබා ගත හැක.",
-        "பின்னர் அங்கீகரிப்புச் செயலியை மீண்டும் நிறுவ இந்த இரகசியத் திறவுகோலைச் சேமித்து வைக்கலாம்.",
-    ),
-    "Deactivate Authenticator App": ("සත්‍යාපන යෙදුම අක්‍රිය කරන්න", "அங்கீகரிப்புச் செயலியை முடக்கவும்"),
-    "You are about to deactivate authenticator app based authentication. Are you sure?": (
-        "ඔබ සත්‍යාපන යෙදුමෙන් පිවිසීම අක්‍රිය කිරීමට යයි. ඔබට විශ්වාසද?",
-        "அங்கீகரிப்புச் செயலி மூலம் உள்நுழைவை முடக்கப் போகிறீர்கள். உறுதியாக உள்ளீர்களா?",
-    ),
-    "Trust this Browser?": ("මෙම බ්‍රවුසරය විශ්වාස කරන්නද?", "இந்த உலாவியை நம்பவா?"),
-    "If you choose to trust this browser, you will not be asked for a verification code the next time you sign in.": (
-        "මෙම බ්‍රවුසරය විශ්වාස කළොත්, ඊළඟ වර පිවිසෙන විට සත්‍යාපන කේතයක් නොඉල්ලයි.",
-        "இந்த உலாவியை நம்பினால், அடுத்த முறை உள்நுழையும்போது சரிபார்ப்புக் குறியீடு கேட்கப்படாது.",
-    ),
-    "Trust for %(period)s": ("%(period)s විශ්වාස කරන්න", "%(period)s நம்பவும்"),
-    "Don't Trust": ("විශ්වාස නොකරන්න", "நம்ப வேண்டாம்"),
 }
 
 # Plural strings: msgid -> ((si singular, si plural), (ta singular, ta plural))
-PLURALS: dict[str, tuple[tuple[str, str], tuple[str, str]]] = {
-    "There is %(unused_count)s out of %(total_count)s recovery codes available.": (
-        (
-            "ප්‍රතිසාධන කේත %(total_count)sන් %(unused_count)sක් භාවිතයට ඇත.",
-            "ප්‍රතිසාධන කේත %(total_count)sන් %(unused_count)sක් භාවිතයට ඇත.",
-        ),
-        (
-            "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கிறது.",
-            "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கின்றன.",
-        ),
-    ),
-}
+PLURALS: dict[str, tuple[tuple[str, str], tuple[str, str]]] = {}
 
 # Context-specific strings: (msgctxt, msgid) -> (si, ta)
 CONTEXT: dict[tuple[str, str], tuple[str, str]] = {

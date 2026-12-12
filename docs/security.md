@@ -10,7 +10,7 @@ How Sharing Excess protects people's data, and what is checked automatically. Th
 | Consent | Settings → Privacy and your data | Email alerts, browser notifications, location. Every change is a new dated row (`privacy.Consent`), so the history is kept. Withdrawing takes effect at once. |
 | Access and portability | same page → Prepare my data | Needs a fresh sign-in. A Celery job writes one JSON file to `PRIVATE_ROOT/exports/` (outside `MEDIA_ROOT`, never served by nginx). The download link works only for the owner, for 48 hours. One new file an hour. |
 | Correction | Settings | Name, phone, district, photo, language. |
-| Erasure | same page → Delete my account | Needs a fresh sign-in and the email typed. Open handovers end first. Personal fields, photos, messages, feedback, notifications, consents, push subscriptions, MFA keys and sessions are deleted; the user row stays as an inactive "Deleted member" so ratings and reports keep their history. The admin account is refused. Logged as `user.erase`. |
+| Erasure | same page → Delete my account | Needs a fresh sign-in and the email typed. Open handovers end first. Personal fields, photos, messages, feedback, notifications, consents, push subscriptions and sessions are deleted; the user row stays as an inactive "Deleted member" so ratings and reports keep their history. The admin account is refused. Logged as `user.erase`. |
 
 Retention runs nightly at 04:00 (`apps.privacy.tasks.apply_retention`):
 
@@ -41,7 +41,7 @@ Retention runs nightly at 04:00 (`apps.privacy.tasks.apply_retention`):
 
 | Finding | Why it is accepted |
 |---|---|
-| ZAP 10055, CSP allows inline and eval scripts, `/admin/` only | The admin panel (Unfold) uses inline styles and the standard Alpine build. Only signed-in staff with two-factor sign-in can open it. The public site has a strict CSP with nonces. |
+| ZAP 10055, CSP allows inline and eval scripts, `/admin/` only | The admin panel (Unfold) uses inline styles and the standard Alpine build. Only signed-in staff can open it. The public site has a strict CSP with nonces. |
 | ZAP 10021 / 10063, headers missing on `/static/` files (dev only) | In development Django's static handler skips middleware. In production nginx serves static files and adds `nosniff` and CORP (`deploy/nginx/nginx.conf`). |
 | ZAP 90004, no Cross-Origin-Embedder-Policy | Map tiles come from OpenStreetMap, which does not send the headers that `require-corp` needs. |
 | ZAP 10110, `eval` in `htmx.min.js` | HTMX's optional `hx-on`/`js:` features; the CSP blocks eval on the public site. |

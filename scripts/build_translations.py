@@ -27,7 +27,18 @@ import refresh_si_ta  # noqa: E402
 import site_si_ta  # noqa: E402
 
 LANGS = {"si": 0, "ta": 1}
-SKIP_ALLAUTH = ("socialaccount", "usersessions", "headless", "webauthn", "phone", "passkey", "idp", "oidc", "saml")
+SKIP_ALLAUTH = (
+    "socialaccount",
+    "usersessions",
+    "mfa",
+    "headless",
+    "webauthn",
+    "phone",
+    "passkey",
+    "idp",
+    "oidc",
+    "saml",
+)
 
 
 def allauth_entries() -> list[polib.POEntry]:

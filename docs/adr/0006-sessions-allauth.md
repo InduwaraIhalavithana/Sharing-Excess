@@ -7,7 +7,8 @@
 v2 used JWTs in browser storage and hand-written OTP, reset and verification flows. v3 is server-rendered.
 
 ## Decision
-Use **Django sessions** (Secure, HttpOnly, SameSite=Lax) with **django-allauth** for sign-up, email codes, login by code, password reset and **TOTP MFA** (required for the admin). Passwords use Argon2; v2's passlib `$pbkdf2-sha256$` hashes are verified by a small custom hasher and upgraded at the next sign-in. Token auth only for the small public API.
+Use **Django sessions** (Secure, HttpOnly, SameSite=Lax) with **django-allauth** for sign-up, email codes, login by code, and password reset. There is no
+two-factor step (removed on 2026-12-12, owner decision). Passwords use Argon2; v2's passlib `$pbkdf2-sha256$` hashes are verified by a small custom hasher and upgraded at the next sign-in. Token auth only for the small public API.
 
 ## Alternatives considered
 - **Build again (JWT + custom OTP)**: more code and more security risk, no gain for a website.

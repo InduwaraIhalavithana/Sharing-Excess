@@ -91,7 +91,6 @@ Rules carried over from the earlier audits:
 | Sign in / Sign out | පිවිසෙන්න / පිටවන්න | உள்நுழையவும் / வெளியேறவும் | kept |
 | Sign up | ලියාපදිංචි වන්න | பதிவு செய்யவும் | kept |
 | Verification code | සත්‍යාපන කේතය | சரிபார்ப்புக் குறியீடு | kept |
-| Two-step sign-in | ද්විපියවර පිවිසුම | இரு-படி உள்நுழைவு | new |
 | Report (verb, button) | වාර්තා කරන්න | புகாரளிக்கவும் | kept, button form |
 | Feedback | ප්‍රතිචාර | கருத்து | kept |
 | Notifications | දැනුම්දීම් | அறிவிப்புகள் | kept |
