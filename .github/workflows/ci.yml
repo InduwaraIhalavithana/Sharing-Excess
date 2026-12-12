@@ -1,10 +1,10 @@
 name: CI
 
-# v3 (Django + PostGIS + HTMX). Every push to v3/master and every pull request: code checks, unit tests on a real
+# v3 (Django + PostGIS + HTMX). Every push to main and every pull request: code checks, unit tests on a real
 # PostGIS, browser tests against the Docker stack, and a production image build.
 on:
   push:
-    branches: [master, main, v3]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
