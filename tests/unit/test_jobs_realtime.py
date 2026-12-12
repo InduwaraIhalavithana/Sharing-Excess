@@ -46,7 +46,7 @@ def test_important_notifications_are_emailed_in_the_readers_language(recipient, 
     message = mail.outbox[0]
     assert message.to == [recipient.email] and "ඔබගේ සංවිධානය අනුමත කර ඇත" in message.subject
     html = message.alternatives[0][0]
-    assert "http://localhost:8004/si/" in message.body and '<a class="btn"' in html
+    assert "http://localhost:8200/si/" in message.body and '<a class="btn"' in html
 
 
 def test_minor_notifications_are_not_emailed(recipient, django_capture_on_commit_callbacks):
@@ -198,7 +198,7 @@ def test_subscribers_get_an_email_with_a_working_unsubscribe_link(
         )
     assert len(mail.outbox) == 1 and "Rice drive" in mail.outbox[0].subject
     link = next(w for w in mail.outbox[0].body.split() if "unsubscribe" in w)
-    path = link.replace("http://localhost:8004", "")
+    path = link.replace("http://localhost:8200", "")
     assert client.get(path).status_code == 302 and not EventSubscriber.objects.exists()
     assert client.get("/en/events/unsubscribe/?t=forged").status_code == 404
 

@@ -13,7 +13,7 @@ environ.Env.read_env(BASE_DIR / ".env", overwrite=False)
 SECRET_KEY = env("SECRET_KEY")
 DEBUG = env.bool("DEBUG", default=False)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["localhost", "127.0.0.1", "web"])
-CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=["http://localhost:8004", "http://127.0.0.1:8004"])
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=["http://localhost:8200", "http://127.0.0.1:8200"])
 
 INSTALLED_APPS = [
     "unfold",  # must come before django.contrib.admin
@@ -98,7 +98,7 @@ DATABASES["default"]["CONN_MAX_AGE"] = 0
 DATABASES["default"]["OPTIONS"] = {"pool": {"min_size": 1, "max_size": 10}}
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-REDIS_URL = env("REDIS_URL", default="redis://localhost:6380/0")
+REDIS_URL = env("REDIS_URL", default="redis://localhost:8202/0")
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}}
 SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 # redis-py 8 defaults to a 5 s socket timeout, the same as channels-redis's 5 s blocking read, so every quiet
@@ -140,7 +140,7 @@ VAPID_SUBJECT = env("VAPID_SUBJECT", default="mailto:admin@sharingexcess.lk")
 
 # ---------- Metrics and traces ----------
 METRICS_TOKEN = env("METRICS_TOKEN", default="")  # /metrics answers only with "Authorization: Bearer <token>"
-SITE_URL = env("SITE_URL", default="http://localhost:8004")  # for links in emails and push messages
+SITE_URL = env("SITE_URL", default="http://localhost:8200")  # for links in emails and push messages
 
 # ---------- Accounts ----------
 AUTH_USER_MODEL = "accounts.User"

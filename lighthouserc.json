@@ -2,11 +2,11 @@
   "ci": {
     "collect": {
       "url": [
-        "https://localhost:8443/en/",
-        "https://localhost:8443/en/food/",
-        "https://localhost:8443/en/events/",
-        "https://localhost:8443/si/",
-        "https://localhost:8443/ta/food/"
+        "https://localhost:8205/en/",
+        "https://localhost:8205/en/food/",
+        "https://localhost:8205/en/events/",
+        "https://localhost:8205/si/",
+        "https://localhost:8205/ta/food/"
       ],
       "numberOfRuns": 3,
       "settings": {

@@ -25,11 +25,11 @@ if errorlevel 1 (
     goto :done
 )
 
-netstat -ano 2>nul | findstr /L ":8004 " | findstr /L "LISTENING" >nul
+netstat -ano 2>nul | findstr /L ":8200 " | findstr /L "LISTENING" >nul
 if errorlevel 1 (
     echo  All Sharing Excess services stopped.
 ) else (
-    echo  [!] Something else is still using port 8004.
+    echo  [!] Something else is still using port 8200.
 )
 
 :done

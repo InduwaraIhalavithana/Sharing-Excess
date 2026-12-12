@@ -38,8 +38,8 @@ flowchart TB
   web[Django on Uvicorn<br/>pages, HTMX partials, Channels WebSockets, REST API, admin]
   worker[Celery worker<br/>email, push, images, alerts]
   beat[Celery beat<br/>schedules]
-  db[(PostgreSQL 18 + PostGIS 3.6<br/>port 5433)]
-  redis[(Redis 7<br/>cache, channel layer, broker<br/>port 6380)]
+  db[(PostgreSQL 18 + PostGIS 3.6<br/>port 8201)]
+  redis[(Redis 7<br/>cache, channel layer, broker<br/>port 8202)]
   media[(Media storage<br/>photos)]
 
   browser -- HTTPS / WSS --> nginx --> web
@@ -201,11 +201,11 @@ flowchart LR
   subgraph PC["Windows PC (Docker Desktop)"]
     bat[setup.bat / start-services.bat / stop-services.bat]
     subgraph compose[docker compose project: sharing-excess-v3]
-      web8004[web :8004]
+      web8200[web :8200]
       w[worker]
       b[beat]
-      pg[(postgis :5433)]
-      rd[(redis :6380)]
+      pg[(postgis :8201)]
+      rd[(redis :8202)]
     end
     bat --> compose
   end

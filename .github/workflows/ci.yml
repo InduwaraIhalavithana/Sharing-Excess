@@ -126,7 +126,7 @@ jobs:
         run: docker compose --profile prodlike up -d --build app ws proxy
       - name: Lighthouse (phone settings, median of 3 runs)
         run: |
-          for i in $(seq 1 30); do curl -skf https://localhost:8443/health/ >/dev/null && break; sleep 2; done
+          for i in $(seq 1 30); do curl -skf https://localhost:8205/health/ >/dev/null && break; sleep 2; done
           npx -y @lhci/cli@0.16.1 autorun
       - name: Keep the Lighthouse reports
         if: always()

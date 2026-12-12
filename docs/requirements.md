@@ -58,7 +58,7 @@ over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at t
 | NFR-8 Security | OWASP Top 10 | ZAP baseline with no high findings; admin MFA; Argon2 hashes; rate limits |
 | NFR-9 Reliability | Recoverable | Nightly backups with a tested restore; health checks; restart policies |
 | NFR-10 Maintainability | Clean, layered code | Ruff, mypy, import-linter layer contracts and SonarCloud quality gate in CI; coverage ≥ 85% |
-| NFR-11 Operability | Easy to run | `setup.bat`, `start-services.bat`, `stop-services.bat` work from a real double-click; ports 8004 / 5433 / 6380 |
+| NFR-11 Operability | Easy to run | `setup.bat`, `start-services.bat`, `stop-services.bat` work from a real double-click; ports 8200 / 8201 / 8202 |
 | NFR-12 Observability | Problems are visible | Structured logs, metrics, traces, error tracking, alerts |
 | NFR-13 Low data | Usable on slow connections | Thumbnails, compressed images, low-data mode |
 
@@ -264,7 +264,7 @@ which has short answers and a tour for each page.
 ### US-35 Easy start and stop
 - **As** the owner **I want** `setup.bat`, `start-services.bat` and `stop-services.bat` **so that** I can run the project with a double-click.
 - Priority: Must · Size: S · Phase: 1
-- [ ] Tested through Explorer, as a real double-click; ports 8004 / 5433 / 6380
+- [ ] Tested through Explorer, as a real double-click; ports 8200 / 8201 / 8202
 
 ### US-36 Demo data
 - **As** the owner **I want** a demo seed and a clean remove **so that** screenshots and demos look alive without touching real accounts.

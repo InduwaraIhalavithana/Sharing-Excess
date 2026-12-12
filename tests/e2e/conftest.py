@@ -10,8 +10,8 @@ import urllib.request
 import pytest
 from playwright.sync_api import Page
 
-BASE_URL = os.environ.get("BASE_URL", "http://localhost:8004").rstrip("/")
-MAILPIT_URL = os.environ.get("MAILPIT_URL", "http://localhost:8026").rstrip("/")
+BASE_URL = os.environ.get("BASE_URL", "http://localhost:8200").rstrip("/")
+MAILPIT_URL = os.environ.get("MAILPIT_URL", "http://localhost:8203").rstrip("/")
 WIDTHS = [390, 1280, 1536, 1745, 1920]
 LANGS = ["en", "si", "ta"]
 THEMES = ["light", "dark"]
