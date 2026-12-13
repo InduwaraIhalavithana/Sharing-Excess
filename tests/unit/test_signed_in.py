@@ -442,9 +442,7 @@ def test_settings_profile_photo_and_alerts(client, recipient, kandy):
 
 
 def test_admin_dashboard_shows_numbers_work_and_a_chart(client, admin_user, make_listing, make_ngo):
-    from allauth.mfa.models import Authenticator
 
-    Authenticator.objects.create(user=admin_user, type=Authenticator.Type.TOTP, data={"secret": "x"})
     make_listing()
     make_ngo(status=NgoProfile.Status.PENDING)
     client.force_login(admin_user)

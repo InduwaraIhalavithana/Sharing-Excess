@@ -14,7 +14,7 @@ from apps.reports import views as report_views
 
 admin.site.site_header = "Sharing Excess"
 admin.site.site_title = "Sharing Excess admin"
-# The admin signs in through allauth like everyone else, so the two-step check cannot be skipped.
+# The admin signs in through allauth like everyone else, so its rate limits and email checks apply there too.
 admin.site.login = secure_admin_login(admin.site.login)  # type: ignore[method-assign]
 
 urlpatterns: list[URLPattern | URLResolver] = [

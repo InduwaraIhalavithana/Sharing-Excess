@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed (two-step sign-in)
+
+- Authenticator-app two-step sign-in is gone, for the admin and for members. Signing in with a password or an
+  emailed code is unchanged. Run `python manage.py migrate mfa zero` once, before updating, to drop its empty table.
+
 ### Changed (local ports)
 
 - On this computer the site is now on 8200, PostGIS on 8201, Redis on 8202, the mail inbox on 8203, mail sending on

@@ -1,7 +1,6 @@
 import re
 
 import pytest
-from allauth.mfa.models import Authenticator
 from django.core import mail
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -107,13 +106,9 @@ def test_changing_the_password_signs_out_other_sessions(client, make_user, djang
     assert not other.get("/en/").context["user"].is_authenticated
 
 
-def test_admin_panel_requires_two_step_sign_in(client, make_user):
+def test_admin_panel_opens_without_a_second_step(client, make_user):
     admin = make_user(email="admin@example.com", role=User.Role.ADMIN, is_staff=True, is_superuser=True)
     client.force_login(admin)
-    response = client.get("/en/admin/")
-    assert response.status_code == 302 and "/accounts/2fa/totp/activate" in response["Location"]
-
-    Authenticator.objects.create(user=admin, type=Authenticator.Type.TOTP, data={"secret": "x"})
     assert client.get("/en/admin/").status_code == 200
 
 

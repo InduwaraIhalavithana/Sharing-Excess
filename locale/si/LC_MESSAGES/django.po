@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:50+0530\n"
+"POT-Creation-Date: 2026-12-12 21:40+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,10 +85,6 @@ msgstr "ඇල්ගොරිතමය"
 #: apps/accounts/hashers.py:53
 msgid "iterations"
 msgstr "පුනරාවර්තන"
-
-#: apps/accounts/middleware.py:23
-msgid "Set up two-step sign-in before opening the admin panel."
-msgstr "පරිපාලක පුවරුව විවෘත කිරීමට පෙර ද්විපියවර පිවිසුම සකසන්න."
 
 #: apps/accounts/models.py:27 templates/listings/_request_panel.html:17
 msgid "Donor"
@@ -687,7 +683,7 @@ msgstr "ඔබට තවදුරටත් වැඩසටහන් ඊමේල
 msgid "Reopen"
 msgstr "නැවත විවෘත කරන්න"
 
-#: apps/feedback/apps.py:8 templates/feedback/home.html:2 templates/pages/help.html:37 templates/partials/header.html:34 templates/partials/help_button.html:6
+#: apps/feedback/apps.py:8 templates/feedback/home.html:2 templates/pages/help.html:39 templates/partials/header.html:34 templates/partials/help_button.html:6
 msgid "Feedback"
 msgstr "ප්‍රතිචාර"
 
@@ -1528,7 +1524,7 @@ msgstr "ඉල්ලීම්"
 msgid "Settings"
 msgstr "සැකසුම්"
 
-#: apps/pages/help.py:83 templates/accounts/settings.html:68 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "පෞද්ගලිකත්වය සහ ඔබගේ දත්ත"
 
@@ -1953,11 +1949,11 @@ msgstr "දත්ත බාගැනීම්"
 msgid "That is not something you can agree to here."
 msgstr "එය මෙහිදී ඔබට එකඟ විය හැකි දෙයක් නොවේ."
 
-#: apps/privacy/services.py:253
+#: apps/privacy/services.py:252
 msgid "The admin account cannot be deleted here."
 msgstr "පරිපාලක ගිණුම මෙහිදී මැකිය නොහැක."
 
-#: apps/privacy/services.py:255
+#: apps/privacy/services.py:254
 msgid "The other person deleted their account."
 msgstr "අනෙක් පුද්ගලයා තම ගිණුම මකා දැමීය."
 
@@ -2207,15 +2203,15 @@ msgstr "ලබා නොගත් ලෙස සලකුණු කළා. ආහ
 msgid "Thank you for rating."
 msgstr "ඇගයීමට ස්තුතියි."
 
-#: config/settings/base.py:197
+#: config/settings/base.py:193
 msgid "English"
 msgstr "ඉංග්‍රීසි"
 
-#: config/settings/base.py:197
+#: config/settings/base.py:193
 msgid "Sinhala"
 msgstr "සිංහල"
 
-#: config/settings/base.py:197
+#: config/settings/base.py:193
 msgid "Tamil"
 msgstr "දෙමළ"
 
@@ -2305,35 +2301,31 @@ msgstr "පිවිසුම සහ ආරක්ෂාව"
 msgid "Change password"
 msgstr "මුරපදය වෙනස් කරන්න"
 
-#: templates/accounts/settings.html:55 templates/partials/header.html:37
-msgid "Two-step sign-in"
-msgstr "ද්විපියවර පිවිසුම"
-
-#: templates/accounts/settings.html:56 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:38
+#: templates/accounts/settings.html:55 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:37
 msgid "Email address"
 msgstr "ඊමේල් ලිපිනය"
 
-#: templates/accounts/settings.html:59
+#: templates/accounts/settings.html:58
 msgid "Look"
 msgstr "පෙනුම"
 
-#: templates/accounts/settings.html:60
+#: templates/accounts/settings.html:59
 msgid "Language and light or dark theme are at the top of every page and are remembered on this device."
 msgstr "භාෂාව සහ ආලෝක හෝ අඳුරු තේමාව සෑම පිටුවකම ඉහළින් ඇති අතර මෙම උපාංගයේ මතක තබා ගනී."
 
-#: templates/accounts/settings.html:61
+#: templates/accounts/settings.html:60
 msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
 msgstr "අඩු දත්ත ප්‍රකාරය ඔබ ඉල්ලන තුරු ඡායාරූප සහ සිතියම් සඟවා, ඔබගේ දුරකථනයේම අකුරු භාවිත කරයි. එය මෙම උපාංගයේ මතක තබා ගනී."
 
-#: templates/accounts/settings.html:63 templates/dashboard/home.html:127
+#: templates/accounts/settings.html:62 templates/dashboard/home.html:127
 msgid "Show the tour again"
 msgstr "සංචාරය නැවත පෙන්වන්න"
 
-#: templates/accounts/settings.html:66
+#: templates/accounts/settings.html:65
 msgid "Your data"
 msgstr "ඔබගේ දත්ත"
 
-#: templates/accounts/settings.html:67
+#: templates/accounts/settings.html:66
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr "ඔබ එකඟ වූ දේ බලන්න, අප සතු ඔබ පිළිබඳ සියලු දත්ත බාගන්න, නැතහොත් ඔබගේ ගිණුම මකන්න."
 
@@ -3398,7 +3390,7 @@ msgstr "“අසල්වැසියන් බෙදාගන්නා වි�
 msgid "Designed and built in Sri Lanka, in English, Sinhala and Tamil."
 msgstr "ශ්‍රී ලංකාවේ, ඉංග්‍රීසි, සිංහල සහ දෙමළ භාෂාවලින් නිර්මාණය කර ගොඩනැගුවා."
 
-#: templates/pages/about.html:69 templates/pages/contact.html:9 templates/pages/help.html:36 templates/partials/help_button.html:7
+#: templates/pages/about.html:69 templates/pages/contact.html:9 templates/pages/help.html:38 templates/partials/help_button.html:7
 msgid "Contact us"
 msgstr "අප අමතන්න"
 
@@ -3430,7 +3422,7 @@ msgstr "පණිවිඩය යවන්න"
 msgid "The admin usually replies within two days."
 msgstr "පරිපාලක සාමාන්‍යයෙන් දින දෙකක් ඇතුළත පිළිතුරු දෙයි."
 
-#: templates/pages/design.html:7 templates/partials/header.html:14 templates/partials/header.html:44
+#: templates/pages/design.html:7 templates/partials/header.html:14 templates/partials/header.html:43
 msgid "Sign in"
 msgstr "පිවිසෙන්න"
 
@@ -3438,7 +3430,7 @@ msgstr "පිවිසෙන්න"
 msgid "Cancel"
 msgstr "අවලංගු කරන්න"
 
-#: templates/pages/design.html:7 templates/partials/header.html:40
+#: templates/pages/design.html:7 templates/partials/header.html:39
 msgid "Sign out"
 msgstr "පිටවන්න"
 
@@ -3454,11 +3446,11 @@ msgstr "ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ ද�
 msgid "Short answers, a tour of every page, and a person to write to."
 msgstr "කෙටි පිළිතුරු, සෑම පිටුවකටම හඳුන්වාදීමක්, සහ ලිවීමට කෙනෙක්."
 
-#: templates/pages/help.html:33
+#: templates/pages/help.html:35
 msgid "Still stuck?"
 msgstr "තවමත් උදව් අවශ්‍යද?"
 
-#: templates/pages/help.html:34
+#: templates/pages/help.html:36
 msgid "Write to us and the admin will read your message."
 msgstr "අපට ලියන්න, පරිපාලක ඔබේ පණිවිඩය කියවයි."
 
@@ -3903,7 +3895,7 @@ msgstr "ගිණුම් මෙනුව"
 msgid "Admin panel"
 msgstr "පරිපාලක පුවරුව"
 
-#: templates/partials/header.html:45
+#: templates/partials/header.html:44
 msgid "Sign up"
 msgstr "ලියාපදිංචි වන්න"
 
@@ -4425,55 +4417,6 @@ msgstr "ඊමේල් තහවුරු කිරීම"
 #: allauth
 msgid "email confirmations"
 msgstr "ඊමේල් තහවුරු කිරීම්"
-
-#: allauth
-msgid "You cannot add an email address to an account protected by two-factor authentication."
-msgstr "ද්විපියවර පිවිසුමෙන් ආරක්ෂිත ගිණුමකට ඊමේල් ලිපිනයක් එක් කළ නොහැක."
-
-#: allauth
-msgid "You cannot deactivate two-factor authentication."
-msgstr "ඔබට ද්විපියවර පිවිසුම අක්‍රිය කළ නොහැක."
-
-#: allauth
-msgid "You cannot generate recovery codes without having two-factor authentication enabled."
-msgstr "ද්විපියවර පිවිසුම ක්‍රියාත්මක නොකර ප්‍රතිසාධන කේත සෑදිය නොහැක."
-
-#: allauth
-msgid "You cannot activate two-factor authentication until you have verified your email address."
-msgstr "ඔබගේ ඊමේල් ලිපිනය සත්‍යාපනය කරන තුරු ද්විපියවර පිවිසුම ක්‍රියාත්මක කළ නොහැක."
-
-#: allauth
-msgid "Master key"
-msgstr ""
-
-#: allauth
-msgid "Backup key"
-msgstr ""
-
-#: allauth
-#, python-brace-format
-msgid "Key nr. {number}"
-msgstr ""
-
-#: allauth
-msgid "MFA"
-msgstr "ද්විපියවර පිවිසුම"
-
-#: allauth
-msgid "Recovery codes"
-msgstr "ප්‍රතිසාධන කේත"
-
-#: allauth
-msgid "TOTP Authenticator"
-msgstr "සත්‍යාපන යෙදුම"
-
-#: allauth
-msgid "WebAuthn"
-msgstr ""
-
-#: allauth
-msgid "Authenticator code"
-msgstr "සත්‍යාපන යෙදුමේ කේතය"
 
 #: allauth
 msgid "Account Inactive"
@@ -5000,177 +4943,6 @@ msgstr "ද්විපියවර පිවිසුම"
 #: allauth
 msgid "Sessions"
 msgstr ""
-
-#: allauth
-msgid "Your account is protected by two-factor authentication. Please enter an authenticator code:"
-msgstr "ඔබගේ ගිණුම ද්විපියවර පිවිසුමෙන් ආරක්ෂිතයි. කරුණාකර සත්‍යාපන යෙදුමේ කේතය ඇතුළත් කරන්න:"
-
-#: allauth
-msgid "A new set of Two-Factor Authentication recovery codes has been generated."
-msgstr "ද්විපියවර පිවිසුම සඳහා නව ප්‍රතිසාධන කේත කට්ටලයක් සෑදුවා."
-
-#: allauth
-msgid "New Recovery Codes Generated"
-msgstr "නව ප්‍රතිසාධන කේත සෑදුවා"
-
-#: allauth
-msgid "Authenticator app activated."
-msgstr "සත්‍යාපන යෙදුම ක්‍රියාත්මක කළා."
-
-#: allauth
-msgid "Authenticator App Activated"
-msgstr "සත්‍යාපන යෙදුම ක්‍රියාත්මකයි"
-
-#: allauth
-msgid "Authenticator app deactivated."
-msgstr "සත්‍යාපන යෙදුම අක්‍රිය කළා."
-
-#: allauth
-msgid "Authenticator App Deactivated"
-msgstr "සත්‍යාපන යෙදුම අක්‍රියයි"
-
-#: allauth
-msgid "Authenticator App"
-msgstr "සත්‍යාපන යෙදුම"
-
-#: allauth
-msgid "Authentication using an authenticator app is active."
-msgstr "සත්‍යාපන යෙදුමෙන් පිවිසීම ක්‍රියාත්මකයි."
-
-#: allauth
-msgid "An authenticator app is not active."
-msgstr "සත්‍යාපන යෙදුමක් ක්‍රියාත්මක නැත."
-
-#: allauth
-msgid "Deactivate"
-msgstr "අක්‍රිය කරන්න"
-
-#: allauth
-msgid "Activate"
-msgstr "ක්‍රියාත්මක කරන්න"
-
-#: allauth
-msgid "Security Keys"
-msgstr ""
-
-#: allauth
-#, python-format
-msgid "You have added %(count)s security key."
-msgid_plural "You have added %(count)s security keys."
-msgstr[0] ""
-msgstr[1] ""
-
-#: allauth
-msgid "No security keys have been added."
-msgstr ""
-
-#: allauth
-msgid "Manage"
-msgstr "කළමනාකරණය"
-
-#: allauth
-msgid "Add"
-msgstr "එක් කරන්න"
-
-#: allauth
-msgid "Recovery Codes"
-msgstr "ප්‍රතිසාධන කේත"
-
-#: allauth
-#, python-format
-msgid "There is %(unused_count)s out of %(total_count)s recovery codes available."
-msgid_plural "There are %(unused_count)s out of %(total_count)s recovery codes available."
-msgstr[0] "ප්‍රතිසාධන කේත %(total_count)sන් %(unused_count)sක් භාවිතයට ඇත."
-msgstr[1] "ප්‍රතිසාධන කේත %(total_count)sන් %(unused_count)sක් භාවිතයට ඇත."
-
-#: allauth
-msgid "No recovery codes set up."
-msgstr "ප්‍රතිසාධන කේත සකසා නැත."
-
-#: allauth
-msgid "Generate"
-msgstr "සාදන්න"
-
-#: allauth
-msgid "A new set of recovery codes has been generated."
-msgstr "නව ප්‍රතිසාධන කේත කට්ටලයක් සෑදුවා."
-
-#: allauth
-msgid "Save them  in a secure location now — they won't be shown again."
-msgstr ""
-
-#: allauth
-msgid "Enter an authenticator code:"
-msgstr "සත්‍යාපන යෙදුමේ කේතය ඇතුළත් කරන්න:"
-
-#: allauth
-msgid "You are about to generate a new set of recovery codes for your account."
-msgstr "ඔබ ඔබගේ ගිණුම සඳහා නව ප්‍රතිසාධන කේත කට්ටලයක් සෑදීමට යයි."
-
-#: allauth
-msgid "This action will invalidate your existing codes."
-msgstr "මෙයින් ඔබගේ පවතින කේත අවලංගු වේ."
-
-#: allauth
-msgid "Are you sure?"
-msgstr "ඔබට විශ්වාසද?"
-
-#: allauth
-msgid "Unused codes"
-msgstr "භාවිත නොකළ කේත"
-
-#: allauth
-msgid "Download codes"
-msgstr "කේත බාගන්න"
-
-#: allauth
-msgid "Generate new codes"
-msgstr "නව කේත සාදන්න"
-
-#: allauth
-msgid "I have saved my recovery codes"
-msgstr "මම මගේ ප්‍රතිසාධන කේත සුරක්ෂිතව තබා ගත්තා"
-
-#: allauth
-msgid "Activate Authenticator App"
-msgstr "සත්‍යාපන යෙදුම ක්‍රියාත්මක කරන්න"
-
-#: allauth
-msgid "To protect your account with two-factor authentication, scan the QR code below with your authenticator app. Then, input the verification code generated by the app below."
-msgstr "ද්විපියවර පිවිසුමෙන් ඔබගේ ගිණුම ආරක්ෂා කිරීමට, පහත QR කේතය ඔබගේ සත්‍යාපන යෙදුමෙන් ස්කෑන් කරන්න. ඉන්පසු යෙදුම පෙන්වන කේතය පහත ඇතුළත් කරන්න."
-
-#: allauth
-msgid "Authenticator secret"
-msgstr "සත්‍යාපන යෙදුමේ රහස් යතුර"
-
-#: allauth
-msgid "You can store this secret and use it to reinstall your authenticator app at a later time."
-msgstr "පසුව සත්‍යාපන යෙදුම නැවත ස්ථාපනය කිරීමට මෙම රහස් යතුර සුරක්ෂිතව තබා ගත හැක."
-
-#: allauth
-msgid "Deactivate Authenticator App"
-msgstr "සත්‍යාපන යෙදුම අක්‍රිය කරන්න"
-
-#: allauth
-msgid "You are about to deactivate authenticator app based authentication. Are you sure?"
-msgstr "ඔබ සත්‍යාපන යෙදුමෙන් පිවිසීම අක්‍රිය කිරීමට යයි. ඔබට විශ්වාසද?"
-
-#: allauth
-msgid "Trust this Browser?"
-msgstr "මෙම බ්‍රවුසරය විශ්වාස කරන්නද?"
-
-#: allauth
-msgid "If you choose to trust this browser, you will not be asked for a verification code the next time you sign in."
-msgstr "මෙම බ්‍රවුසරය විශ්වාස කළොත්, ඊළඟ වර පිවිසෙන විට සත්‍යාපන කේතයක් නොඉල්ලයි."
-
-#: allauth
-#, python-format
-msgid "Trust for %(period)s"
-msgstr "%(period)s විශ්වාස කරන්න"
-
-#: allauth
-msgid "Don't Trust"
-msgstr "විශ්වාස නොකරන්න"
 
 #: allauth
 msgid "Enter a valid value."

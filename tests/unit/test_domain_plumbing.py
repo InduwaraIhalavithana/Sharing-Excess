@@ -206,10 +206,8 @@ def test_requests_and_the_audit_log_are_read_only_in_the_admin(rf, admin_user):
 
 @pytest.mark.parametrize("lang", ["en", "si", "ta"])
 def test_every_admin_page_opens_in_every_language(client, admin_user, make_listing, recipient, make_ngo, lang):
-    from allauth.mfa.models import Authenticator
     from django.urls import reverse
 
-    Authenticator.objects.create(user=admin_user, type=Authenticator.Type.TOTP, data={"secret": "x"})
     client.force_login(admin_user)
     listing = make_listing()
     request = create_request(recipient, listing.pk, 1)
@@ -219,7 +217,7 @@ def test_every_admin_page_opens_in_every_language(client, admin_user, make_listi
     file_report(recipient, "listing", listing.pk, "Looks off")
     with translation.override(lang):
         for model, model_admin in site._registry.items():
-            if model._meta.app_label in {"auth", "account", "mfa", "sites"}:
+            if model._meta.app_label in {"auth", "account", "sites"}:
                 continue
             url = reverse(f"admin:{model._meta.app_label}_{model._meta.model_name}_changelist")
             assert client.get(url).status_code == 200, url

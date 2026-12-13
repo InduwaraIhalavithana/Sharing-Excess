@@ -34,7 +34,6 @@
           <a href="{% url 'feedback:home' %}">{% icon "message-circle" %} {% translate "Feedback" %}</a>{% endif %}
           <a href="{% url 'pages:help' %}">{% icon "circle-help" %} {% translate "Help and support" %}</a>
           <a href="{% url 'account_change_password' %}">{% icon "settings" %} {% translate "Change password" %}</a>
-          <a href="{% url 'mfa_index' %}">{% icon "shield-check" %} {% translate "Two-step sign-in" %}</a>
           <a href="{% url 'account_email' %}">{% icon "mail" %} {% translate "Email address" %}</a>
           <hr>
           <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button type="submit">{% icon "log-out" %} {% translate "Sign out" %}</button></form>

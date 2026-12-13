@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 16:50+0530\n"
+"POT-Creation-Date: 2026-12-12 21:40+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -85,10 +85,6 @@ msgstr "வழிமுறை"
 #: apps/accounts/hashers.py:53
 msgid "iterations"
 msgstr "மறுசெய்கைகள்"
-
-#: apps/accounts/middleware.py:23
-msgid "Set up two-step sign-in before opening the admin panel."
-msgstr "நிர்வாகப் பலகையைத் திறக்கும் முன் இரு-படி உள்நுழைவை அமைக்கவும்."
 
 #: apps/accounts/models.py:27 templates/listings/_request_panel.html:17
 msgid "Donor"
@@ -687,7 +683,7 @@ msgstr "இனி உங்களுக்கு நிகழ்வு மின
 msgid "Reopen"
 msgstr "மீண்டும் திறக்கவும்"
 
-#: apps/feedback/apps.py:8 templates/feedback/home.html:2 templates/pages/help.html:37 templates/partials/header.html:34 templates/partials/help_button.html:6
+#: apps/feedback/apps.py:8 templates/feedback/home.html:2 templates/pages/help.html:39 templates/partials/header.html:34 templates/partials/help_button.html:6
 msgid "Feedback"
 msgstr "கருத்து"
 
@@ -1528,7 +1524,7 @@ msgstr "கோரிக்கைகள்"
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
-#: apps/pages/help.py:83 templates/accounts/settings.html:68 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "தனியுரிமையும் உங்கள் தரவும்"
 
@@ -1953,11 +1949,11 @@ msgstr "தரவுப் பதிவிறக்கங்கள்"
 msgid "That is not something you can agree to here."
 msgstr "இதை இங்கே நீங்கள் ஒப்புக்கொள்ள முடியாது."
 
-#: apps/privacy/services.py:253
+#: apps/privacy/services.py:252
 msgid "The admin account cannot be deleted here."
 msgstr "நிர்வாகி கணக்கை இங்கே நீக்க முடியாது."
 
-#: apps/privacy/services.py:255
+#: apps/privacy/services.py:254
 msgid "The other person deleted their account."
 msgstr "மற்றவர் தமது கணக்கை நீக்கிவிட்டார்."
 
@@ -2207,15 +2203,15 @@ msgstr "பெறப்படவில்லை எனக் குறிக்�
 msgid "Thank you for rating."
 msgstr "மதிப்பிட்டதற்கு நன்றி."
 
-#: config/settings/base.py:197
+#: config/settings/base.py:193
 msgid "English"
 msgstr "ஆங்கிலம்"
 
-#: config/settings/base.py:197
+#: config/settings/base.py:193
 msgid "Sinhala"
 msgstr "சிங்களம்"
 
-#: config/settings/base.py:197
+#: config/settings/base.py:193
 msgid "Tamil"
 msgstr "தமிழ்"
 
@@ -2305,35 +2301,31 @@ msgstr "உள்நுழைவும் பாதுகாப்பும்"
 msgid "Change password"
 msgstr "கடவுச்சொல்லை மாற்றவும்"
 
-#: templates/accounts/settings.html:55 templates/partials/header.html:37
-msgid "Two-step sign-in"
-msgstr "இரு-படி உள்நுழைவு"
-
-#: templates/accounts/settings.html:56 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:38
+#: templates/accounts/settings.html:55 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:37
 msgid "Email address"
 msgstr "மின்னஞ்சல் முகவரி"
 
-#: templates/accounts/settings.html:59
+#: templates/accounts/settings.html:58
 msgid "Look"
 msgstr "தோற்றம்"
 
-#: templates/accounts/settings.html:60
+#: templates/accounts/settings.html:59
 msgid "Language and light or dark theme are at the top of every page and are remembered on this device."
 msgstr "மொழியும் ஒளி அல்லது இருள் தோற்றமும் ஒவ்வொரு பக்கத்தின் மேலும் உள்ளன, இந்தச் சாதனத்தில் நினைவில் வைக்கப்படும்."
 
-#: templates/accounts/settings.html:61
+#: templates/accounts/settings.html:60
 msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
 msgstr "குறைந்த தரவுப் பயன்முறை நீங்கள் கேட்கும் வரை படங்களையும் வரைபடங்களையும் மறைத்து, உங்கள் தொலைபேசியின் சொந்த எழுத்துருக்களைப் பயன்படுத்தும். இது இந்தச் சாதனத்தில் நினைவில் வைக்கப்படும்."
 
-#: templates/accounts/settings.html:63 templates/dashboard/home.html:127
+#: templates/accounts/settings.html:62 templates/dashboard/home.html:127
 msgid "Show the tour again"
 msgstr "சுற்றுப்பயணத்தை மீண்டும் காட்டவும்"
 
-#: templates/accounts/settings.html:66
+#: templates/accounts/settings.html:65
 msgid "Your data"
 msgstr "உங்கள் தரவு"
 
-#: templates/accounts/settings.html:67
+#: templates/accounts/settings.html:66
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr "நீங்கள் ஒப்புக்கொண்டவற்றைப் பாருங்கள், உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் பதிவிறக்குங்கள், அல்லது உங்கள் கணக்கை நீக்குங்கள்."
 
@@ -3398,7 +3390,7 @@ msgstr "“அண்டை வீட்டார் பகிரும்போ�
 msgid "Designed and built in Sri Lanka, in English, Sinhala and Tamil."
 msgstr "இலங்கையில், ஆங்கிலம், சிங்களம், தமிழ் மொழிகளில் வடிவமைத்து உருவாக்கப்பட்டது."
 
-#: templates/pages/about.html:69 templates/pages/contact.html:9 templates/pages/help.html:36 templates/partials/help_button.html:7
+#: templates/pages/about.html:69 templates/pages/contact.html:9 templates/pages/help.html:38 templates/partials/help_button.html:7
 msgid "Contact us"
 msgstr "எங்களைத் தொடர்பு கொள்ளவும்"
 
@@ -3430,7 +3422,7 @@ msgstr "செய்தியை அனுப்பவும்"
 msgid "The admin usually replies within two days."
 msgstr "நிர்வாகி பொதுவாக இரண்டு நாட்களுக்குள் பதிலளிப்பார்."
 
-#: templates/pages/design.html:7 templates/partials/header.html:14 templates/partials/header.html:44
+#: templates/pages/design.html:7 templates/partials/header.html:14 templates/partials/header.html:43
 msgid "Sign in"
 msgstr "உள்நுழையவும்"
 
@@ -3438,7 +3430,7 @@ msgstr "உள்நுழையவும்"
 msgid "Cancel"
 msgstr "ரத்து செய்யவும்"
 
-#: templates/pages/design.html:7 templates/partials/header.html:40
+#: templates/pages/design.html:7 templates/partials/header.html:39
 msgid "Sign out"
 msgstr "வெளியேறவும்"
 
@@ -3454,11 +3446,11 @@ msgstr "உணவையும் அத்தியாவசியப் பொ�
 msgid "Short answers, a tour of every page, and a person to write to."
 msgstr "சுருக்கமான பதில்கள், ஒவ்வொரு பக்கத்துக்கும் வழிகாட்டி, எழுதுவதற்கு ஒருவர்."
 
-#: templates/pages/help.html:33
+#: templates/pages/help.html:35
 msgid "Still stuck?"
 msgstr "இன்னும் உதவி தேவையா?"
 
-#: templates/pages/help.html:34
+#: templates/pages/help.html:36
 msgid "Write to us and the admin will read your message."
 msgstr "எங்களுக்கு எழுதுங்கள், நிர்வாகி உங்கள் செய்தியைப் படிப்பார்."
 
@@ -3903,7 +3895,7 @@ msgstr "கணக்கு மெனு"
 msgid "Admin panel"
 msgstr "நிர்வாகப் பலகை"
 
-#: templates/partials/header.html:45
+#: templates/partials/header.html:44
 msgid "Sign up"
 msgstr "பதிவு செய்யவும்"
 
@@ -4425,55 +4417,6 @@ msgstr "மின்னஞ்சல் உறுதிப்படுத்த�
 #: allauth
 msgid "email confirmations"
 msgstr "மின்னஞ்சல் உறுதிப்படுத்தல்கள்"
-
-#: allauth
-msgid "You cannot add an email address to an account protected by two-factor authentication."
-msgstr "இரு-படி உள்நுழைவால் பாதுகாக்கப்பட்ட கணக்கில் மின்னஞ்சல் முகவரியைச் சேர்க்க முடியாது."
-
-#: allauth
-msgid "You cannot deactivate two-factor authentication."
-msgstr "இரு-படி உள்நுழைவை நீங்கள் முடக்க முடியாது."
-
-#: allauth
-msgid "You cannot generate recovery codes without having two-factor authentication enabled."
-msgstr "இரு-படி உள்நுழைவை இயக்காமல் மீட்புக் குறியீடுகளை உருவாக்க முடியாது."
-
-#: allauth
-msgid "You cannot activate two-factor authentication until you have verified your email address."
-msgstr "உங்கள் மின்னஞ்சல் முகவரியைச் சரிபார்க்கும் வரை இரு-படி உள்நுழைவை இயக்க முடியாது."
-
-#: allauth
-msgid "Master key"
-msgstr ""
-
-#: allauth
-msgid "Backup key"
-msgstr ""
-
-#: allauth
-#, python-brace-format
-msgid "Key nr. {number}"
-msgstr ""
-
-#: allauth
-msgid "MFA"
-msgstr "இரு-படி உள்நுழைவு"
-
-#: allauth
-msgid "Recovery codes"
-msgstr "மீட்புக் குறியீடுகள்"
-
-#: allauth
-msgid "TOTP Authenticator"
-msgstr "அங்கீகரிப்புச் செயலி"
-
-#: allauth
-msgid "WebAuthn"
-msgstr ""
-
-#: allauth
-msgid "Authenticator code"
-msgstr "அங்கீகரிப்புச் செயலியின் குறியீடு"
 
 #: allauth
 msgid "Account Inactive"
@@ -5000,177 +4943,6 @@ msgstr "இரு-படி உள்நுழைவு"
 #: allauth
 msgid "Sessions"
 msgstr ""
-
-#: allauth
-msgid "Your account is protected by two-factor authentication. Please enter an authenticator code:"
-msgstr "உங்கள் கணக்கு இரு-படி உள்நுழைவால் பாதுகாக்கப்பட்டுள்ளது. அங்கீகரிப்புச் செயலியின் குறியீட்டை உள்ளிடவும்:"
-
-#: allauth
-msgid "A new set of Two-Factor Authentication recovery codes has been generated."
-msgstr "இரு-படி உள்நுழைவுக்கான புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன."
-
-#: allauth
-msgid "New Recovery Codes Generated"
-msgstr "புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன"
-
-#: allauth
-msgid "Authenticator app activated."
-msgstr "அங்கீகரிப்புச் செயலி இயக்கப்பட்டது."
-
-#: allauth
-msgid "Authenticator App Activated"
-msgstr "அங்கீகரிப்புச் செயலி இயக்கப்பட்டது"
-
-#: allauth
-msgid "Authenticator app deactivated."
-msgstr "அங்கீகரிப்புச் செயலி முடக்கப்பட்டது."
-
-#: allauth
-msgid "Authenticator App Deactivated"
-msgstr "அங்கீகரிப்புச் செயலி முடக்கப்பட்டது"
-
-#: allauth
-msgid "Authenticator App"
-msgstr "அங்கீகரிப்புச் செயலி"
-
-#: allauth
-msgid "Authentication using an authenticator app is active."
-msgstr "அங்கீகரிப்புச் செயலி மூலம் உள்நுழைவு இயக்கத்தில் உள்ளது."
-
-#: allauth
-msgid "An authenticator app is not active."
-msgstr "அங்கீகரிப்புச் செயலி இயக்கத்தில் இல்லை."
-
-#: allauth
-msgid "Deactivate"
-msgstr "முடக்கவும்"
-
-#: allauth
-msgid "Activate"
-msgstr "இயக்கவும்"
-
-#: allauth
-msgid "Security Keys"
-msgstr ""
-
-#: allauth
-#, python-format
-msgid "You have added %(count)s security key."
-msgid_plural "You have added %(count)s security keys."
-msgstr[0] ""
-msgstr[1] ""
-
-#: allauth
-msgid "No security keys have been added."
-msgstr ""
-
-#: allauth
-msgid "Manage"
-msgstr "நிர்வகிக்கவும்"
-
-#: allauth
-msgid "Add"
-msgstr "சேர்க்கவும்"
-
-#: allauth
-msgid "Recovery Codes"
-msgstr "மீட்புக் குறியீடுகள்"
-
-#: allauth
-#, python-format
-msgid "There is %(unused_count)s out of %(total_count)s recovery codes available."
-msgid_plural "There are %(unused_count)s out of %(total_count)s recovery codes available."
-msgstr[0] "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கிறது."
-msgstr[1] "%(total_count)s மீட்புக் குறியீடுகளில் %(unused_count)s கிடைக்கின்றன."
-
-#: allauth
-msgid "No recovery codes set up."
-msgstr "மீட்புக் குறியீடுகள் அமைக்கப்படவில்லை."
-
-#: allauth
-msgid "Generate"
-msgstr "உருவாக்கவும்"
-
-#: allauth
-msgid "A new set of recovery codes has been generated."
-msgstr "புதிய மீட்புக் குறியீடுகள் உருவாக்கப்பட்டன."
-
-#: allauth
-msgid "Save them  in a secure location now — they won't be shown again."
-msgstr ""
-
-#: allauth
-msgid "Enter an authenticator code:"
-msgstr "அங்கீகரிப்புச் செயலியின் குறியீட்டை உள்ளிடவும்:"
-
-#: allauth
-msgid "You are about to generate a new set of recovery codes for your account."
-msgstr "உங்கள் கணக்கிற்குப் புதிய மீட்புக் குறியீடுகளை உருவாக்கப் போகிறீர்கள்."
-
-#: allauth
-msgid "This action will invalidate your existing codes."
-msgstr "இது உங்கள் தற்போதைய குறியீடுகளைச் செல்லாததாக்கும்."
-
-#: allauth
-msgid "Are you sure?"
-msgstr "உறுதியாக உள்ளீர்களா?"
-
-#: allauth
-msgid "Unused codes"
-msgstr "பயன்படுத்தாத குறியீடுகள்"
-
-#: allauth
-msgid "Download codes"
-msgstr "குறியீடுகளைப் பதிவிறக்கவும்"
-
-#: allauth
-msgid "Generate new codes"
-msgstr "புதிய குறியீடுகளை உருவாக்கவும்"
-
-#: allauth
-msgid "I have saved my recovery codes"
-msgstr "என் மீட்புக் குறியீடுகளைச் சேமித்துவிட்டேன்"
-
-#: allauth
-msgid "Activate Authenticator App"
-msgstr "அங்கீகரிப்புச் செயலியை இயக்கவும்"
-
-#: allauth
-msgid "To protect your account with two-factor authentication, scan the QR code below with your authenticator app. Then, input the verification code generated by the app below."
-msgstr "இரு-படி உள்நுழைவால் உங்கள் கணக்கைப் பாதுகாக்க, கீழே உள்ள QR குறியீட்டை உங்கள் அங்கீகரிப்புச் செயலியால் ஸ்கேன் செய்யவும். பின்னர் செயலி காட்டும் குறியீட்டைக் கீழே உள்ளிடவும்."
-
-#: allauth
-msgid "Authenticator secret"
-msgstr "அங்கீகரிப்புச் செயலியின் இரகசியத் திறவுகோல்"
-
-#: allauth
-msgid "You can store this secret and use it to reinstall your authenticator app at a later time."
-msgstr "பின்னர் அங்கீகரிப்புச் செயலியை மீண்டும் நிறுவ இந்த இரகசியத் திறவுகோலைச் சேமித்து வைக்கலாம்."
-
-#: allauth
-msgid "Deactivate Authenticator App"
-msgstr "அங்கீகரிப்புச் செயலியை முடக்கவும்"
-
-#: allauth
-msgid "You are about to deactivate authenticator app based authentication. Are you sure?"
-msgstr "அங்கீகரிப்புச் செயலி மூலம் உள்நுழைவை முடக்கப் போகிறீர்கள். உறுதியாக உள்ளீர்களா?"
-
-#: allauth
-msgid "Trust this Browser?"
-msgstr "இந்த உலாவியை நம்பவா?"
-
-#: allauth
-msgid "If you choose to trust this browser, you will not be asked for a verification code the next time you sign in."
-msgstr "இந்த உலாவியை நம்பினால், அடுத்த முறை உள்நுழையும்போது சரிபார்ப்புக் குறியீடு கேட்கப்படாது."
-
-#: allauth
-#, python-format
-msgid "Trust for %(period)s"
-msgstr "%(period)s நம்பவும்"
-
-#: allauth
-msgid "Don't Trust"
-msgstr "நம்ப வேண்டாம்"
 
 #: allauth
 msgid "Enter a valid value."
