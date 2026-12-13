@@ -25,7 +25,7 @@ over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at t
 
 | ID | Requirement |
 |---|---|
-| FR-1 | People can sign up as donor, recipient or NGO, confirm their email with a 6-digit code, and sign in with a password or an emailed code |
+| FR-1 | People can sign up as donor, recipient or NGO, confirm their email with a 6-digit code, and sign in with their password |
 | FR-2 | NGO accounts can request food and post events only after the admin approves them |
 | FR-3 | Donors post listings with 1–3 photos, quantity + unit, category, district + town, private pickup address/phone, expiry date and time (at most 30 days ahead), optional prepared time, pickup/delivery, and a "safe and not expired" confirmation; listings go live immediately |
 | FR-4 | Everyone sees food nearest first: by distance when they share a location, otherwise own district → neighbouring districts → the rest; within a group, food that expires first comes first |
@@ -82,7 +82,7 @@ Format: role, priority (Must/Should/Could), size (S/M/L), phase, acceptance crit
 - [ ] Works in EN/SI/TA, light/dark, at all five widths
 
 ### US-02 Sign in and recover access
-- **As** a member **I want** to sign in with my password or an emailed code, and reset a forgotten password **so that** I never get locked out.
+- **As** a member **I want** to sign in with my password, and reset a forgotten password **so that** I never get locked out.
 - Priority: Must · Size: M · Phase: 1
 - [ ] Password and code sign-in both work; failed attempts are rate-limited
 - [ ] Password reset by emailed link; other sessions end when the password changes

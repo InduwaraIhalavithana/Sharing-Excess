@@ -57,7 +57,7 @@ The screenshots show demo data (`manage.py seed_demo`), not real people.
 | Web | Django 6, server-rendered templates, HTMX, Alpine.js (CSP build), Tailwind CSS v4, Lucide icons |
 | Data | PostgreSQL 18 + PostGIS, Redis |
 | Background | Celery (worker + beat), Django Channels (WebSockets), Web Push |
-| Accounts | django-allauth (password or emailed code), Argon2 passwords |
+| Accounts | django-allauth (email and password), Argon2 passwords |
 | Quality | pytest (unit, property-based, race), Playwright + axe, Lighthouse CI, k6, Ruff, mypy, import-linter |
 | Security | strict CSP, CodeQL, ZAP baseline, pip-audit, SonarCloud |
 | Delivery | Docker Compose, gunicorn + uvicorn behind nginx, GitHub Actions |

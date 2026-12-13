@@ -1,4 +1,4 @@
-"""Sign up, confirm with the emailed code, sign out, sign in with a code, in Sinhala and Tamil too.
+"""Sign up, confirm with the emailed code, sign out, sign in with the password, in Sinhala and Tamil too.
 Accounts use *@e2e.example.test addresses (never real people); the local Mailpit inbox catches the emails."""
 
 import time
@@ -12,7 +12,7 @@ pytestmark = pytest.mark.e2e
 
 
 @pytest.mark.parametrize("lang", ["en", "si", "ta"])
-def test_sign_up_confirm_sign_out_and_sign_in_with_a_code(page: Page, base_url, lang):
+def test_sign_up_confirm_sign_out_and_sign_in_again(page: Page, base_url, lang):
     email = f"e2e-{lang}-{int(time.time() * 1000)}@e2e.example.test"
     page.goto(f"{base_url}/{lang}/accounts/signup/")
     page.fill("#id_name", "E2E Person")
@@ -32,12 +32,11 @@ def test_sign_up_confirm_sign_out_and_sign_in_with_a_code(page: Page, base_url, 
     page.click(".top__tools .menu__panel form button[type=submit]")
     expect(page.locator(".top__tools > a[href*='/accounts/login/']")).to_be_visible()
 
-    page.goto(f"{base_url}/{lang}/accounts/login/code/")
-    page.fill("input[name=email]", email)
+    page.goto(f"{base_url}/{lang}/accounts/login/")
+    page.fill("input[name=login]", email)
+    page.fill("input[name=password]", "rice-and-curry-e2e-42")
     page.click("form.form button[type=submit]")
-    page.wait_for_url(f"**/{lang}/accounts/login/code/confirm/")
-    page.fill("input[name=code]", latest_code(email))
-    page.click("form.form button[type=submit]")
+    page.wait_for_url(f"**/{lang}/dashboard/")
     expect(page.locator("summary.avatar")).to_be_visible()
 
 

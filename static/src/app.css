@@ -41,24 +41,24 @@
    Dark  = "golden night": deep night-green, gold leads, a lantern glow.
    Old token names (leaf, paddy, turmeric...) are kept so every component follows the new palette. */
 :root {
-  --leaf: #3F7A0E;        /* logo green, deepened so white text passes 4.5:1 */
+  --leaf: #356509;        /* logo green, deepened so white text passes 4.5:1 */
   --leaf-deep: #22320C;   /* deep green: footer, strong text */
-  --leaf-soft: #E6EFCF;   /* tints, selected chips */
+  --leaf-soft: #DDE8BF;   /* tints, selected chips */
   --pistachio: #8DB64A;
-  --paddy: #FFF8EC;       /* page canvas: warm cream, never pure white */
-  --paddy-2: #F6EEDB;     /* alternate band */
-  --card: #FFFCF5;
-  --card-2: #F3EFDD;
+  --paddy: #F4ECD8;       /* page canvas: warm cream, never pure white */
+  --paddy-2: #ECE1C6;     /* alternate band */
+  --card: #FCF7E9;
+  --card-2: #ECE5CC;
   --turmeric: #F2C200;    /* dragon gold */
-  --gold-ink: #7A5C00;    /* gold you can read on cream */
-  --mango: #B5531A;       /* giving (white text passes 4.5:1) */
+  --gold-ink: #6B5000;    /* gold you can read on cream */
+  --mango: #9C4512;       /* giving (white text passes 4.5:1) */
   --mango-2: #E07A24;
-  --coconut: #B4520E;     /* soon: under 3 hours */
-  --chilli: #C2362B;      /* urgent, errors */
-  --sky: #2F5F94;         /* essentials: one calm blue */
+  --coconut: #9A4509;     /* soon: under 3 hours */
+  --chilli: #AD2E24;      /* urgent, errors */
+  --sky: #2A5483;         /* essentials: one calm blue */
   --ink: #26210F;
-  --muted: #5E5640;
-  --line: #E2D9BD;
+  --muted: #524B36;
+  --line: #D6C9A4;
   --primary: var(--leaf); /* the colour that leads: green by day, gold by night */
   --on-primary: #FFFFFF;
   --on-leaf: #FFFFFF;

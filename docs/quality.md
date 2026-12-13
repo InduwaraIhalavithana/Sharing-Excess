@@ -80,7 +80,7 @@ What changed to get here (the first run gave p95 ≈ 8 s at 30 requests a second
 ## Installable app and low-data mode
 
 - **Installable app:**
-  - a web manifest, icons, and an "Install the app" button when the browser offers it;
+  - a web manifest, icons, so the browser's own menu can install it;
   - the service worker keeps the CSS, scripts, fonts and icons, and shows an offline page in the visitor's language;
   - pages, photos and anything personal are never stored on the device.
 - **Low-data mode** (footer and Settings, remembered per device):

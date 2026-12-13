@@ -27,7 +27,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("sitemap.xml", page_views.sitemap, name="sitemap"),
     path("robots.txt", page_views.robots, name="robots"),
     path("sw.js", notification_views.service_worker, name="service_worker"),
-    path("favicon.ico", RedirectView.as_view(url=settings.STATIC_URL + "img/favicon.ico", permanent=True)),
+    path("favicon.ico", RedirectView.as_view(url=settings.STATIC_URL + "img/favicon-se.ico", permanent=True)),
 ]
 
 urlpatterns += i18n_patterns(

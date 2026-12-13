@@ -492,3 +492,8 @@ def test_the_push_step_of_the_settings_tour_has_a_target_only_with_keys(client, 
     settings.VAPID_PUBLIC_KEY = key
     client.force_login(donor)
     assert ('id="push"' in html(client.get("/en/settings/"))) is bool(key)
+
+
+def test_there_is_no_sign_in_by_emailed_code(client):
+    assert "login/code" not in client.get("/en/accounts/login/").content.decode()
+    assert client.get("/en/accounts/login/code/").status_code == 404

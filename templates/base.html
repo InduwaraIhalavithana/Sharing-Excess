@@ -16,8 +16,7 @@
   <meta property="og:locale" content="{% if LANGUAGE_CODE == 'si' %}si_LK{% elif LANGUAGE_CODE == 'ta' %}ta_LK{% else %}en_GB{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   {% for lang in ui_languages %}<link rel="alternate" hreflang="{{ lang.code }}" href="{{ request.scheme }}://{{ request.get_host }}{{ lang.url }}">
-  {% endfor %}<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
-  <link rel="icon" href="{% static 'img/icon-192.png' %}" type="image/png">
+  {% endfor %}<link rel="icon" href="{% static 'img/favicon-se.ico' %}" sizes="any">
   <link rel="manifest" href="{% url 'manifest' %}">
   <meta name="theme-color" content="#157A55">
   <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">

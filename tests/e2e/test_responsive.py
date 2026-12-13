@@ -192,7 +192,7 @@ SPLIT_WORD_JS = r"""() => [...document.querySelectorAll('h1, h2, .btn, .tile b')
 }).map((el) => el.textContent.trim().slice(0, 40))"""
 
 EVERY_PAGE = ["", "food/", "food/?kind=essentials", "events/", "ngos/", "about/", "contact/", "help/", "privacy/"]
-EVERY_PAGE += ["terms/", "accounts/login/", "accounts/signup/", "accounts/password/reset/", "accounts/login/code/"]
+EVERY_PAGE += ["terms/", "accounts/login/", "accounts/signup/", "accounts/password/reset/"]
 
 
 @pytest.mark.parametrize("lang", LANGS)

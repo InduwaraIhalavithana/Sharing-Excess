@@ -5,10 +5,21 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The browser tab shows the SE dragon (it showed the React logo).
+- "Sign in" in the header now leads to the dashboard, not back to the page it was clicked on.
+
+### Removed
+
+- "Send me a sign-in code": sign-in is by email and password. A forgotten password is reset by email.
+- The "Install the app" button in the footer. There is no separate app; browsers can still install the site
+  from their own menu.
+
 ### Removed (two-step sign-in)
 
-- Authenticator-app two-step sign-in is gone, for the admin and for members. Signing in with a password or an
-  emailed code is unchanged. Run `python manage.py migrate mfa zero` once, before updating, to drop its empty table.
+- Authenticator-app two-step sign-in is gone, for the admin and for members. Signing in with a password is
+  unchanged. Run `python manage.py migrate mfa zero` once, before updating, to drop its empty table.
 
 ### Changed (local ports)
 

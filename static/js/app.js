@@ -332,25 +332,9 @@
     });
   }
 
-  // Installable app: offer "Install the app" when the browser says it can, and keep pages working offline.
-  function bindInstall() {
+  // The service worker shows the offline page and delivers notifications.
+  function registerServiceWorker() {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});
-    const button = document.querySelector("[data-install]");
-    if (!button) return;
-    let prompt = null;
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      prompt = event;
-      button.hidden = false;
-    });
-    button.addEventListener("click", async () => {
-      if (!prompt) return;
-      prompt.prompt();
-      await prompt.userChoice.catch(() => null);
-      prompt = null;
-      button.hidden = true;
-    });
-    window.addEventListener("appinstalled", () => { button.hidden = true; });
   }
 
   // Find food: the map view (Leaflet + OpenStreetMap tiles). Points are the ~1 km public points.
@@ -654,7 +638,7 @@
     document.body.addEventListener("htmx:configRequest", dropEmptyFilters);
     trimToFullRows();
     bindTour();
-    bindInstall();
+    registerServiceWorker();
     bindPush().catch(() => {}); // browser notifications are optional
     let resizeTimer = 0;
     window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(trimToFullRows, 150); });
