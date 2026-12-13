@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 21:40+0530\n"
+"POT-Creation-Date: 2026-12-13 07:36+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -325,7 +325,7 @@ msgstr ""
 msgid "{d}d ago"
 msgstr ""
 
-#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:27 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr ""
 
@@ -1453,7 +1453,7 @@ msgid "I forgot my password. What now?"
 msgstr ""
 
 #: apps/pages/help.py:44
-msgid "Sign in with a code sent to your email, or reset your password on the sign-in page."
+msgid "Use “Forgot your password?” on the sign-in page to set a new one."
 msgstr ""
 
 #: apps/pages/help.py:47
@@ -2203,15 +2203,15 @@ msgstr ""
 msgid "Thank you for rating."
 msgstr ""
 
-#: config/settings/base.py:193
+#: config/settings/base.py:191
 msgid "English"
 msgstr ""
 
-#: config/settings/base.py:193
+#: config/settings/base.py:191
 msgid "Sinhala"
 msgstr ""
 
-#: config/settings/base.py:193
+#: config/settings/base.py:191
 msgid "Tamil"
 msgstr ""
 
@@ -2349,7 +2349,7 @@ msgstr ""
 msgid "Vegetable box, 8 kg"
 msgstr ""
 
-#: templates/base.html:36
+#: templates/base.html:35
 msgid "Skip to content"
 msgstr ""
 
@@ -3867,15 +3867,11 @@ msgstr ""
 msgid "Site"
 msgstr ""
 
-#: templates/partials/footer.html:22
-msgid "Install the app"
-msgstr ""
-
-#: templates/partials/footer.html:27
+#: templates/partials/footer.html:26
 msgid "Made in Sri Lanka"
 msgstr ""
 
-#: templates/partials/footer.html:28
+#: templates/partials/footer.html:27
 msgid "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL."
 msgstr ""
 

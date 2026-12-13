@@ -11,7 +11,6 @@ PAGES = [
     "/{lang}/",
     "/{lang}/accounts/login/",
     "/{lang}/accounts/signup/",
-    "/{lang}/accounts/login/code/",
     "/{lang}/accounts/password/reset/",
     "/{lang}/food/",
     "/{lang}/events/",

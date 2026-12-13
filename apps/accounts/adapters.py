@@ -20,7 +20,7 @@ class AccountAdapter(DefaultAccountAdapter):
         return False
 
     def send_mail(self, template_prefix: str, email: str, context: dict) -> None:
-        """Sign-up and sign-in codes go through the background email queue, like every other email, so a slow
+        """Sign-up codes go through the background email queue, like every other email, so a slow
         mail server never holds up the page. The message is rendered here, in the person's language."""
         from apps.notifications.tasks import send_email
 

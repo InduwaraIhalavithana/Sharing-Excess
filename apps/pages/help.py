@@ -41,7 +41,7 @@ def groups() -> list[dict[str, Any]]:
     account = [
         (
             _("I forgot my password. What now?"),
-            _("Sign in with a code sent to your email, or reset your password on the sign-in page."),
+            _("Use “Forgot your password?” on the sign-in page to set a new one."),
         ),
         (
             _("How do I change the language or theme?"),

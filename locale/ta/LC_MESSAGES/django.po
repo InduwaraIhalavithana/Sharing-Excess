@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 21:40+0530\n"
+"POT-Creation-Date: 2026-12-13 07:36+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -325,7 +325,7 @@ msgstr "{h} மணி நேரத்துக்கு முன்"
 msgid "{d}d ago"
 msgstr "{d} நாட்களுக்கு முன்"
 
-#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:27 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr "Sharing Excess"
 
@@ -1453,8 +1453,8 @@ msgid "I forgot my password. What now?"
 msgstr "கடவுச்சொல் மறந்துவிட்டது. என்ன செய்வது?"
 
 #: apps/pages/help.py:44
-msgid "Sign in with a code sent to your email, or reset your password on the sign-in page."
-msgstr "உங்கள் மின்னஞ்சலுக்கு அனுப்பப்படும் குறியீட்டால் உள்நுழையவும், அல்லது உள்நுழைவுப் பக்கத்தில் கடவுச்சொல்லை மீட்டமைக்கவும்."
+msgid "Use “Forgot your password?” on the sign-in page to set a new one."
+msgstr "புதிய கடவுச்சொல்லை அமைக்க, உள்நுழைவுப் பக்கத்தில் “கடவுச்சொல்லை மறந்துவிட்டீர்களா?” என்பதைப் பயன்படுத்தவும்."
 
 #: apps/pages/help.py:47
 msgid "How do I change the language or theme?"
@@ -2203,15 +2203,15 @@ msgstr "பெறப்படவில்லை எனக் குறிக்�
 msgid "Thank you for rating."
 msgstr "மதிப்பிட்டதற்கு நன்றி."
 
-#: config/settings/base.py:193
+#: config/settings/base.py:191
 msgid "English"
 msgstr "ஆங்கிலம்"
 
-#: config/settings/base.py:193
+#: config/settings/base.py:191
 msgid "Sinhala"
 msgstr "சிங்களம்"
 
-#: config/settings/base.py:193
+#: config/settings/base.py:191
 msgid "Tamil"
 msgstr "தமிழ்"
 
@@ -2349,7 +2349,7 @@ msgstr "புதிய ரொட்டிகள்"
 msgid "Vegetable box, 8 kg"
 msgstr "காய்கறிப் பெட்டி, 8 கிலோ"
 
-#: templates/base.html:36
+#: templates/base.html:35
 msgid "Skip to content"
 msgstr "உள்ளடக்கத்திற்குச் செல்லவும்"
 
@@ -3867,15 +3867,11 @@ msgstr "மிகவும் தேவைப்படுவோருக்க�
 msgid "Site"
 msgstr "தளம்"
 
-#: templates/partials/footer.html:22
-msgid "Install the app"
-msgstr "செயலியை நிறுவவும்"
-
-#: templates/partials/footer.html:27
+#: templates/partials/footer.html:26
 msgid "Made in Sri Lanka"
 msgstr "இலங்கையில் உருவாக்கப்பட்டது"
 
-#: templates/partials/footer.html:28
+#: templates/partials/footer.html:27
 msgid "Map data: geoBoundaries, © OpenStreetMap contributors, ODbL."
 msgstr "வரைபடத் தரவு: geoBoundaries, © OpenStreetMap பங்களிப்பாளர்கள், ODbL."
 

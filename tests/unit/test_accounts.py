@@ -80,15 +80,6 @@ def test_sign_in_with_password(client, make_user):
     assert response.status_code == 302
 
 
-def test_sign_in_with_an_emailed_code(client, make_user):
-    make_user(email="donor@example.com")
-    response = client.post("/en/accounts/login/code/", {"email": "donor@example.com"})
-    assert response.status_code == 302
-    response = client.post("/en/accounts/login/code/confirm/", {"code": emailed_code()})
-    assert response.status_code == 302
-    assert client.get("/en/").context["user"].email == "donor@example.com"
-
-
 def test_changing_the_password_signs_out_other_sessions(client, make_user, django_user_model):
     from django.test import Client
 
