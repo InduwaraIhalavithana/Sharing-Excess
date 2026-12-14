@@ -59,6 +59,8 @@ def push_subscribe(request: AuthedRequest) -> HttpResponse:
         endpoint, keys = data["endpoint"], data["keys"]
     except (ValueError, KeyError, TypeError):
         return JsonResponse({"ok": False}, status=400)
+    if not isinstance(keys, dict) or not all(isinstance(keys.get(k, ""), str) for k in ("p256dh", "auth")):
+        return JsonResponse({"ok": False}, status=400)
     if not services.is_push_endpoint(endpoint):
         # Only the host name is logged, so a browser we should add is noticed. It came from the user, so nothing but
         # host-name characters is kept (the two replace calls are the form CodeQL recognises).

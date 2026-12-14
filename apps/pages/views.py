@@ -88,6 +88,9 @@ def contact(request: HttpRequest) -> HttpResponse:
             validate_email(data["email"])
         except ValidationError:
             errors["email"] = _("Enter a valid email address.")
+        # The validator allows longer addresses than the column holds.
+        if len(data["email"]) > ContactMessage._meta.get_field("email").max_length:  # type: ignore[operator]
+            errors["email"] = _("Enter a valid email address.")
         if len(data["message"]) < 10:
             errors["message"] = _("Write a little more so we can help.")
         if not errors and not allow(f"contact:{client_ip(request)}", 5, 3600):

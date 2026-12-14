@@ -2,6 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.paginator import Paginator
+from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
@@ -110,9 +111,10 @@ def create(request: AuthedRequest) -> HttpResponse:
     form = EventForm(request.POST or None, request.FILES or None, initial={"district": request.user.district_id})
     if request.method == "POST" and form.is_valid():
         try:
-            event = services.create_event(request.user, form.to_input())
-            if form.cleaned_data.get("photos"):
-                services.add_images(request.user, event.pk, form.cleaned_data["photos"])
+            with transaction.atomic():  # a rejected photo publishes nothing
+                event = services.create_event(request.user, form.to_input())
+                if form.cleaned_data.get("photos"):
+                    services.add_images(request.user, event.pk, form.cleaned_data["photos"])
         except DomainError as exc:
             form.add_error(None, str(exc.message))
         else:
@@ -137,9 +139,10 @@ def edit(request: AuthedRequest, pk: int) -> HttpResponse:
     form = EventForm(request.POST or None, request.FILES or None, initial=EventForm.initial_from(event))
     if request.method == "POST" and form.is_valid():
         try:
-            services.update_event(request.user, pk, form.to_input())
-            if form.cleaned_data.get("photos"):
-                services.add_images(request.user, pk, form.cleaned_data["photos"])
+            with transaction.atomic():  # a rejected photo changes nothing
+                services.update_event(request.user, pk, form.to_input())
+                if form.cleaned_data.get("photos"):
+                    services.add_images(request.user, pk, form.cleaned_data["photos"])
         except DomainError as exc:
             form.add_error(None, str(exc.message))
         else:

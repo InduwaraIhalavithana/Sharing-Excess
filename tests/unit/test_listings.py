@@ -4,6 +4,7 @@ from datetime import timedelta
 
 import pytest
 from django.contrib.gis.geos import Point
+from django.core.files.storage import default_storage
 from django.db import IntegrityError, transaction
 from django.utils import timezone
 
@@ -239,3 +240,12 @@ def test_feed_filters(make_listing, kandy):
 def test_ranking_choice(kandy):
     assert isinstance(ranking_for(point=Point(80, 7, srid=4326), district=kandy), DistanceRanking)
     assert isinstance(ranking_for(point=None, district=kandy), DistrictRanking)
+
+
+def test_deleting_food_removes_its_photos_and_thumbnails(make_listing):
+    listing = make_listing()
+    image = listing.images.get()
+    names = [image.image.name, image.thumbnail.name]
+    assert all(name and default_storage.exists(name) for name in names)
+    delete_listing(listing.donor, listing.pk)
+    assert [name for name in names if default_storage.exists(name)] == []

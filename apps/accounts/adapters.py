@@ -1,4 +1,8 @@
+from urllib.parse import urlsplit
+
 from allauth.account.adapter import DefaultAccountAdapter
+from django.conf import settings
+from django.utils.translation import gettext as _
 
 from apps.accounts.models import User
 
@@ -24,6 +28,9 @@ class AccountAdapter(DefaultAccountAdapter):
         mail server never holds up the page. The message is rendered here, in the person's language."""
         from apps.notifications.tasks import send_email
 
-        message = self.render_mail(template_prefix, email, context)
+        # What allauth's own send_mail adds for its templates. The site comes from the settings, not the database's
+        # Site record, which still says example.com.
+        site = {"name": _("Sharing Excess"), "domain": urlsplit(settings.SITE_URL).netloc}
+        message = self.render_mail(template_prefix, email, {"email": email, "current_site": site, **context})
         html = next((body for body, kind in getattr(message, "alternatives", []) if kind == "text/html"), "")
         send_email.delay(email, message.subject, message.body, html)

@@ -9,6 +9,7 @@ from django.contrib.gis.geos import Point
 from django.core.cache import cache
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.core.validators import validate_email
 from django.template import Context, Template
 from django.test import RequestFactory
 from django.utils import timezone, translation
@@ -497,3 +498,22 @@ def test_the_push_step_of_the_settings_tour_has_a_target_only_with_keys(client, 
 def test_there_is_no_sign_in_by_emailed_code(client):
     assert "login/code" not in client.get("/en/accounts/login/").content.decode()
     assert client.get("/en/accounts/login/code/").status_code == 404
+
+
+# ---------- ordinary bad input is refused, never a server error ----------
+
+
+def test_a_quantity_that_is_not_a_number_is_refused(client, make_listing, recipient):
+    listing = make_listing()
+    client.force_login(recipient)
+    response = client.post(f"/en/food/{listing.pk}/request/", {"quantity": "NaN"}, follow=True)
+    assert response.status_code == 200 and "Quantity must be a number." in response.content.decode()
+    assert not listing.requests.exists()
+
+
+def test_a_too_long_email_is_refused_on_the_contact_page(client, db):
+    email = "a" * 64 + "@" + ".".join(["b" * 63] * 3) + "." + "c" * 40 + ".lk"
+    validate_email(email)  # passes Django's validator, but the column holds 254
+    response = client.post("/en/contact/", {"name": "Nimal", "email": email, "message": "A long enough message."})
+    assert response.status_code == 200 and "Enter a valid email address." in response.content.decode()
+    assert not ContactMessage.objects.exists()

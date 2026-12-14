@@ -423,3 +423,12 @@ def test_point_helper_for_alerts():
 
     kandy, colombo = Point(80.6337, 7.2906, srid=4326), Point(79.8612, 6.9271, srid=4326)
     assert 90 < _km(kandy, colombo) < 100
+
+
+@pytest.mark.parametrize("keys", ["[]", '"text"', "null", '{"p256dh": 5, "auth": "a"}', '{"p256dh": "a", "auth": {}}'])
+def test_push_keys_of_the_wrong_type_are_refused(client, recipient, keys):
+    client.force_login(recipient)
+    body = f'{{"endpoint": "https://fcm.googleapis.com/fcm/send/1", "keys": {keys}}}'
+    response = client.post("/en/notifications/push/subscribe/", body, content_type="application/json")
+    assert response.status_code == 400
+    assert not PushSubscription.objects.exists()
