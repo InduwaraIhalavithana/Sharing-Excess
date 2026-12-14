@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 07:36+0530\n"
+"POT-Creation-Date: 2026-12-14 06:55+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,24 +18,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:24 apps/pages/tours.py:73 templates/accounts/settings.html:11
+#: apps/accounts/admin.py:25 apps/pages/tours.py:73 templates/accounts/settings.html:11
 msgid "Profile"
 msgstr ""
 
-#: apps/accounts/admin.py:25
+#: apps/accounts/admin.py:26 templates/admin_se/status_chips.html:2
 msgid "Status"
 msgstr ""
 
-#: apps/accounts/admin.py:26
+#: apps/accounts/admin.py:27
 msgid "Dates"
 msgstr ""
 
-#: apps/accounts/admin.py:41
+#: apps/accounts/admin.py:32 apps/accounts/models.py:36 apps/geo/models.py:10 apps/pages/models.py:8
+msgid "name"
+msgstr ""
+
+#: apps/accounts/admin.py:37 apps/accounts/models.py:37
+msgid "role"
+msgstr ""
+
+#: apps/accounts/admin.py:44 apps/events/admin.py:31 apps/events/models.py:43 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:117 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:28
+msgid "status"
+msgstr ""
+
+#: apps/accounts/admin.py:47
+msgid "Suspended"
+msgstr ""
+
+#: apps/accounts/admin.py:48
+msgid "Active"
+msgstr ""
+
+#: apps/accounts/admin.py:48
+msgid "Inactive"
+msgstr ""
+
+#: apps/accounts/admin.py:60
 msgid "Suspend the selected accounts"
 msgstr ""
 
-#: apps/accounts/admin.py:45
+#: apps/accounts/admin.py:64
 msgid "Restore the selected accounts"
+msgstr ""
+
+#: apps/accounts/apps.py:7
+msgid "Accounts"
 msgstr ""
 
 #: apps/accounts/forms.py:9
@@ -102,19 +130,11 @@ msgstr ""
 msgid "Admin"
 msgstr ""
 
-#: apps/accounts/models.py:35 apps/events/models.py:99 apps/pages/models.py:9
+#: apps/accounts/models.py:35 apps/events/models.py:103 apps/pages/models.py:9
 msgid "email address"
 msgstr ""
 
-#: apps/accounts/models.py:36 apps/pages/models.py:8
-msgid "name"
-msgstr ""
-
-#: apps/accounts/models.py:37
-msgid "role"
-msgstr ""
-
-#: apps/accounts/models.py:39 apps/events/models.py:34 apps/listings/models.py:104
+#: apps/accounts/models.py:39 apps/events/models.py:34 apps/geo/models.py:19 apps/listings/models.py:104
 msgid "district"
 msgstr ""
 
@@ -210,7 +230,7 @@ msgstr ""
 msgid "Remove my photo"
 msgstr ""
 
-#: apps/accounts/settings_forms.py:41
+#: apps/accounts/settings_forms.py:41 apps/geo/apps.py:7
 msgid "Districts"
 msgstr ""
 
@@ -238,9 +258,21 @@ msgstr ""
 msgid "Alert choices saved."
 msgstr ""
 
-#: apps/core/admin.py:22
+#: apps/core/admin.py:29
 #, python-format
 msgid "Done: %(count)s."
+msgstr ""
+
+#: apps/core/admin.py:38 apps/core/admin.py:70 apps/core/models.py:32
+msgid "action"
+msgstr ""
+
+#: apps/core/admin.py:50 apps/core/admin.py:74 apps/core/models.py:33
+msgid "record type"
+msgstr ""
+
+#: apps/core/apps.py:7 apps/dashboard/admin_nav.py:87
+msgid "System"
 msgstr ""
 
 #: apps/core/images.py:20
@@ -251,39 +283,83 @@ msgstr ""
 msgid "That file is not a photo we can read. Use a JPEG, PNG or WebP image."
 msgstr ""
 
-#: apps/core/models.py:28
-msgid "by"
+#: apps/core/labels.py:9
+msgid "Organisation approved"
+msgstr ""
+
+#: apps/core/labels.py:10
+msgid "Organisation rejected"
+msgstr ""
+
+#: apps/core/labels.py:11
+msgid "Account suspended"
+msgstr ""
+
+#: apps/core/labels.py:12
+msgid "Account restored"
+msgstr ""
+
+#: apps/core/labels.py:13
+msgid "Account erased"
+msgstr ""
+
+#: apps/core/labels.py:14
+msgid "Listing closed"
+msgstr ""
+
+#: apps/core/labels.py:15
+msgid "Listing deleted"
+msgstr ""
+
+#: apps/core/labels.py:16
+msgid "Event cancelled"
+msgstr ""
+
+#: apps/core/labels.py:17
+msgid "Event deleted"
+msgstr ""
+
+#: apps/core/labels.py:18
+msgid "Feedback answered"
+msgstr ""
+
+#: apps/core/labels.py:19
+msgid "Feedback reopened"
+msgstr ""
+
+#: apps/core/labels.py:20
+msgid "Report: action taken"
+msgstr ""
+
+#: apps/core/labels.py:21
+msgid "Report dismissed"
 msgstr ""
 
 #: apps/core/models.py:30
-msgid "action"
+msgid "by"
 msgstr ""
 
-#: apps/core/models.py:31
-msgid "record type"
-msgstr ""
-
-#: apps/core/models.py:32 apps/reports/models.py:29
+#: apps/core/models.py:34 apps/reports/models.py:29
 msgid "record number"
 msgstr ""
 
-#: apps/core/models.py:33
+#: apps/core/models.py:35
 msgid "record"
 msgstr ""
 
-#: apps/core/models.py:34 templates/dashboard/_incoming.html:10
+#: apps/core/models.py:36 templates/dashboard/_incoming.html:10
 msgid "details"
 msgstr ""
 
-#: apps/core/models.py:35 apps/privacy/models.py:25
+#: apps/core/models.py:37 apps/privacy/models.py:25
 msgid "when"
 msgstr ""
 
-#: apps/core/models.py:39
+#: apps/core/models.py:41
 msgid "audit log entry"
 msgstr ""
 
-#: apps/core/models.py:40
+#: apps/core/models.py:42
 msgid "audit log"
 msgstr ""
 
@@ -331,6 +407,54 @@ msgstr ""
 
 #: apps/core/views.py:89 templates/base.html:8 templates/base.html:13
 msgid "Free food and essentials for people who need them most in Sri Lanka, nearest first."
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:50
+msgid "Organisations waiting for approval"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:57
+msgid "Open reports"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:64
+msgid "Feedback to answer"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:71
+msgid "Messages to handle"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:17
+msgid "Food on offer now"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:98
+msgid "Requests open"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:106
+msgid "Members"
+msgstr ""
+
+#: apps/dashboard/admin_dashboard.py:114
+msgid "Approved organisations"
+msgstr ""
+
+#: apps/dashboard/admin_nav.py:69
+msgid "People"
+msgstr ""
+
+#: apps/dashboard/admin_nav.py:73
+msgid "Sharing"
+msgstr ""
+
+#: apps/dashboard/admin_nav.py:83
+msgid "Reports and messages"
+msgstr ""
+
+#: apps/dashboard/admin_nav.py:96 apps/pages/help.py:69 config/urls.py:18 templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
+msgid "Home"
 msgstr ""
 
 #: apps/dashboard/apps.py:8 apps/pages/help.py:76 templates/dashboard/home.html:2 templates/listings/_request_panel.html:35 templates/partials/header.html:29
@@ -393,7 +517,7 @@ msgstr ""
 msgid "Publish food drives and volunteer days here. People can join, and you see who is coming."
 msgstr ""
 
-#: apps/dashboard/tours.py:62 apps/organisations/models.py:10
+#: apps/dashboard/tours.py:62 apps/organisations/models.py:10 templates/admin/index.html:81
 msgid "Waiting for approval"
 msgstr ""
 
@@ -401,7 +525,7 @@ msgstr ""
 msgid "The admin checks each organisation. You will get a notification when it is done."
 msgstr ""
 
-#: apps/events/admin.py:37
+#: apps/events/admin.py:49
 msgid "Cancel the selected events"
 msgstr ""
 
@@ -533,8 +657,12 @@ msgstr ""
 msgid "contact email"
 msgstr ""
 
-#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:117 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
-msgid "status"
+#: apps/events/models.py:44 apps/events/models.py:104 apps/notifications/models.py:17 apps/organisations/models.py:22 apps/ratings/models.py:21
+msgid "created"
+msgstr ""
+
+#: apps/events/models.py:45 apps/listings/models.py:119 apps/requests/models.py:37
+msgid "last changed"
 msgstr ""
 
 #: apps/events/models.py:49
@@ -545,19 +673,39 @@ msgstr ""
 msgid "events"
 msgstr ""
 
-#: apps/events/models.py:88
+#: apps/events/models.py:71 apps/listings/models.py:175
+msgid "order"
+msgstr ""
+
+#: apps/events/models.py:75
+msgid "event photo"
+msgstr ""
+
+#: apps/events/models.py:76
+msgid "event photos"
+msgstr ""
+
+#: apps/events/models.py:85 apps/notifications/models.py:11
+msgid "person"
+msgstr ""
+
+#: apps/events/models.py:87
+msgid "signed up"
+msgstr ""
+
+#: apps/events/models.py:92
 msgid "event sign-up"
 msgstr ""
 
-#: apps/events/models.py:89
+#: apps/events/models.py:93
 msgid "event sign-ups"
 msgstr ""
 
-#: apps/events/models.py:103
+#: apps/events/models.py:107
 msgid "event email subscriber"
 msgstr ""
 
-#: apps/events/models.py:104
+#: apps/events/models.py:108
 msgid "event email subscribers"
 msgstr ""
 
@@ -679,7 +827,7 @@ msgstr ""
 msgid "You will no longer get event emails."
 msgstr ""
 
-#: apps/feedback/admin.py:29
+#: apps/feedback/admin.py:39
 msgid "Reopen"
 msgstr ""
 
@@ -717,6 +865,10 @@ msgstr ""
 
 #: apps/feedback/models.py:30 apps/pages/models.py:12
 msgid "sent"
+msgstr ""
+
+#: apps/feedback/models.py:31
+msgid "replied"
 msgstr ""
 
 #: apps/feedback/models.py:35 apps/feedback/models.py:36
@@ -768,11 +920,39 @@ msgstr ""
 msgid "Thank you. The admin reads every message and replies here."
 msgstr ""
 
-#: apps/listings/admin.py:40
+#: apps/geo/models.py:11
+msgid "name in Sinhala"
+msgstr ""
+
+#: apps/geo/models.py:12
+msgid "name in Tamil"
+msgstr ""
+
+#: apps/geo/models.py:15
+msgid "neighbouring districts"
+msgstr ""
+
+#: apps/geo/models.py:20
+msgid "districts"
+msgstr ""
+
+#: apps/listings/admin.py:35 apps/listings/models.py:97
+msgid "food"
+msgstr ""
+
+#: apps/listings/admin.py:39 apps/listings/models.py:102
+msgid "quantity left"
+msgstr ""
+
+#: apps/listings/admin.py:61
+msgid "All"
+msgstr ""
+
+#: apps/listings/admin.py:71
 msgid "Close the selected listings"
 msgstr ""
 
-#: apps/listings/admin.py:42
+#: apps/listings/admin.py:73
 msgid "Closed by the admin."
 msgstr ""
 
@@ -990,10 +1170,6 @@ msgstr ""
 msgid "donor"
 msgstr ""
 
-#: apps/listings/models.py:97
-msgid "food"
-msgstr ""
-
 #: apps/listings/models.py:99
 msgid "category"
 msgstr ""
@@ -1004,10 +1180,6 @@ msgstr ""
 
 #: apps/listings/models.py:101
 msgid "total quantity"
-msgstr ""
-
-#: apps/listings/models.py:102
-msgid "quantity left"
 msgstr ""
 
 #: apps/listings/models.py:106
@@ -1048,6 +1220,18 @@ msgstr ""
 
 #: apps/listings/models.py:130
 msgid "food listings"
+msgstr ""
+
+#: apps/listings/models.py:174
+msgid "small photo"
+msgstr ""
+
+#: apps/listings/models.py:179
+msgid "listing photo"
+msgstr ""
+
+#: apps/listings/models.py:180
+msgid "listing photos"
 msgstr ""
 
 #: apps/listings/services.py:58
@@ -1150,6 +1334,10 @@ msgstr ""
 
 #: apps/listings/views.py:317
 msgid "Photo added."
+msgstr ""
+
+#: apps/notifications/admin.py:19 apps/pages/models.py:10 apps/requests/models.py:27
+msgid "message"
 msgstr ""
 
 #: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:71 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
@@ -1328,32 +1516,56 @@ msgstr ""
 msgid "The file is kept for 48 hours."
 msgstr ""
 
-#: apps/notifications/models.py:11
+#: apps/notifications/models.py:13
 msgid "kind"
 msgstr ""
 
-#: apps/notifications/models.py:19
+#: apps/notifications/models.py:15
+msgid "link"
+msgstr ""
+
+#: apps/notifications/models.py:16
+msgid "read"
+msgstr ""
+
+#: apps/notifications/models.py:21
 msgid "notification"
 msgstr ""
 
-#: apps/notifications/models.py:20
+#: apps/notifications/models.py:22
 msgid "notifications"
 msgstr ""
 
-#: apps/notifications/models.py:39
+#: apps/notifications/models.py:44
 msgid "browser subscription"
 msgstr ""
 
-#: apps/notifications/models.py:40
+#: apps/notifications/models.py:45
 msgid "browser subscriptions"
 msgstr ""
 
-#: apps/organisations/admin.py:24
+#: apps/organisations/admin.py:24 apps/organisations/models.py:17
+msgid "organisation name"
+msgstr ""
+
+#: apps/organisations/admin.py:41
+msgid "Approve"
+msgstr ""
+
+#: apps/organisations/admin.py:45
+msgid "Reject"
+msgstr ""
+
+#: apps/organisations/admin.py:52
 msgid "Approve the selected organisations"
 msgstr ""
 
-#: apps/organisations/admin.py:28
+#: apps/organisations/admin.py:56
 msgid "Reject the selected organisations (write the reason on each first)"
+msgstr ""
+
+#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
+msgid "Organisations"
 msgstr ""
 
 #: apps/organisations/models.py:11
@@ -1365,22 +1577,26 @@ msgid "Rejected"
 msgstr ""
 
 #: apps/organisations/models.py:15
-msgid "organisation name"
-msgstr ""
-
-#: apps/organisations/models.py:16
-msgid "about the organisation"
+msgid "account"
 msgstr ""
 
 #: apps/organisations/models.py:18
+msgid "about the organisation"
+msgstr ""
+
+#: apps/organisations/models.py:20
 msgid "reason for rejecting"
 msgstr ""
 
-#: apps/organisations/models.py:23
+#: apps/organisations/models.py:21
+msgid "reviewed"
+msgstr ""
+
+#: apps/organisations/models.py:25
 msgid "NGO profile"
 msgstr ""
 
-#: apps/organisations/models.py:24
+#: apps/organisations/models.py:26
 msgid "NGO profiles"
 msgstr ""
 
@@ -1390,6 +1606,10 @@ msgstr ""
 
 #: apps/organisations/services.py:36
 msgid "Give a reason so the organisation knows what to fix."
+msgstr ""
+
+#: apps/pages/apps.py:7 templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
+msgid "Pages"
 msgstr ""
 
 #: apps/pages/help.py:12
@@ -1488,16 +1708,8 @@ msgstr ""
 msgid "Giving things"
 msgstr ""
 
-#: apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
-msgid "Organisations"
-msgstr ""
-
 #: apps/pages/help.py:63
 msgid "Account and safety"
-msgstr ""
-
-#: apps/pages/help.py:69 templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
-msgid "Home"
 msgstr ""
 
 #: apps/pages/help.py:70 templates/pages/home.html:121 templates/partials/footer.html:10 templates/partials/nav_links.html:3 templates/partials/tabbar.html:4
@@ -1526,10 +1738,6 @@ msgstr ""
 
 #: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
-msgstr ""
-
-#: apps/pages/models.py:10 apps/requests/models.py:27
-msgid "message"
 msgstr ""
 
 #: apps/pages/models.py:11
@@ -1997,11 +2205,11 @@ msgstr ""
 msgid "You have already rated this handover."
 msgstr ""
 
-#: apps/reports/admin.py:24
+#: apps/reports/admin.py:34
 msgid "Mark as action taken"
 msgstr ""
 
-#: apps/reports/admin.py:30
+#: apps/reports/admin.py:40
 msgid "Dismiss"
 msgstr ""
 
@@ -2051,6 +2259,10 @@ msgstr ""
 
 #: apps/reports/models.py:33
 msgid "reported"
+msgstr ""
+
+#: apps/reports/models.py:34
+msgid "resolved"
 msgstr ""
 
 #: apps/reports/models.py:38
@@ -2147,6 +2359,18 @@ msgstr ""
 msgid "quantity"
 msgstr ""
 
+#: apps/requests/models.py:30
+msgid "answered"
+msgstr ""
+
+#: apps/requests/models.py:31
+msgid "collected"
+msgstr ""
+
+#: apps/requests/models.py:32
+msgid "completed"
+msgstr ""
+
 #: apps/requests/models.py:36
 msgid "requested"
 msgstr ""
@@ -2215,6 +2439,10 @@ msgstr ""
 msgid "Tamil"
 msgstr ""
 
+#: config/settings/base.py:228 config/urls.py:17
+msgid "Sharing Excess admin"
+msgstr ""
+
 #: templates/404.html:2
 msgid "Page not found"
 msgstr ""
@@ -2251,10 +2479,6 @@ msgstr ""
 #: templates/accounts/profile.html:13
 #, python-format
 msgid "member since %(since)s %(year)s"
-msgstr ""
-
-#: templates/accounts/profile.html:17
-msgid "Food on offer now"
 msgstr ""
 
 #: templates/accounts/profile.html:21 templates/pages/home.html:66
@@ -2327,6 +2551,99 @@ msgstr ""
 
 #: templates/accounts/settings.html:66
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
+msgstr ""
+
+#: templates/admin/index.html:12
+msgid "Hello, admin"
+msgstr ""
+
+#: templates/admin/index.html:15
+#, python-format
+msgid "%(n)s thing needs you today."
+msgid_plural "%(n)s things need you today."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/index.html:17
+msgid "Nothing is waiting for you."
+msgstr ""
+
+#: templates/admin/index.html:37
+msgid "Needs you"
+msgstr ""
+
+#: templates/admin/index.html:40
+msgid "All clear"
+msgstr ""
+
+#: templates/admin/index.html:52
+#, python-format
+msgid "+%(n)s this week"
+msgstr ""
+
+#: templates/admin/index.html:59
+msgid "Last 14 days"
+msgstr ""
+
+#: templates/admin/index.html:61
+msgid "Listings posted"
+msgstr ""
+
+#: templates/admin/index.html:62
+msgid "Handovers completed"
+msgstr ""
+
+#: templates/admin/index.html:91
+msgid "Review"
+msgstr ""
+
+#: templates/admin/index.html:94
+msgid "No organisation is waiting."
+msgstr ""
+
+#: templates/admin/index.html:99
+msgid "Latest activity"
+msgstr ""
+
+#: templates/admin/index.html:112
+msgid "No admin actions yet."
+msgstr ""
+
+#: templates/admin/index.html:117
+msgid "What is being shared"
+msgstr ""
+
+#: templates/admin/index.html:127
+msgid "Nothing is on offer right now."
+msgstr ""
+
+#: templates/admin/submit_line.html:11
+msgid "Save"
+msgstr ""
+
+#: templates/admin/submit_line.html:30
+msgid "Save and continue editing"
+msgstr ""
+
+#: templates/admin/submit_line.html:32
+msgid "Save and view"
+msgstr ""
+
+#: templates/admin/submit_line.html:39
+msgid "Save and add another"
+msgstr ""
+
+#: templates/admin/submit_line.html:45
+msgid "Save as new"
+msgstr ""
+
+#: templates/admin/submit_line.html:55 templates/unfold/helpers/navigation_header.html:10
+msgid "Close"
+msgstr ""
+
+#: templates/admin/submit_line.html:64
+#, python-format
+msgid "Delete %(name)s"
 msgstr ""
 
 #: templates/allauth/layouts/entrance.html:5
@@ -2712,10 +3029,6 @@ msgstr ""
 
 #: templates/events/list.html:34 templates/pages/home.html:132
 msgid "Happening now"
-msgstr ""
-
-#: templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
-msgid "Pages"
 msgstr ""
 
 #: templates/events/list.html:42 templates/notifications/list.html:30 templates/requests/list.html:17
@@ -3887,7 +4200,7 @@ msgstr ""
 msgid "Account menu"
 msgstr ""
 
-#: templates/partials/header.html:28
+#: templates/partials/header.html:28 templates/unfold/helpers/navigation_header.html:7
 msgid "Admin panel"
 msgstr ""
 
@@ -3903,7 +4216,7 @@ msgstr ""
 msgid "Two hands passing on a basket of food, books and clothes, with a heart above"
 msgstr ""
 
-#: templates/partials/lang_switch.html:1
+#: templates/partials/lang_switch.html:1 templates/unfold/helpers/userlinks.html:5
 msgid "Language"
 msgstr ""
 
@@ -3943,11 +4256,11 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: templates/partials/theme_switch.html:3
+#: templates/partials/theme_switch.html:3 templates/unfold/helpers/userlinks.html:19
 msgid "Light"
 msgstr ""
 
-#: templates/partials/theme_switch.html:4
+#: templates/partials/theme_switch.html:4 templates/unfold/helpers/userlinks.html:15
 msgid "Dark"
 msgstr ""
 
@@ -4172,6 +4485,10 @@ msgstr ""
 
 #: templates/requests/list.html:22
 msgid "Nothing here yet."
+msgstr ""
+
+#: templates/unfold/helpers/userlinks.html:25
+msgid "View site"
 msgstr ""
 
 #: allauth

@@ -116,7 +116,7 @@ class Listing(models.Model):
     safety_confirmed = models.BooleanField(_("safe and not expired"), default=False)
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.ACTIVE)
     created_at = models.DateTimeField(_("posted"), auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField(_("last changed"), auto_now=True)
     # Kept up to date by PostgreSQL itself. "simple" (no stemming) works for English, Sinhala and Tamil alike.
     search_vector = models.GeneratedField(
         expression=SearchVector("title", "description", "area", config="simple"),
@@ -171,11 +171,13 @@ class Listing(models.Model):
 class ListingImage(models.Model):
     listing = models.ForeignKey(Listing, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(_("photo"), upload_to="listings/%Y/%m/")
-    thumbnail = models.ImageField(upload_to="listings/%Y/%m/thumbs/", blank=True)
-    position = models.PositiveSmallIntegerField(default=1)
+    thumbnail = models.ImageField(_("small photo"), upload_to="listings/%Y/%m/thumbs/", blank=True)
+    position = models.PositiveSmallIntegerField(_("order"), default=1)
 
     class Meta:
         ordering = ["position"]
+        verbose_name = _("listing photo")
+        verbose_name_plural = _("listing photos")
         constraints = [models.UniqueConstraint(fields=["listing", "position"], name="listing_image_position")]
 
     def __str__(self) -> str:

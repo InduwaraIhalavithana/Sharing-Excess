@@ -14,6 +14,7 @@ import polib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "locale"))
 import account_si_ta  # noqa: E402
+import admin_si_ta  # noqa: E402
 import allauth_si_ta  # noqa: E402
 import django_si_ta  # noqa: E402
 import domain_si_ta  # noqa: E402
@@ -65,6 +66,53 @@ def django_entries() -> list[polib.POEntry]:
     return found
 
 
+def admin_entries() -> list[polib.POEntry]:
+    """Django admin and auth messages, and the Unfold theme's (it ships no catalogue of its own)."""
+    import django
+
+    base = Path(django.__file__).parent / "contrib"
+    wanted = set(admin_si_ta.TR) | set(admin_si_ta.PLURALS)
+    found: dict[str, polib.POEntry] = {}
+    for rel in ("admin/locale/en/LC_MESSAGES/django.po", "auth/locale/en/LC_MESSAGES/django.po"):
+        found.update({e.msgid: e for e in polib.pofile(str(base / rel)) if e.msgid in wanted and not e.msgctxt})
+    for msgid in wanted - set(found):
+        if msgid in admin_si_ta.PLURALS:
+            plural = {"entry": "entries"}.get(msgid, msgid.replace("result", "results").replace("entry", "entries"))
+            found[msgid] = polib.POEntry(msgid=msgid, msgid_plural=plural)
+        else:
+            found[msgid] = polib.POEntry(msgid=msgid)
+    return [found[msgid] for msgid in sorted(found)]
+
+
+def build_javascript(lang: str, idx: int) -> None:
+    """The admin's own scripts (calendar, "n selected") read a separate "djangojs" catalogue."""
+    import django
+
+    source = Path(django.__file__).parent / "contrib" / "admin" / "locale" / "en" / "LC_MESSAGES" / "djangojs.po"
+    po = polib.POFile(wrapwidth=0)
+    po.metadata = {
+        "Content-Type": "text/plain; charset=UTF-8",
+        "Plural-Forms": "nplurals=2; plural=(n != 1);",
+        "Language": lang,
+    }
+    missing = []
+    for e in polib.pofile(str(source)):
+        entry = polib.POEntry(msgctxt=e.msgctxt, msgid=e.msgid, msgid_plural=e.msgid_plural)
+        if e.msgid_plural and e.msgid in admin_si_ta.JS_PLURALS:
+            one, many = admin_si_ta.JS_PLURALS[e.msgid][idx]
+            entry.msgstr_plural = {0: one, 1: many}
+        elif e.msgctxt and (e.msgctxt, e.msgid) in admin_si_ta.JS_CONTEXT:
+            entry.msgstr = admin_si_ta.JS_CONTEXT[(e.msgctxt, e.msgid)][idx]
+        elif not e.msgctxt and e.msgid in admin_si_ta.JS:
+            entry.msgstr = admin_si_ta.JS[e.msgid][idx]
+        else:
+            missing.append(e.msgid)
+            continue
+        po.append(entry)
+    po.save(str(ROOT / "locale" / lang / "LC_MESSAGES" / "djangojs.po"))
+    print(f"{lang} javascript: {len(po)} translated; missing: {missing}")
+
+
 def main() -> None:
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.dev")
     ignores = ["spikes/*", "docs/*", "staticfiles/*", "locale/*", "tests/*", "scripts/*"]
@@ -73,7 +121,7 @@ def main() -> None:
         cmd += ["--ignore", pattern]
     subprocess.run(cmd, cwd=ROOT, check=True)
 
-    extra = allauth_entries() + django_entries()
+    extra = allauth_entries() + django_entries() + admin_entries()
     for lang, idx in LANGS.items():
         path = ROOT / "locale" / lang / "LC_MESSAGES" / "django.po"
         po = polib.pofile(str(path), wrapwidth=0)
@@ -93,6 +141,7 @@ def main() -> None:
                         flags=list(e.flags),
                     )
                 )
+                known.add((e.msgctxt, e.msgid))  # two sources can list the same message
         missing = []
         for e in po:
             # Only our dictionaries count. makemessages "fuzzy" guesses from similar strings (e.g. "Delete my account"
@@ -108,6 +157,7 @@ def main() -> None:
                     or refresh_si_ta.PLURALS.get(e.msgid)
                     or allauth_si_ta.PLURALS.get(e.msgid)
                     or django_si_ta.PLURALS.get(e.msgid)
+                    or admin_si_ta.PLURALS.get(e.msgid)
                 )
                 if pair:
                     e.msgstr_plural = {0: pair[idx][0], 1: pair[idx][1]}
@@ -128,6 +178,7 @@ def main() -> None:
                     or help_si_ta.TR.get(e.msgid)
                     or allauth_si_ta.TR.get(e.msgid)
                     or django_si_ta.TR.get(e.msgid)
+                    or admin_si_ta.TR.get(e.msgid)  # last: the site's own wording wins
                 )
                 if pair:
                     e.msgstr = pair[idx]
@@ -137,6 +188,7 @@ def main() -> None:
             if not done and "allauth" not in [o[0] for o in e.occurrences]:
                 missing.append(e.msgid)
         po.save(str(path))
+        build_javascript(lang, idx)
         translated = len([e for e in po if e.translated()])
         print(f"{lang}: {len(po)} entries, {translated} translated; site strings missing: {len(missing)}")
         for m in missing:

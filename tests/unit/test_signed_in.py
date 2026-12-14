@@ -447,7 +447,7 @@ def test_admin_dashboard_shows_numbers_work_and_a_chart(client, admin_user, make
     make_ngo(status=NgoProfile.Status.PENDING)
     client.force_login(admin_user)
     page = html(client.get("/en/admin/"))
-    assert "Food on offer now" in page and "NGOs waiting for approval" in page and 'data-type="bar"' in page
+    assert "Food on offer now" in page and "Organisations waiting for approval" in page and 'class="adm-chart"' in page
 
 
 @pytest.mark.parametrize("who", ["donor", "recipient", "ngo"])

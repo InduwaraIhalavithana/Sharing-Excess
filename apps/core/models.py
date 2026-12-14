@@ -2,6 +2,8 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.core.labels import action_label
+
 
 class IdempotencyKey(models.Model):
     """One row per (person, key, action): a retried or double-clicked form returns the first result instead of
@@ -40,7 +42,7 @@ class AuditLog(models.Model):
         verbose_name_plural = _("audit log")
 
     def __str__(self) -> str:
-        return f"{self.action} {self.target_repr}"
+        return f"{action_label(self.action)} · {self.target_repr}"
 
 
 class ImportedRecord(models.Model):

@@ -2,11 +2,12 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
+from unfold.decorators import display
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from apps.accounts.models import User
 from apps.accounts.services import set_suspended
-from apps.core.admin import run_for_each
+from apps.core.admin import person, run_for_each
 
 
 @admin.register(User)
@@ -15,7 +16,7 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     add_form = UserCreationForm
     change_password_form = AdminPasswordChangeForm
     ordering = ["-date_joined"]
-    list_display = ["email", "name", "role", "district", "is_active", "is_suspended", "date_joined"]
+    list_display = ["who", "role_label", "district", "state", "date_joined"]
     list_filter = ["role", "is_active", "is_suspended", "district"]
     search_fields = ["email", "name", "phone"]
     readonly_fields = ["last_login", "date_joined"]
@@ -27,6 +28,24 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
     ]
     actions = ["suspend_selected", "restore_selected"]
     add_fieldsets = [(None, {"classes": ["wide"], "fields": ["email", "name", "password1", "password2"]})]
+
+    @display(description=_("name"), header=True, ordering="email")
+    def who(self, obj):
+        return person(obj.name, obj.email)
+
+    @display(
+        description=_("role"),
+        ordering="role",
+        label={"donor": "success", "recipient": "info", "ngo": "warning", "admin": "primary"},
+    )
+    def role_label(self, obj):
+        return obj.role, obj.get_role_display()
+
+    @display(description=_("status"), label={"on": "success", "suspended": "danger", "off": "warning"})
+    def state(self, obj):
+        if obj.is_suspended:
+            return "suspended", _("Suspended")
+        return ("on", _("Active")) if obj.is_active else ("off", _("Inactive"))
 
     def has_delete_permission(self, request, obj=None):
         # The admin account is protected; other accounts are removed through the privacy tools (Phase 6).

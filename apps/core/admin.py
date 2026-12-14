@@ -1,11 +1,18 @@
 from collections.abc import Callable, Iterable
 from typing import Any
 
+from allauth.account.admin import EmailAddressAdmin as BaseEmailAddressAdmin
+from allauth.account.models import EmailAddress
 from django.contrib import admin, messages
+from django.contrib.auth.models import Group
+from django.contrib.sites.admin import SiteAdmin as BaseSiteAdmin
+from django.contrib.sites.models import Site
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
+from unfold.decorators import display
 
 from apps.core.errors import DomainError
+from apps.core.labels import action_label, type_label
 from apps.core.models import AuditLog
 
 
@@ -22,12 +29,51 @@ def run_for_each(modeladmin: Any, request: Any, objects: Iterable[Any], action: 
         modeladmin.message_user(request, _("Done: %(count)s.") % {"count": done}, messages.SUCCESS)
 
 
+def person(name: str, email: str) -> list[str]:
+    """A two-line table cell with an initial: who it is, and their address."""
+    return [name or email, email if name else "", (name or email)[:1].upper()]
+
+
+class ActionFilter(admin.SimpleListFilter):
+    title = _("action")
+    parameter_name = "action"
+
+    def lookups(self, request: Any, model_admin: Any) -> list[tuple[str, str]]:
+        codes = model_admin.get_queryset(request).order_by("action").values_list("action", flat=True).distinct()
+        return [(code, action_label(code)) for code in codes]
+
+    def queryset(self, request: Any, queryset: Any) -> Any:
+        return queryset.filter(action=self.value()) if self.value() else queryset
+
+
+class TargetFilter(admin.SimpleListFilter):
+    title = _("record type")
+    parameter_name = "target_type"
+
+    def lookups(self, request: Any, model_admin: Any) -> list[tuple[str, str]]:
+        names = model_admin.get_queryset(request).order_by("target_type").values_list("target_type", flat=True)
+        return [(name, type_label(name)) for name in names.distinct()]
+
+    def queryset(self, request: Any, queryset: Any) -> Any:
+        return queryset.filter(target_type=self.value()) if self.value() else queryset
+
+
 @admin.register(AuditLog)
 class AuditLogAdmin(ModelAdmin):
-    list_display = ["created_at", "actor", "action", "target_type", "target_repr"]
-    list_filter = ["action", "target_type"]
+    list_display = ["created_at", "actor", "what", "kind", "target_repr"]
+    list_filter = [ActionFilter, TargetFilter]
     search_fields = ["target_repr", "action", "actor__email"]
     date_hierarchy = "created_at"
+    fields = ["created_at", "actor", "what", "kind", "target_repr", "target_id", "detail"]
+    readonly_fields = ["what", "kind", "created_at"]
+
+    @display(description=_("action"), ordering="action")
+    def what(self, obj: AuditLog) -> str:
+        return action_label(obj.action)
+
+    @display(description=_("record type"), ordering="target_type")
+    def kind(self, obj: AuditLog) -> str:
+        return type_label(obj.target_type)
 
     def has_add_permission(self, request: Any) -> bool:
         return False
@@ -37,3 +83,19 @@ class AuditLogAdmin(ModelAdmin):
 
     def has_delete_permission(self, request: Any, obj: Any = None) -> bool:
         return False
+
+
+# Django's and allauth's own admin pages, given the same look as the rest of the panel. Groups are dropped: roles
+# come from the account itself, and the page listed Django's permission names, which only exist in English.
+for model in (Group, Site, EmailAddress):
+    admin.site.unregister(model)
+
+
+@admin.register(Site)
+class SiteAdmin(BaseSiteAdmin, ModelAdmin):
+    pass
+
+
+@admin.register(EmailAddress)
+class EmailAddressAdmin(BaseEmailAddressAdmin, ModelAdmin):
+    pass

@@ -8,7 +8,8 @@ from apps.geo.models import District
 class DistrictAdmin(ModelAdmin):
     list_display = ["name", "name_si", "name_ta"]
     search_fields = ["name", "name_si", "name_ta"]
-    readonly_fields = ["slug", "name", "boundary", "centroid", "neighbours"]
+    fields = ["name", "name_si", "name_ta", "neighbours"]  # the map shapes are data, not something to edit
+    readonly_fields = ["name", "neighbours"]
 
     def has_add_permission(self, request):
         return False

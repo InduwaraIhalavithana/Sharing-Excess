@@ -1,0 +1,6 @@
+{% load i18n %}
+<nav class="adm-chips" aria-label="{% translate 'Status' %}">
+  {% for c in adm_chips %}
+    <a href="{{ c.query }}" {% if c.current %}aria-current="true"{% endif %}>{{ c.label }} <b>{{ c.count }}</b></a>
+  {% endfor %}
+</nav>

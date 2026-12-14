@@ -4,6 +4,7 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import URLPattern, URLResolver, include, path
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import RedirectView
 
 from apps.accounts import views as account_views
@@ -13,7 +14,8 @@ from apps.pages import views as page_views
 from apps.reports import views as report_views
 
 admin.site.site_header = "Sharing Excess"
-admin.site.site_title = "Sharing Excess admin"
+admin.site.site_title = _("Sharing Excess admin")
+admin.site.index_title = _("Home")
 # The admin signs in through allauth like everyone else, so its rate limits and email checks apply there too.
 admin.site.login = secure_admin_login(admin.site.login)  # type: ignore[method-assign]
 

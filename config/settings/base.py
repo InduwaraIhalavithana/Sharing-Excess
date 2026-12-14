@@ -190,6 +190,7 @@ LANG_INFO["si"] = {"bidi": False, "code": "si", "name": "Sinhala", "name_local":
 LANGUAGE_CODE = "en"
 LANGUAGES = [("en", _("English")), ("si", _("Sinhala")), ("ta", _("Tamil"))]
 LOCALE_PATHS = [BASE_DIR / "locale"]
+FORMAT_MODULE_PATH = ["config.formats"]
 USE_I18N = True
 TIME_ZONE = "Asia/Colombo"
 USE_TZ = True
@@ -221,38 +222,53 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
 
 # ---------- Admin (Unfold) ----------
+_NAV = "apps.dashboard.admin_nav"
 UNFOLD = {
     "DASHBOARD_CALLBACK": "apps.dashboard.admin_dashboard.callback",
-    "SITE_TITLE": "Sharing Excess admin",
+    "SITE_TITLE": _("Sharing Excess admin"),
     "SITE_HEADER": "Sharing Excess",
-    "SITE_SYMBOL": "eco",
+    "SITE_URL": f"{_NAV}.home_url",
+    "SITE_FAVICONS": [{"rel": "icon", "href": f"{_NAV}.favicon"}],
     "SHOW_HISTORY": True,
+    "THEME": f"{_NAV}.theme",
+    "STYLES": [f"{_NAV}.stylesheet"],
+    "SCRIPTS": [f"{_NAV}.script"],
+    "SIDEBAR": {"show_search": False, "show_all_applications": False, "navigation": f"{_NAV}.navigation"},
+    # The site's own colours: cream and leaf green by day (dark mode swaps in gold, see static/adm/admin.css).
     "COLORS": {
         "base": {
-            "50": "#f6faf3",
-            "100": "#eef5e6",
-            "200": "#e2edd6",
-            "300": "#c7dbc4",
-            "400": "#a9c2b3",
-            "500": "#7f9c8b",
-            "600": "#4e6b5c",
-            "700": "#2c4d3f",
-            "800": "#17332a",
-            "900": "#0f241c",
-            "950": "#08170f",
+            "50": "#f7f1e0",
+            "100": "#efe7cf",
+            "200": "#e2d6b4",
+            "300": "#c9bb8f",
+            "400": "#a39a7c",
+            "500": "#6f664c",
+            "600": "#524b36",
+            "700": "#3b4a39",
+            "800": "#2e3d30",
+            "900": "#17211a",
+            "950": "#0c120e",
         },
         "primary": {
-            "50": "#ecf7f0",
-            "100": "#d3ebd9",
-            "200": "#a9d8b8",
-            "300": "#78bf92",
-            "400": "#46a36d",
-            "500": "#22895a",
-            "600": "#157a55",
-            "700": "#126245",
-            "800": "#0f4d37",
-            "900": "#0e3b2b",
-            "950": "#08170f",
+            "50": "#f1f6e4",
+            "100": "#dde8bf",
+            "200": "#c2d98f",
+            "300": "#a3c562",
+            "400": "#62a115",
+            "500": "#4a7d10",
+            "600": "#356509",
+            "700": "#2c5408",
+            "800": "#244307",
+            "900": "#22320c",
+            "950": "#141f07",
+        },
+        "font": {
+            "subtle-light": "#6f664c",
+            "subtle-dark": "#b5ae94",
+            "default-light": "#3d3723",
+            "default-dark": "#dcd6c2",
+            "important-light": "#26210f",
+            "important-dark": "#f3eedc",
         },
     },
 }

@@ -90,6 +90,7 @@ def test_every_translation_comes_from_our_dictionaries(lang):
         "help",
         "allauth",
         "django",
+        "admin",
     ]
     singles: dict[str, tuple[str, str]] = {}
     for name in names:

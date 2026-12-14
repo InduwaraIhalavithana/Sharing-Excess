@@ -5,6 +5,16 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (admin panel)
+
+- The admin panel has the site's look: logo, green sidebar, a dashboard showing what needs attention, coloured
+  status labels, category chips on food listings, and light and dark themes that follow the site's choice.
+- The whole admin panel is in English, Sinhala and Tamil, with a language switch in the header.
+- Approve and Reject buttons on a waiting organisation's page.
+- Dates in the panel read day/month/year (public pages keep their own formats).
+- Raw internals are no longer shown (map coordinates, "ngo.approved" codes), and the unused Groups page is gone.
+- Changing the language or theme keeps what you typed but have not saved.
+
 ### Fixed
 
 - The browser tab shows the SE dragon (it showed the React logo).
