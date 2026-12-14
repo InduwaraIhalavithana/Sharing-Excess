@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 07:36+0530\n"
+"POT-Creation-Date: 2026-12-14 06:55+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,25 +18,53 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:24 apps/pages/tours.py:73 templates/accounts/settings.html:11
+#: apps/accounts/admin.py:25 apps/pages/tours.py:73 templates/accounts/settings.html:11
 msgid "Profile"
 msgstr "පැතිකඩ"
 
-#: apps/accounts/admin.py:25
+#: apps/accounts/admin.py:26 templates/admin_se/status_chips.html:2
 msgid "Status"
 msgstr "තත්ත්වය"
 
-#: apps/accounts/admin.py:26
+#: apps/accounts/admin.py:27
 msgid "Dates"
 msgstr "දින"
 
-#: apps/accounts/admin.py:41
+#: apps/accounts/admin.py:32 apps/accounts/models.py:36 apps/geo/models.py:10 apps/pages/models.py:8
+msgid "name"
+msgstr "නම"
+
+#: apps/accounts/admin.py:37 apps/accounts/models.py:37
+msgid "role"
+msgstr "භූමිකාව"
+
+#: apps/accounts/admin.py:44 apps/events/admin.py:31 apps/events/models.py:43 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:117 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:28
+msgid "status"
+msgstr "තත්ත්වය"
+
+#: apps/accounts/admin.py:47
+msgid "Suspended"
+msgstr "අත්හිටුවා ඇත"
+
+#: apps/accounts/admin.py:48
+msgid "Active"
+msgstr "සක්‍රිය"
+
+#: apps/accounts/admin.py:48
+msgid "Inactive"
+msgstr "අක්‍රිය"
+
+#: apps/accounts/admin.py:60
 msgid "Suspend the selected accounts"
 msgstr "තෝරාගත් ගිණුම් අත්හිටුවන්න"
 
-#: apps/accounts/admin.py:45
+#: apps/accounts/admin.py:64
 msgid "Restore the selected accounts"
 msgstr "තෝරාගත් ගිණුම් යළි සක්‍රිය කරන්න"
+
+#: apps/accounts/apps.py:7
+msgid "Accounts"
+msgstr "ගිණුම්"
 
 #: apps/accounts/forms.py:9
 msgid "Share food (donor)"
@@ -102,19 +130,11 @@ msgstr "රාජ්‍ය නොවන සංවිධානය"
 msgid "Admin"
 msgstr "පරිපාලක"
 
-#: apps/accounts/models.py:35 apps/events/models.py:99 apps/pages/models.py:9
+#: apps/accounts/models.py:35 apps/events/models.py:103 apps/pages/models.py:9
 msgid "email address"
 msgstr "ඊමේල් ලිපිනය"
 
-#: apps/accounts/models.py:36 apps/pages/models.py:8
-msgid "name"
-msgstr "නම"
-
-#: apps/accounts/models.py:37
-msgid "role"
-msgstr "භූමිකාව"
-
-#: apps/accounts/models.py:39 apps/events/models.py:34 apps/listings/models.py:104
+#: apps/accounts/models.py:39 apps/events/models.py:34 apps/geo/models.py:19 apps/listings/models.py:104
 msgid "district"
 msgstr "දිස්ත්‍රික්කය"
 
@@ -210,7 +230,7 @@ msgstr "ඔබගේ පැතිකඩෙහි සහ ඔබ සමඟ ආහ�
 msgid "Remove my photo"
 msgstr "මගේ ඡායාරූපය ඉවත් කරන්න"
 
-#: apps/accounts/settings_forms.py:41
+#: apps/accounts/settings_forms.py:41 apps/geo/apps.py:7
 msgid "Districts"
 msgstr "දිස්ත්‍රික්ක"
 
@@ -238,10 +258,22 @@ msgstr "පැතිකඩ සුරැකිණි."
 msgid "Alert choices saved."
 msgstr "ඇඟවීම් තේරීම් සුරැකිණි."
 
-#: apps/core/admin.py:22
+#: apps/core/admin.py:29
 #, python-format
 msgid "Done: %(count)s."
 msgstr "නිම විය: %(count)s."
+
+#: apps/core/admin.py:38 apps/core/admin.py:70 apps/core/models.py:32
+msgid "action"
+msgstr "ක්‍රියාව"
+
+#: apps/core/admin.py:50 apps/core/admin.py:74 apps/core/models.py:33
+msgid "record type"
+msgstr "සටහන් වර්ගය"
+
+#: apps/core/apps.py:7 apps/dashboard/admin_nav.py:87
+msgid "System"
+msgstr "පද්ධතිය"
 
 #: apps/core/images.py:20
 msgid "Each photo must be under 10 MB."
@@ -251,39 +283,83 @@ msgstr "සෑම ඡායාරූපයක්ම MB 10ට අඩු විය
 msgid "That file is not a photo we can read. Use a JPEG, PNG or WebP image."
 msgstr "එම ගොනුව අපට කියවිය හැකි ඡායාරූපයක් නොවේ. JPEG, PNG හෝ WebP රූපයක් භාවිත කරන්න."
 
-#: apps/core/models.py:28
+#: apps/core/labels.py:9
+msgid "Organisation approved"
+msgstr "සංවිධානය අනුමත කළා"
+
+#: apps/core/labels.py:10
+msgid "Organisation rejected"
+msgstr "සංවිධානය ප්‍රතික්ෂේප කළා"
+
+#: apps/core/labels.py:11
+msgid "Account suspended"
+msgstr "ගිණුම අත්හිටුවා ඇත"
+
+#: apps/core/labels.py:12
+msgid "Account restored"
+msgstr "ගිණුම යළි සක්‍රිය කළා"
+
+#: apps/core/labels.py:13
+msgid "Account erased"
+msgstr "ගිණුම මකා දැමුවා"
+
+#: apps/core/labels.py:14
+msgid "Listing closed"
+msgstr "ආහාර දීමනාව වසා දැමුවා"
+
+#: apps/core/labels.py:15
+msgid "Listing deleted"
+msgstr "ආහාර දීමනාව මකා දැමුවා"
+
+#: apps/core/labels.py:16
+msgid "Event cancelled"
+msgstr "වැඩසටහන අවලංගු කළා"
+
+#: apps/core/labels.py:17
+msgid "Event deleted"
+msgstr "වැඩසටහන මකා දැමුවා"
+
+#: apps/core/labels.py:18
+msgid "Feedback answered"
+msgstr "ප්‍රතිචාරයට පිළිතුරු දුන්නා"
+
+#: apps/core/labels.py:19
+msgid "Feedback reopened"
+msgstr "ප්‍රතිචාරය යළි විවෘත කළා"
+
+#: apps/core/labels.py:20
+msgid "Report: action taken"
+msgstr "වාර්තාව: ක්‍රියාමාර්ග ගත්තා"
+
+#: apps/core/labels.py:21
+msgid "Report dismissed"
+msgstr "වාර්තාව ඉවත දැමුවා"
+
+#: apps/core/models.py:30
 msgid "by"
 msgstr "කළේ"
 
-#: apps/core/models.py:30
-msgid "action"
-msgstr "ක්‍රියාව"
-
-#: apps/core/models.py:31
-msgid "record type"
-msgstr "සටහන් වර්ගය"
-
-#: apps/core/models.py:32 apps/reports/models.py:29
+#: apps/core/models.py:34 apps/reports/models.py:29
 msgid "record number"
 msgstr "සටහන් අංකය"
 
-#: apps/core/models.py:33
+#: apps/core/models.py:35
 msgid "record"
 msgstr "සටහන"
 
-#: apps/core/models.py:34 templates/dashboard/_incoming.html:10
+#: apps/core/models.py:36 templates/dashboard/_incoming.html:10
 msgid "details"
 msgstr "විස්තර"
 
-#: apps/core/models.py:35 apps/privacy/models.py:25
+#: apps/core/models.py:37 apps/privacy/models.py:25
 msgid "when"
 msgstr "කවදාද"
 
-#: apps/core/models.py:39
+#: apps/core/models.py:41
 msgid "audit log entry"
 msgstr "විගණන සටහනක්"
 
-#: apps/core/models.py:40
+#: apps/core/models.py:42
 msgid "audit log"
 msgstr "විගණන සටහන්"
 
@@ -332,6 +408,54 @@ msgstr "Sharing Excess"
 #: apps/core/views.py:89 templates/base.html:8 templates/base.html:13
 msgid "Free food and essentials for people who need them most in Sri Lanka, nearest first."
 msgstr "ශ්‍රී ලංකාවේ වැඩිපුරම අවශ්‍ය අයට නොමිලේ ආහාර සහ අත්‍යවශ්‍ය භාණ්ඩ, ළඟම මුලින්."
+
+#: apps/dashboard/admin_dashboard.py:50
+msgid "Organisations waiting for approval"
+msgstr "අනුමැතිය අවශ්‍ය සංවිධාන"
+
+#: apps/dashboard/admin_dashboard.py:57
+msgid "Open reports"
+msgstr "විවෘත වාර්තා"
+
+#: apps/dashboard/admin_dashboard.py:64
+msgid "Feedback to answer"
+msgstr "පිළිතුරු දිය යුතු ප්‍රතිචාර"
+
+#: apps/dashboard/admin_dashboard.py:71
+msgid "Messages to handle"
+msgstr "බැලිය යුතු පණිවිඩ"
+
+#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:17
+msgid "Food on offer now"
+msgstr "දැන් ලබා ගත හැකි ආහාර"
+
+#: apps/dashboard/admin_dashboard.py:98
+msgid "Requests open"
+msgstr "විවෘත ඉල්ලීම්"
+
+#: apps/dashboard/admin_dashboard.py:106
+msgid "Members"
+msgstr "සාමාජිකයින්"
+
+#: apps/dashboard/admin_dashboard.py:114
+msgid "Approved organisations"
+msgstr "අනුමත සංවිධාන"
+
+#: apps/dashboard/admin_nav.py:69
+msgid "People"
+msgstr "පුද්ගලයින්"
+
+#: apps/dashboard/admin_nav.py:73
+msgid "Sharing"
+msgstr "බෙදාගැනීම"
+
+#: apps/dashboard/admin_nav.py:83
+msgid "Reports and messages"
+msgstr "වාර්තා සහ පණිවිඩ"
+
+#: apps/dashboard/admin_nav.py:96 apps/pages/help.py:69 config/urls.py:18 templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
+msgid "Home"
+msgstr "මුල් පිටුව"
 
 #: apps/dashboard/apps.py:8 apps/pages/help.py:76 templates/dashboard/home.html:2 templates/listings/_request_panel.html:35 templates/partials/header.html:29
 msgid "Dashboard"
@@ -393,7 +517,7 @@ msgstr "ඔබගේ වැඩසටහන්"
 msgid "Publish food drives and volunteer days here. People can join, and you see who is coming."
 msgstr "ආහාර එකතු කිරීම් සහ ස්වේච්ඡා සේවා දින මෙහි ප්‍රකාශ කරන්න. අයට සම්බන්ධ විය හැකි අතර, එන්නේ කවුදැයි ඔබට පෙනේ."
 
-#: apps/dashboard/tours.py:62 apps/organisations/models.py:10
+#: apps/dashboard/tours.py:62 apps/organisations/models.py:10 templates/admin/index.html:81
 msgid "Waiting for approval"
 msgstr "අනුමැතිය බලාපොරොත්තුවෙන්"
 
@@ -401,7 +525,7 @@ msgstr "අනුමැතිය බලාපොරොත්තුවෙන්"
 msgid "The admin checks each organisation. You will get a notification when it is done."
 msgstr "පරිපාලක එක් එක් සංවිධානය පරීක්ෂා කරයි. එය අවසන් වූ විට ඔබට දැනුම්දීමක් ලැබේ."
 
-#: apps/events/admin.py:37
+#: apps/events/admin.py:49
 msgid "Cancel the selected events"
 msgstr "තෝරාගත් වැඩසටහන් අවලංගු කරන්න"
 
@@ -533,9 +657,13 @@ msgstr "සම්බන්ධතා දුරකථනය"
 msgid "contact email"
 msgstr "සම්බන්ධතා ඊමේල්"
 
-#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:117 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
-msgid "status"
-msgstr "තත්ත්වය"
+#: apps/events/models.py:44 apps/events/models.py:104 apps/notifications/models.py:17 apps/organisations/models.py:22 apps/ratings/models.py:21
+msgid "created"
+msgstr "සෑදූ දිනය"
+
+#: apps/events/models.py:45 apps/listings/models.py:119 apps/requests/models.py:37
+msgid "last changed"
+msgstr "අවසන් වෙනස"
 
 #: apps/events/models.py:49
 msgid "event"
@@ -545,19 +673,39 @@ msgstr "වැඩසටහන"
 msgid "events"
 msgstr "වැඩසටහන්"
 
-#: apps/events/models.py:88
+#: apps/events/models.py:71 apps/listings/models.py:175
+msgid "order"
+msgstr "පිළිවෙළ"
+
+#: apps/events/models.py:75
+msgid "event photo"
+msgstr "වැඩසටහන් ඡායාරූපය"
+
+#: apps/events/models.py:76
+msgid "event photos"
+msgstr "වැඩසටහන් ඡායාරූප"
+
+#: apps/events/models.py:85 apps/notifications/models.py:11
+msgid "person"
+msgstr "පුද්ගලයා"
+
+#: apps/events/models.py:87
+msgid "signed up"
+msgstr "එක්වූ වේලාව"
+
+#: apps/events/models.py:92
 msgid "event sign-up"
 msgstr "වැඩසටහනට එක්වීම"
 
-#: apps/events/models.py:89
+#: apps/events/models.py:93
 msgid "event sign-ups"
 msgstr "වැඩසටහන්වලට එක්වීම්"
 
-#: apps/events/models.py:103
+#: apps/events/models.py:107
 msgid "event email subscriber"
 msgstr "වැඩසටහන් ඊමේල් ග්‍රාහකයා"
 
-#: apps/events/models.py:104
+#: apps/events/models.py:108
 msgid "event email subscribers"
 msgstr "වැඩසටහන් ඊමේල් ග්‍රාහකයින්"
 
@@ -679,7 +827,7 @@ msgstr "වැඩසටහන අවලංගු කළා. එක් වූ ස
 msgid "You will no longer get event emails."
 msgstr "ඔබට තවදුරටත් වැඩසටහන් ඊමේල් නොලැබේ."
 
-#: apps/feedback/admin.py:29
+#: apps/feedback/admin.py:39
 msgid "Reopen"
 msgstr "නැවත විවෘත කරන්න"
 
@@ -718,6 +866,10 @@ msgstr "පිළිතුර"
 #: apps/feedback/models.py:30 apps/pages/models.py:12
 msgid "sent"
 msgstr "යැවූ දිනය"
+
+#: apps/feedback/models.py:31
+msgid "replied"
+msgstr "පිළිතුරු යැවූ වේලාව"
 
 #: apps/feedback/models.py:35 apps/feedback/models.py:36
 msgid "feedback"
@@ -768,11 +920,39 @@ msgstr "ප්‍රතිචාරය හමු නොවීය."
 msgid "Thank you. The admin reads every message and replies here."
 msgstr "ස්තුතියි. පරිපාලක සෑම පණිවිඩයක්ම කියවා මෙහි පිළිතුරු දෙයි."
 
-#: apps/listings/admin.py:40
+#: apps/geo/models.py:11
+msgid "name in Sinhala"
+msgstr "සිංහල නම"
+
+#: apps/geo/models.py:12
+msgid "name in Tamil"
+msgstr "දෙමළ නම"
+
+#: apps/geo/models.py:15
+msgid "neighbouring districts"
+msgstr "අසල්වැසි දිස්ත්‍රික්ක"
+
+#: apps/geo/models.py:20
+msgid "districts"
+msgstr "දිස්ත්‍රික්ක"
+
+#: apps/listings/admin.py:35 apps/listings/models.py:97
+msgid "food"
+msgstr "ආහාරය"
+
+#: apps/listings/admin.py:39 apps/listings/models.py:102
+msgid "quantity left"
+msgstr "ඉතිරි ප්‍රමාණය"
+
+#: apps/listings/admin.py:61
+msgid "All"
+msgstr "සියල්ල"
+
+#: apps/listings/admin.py:71
 msgid "Close the selected listings"
 msgstr "තෝරාගත් ආහාර දීමනා වසන්න"
 
-#: apps/listings/admin.py:42
+#: apps/listings/admin.py:73
 msgid "Closed by the admin."
 msgstr "පරිපාලක විසින් වසන ලදී."
 
@@ -990,10 +1170,6 @@ msgstr "වසා ඇත"
 msgid "donor"
 msgstr "දායකයා"
 
-#: apps/listings/models.py:97
-msgid "food"
-msgstr "ආහාරය"
-
 #: apps/listings/models.py:99
 msgid "category"
 msgstr "ප්‍රවර්ගය"
@@ -1005,10 +1181,6 @@ msgstr "ඒකකය"
 #: apps/listings/models.py:101
 msgid "total quantity"
 msgstr "මුළු ප්‍රමාණය"
-
-#: apps/listings/models.py:102
-msgid "quantity left"
-msgstr "ඉතිරි ප්‍රමාණය"
 
 #: apps/listings/models.py:106
 msgid "town or area"
@@ -1049,6 +1221,18 @@ msgstr "ආහාර දීමනාව"
 #: apps/listings/models.py:130
 msgid "food listings"
 msgstr "ආහාර දීමනා"
+
+#: apps/listings/models.py:174
+msgid "small photo"
+msgstr "කුඩා ඡායාරූපය"
+
+#: apps/listings/models.py:179
+msgid "listing photo"
+msgstr "ආහාර ඡායාරූපය"
+
+#: apps/listings/models.py:180
+msgid "listing photos"
+msgstr "ආහාර ඡායාරූප"
 
 #: apps/listings/services.py:58
 msgid "This food listing no longer exists."
@@ -1151,6 +1335,10 @@ msgstr "පළමුව ඡායාරූපයක් තෝරන්න."
 #: apps/listings/views.py:317
 msgid "Photo added."
 msgstr "ඡායාරූපය එක් කළා."
+
+#: apps/notifications/admin.py:19 apps/pages/models.py:10 apps/requests/models.py:27
+msgid "message"
+msgstr "පණිවිඩය"
 
 #: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:71 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
 msgid "Notifications"
@@ -1328,33 +1516,57 @@ msgstr "ඔබගේ දත්ත බාගැනීමට සූදානම්
 msgid "The file is kept for 48 hours."
 msgstr "ගොනුව පැය 48ක් තබා ගනී."
 
-#: apps/notifications/models.py:11
+#: apps/notifications/models.py:13
 msgid "kind"
 msgstr "වර්ගය"
 
-#: apps/notifications/models.py:19
+#: apps/notifications/models.py:15
+msgid "link"
+msgstr "සබැඳිය"
+
+#: apps/notifications/models.py:16
+msgid "read"
+msgstr "කියවූ වේලාව"
+
+#: apps/notifications/models.py:21
 msgid "notification"
 msgstr "දැනුම්දීම"
 
-#: apps/notifications/models.py:20
+#: apps/notifications/models.py:22
 msgid "notifications"
 msgstr "දැනුම්දීම්"
 
-#: apps/notifications/models.py:39
+#: apps/notifications/models.py:44
 msgid "browser subscription"
 msgstr "බ්‍රවුසර දායකත්වය"
 
-#: apps/notifications/models.py:40
+#: apps/notifications/models.py:45
 msgid "browser subscriptions"
 msgstr "බ්‍රවුසර දායකත්ව"
 
-#: apps/organisations/admin.py:24
+#: apps/organisations/admin.py:24 apps/organisations/models.py:17
+msgid "organisation name"
+msgstr "සංවිධානයේ නම"
+
+#: apps/organisations/admin.py:41
+msgid "Approve"
+msgstr "අනුමත කරන්න"
+
+#: apps/organisations/admin.py:45
+msgid "Reject"
+msgstr "ප්‍රතික්ෂේප කරන්න"
+
+#: apps/organisations/admin.py:52
 msgid "Approve the selected organisations"
 msgstr "තෝරාගත් සංවිධාන අනුමත කරන්න"
 
-#: apps/organisations/admin.py:28
+#: apps/organisations/admin.py:56
 msgid "Reject the selected organisations (write the reason on each first)"
 msgstr "තෝරාගත් සංවිධාන ප්‍රතික්ෂේප කරන්න (පළමුව එක් එක් සංවිධානයට හේතුව ලියන්න)"
+
+#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
+msgid "Organisations"
+msgstr "සංවිධාන"
 
 #: apps/organisations/models.py:11
 msgid "Approved"
@@ -1365,22 +1577,26 @@ msgid "Rejected"
 msgstr "ප්‍රතික්ෂේපිතයි"
 
 #: apps/organisations/models.py:15
-msgid "organisation name"
-msgstr "සංවිධානයේ නම"
+msgid "account"
+msgstr "ගිණුම"
 
-#: apps/organisations/models.py:16
+#: apps/organisations/models.py:18
 msgid "about the organisation"
 msgstr "සංවිධානය ගැන"
 
-#: apps/organisations/models.py:18
+#: apps/organisations/models.py:20
 msgid "reason for rejecting"
 msgstr "ප්‍රතික්ෂේප කිරීමට හේතුව"
 
-#: apps/organisations/models.py:23
+#: apps/organisations/models.py:21
+msgid "reviewed"
+msgstr "පරීක්ෂා කළ වේලාව"
+
+#: apps/organisations/models.py:25
 msgid "NGO profile"
 msgstr "රාජ්‍ය නොවන සංවිධාන පැතිකඩ"
 
-#: apps/organisations/models.py:24
+#: apps/organisations/models.py:26
 msgid "NGO profiles"
 msgstr "රාජ්‍ය නොවන සංවිධාන පැතිකඩ"
 
@@ -1391,6 +1607,10 @@ msgstr "සංවිධානය හමු නොවීය."
 #: apps/organisations/services.py:36
 msgid "Give a reason so the organisation knows what to fix."
 msgstr "නිවැරදි කළ යුත්තේ කුමක්දැයි සංවිධානයට දැනගැනීමට හේතුවක් දෙන්න."
+
+#: apps/pages/apps.py:7 templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
+msgid "Pages"
+msgstr "පිටු"
 
 #: apps/pages/help.py:12
 msgid "How do I ask for something?"
@@ -1488,17 +1708,9 @@ msgstr "දේවල් ඉල්ලීම"
 msgid "Giving things"
 msgstr "දේවල් දීම"
 
-#: apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
-msgid "Organisations"
-msgstr "සංවිධාන"
-
 #: apps/pages/help.py:63
 msgid "Account and safety"
 msgstr "ගිණුම සහ ආරක්ෂාව"
-
-#: apps/pages/help.py:69 templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
-msgid "Home"
-msgstr "මුල් පිටුව"
 
 #: apps/pages/help.py:70 templates/pages/home.html:121 templates/partials/footer.html:10 templates/partials/nav_links.html:3 templates/partials/tabbar.html:4
 msgid "Find"
@@ -1527,10 +1739,6 @@ msgstr "සැකසුම්"
 #: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "පෞද්ගලිකත්වය සහ ඔබගේ දත්ත"
-
-#: apps/pages/models.py:10 apps/requests/models.py:27
-msgid "message"
-msgstr "පණිවිඩය"
 
 #: apps/pages/models.py:11
 msgid "handled"
@@ -1997,11 +2205,11 @@ msgstr "භාරදීම සම්පූර්ණ ලෙස සටහන් �
 msgid "You have already rated this handover."
 msgstr "ඔබ දැනටමත් මෙම භාරදීම ඇගයීමට ලක් කර ඇත."
 
-#: apps/reports/admin.py:24
+#: apps/reports/admin.py:34
 msgid "Mark as action taken"
 msgstr "ක්‍රියාමාර්ග ගත් ලෙස සලකුණු කරන්න"
 
-#: apps/reports/admin.py:30
+#: apps/reports/admin.py:40
 msgid "Dismiss"
 msgstr "ඉවත දමන්න"
 
@@ -2052,6 +2260,10 @@ msgstr "පරිපාලක සටහන"
 #: apps/reports/models.py:33
 msgid "reported"
 msgstr "වාර්තා කළ දිනය"
+
+#: apps/reports/models.py:34
+msgid "resolved"
+msgstr "විසඳූ වේලාව"
 
 #: apps/reports/models.py:38
 msgid "report"
@@ -2147,6 +2359,18 @@ msgstr "නොපැමිණීම"
 msgid "quantity"
 msgstr "ප්‍රමාණය"
 
+#: apps/requests/models.py:30
+msgid "answered"
+msgstr "පිළිතුරු දුන් වේලාව"
+
+#: apps/requests/models.py:31
+msgid "collected"
+msgstr "ලබා ගත් වේලාව"
+
+#: apps/requests/models.py:32
+msgid "completed"
+msgstr "සම්පූර්ණ කළ වේලාව"
+
 #: apps/requests/models.py:36
 msgid "requested"
 msgstr "ඉල්ලූ දිනය"
@@ -2215,6 +2439,10 @@ msgstr "සිංහල"
 msgid "Tamil"
 msgstr "දෙමළ"
 
+#: config/settings/base.py:228 config/urls.py:17
+msgid "Sharing Excess admin"
+msgstr "Sharing Excess පරිපාලනය"
+
 #: templates/404.html:2
 msgid "Page not found"
 msgstr "පිටුව හමු නොවීය"
@@ -2252,10 +2480,6 @@ msgstr "Sharing Excess හි %(name)s."
 #, python-format
 msgid "member since %(since)s %(year)s"
 msgstr "%(year)s %(since)s සිට සාමාජික"
-
-#: templates/accounts/profile.html:17
-msgid "Food on offer now"
-msgstr "දැන් ලබා ගත හැකි ආහාර"
 
 #: templates/accounts/profile.html:21 templates/pages/home.html:66
 msgid "Nothing on offer right now."
@@ -2328,6 +2552,100 @@ msgstr "ඔබගේ දත්ත"
 #: templates/accounts/settings.html:66
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr "ඔබ එකඟ වූ දේ බලන්න, අප සතු ඔබ පිළිබඳ සියලු දත්ත බාගන්න, නැතහොත් ඔබගේ ගිණුම මකන්න."
+
+#: templates/admin/index.html:12
+msgid "Hello, admin"
+msgstr "ආයුබෝවන්, පරිපාලක"
+
+#: templates/admin/index.html:15
+#, python-format
+msgid "%(n)s thing needs you today."
+msgid_plural "%(n)s things need you today."
+msgstr[0] "අද කරුණු %(n)sක් ඔබේ අවධානයට."
+msgstr[1] "අද කරුණු %(n)sක් ඔබේ අවධානයට."
+
+#: templates/admin/index.html:17
+msgid "Nothing is waiting for you."
+msgstr "ඔබ වෙනුවෙන් කිසිවක් බලා නොසිටී."
+
+#: templates/admin/index.html:37
+msgid "Needs you"
+msgstr "ඔබේ අවධානය අවශ්‍යයි"
+
+#: templates/admin/index.html:40
+msgid "All clear"
+msgstr "සියල්ල අවසන්"
+
+#: templates/admin/index.html:52
+#, python-format
+msgid "+%(n)s this week"
+msgstr "මේ සතියේ +%(n)s"
+
+#: templates/admin/index.html:59
+msgid "Last 14 days"
+msgstr "පසුගිය දින 14"
+
+#: templates/admin/index.html:61
+msgid "Listings posted"
+msgstr "පළ කළ ආහාර දීමනා"
+
+#: templates/admin/index.html:62
+msgid "Handovers completed"
+msgstr "සම්පූර්ණ කළ භාරදීම්"
+
+#: templates/admin/index.html:91
+msgid "Review"
+msgstr "පරීක්ෂා කරන්න"
+
+#: templates/admin/index.html:94
+msgid "No organisation is waiting."
+msgstr "අනුමැතිය බලා සිටින සංවිධාන නැත."
+
+#: templates/admin/index.html:99
+msgid "Latest activity"
+msgstr "මෑත ක්‍රියා"
+
+#: templates/admin/index.html:112
+msgid "No admin actions yet."
+msgstr "තවම පරිපාලක ක්‍රියා නැත."
+
+#: templates/admin/index.html:117
+msgid "What is being shared"
+msgstr "දැන් බෙදාගන්නා දේ"
+
+#: templates/admin/index.html:127
+msgid "Nothing is on offer right now."
+msgstr "දැනට ලබා ගත හැකි කිසිවක් නැත."
+
+#: templates/admin/submit_line.html:11
+msgid "Save"
+msgstr "සුරකින්න"
+
+#: templates/admin/submit_line.html:30
+msgid "Save and continue editing"
+msgstr "සුරැක සංස්කරණය කරගෙන යන්න"
+
+#: templates/admin/submit_line.html:32
+msgid "Save and view"
+msgstr "සුරැක බලන්න"
+
+#: templates/admin/submit_line.html:39
+msgid "Save and add another"
+msgstr "සුරැක තවත් එක් කරන්න"
+
+#: templates/admin/submit_line.html:45
+msgid "Save as new"
+msgstr "නව සටහනක් ලෙස සුරකින්න"
+
+#: templates/admin/submit_line.html:55 templates/unfold/helpers/navigation_header.html:10
+msgid "Close"
+msgstr "වසන්න"
+
+#: templates/admin/submit_line.html:64
+#, python-format
+#| msgid "Cannot delete %(name)s"
+msgid "Delete %(name)s"
+msgstr "%(name)s මකන්න"
 
 #: templates/allauth/layouts/entrance.html:5
 msgid "Good food, nearest first."
@@ -2713,10 +3031,6 @@ msgstr "පෙන්වන්න"
 #: templates/events/list.html:34 templates/pages/home.html:132
 msgid "Happening now"
 msgstr "දැන් පැවැත්වෙමින්"
-
-#: templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
-msgid "Pages"
-msgstr "පිටු"
 
 #: templates/events/list.html:42 templates/notifications/list.html:30 templates/requests/list.html:17
 msgid "Previous"
@@ -3887,7 +4201,7 @@ msgstr "මෙනුව"
 msgid "Account menu"
 msgstr "ගිණුම් මෙනුව"
 
-#: templates/partials/header.html:28
+#: templates/partials/header.html:28 templates/unfold/helpers/navigation_header.html:7
 msgid "Admin panel"
 msgstr "පරිපාලක පුවරුව"
 
@@ -3903,7 +4217,7 @@ msgstr "මෙම පිටුව මට පෙන්වන්න"
 msgid "Two hands passing on a basket of food, books and clothes, with a heart above"
 msgstr "ආහාර, පොත් සහ ඇඳුම් පිරුණු කූඩයක් දෙඅතකින් අතට අතට දෙන අයුරු, ඉහළින් හදවතක්"
 
-#: templates/partials/lang_switch.html:1
+#: templates/partials/lang_switch.html:1 templates/unfold/helpers/userlinks.html:5
 msgid "Language"
 msgstr "භාෂාව"
 
@@ -3943,11 +4257,11 @@ msgstr "මම"
 msgid "Theme"
 msgstr "තේමාව"
 
-#: templates/partials/theme_switch.html:3
+#: templates/partials/theme_switch.html:3 templates/unfold/helpers/userlinks.html:19
 msgid "Light"
 msgstr "ආලෝක"
 
-#: templates/partials/theme_switch.html:4
+#: templates/partials/theme_switch.html:4 templates/unfold/helpers/userlinks.html:15
 msgid "Dark"
 msgstr "අඳුරු"
 
@@ -4174,6 +4488,10 @@ msgstr "අවසන් වූ"
 msgid "Nothing here yet."
 msgstr "මෙහි තවම කිසිවක් නැත."
 
+#: templates/unfold/helpers/userlinks.html:25
+msgid "View site"
+msgstr "වෙබ් අඩවිය බලන්න"
+
 #: allauth
 msgid "This account is currently inactive."
 msgstr "මෙම ගිණුම දැනට අක්‍රියයි."
@@ -4295,11 +4613,7 @@ msgstr ""
 
 #: allauth
 msgid "Mark selected email addresses as verified"
-msgstr ""
-
-#: allauth
-msgid "Accounts"
-msgstr "ගිණුම්"
+msgstr "තෝරාගත් විද්‍යුත් තැපැල් ලිපිනයන් තහවුරු කළ ලෙස සලකුණු කරන්න"
 
 #: allauth
 msgid "Forgot your password?"
@@ -4397,10 +4711,6 @@ msgstr "ප්‍රධාන"
 #: allauth
 msgid "email addresses"
 msgstr "ඊමේල් ලිපින"
-
-#: allauth
-msgid "created"
-msgstr "සෑදූ දිනය"
 
 #: allauth
 msgid "key"
@@ -5022,3 +5332,1163 @@ msgstr "මෙම මුරපදය සම්පූර්ණයෙන්ම ඉ
 #: allauth
 msgid "Your password can’t be entirely numeric."
 msgstr "ඔබගේ මුරපදය ඉලක්කම් පමණක් විය නොහැක."
+
+#: allauth
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s අනුව "
+
+#: allauth
+#, python-format
+msgid "%(app)s administration"
+msgstr "%(app)s පරිපාලනය"
+
+#: allauth
+#, python-format
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+#: allauth
+#, python-format
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(name)s %(count)sක් සාර්ථකව වෙනස් කරන ලදී."
+msgstr[1] "%(name)s %(count)sක් සාර්ථකව වෙනස් කරන ලදී."
+
+#: allauth
+msgid "%(counter)s entry"
+msgid_plural "%(counter)s entries"
+msgstr[0] "සටහන් %(counter)s"
+msgstr[1] "සටහන් %(counter)s"
+
+#: allauth
+#, python-format
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "ප්‍රතිඵල %(counter)s"
+msgstr[1] "ප්‍රතිඵල %(counter)s"
+
+#: allauth
+#, python-format
+msgid "%(full_result_count)s total"
+msgstr "මුළු ගණන %(full_result_count)s"
+
+#: allauth
+#, python-format
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "“%(key)s” අංකය ඇති %(name)s නොමැත. එය මකා දමා තිබිය හැක."
+
+#: allauth
+#, python-format
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)sක් තෝරා ඇත"
+msgstr[1] "%(total_count)sම තෝරා ඇත"
+
+#: allauth
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s න් 0 ක් තෝරා ඇත"
+
+#: allauth
+msgid "Action"
+msgstr "ක්‍රියාව"
+
+#: allauth
+msgid "Action:"
+msgstr "ක්‍රියාව:"
+
+#: allauth
+msgid "Add"
+msgstr "එක් කරන්න"
+
+#: allauth
+#, python-format
+msgid "Add %(name)s"
+msgstr "%(name)s එක් කරන්න"
+
+#: allauth
+#, python-format
+msgid "Add %s"
+msgstr "%s එක් කරන්න"
+
+#: allauth
+#, python-format
+msgid "Add another %(model)s"
+msgstr "තවත් %(model)s එක් කරන්න"
+
+#: allauth
+#, python-format
+msgid "Add another %(verbose_name)s"
+msgstr "තවත් %(verbose_name)s එක් කරන්න"
+
+#: allauth
+msgid "Add link"
+msgstr "එක් කිරීමේ සබැඳිය"
+
+#: allauth
+msgid "Add row"
+msgstr "පේළියක් එක් කරන්න"
+
+#: allauth
+#, python-brace-format
+msgid "Added {name} “{object}”."
+msgstr "{name} “{object}” එක් කරන ලදී."
+
+#: allauth
+#, python-format
+msgid "Added “%(object)s”."
+msgstr "“%(object)s” එක් කරන ලදී."
+
+#: allauth
+msgid "Added."
+msgstr "එක් කරන ලදී."
+
+#: allauth
+msgid "Added:"
+msgstr "එක් කළා:"
+
+#: allauth
+msgid "Addition"
+msgstr "එක් කිරීම"
+
+#: allauth
+msgid "Administration"
+msgstr "පරිපාලනය"
+
+#: allauth
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "පරිශීලකයා සෑදූ පසු තවත් විස්තර සංස්කරණය කළ හැක."
+
+#: allauth
+msgid "All applications"
+msgstr "සියලු කොටස්"
+
+#: allauth
+msgid "All dates"
+msgstr "සියලු දින"
+
+#: allauth
+msgid "Any date"
+msgstr "ඕනෑම දිනයක්"
+
+#: allauth
+msgid "Apply Filters"
+msgstr "පෙරහන් යොදන්න"
+
+#: allauth
+msgid "April"
+msgstr "අප්‍රේල්"
+
+#: allauth
+#, python-format
+msgid "Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? All of the following related items will be deleted:"
+msgstr "%(object_name)s “%(escaped_object)s” මැකීමට අවශ්‍ය බව විශ්වාසද? පහත සම්බන්ධ සියල්ල මැකේ:"
+
+#: allauth
+#, python-format
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "තෝරාගත් %(objects_name)s මැකීමට අවශ්‍ය බව විශ්වාසද? පහත සටහන් සහ ඒවාට සම්බන්ධ සියල්ල මැකේ:"
+
+#: allauth
+msgid "August"
+msgstr "අගෝස්තු"
+
+#: allauth
+msgid "Authentication and Authorization"
+msgstr "පිවිසුම් සහ අවසර"
+
+#: allauth
+msgid "Available shortcuts"
+msgstr "කෙටිමං යතුරු"
+
+#: allauth
+msgid "Breadcrumbs"
+msgstr "පිටු මාර්ගය"
+
+#: allauth
+#, python-format
+msgid "Cannot delete %(name)s"
+msgstr "%(name)s මැකිය නොහැක"
+
+#: allauth
+msgid "Change"
+msgstr "වෙනස් කරන්න"
+
+#: allauth
+#, python-format
+msgid "Change %s"
+msgstr "%s වෙනස් කරන්න"
+
+#: allauth
+#, python-format
+msgid "Change history: %s"
+msgstr "වෙනස් කිරීම් ඉතිහාසය: %s"
+
+#: allauth
+msgid "Change my password"
+msgstr "මගේ මුරපදය වෙනස් කරන්න"
+
+#: allauth
+msgid "Change or view list link"
+msgstr "ලැයිස්තු සබැඳිය"
+
+#: allauth
+#, python-format
+msgid "Change password: %s"
+msgstr "මුරපදය වෙනස් කරන්න: %s"
+
+#: allauth
+#, python-format
+msgid "Change selected %(model)s"
+msgstr "තෝරාගත් %(model)s වෙනස් කරන්න"
+
+#: allauth
+msgid "Change:"
+msgstr "වෙනස් කරන්න:"
+
+#: allauth
+#, python-brace-format
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} “{object}” හි {fields} වෙනස් කරන ලදී."
+
+#: allauth
+#, python-brace-format
+msgid "Changed {fields}."
+msgstr "{fields} වෙනස් කරන ලදී."
+
+#: allauth
+#, python-format
+msgid "Changed “%(object)s” — %(changes)s"
+msgstr "“%(object)s” වෙනස් කරන ලදී — %(changes)s"
+
+#: allauth
+msgid "Changed:"
+msgstr "වෙනස් කළා:"
+
+#: allauth
+msgid "Changelist shortcuts"
+msgstr "ලැයිස්තු කෙටිමං"
+
+#: allauth
+msgid "Choose file to upload"
+msgstr "උඩුගත කිරීමට ගොනුවක් තෝරන්න"
+
+#: allauth
+msgid "Clear"
+msgstr "හිස් කරන්න"
+
+#: allauth
+msgid "Clear all filters"
+msgstr "සියලු පෙරහන් ඉවත් කරන්න"
+
+#: allauth
+msgid "Clear selection"
+msgstr "තේරීම ඉවත් කරන්න"
+
+#: allauth
+msgid "Click here to select the objects across all pages"
+msgstr "සියලු පිටුවල සටහන් තේරීමට මෙතන ඔබන්න"
+
+#: allauth
+msgid "Click to cancel"
+msgstr "අවලංගු කිරීමට ඔබන්න"
+
+#: allauth
+msgid "Click to download"
+msgstr "බාගැනීමට ඔබන්න"
+
+#: allauth
+msgid "Collapse"
+msgstr "හකුළන්න"
+
+#: allauth
+msgid "Command tool shortcuts"
+msgstr "විධාන මෙවලමේ කෙටිමං"
+
+#: allauth
+msgid "Conflicting form data submitted. Please try again."
+msgstr "ගැටෙන දත්ත ලැබිණි. නැවත උත්සාහ කරන්න."
+
+#: allauth
+msgid "Create new record"
+msgstr "නව සටහනක් සාදන්න"
+
+#: allauth
+msgid "Current file"
+msgstr "දැනට ඇති ගොනුව"
+
+#: allauth
+msgid "Currently:"
+msgstr "දැනට:"
+
+#: allauth
+msgid "Database error"
+msgstr "දත්ත ගබඩා දෝෂයක්"
+
+#: allauth
+msgid "Date"
+msgstr "දිනය"
+
+#: allauth
+msgid "Date from"
+msgstr "දිනය සිට"
+
+#: allauth
+msgid "Date to"
+msgstr "දිනය දක්වා"
+
+#: allauth
+msgid "Date/time"
+msgstr "දිනය/වේලාව"
+
+#: allauth
+msgid "Date:"
+msgstr "දිනය:"
+
+#: allauth
+msgid "December"
+msgstr "දෙසැම්බර්"
+
+#: allauth
+msgid "Default"
+msgstr "පෙරනිමි"
+
+#: allauth
+msgid "Delete multiple objects"
+msgstr "සටහන් කිහිපයක් මකන්න"
+
+#: allauth
+#, python-format
+msgid "Delete selected %(model)s"
+msgstr "තෝරාගත් %(model)s මකන්න"
+
+#: allauth
+#, python-format
+msgid "Delete selected %(verbose_name_plural)s"
+msgstr "තෝරාගත් %(verbose_name_plural)s මකන්න"
+
+#: allauth
+msgid "Delete?"
+msgstr "මකන්නද?"
+
+#: allauth
+#, python-brace-format
+msgid "Deleted {name} “{object}”."
+msgstr "{name} “{object}” මකා දමන ලදී."
+
+#: allauth
+#, python-format
+msgid "Deleted “%(object)s.”"
+msgstr "“%(object)s” මකා දමන ලදී."
+
+#: allauth
+msgid "Deleted:"
+msgstr "මැකුවා:"
+
+#: allauth
+#, python-format
+msgid "Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: %(related_objects)s"
+msgstr "%(class_name)s %(instance)s මැකීමට පහත ආරක්ෂිත සටහන් ද මැකිය යුතුයි: %(related_objects)s"
+
+#: allauth
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would require deleting the following protected related objects:"
+msgstr "%(object_name)s “%(escaped_object)s” මැකීමට පහත ආරක්ෂිත සටහන් ද මැකිය යුතුයි:"
+
+#: allauth
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "%(object_name)s “%(escaped_object)s” මැකීමෙන් ඊට සම්බන්ධ සටහන් ද මැකේ. නමුත් පහත වර්ගවල සටහන් මැකීමට ඔබේ ගිණුමට අවසර නැත:"
+
+#: allauth
+#, python-format
+msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
+msgstr "තෝරාගත් %(objects_name)s මැකීමට පහත ආරක්ෂිත සටහන් ද මැකිය යුතුයි:"
+
+#: allauth
+#, python-format
+msgid "Deleting the selected %(objects_name)s would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "තෝරාගත් %(objects_name)s මැකීමෙන් සම්බන්ධ සටහන් ද මැකේ. නමුත් පහත වර්ග මැකීමට ඔබේ ගිණුමට අවසර නැත:"
+
+#: allauth
+msgid "Deletion"
+msgstr "මැකීම"
+
+#: allauth
+msgid "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+msgstr "මෙම පරිශීලකයා සක්‍රිය ලෙස සැලකිය යුතුද යන්න. ගිණුම මකනවා වෙනුවට මෙය ඉවත් කරන්න."
+
+#: allauth
+msgid "Disable password-based authentication"
+msgstr "මුරපදයෙන් පිවිසීම අක්‍රිය කරන්න"
+
+#: allauth
+msgid "Disabled"
+msgstr "අක්‍රියයි"
+
+#: allauth
+msgid "Empty"
+msgstr "හිස්"
+
+#: allauth
+msgid "Enable password-based authentication"
+msgstr "මුරපදයෙන් පිවිසීම සක්‍රිය කරන්න"
+
+#: allauth
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "මුරපදයක් සකසා මෙම පරිශීලකයාට මුරපදයෙන් පිවිසීම සක්‍රිය කරන්න."
+
+#: allauth
+msgid "Enabled"
+msgstr "සක්‍රියයි"
+
+#: allauth
+#, python-format
+msgid "Enter a new password for the user <strong>%(username)s</strong>."
+msgstr "<strong>%(username)s</strong> පරිශීලකයාට නව මුරපදයක් ඇතුළත් කරන්න."
+
+#: allauth
+msgid "Enter the same password as before, for verification."
+msgstr "තහවුරු කිරීමට පෙර මුරපදයම නැවත ඇතුළත් කරන්න."
+
+#: allauth
+msgid "Error:"
+msgstr "දෝෂය:"
+
+#: allauth
+msgid "False"
+msgstr "නැත"
+
+#: allauth
+msgid "February"
+msgstr "පෙබරවාරි"
+
+#: allauth
+msgid "Filter"
+msgstr "පෙරන්න"
+
+#: allauth
+msgid "Filter navigation items"
+msgstr "මෙනුවේ අයිතම පෙරන්න"
+
+#: allauth
+msgid "Friday"
+msgstr "සිකුරාදා"
+
+#: allauth
+msgid "From"
+msgstr "සිට"
+
+#: allauth
+msgid "General"
+msgstr "පොදු"
+
+#: allauth
+msgid "Global shortcuts"
+msgstr "පොදු කෙටිමං"
+
+#: allauth
+msgid "Go back"
+msgstr "ආපසු"
+
+#: allauth
+msgid "Has date"
+msgstr "දිනයක් ඇත"
+
+#: allauth
+msgid "Hide counts"
+msgstr "ගණන් සඟවන්න"
+
+#: allauth
+msgid "History"
+msgstr "ඉතිහාසය"
+
+#: allauth
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "එකකට වඩා තේරීමට “Control” යතුර (Mac හි “Command”) ඔබාගෙන සිටින්න."
+
+#: allauth
+msgid "Image preview"
+msgstr "ඡායාරූප පෙරදසුන"
+
+#: allauth
+msgid "Important dates"
+msgstr "වැදගත් දින"
+
+#: allauth
+msgid "Invalid filter has been entered."
+msgstr "වලංගු නොවන පෙරහනක්."
+
+#: allauth
+msgid "Invalid password format or unknown hashing algorithm."
+msgstr "මුරපද ආකෘතිය වලංගු නැත."
+
+#: allauth
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "ක්‍රියාවක් කිරීමට අයිතම තේරිය යුතුයි. කිසිවක් වෙනස් නොවීය."
+
+#: allauth
+msgid "January"
+msgstr "ජනවාරි"
+
+#: allauth
+msgid "July"
+msgstr "ජූලි"
+
+#: allauth
+msgid "June"
+msgstr "ජූනි"
+
+#: allauth
+msgid "Log out"
+msgstr "පිටවන්න"
+
+#: allauth
+msgid "Lookup"
+msgstr "සොයන්න"
+
+#: allauth
+msgid "March"
+msgstr "මාර්තු"
+
+#: allauth
+msgid "May"
+msgstr "මැයි"
+
+#: allauth
+msgid "Model name"
+msgstr "සටහන් වර්ගය"
+
+#: allauth
+#, python-format
+msgid "Models in the %(name)s application"
+msgstr "%(name)s කොටසේ සටහන් වර්ග"
+
+#: allauth
+msgid "Monday"
+msgstr "සඳුදා"
+
+#: allauth
+msgid "My actions"
+msgstr "මගේ ක්‍රියා"
+
+#: allauth
+msgid "Navigate"
+msgstr "ගමන් කරන්න"
+
+#: allauth
+msgid "New password"
+msgstr "නව මුරපදය"
+
+#: allauth
+msgid "New password confirmation"
+msgstr "නව මුරපදය තහවුරු කරන්න"
+
+#: allauth
+msgid "No"
+msgstr "නැත"
+
+#: allauth
+msgid "No action selected."
+msgstr "ක්‍රියාවක් තෝරා නැත."
+
+#: allauth
+msgid "No data"
+msgstr "දත්ත නැත"
+
+#: allauth
+msgid "No date"
+msgstr "දිනයක් නැත"
+
+#: allauth
+msgid "No fields changed."
+msgstr "කිසිවක් වෙනස් නොවීය."
+
+#: allauth
+msgid "No password set."
+msgstr "මුරපදයක් සකසා නැත."
+
+#: allauth
+msgid "No results found"
+msgstr "ප්‍රතිඵල නැත"
+
+#: allauth
+msgid "No, take me back"
+msgstr "නැත, ආපසු යන්න"
+
+#: allauth
+msgid "None"
+msgstr "කිසිවක් නැත"
+
+#: allauth
+msgid "None available"
+msgstr "කිසිවක් නැත"
+
+#: allauth
+msgid "Not empty"
+msgstr "හිස් නොවේ"
+
+#: allauth
+msgid "Not enough data."
+msgstr "ප්‍රමාණවත් දත්ත නැත."
+
+#: allauth
+msgid "Nothing matched your search"
+msgstr "ඔබේ සෙවුමට ගැළපෙන කිසිවක් නැත"
+
+#: allauth
+msgid "November"
+msgstr "නොවැම්බර්"
+
+#: allauth
+msgid "Objects"
+msgstr "සටහන්"
+
+#: allauth
+msgid "October"
+msgstr "ඔක්තෝබර්"
+
+#: allauth
+msgid "Old password"
+msgstr "පැරණි මුරපදය"
+
+#: allauth
+msgid "Open command tool"
+msgstr "විධාන මෙවලම විවෘත කරන්න"
+
+#: allauth
+msgid "Open selection"
+msgstr "තේරූ දේ විවෘත කරන්න"
+
+#: allauth
+msgid "Open selection in new tab"
+msgstr "තේරූ දේ නව පටිත්තක විවෘත කරන්න"
+
+#: allauth
+msgid "Open shortcuts list"
+msgstr "කෙටිමං ලැයිස්තුව විවෘත කරන්න"
+
+#: allauth
+msgid "Password change"
+msgstr "මුරපදය වෙනස් කිරීම"
+
+#: allauth
+msgid "Password change successful"
+msgstr "මුරපදය වෙනස් විය"
+
+#: allauth
+msgid "Password changed successfully."
+msgstr "මුරපදය සාර්ථකව වෙනස් විය."
+
+#: allauth
+msgid "Password confirmation"
+msgstr "මුරපදය තහවුරු කරන්න"
+
+#: allauth
+msgid "Password-based authentication"
+msgstr "මුරපදයෙන් පිවිසීම"
+
+#: allauth
+msgid "Password-based authentication was disabled."
+msgstr "මුරපදයෙන් පිවිසීම අක්‍රිය කරන ලදී."
+
+#: allauth
+msgid "Past 7 days"
+msgstr "පසුගිය දින 7"
+
+#: allauth
+msgid "Permissions"
+msgstr "අවසර"
+
+#: allauth
+msgid "Personal info"
+msgstr "පෞද්ගලික තොරතුරු"
+
+#: allauth
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "පහත දෝෂය නිවැරදි කරන්න."
+msgstr[1] "පහත දෝෂ නිවැරදි කරන්න."
+
+#: allauth
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "ආරක්ෂාව සඳහා පැරණි මුරපදය ඇතුළත් කර, නව මුරපදය නිවැරදිදැයි බැලීමට දෙවරක් ඇතුළත් කරන්න."
+
+#: allauth
+msgid "Popup closing…"
+msgstr "කවුළුව වැසෙමින්…"
+
+#: allauth
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "මුරපද කෙලින්ම ගබඩා නොකෙරේ; එබැවින් පරිශීලකයාගේ මුරපදය බැලිය නොහැක."
+
+#: allauth
+msgid "Raw passwords are not stored, so there is no way to see this "
+msgstr "මුරපද කෙලින්ම ගබඩා නොකෙරේ; එබැවින් බැලිය නොහැක "
+
+#: allauth
+msgid "Recent actions"
+msgstr "මෑත ක්‍රියා"
+
+#: allauth
+msgid "Recent searches"
+msgstr "මෑත සෙවුම්"
+
+#: allauth
+msgid "Record picture"
+msgstr "සටහනේ ඡායාරූපය"
+
+#: allauth
+msgid "Remove from sorting"
+msgstr "පිළිවෙළ කිරීමෙන් ඉවත් කරන්න"
+
+#: allauth
+msgid "Reset filters"
+msgstr "පෙරහන් ඉවත් කරන්න"
+
+#: allauth
+msgid "Reset password"
+msgstr "මුරපදය යළි සකසන්න"
+
+#: allauth
+msgid "Reset to default"
+msgstr "පෙරනිමියට යළි සකසන්න"
+
+#: allauth
+msgid "Return to site"
+msgstr "වෙබ් අඩවියට යන්න"
+
+#: allauth
+msgid "Run"
+msgstr "ක්‍රියාත්මක කරන්න"
+
+#: allauth
+msgid "Run the selected action"
+msgstr "තෝරාගත් ක්‍රියාව කරන්න"
+
+#: allauth
+msgid "Saturday"
+msgstr "සෙනසුරාදා"
+
+#: allauth
+#, python-format
+msgid "Search %(name)s"
+msgstr "%(name)s සොයන්න"
+
+#: allauth
+msgid "Search apps and models..."
+msgstr "සොයන්න..."
+
+#: allauth
+msgid "Select"
+msgstr "තෝරන්න"
+
+#: allauth
+#, python-format
+msgid "Select %s"
+msgstr "%s තෝරන්න"
+
+#: allauth
+#, python-format
+msgid "Select %s to change"
+msgstr "වෙනස් කිරීමට %s තෝරන්න"
+
+#: allauth
+#, python-format
+msgid "Select %s to view"
+msgstr "බැලීමට %s තෝරන්න"
+
+#: allauth
+msgid "Select action to run"
+msgstr "කිරීමට ක්‍රියාවක් තෝරන්න"
+
+#: allauth
+#, python-format
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "%(module_name)s %(total_count)s ම තෝරන්න"
+
+#: allauth
+msgid "Select all objects on this page for an action"
+msgstr "මෙම පිටුවේ සියල්ල තෝරන්න"
+
+#: allauth
+msgid "Select record"
+msgstr "සටහනක් තෝරන්න"
+
+#: allauth
+msgid "Select this object for an action - {}"
+msgstr "ක්‍රියාවක් සඳහා මෙම සටහන තෝරන්න - {}"
+
+#: allauth
+msgid "Select value"
+msgstr "අගයක් තෝරන්න"
+
+#: allauth
+msgid "September"
+msgstr "සැප්තැම්බර්"
+
+#: allauth
+msgid "Set password"
+msgstr "මුරපදයක් සකසන්න"
+
+#: allauth
+#, python-format
+msgid "Set password: %s"
+msgstr "මුරපදයක් සකසන්න: %s"
+
+#: allauth
+msgid "Show all"
+msgstr "සියල්ල පෙන්වන්න"
+
+#: allauth
+msgid "Show counts"
+msgstr "ගණන් පෙන්වන්න"
+
+#: allauth
+msgid "Sidebar"
+msgstr "පැති තීරුව"
+
+#: allauth
+msgid "Site administration"
+msgstr "අඩවි පරිපාලනය"
+
+#: allauth
+msgid "Sites"
+msgstr "වෙබ් අඩවි"
+
+#: allauth
+msgid "Skip to main content"
+msgstr "ප්‍රධාන අන්තර්ගතයට යන්න"
+
+#: allauth
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "පිළිවෙළ කිරීමේ ප්‍රමුඛතාව: %(priority_number)s"
+
+#: allauth
+msgid "Start typing to filter…"
+msgstr "පෙරීමට ටයිප් කරන්න…"
+
+#: allauth
+msgid "Submit"
+msgstr "යවන්න"
+
+#: allauth
+#, python-format
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "%(items)s %(count)d ක් මකා දමන ලදී."
+
+#: allauth
+msgid "Summary"
+msgstr "සාරාංශය"
+
+#: allauth
+msgid "Sunday"
+msgstr "ඉරිදා"
+
+#: allauth
+#, python-format
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s “%(obj)s” සාර්ථකව මකා දමන ලදී."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” සාර්ථකව එක් කරන ලදී."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} “{obj}” සාර්ථකව එක් කරන ලදී. පහතින් තවත් {name} එක් කළ හැක."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” සාර්ථකව වෙනස් කරන ලදී."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} “{obj}” සාර්ථකව වෙනස් කරන ලදී. පහතින් තවත් {name} එක් කළ හැක."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” සාර්ථකව වෙනස් කරන ලදී. පහතින් එය නැවත සංස්කරණය කළ හැක."
+
+#: allauth
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "මෙම පරිශීලකයාට මුරපදයෙන් පිවිසීම <strong>සක්‍රිය</strong> වේ."
+
+#: allauth
+msgid "This item will be deleted."
+msgstr "මෙම අයිතමය මකා දැමේ."
+
+#: allauth
+msgid "This month"
+msgstr "මේ මාසය"
+
+#: allauth
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "මෙම සටහනට වෙනස් කිරීම් ඉතිහාසයක් නැත. එය බොහෝ විට පරිපාලක පුවරුවෙන් එක් කර නැත."
+
+#: allauth
+msgid "This page yielded into no results."
+msgstr "මෙම පිටුවේ පෙන්වීමට කිසිවක් නැත."
+
+#: allauth
+msgid "This year"
+msgstr "මේ වසර"
+
+#: allauth
+msgid "Thursday"
+msgstr "බ්‍රහස්පතින්දා"
+
+#: allauth
+msgid "Time"
+msgstr "වේලාව"
+
+#: allauth
+msgid "Time:"
+msgstr "වේලාව:"
+
+#: allauth
+msgid "To"
+msgstr "දක්වා"
+
+#: allauth
+msgid "Today"
+msgstr "අද"
+
+#: allauth
+msgid "Toggle dark/light mode"
+msgstr "ආලෝක/අඳුරු තේමාව මාරු කරන්න"
+
+#: allauth
+msgid "Toggle filter"
+msgstr "පෙරහන් පෙන්වන්න හෝ සඟවන්න"
+
+#: allauth
+msgid "Toggle navigation"
+msgstr "මෙනුව පෙන්වන්න හෝ සඟවන්න"
+
+#: allauth
+msgid "Toggle password visibility"
+msgstr "මුරපදය පෙන්වන්න හෝ සඟවන්න"
+
+#: allauth
+msgid "Toggle sidebar"
+msgstr "පැති තීරුව පෙන්වන්න හෝ සඟවන්න"
+
+#: allauth
+msgid "Toggle sorting"
+msgstr "පිළිවෙළ මාරු කරන්න"
+
+#: allauth
+msgid "True"
+msgstr "ඔව්"
+
+#: allauth
+msgid "Tuesday"
+msgstr "අඟහරුවාදා"
+
+#: allauth
+msgid "Type to search"
+msgstr "සෙවීමට ටයිප් කරන්න"
+
+#: allauth
+msgid "Unknown"
+msgstr "නොදනී"
+
+#: allauth
+msgid "Unknown content"
+msgstr "නොදන්නා අන්තර්ගතයක්"
+
+#: allauth
+msgid "User"
+msgstr "පරිශීලකයා"
+
+#: allauth
+msgid "Value"
+msgstr "අගය"
+
+#: allauth
+#, python-format
+msgid "View %s"
+msgstr "%s බලන්න"
+
+#: allauth
+msgid "View on site"
+msgstr "වෙබ් අඩවියේ බලන්න"
+
+#: allauth
+#, python-format
+msgid "View selected %(model)s"
+msgstr "තෝරාගත් %(model)s බලන්න"
+
+#: allauth
+msgid "Wednesday"
+msgstr "බදාදා"
+
+#: allauth
+msgid "Welcome back to"
+msgstr "නැවත සාදරයෙන් පිළිගනිමු"
+
+#: allauth
+msgid "Welcome,"
+msgstr "ආයුබෝවන්,"
+
+#: allauth
+msgid "We’re sorry, but the requested page could not be found."
+msgstr "කණගාටුයි, ඔබ ඉල්ලූ පිටුව හමු නොවීය."
+
+#: allauth
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "පරිශීලකයාට මුරපදයකින් පිවිසිය හැකිද යන්න. අක්‍රිය නම් වෙනත් ක්‍රමවලින් පිවිසිය හැකි විය හැක."
+
+#: allauth
+msgid "Yes"
+msgstr "ඔව්"
+
+#: allauth
+msgid "Yes, I’m sure"
+msgstr "ඔව්, විශ්වාසයි"
+
+#: allauth
+msgid "You don’t have permission to view or edit anything."
+msgstr "කිසිවක් බැලීමට හෝ සංස්කරණයට ඔබට අවසර නැත."
+
+#: allauth
+msgid "You have been successfully logged out from the administration"
+msgstr "ඔබ පරිපාලක පුවරුවෙන් පිටවිය."
+
+#: allauth
+msgid "You may edit it again below."
+msgstr "පහතින් එය නැවත සංස්කරණය කළ හැක."
+
+#: allauth
+msgid "Your password was changed."
+msgstr "ඔබේ මුරපදය වෙනස් කරන ලදී."
+
+#: allauth
+msgid "action flag"
+msgstr "ක්‍රියා වර්ගය"
+
+#: allauth
+msgid "action time"
+msgstr "ක්‍රියා වේලාව"
+
+#: allauth
+msgid "active"
+msgstr "සක්‍රිය"
+
+#: allauth
+msgid "and"
+msgstr "සහ"
+
+#: allauth
+msgid "block size"
+msgstr "කොටස් ප්‍රමාණය"
+
+#: allauth
+msgid "change message"
+msgstr "වෙනස්කම් විස්තරය"
+
+#: allauth
+msgid "checksum"
+msgstr "තහවුරු අගය"
+
+#: allauth
+msgid "content type"
+msgstr "අන්තර්ගත වර්ගය"
+
+#: allauth
+msgid "date joined"
+msgstr "එක්වූ දිනය"
+
+#: allauth
+msgid "display name"
+msgstr "පෙන්වන නම"
+
+#: allauth
+msgid "domain name"
+msgstr "වසම් නාමය"
+
+#: allauth
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "සටහන"
+msgstr[1] "සටහන්"
+
+#: allauth
+msgid "groups"
+msgstr "කණ්ඩායම්"
+
+#: allauth
+msgid "hash"
+msgstr "හෑෂ් අගය"
+
+#: allauth
+msgid "last login"
+msgstr "අවසන් පිවිසුම"
+
+#: allauth
+msgid "log entries"
+msgstr "සටහන් ඇතුළත් කිරීම්"
+
+#: allauth
+msgid "log entry"
+msgstr "සටහන් ඇතුළත් කිරීම"
+
+#: allauth
+msgid "memory cost"
+msgstr "මතක ප්‍රමාණය"
+
+#: allauth
+msgid "object id"
+msgstr "සටහන් අංකය"
+
+#: allauth
+msgid "object repr"
+msgstr "සටහන"
+
+#: allauth
+msgid "parallelism"
+msgstr "සමාන්තර ගණන"
+
+#: allauth
+msgid "password"
+msgstr "මුරපදය"
+
+#: allauth
+msgid "permissions"
+msgstr "අවසර"
+
+#: allauth
+msgid "salt"
+msgstr "ලුණු අගය"
+
+#: allauth
+msgid "site"
+msgstr "වෙබ් අඩවිය"
+
+#: allauth
+msgid "sites"
+msgstr "වෙබ් අඩවි"
+
+#: allauth
+msgid "time cost"
+msgstr "කාල ප්‍රමාණය"
+
+#: allauth
+msgid "variety"
+msgstr "වර්ගය"
+
+#: allauth
+msgid "version"
+msgstr "අනුවාදය"
+
+#: allauth
+msgid "work factor"
+msgstr "වැඩ සාධකය"

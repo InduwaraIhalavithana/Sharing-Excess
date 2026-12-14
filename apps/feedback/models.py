@@ -28,7 +28,7 @@ class Feedback(models.Model):
     admin_reply = models.TextField(_("reply"), blank=True)
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.OPEN)
     created_at = models.DateTimeField(_("sent"), auto_now_add=True)
-    replied_at = models.DateTimeField(null=True, blank=True)
+    replied_at = models.DateTimeField(_("replied"), null=True, blank=True)
 
     class Meta:
         ordering = ["-created_at"]

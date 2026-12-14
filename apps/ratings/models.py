@@ -18,7 +18,7 @@ class Rating(models.Model):
     )
     score = models.PositiveSmallIntegerField(_("stars"))
     comment = models.TextField(_("comment"), blank=True, max_length=1000)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(_("created"), auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at"]

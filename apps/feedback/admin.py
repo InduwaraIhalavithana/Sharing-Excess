@@ -3,6 +3,7 @@ from typing import Any
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
+from unfold.decorators import display
 
 from apps.core.admin import run_for_each
 from apps.feedback.models import Feedback
@@ -11,7 +12,16 @@ from apps.feedback.services import reopen, reply
 
 @admin.register(Feedback)
 class FeedbackAdmin(ModelAdmin):
-    list_display = ["__str__", "author", "rating", "status", "created_at"]
+    list_display = ["__str__", "author", "rating", "status_label", "created_at"]
+
+    @display(
+        description=_("status"),
+        ordering="status",
+        label={"open": "warning", "resolved": "success"},
+    )
+    def status_label(self, obj: Any) -> tuple[str, str]:
+        return obj.status, obj.get_status_display()
+
     list_filter = ["status", "rating"]
     search_fields = ["comment", "author__email"]
     fields = ["author", "request", "rating", "comment", "image", "admin_reply", "status", "created_at", "replied_at"]

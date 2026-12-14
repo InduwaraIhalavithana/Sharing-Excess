@@ -1,0 +1,46 @@
+# Keeps secrets, real data and local clutter out of the image ("COPY . ." in the Dockerfile).
+# Patterns start at the project root; "**/" matches at any depth.
+
+# Secrets
+**/.env
+**/.env.*
+!.env.example
+**/*.pem
+**/*.key
+.screenshot-sessions.json
+
+# Real data: database dumps, uploads, data exports
+backups
+media
+private
+**/*.dump
+**/*.db
+**/*.sqlite3
+
+# Git, virtual environments, caches
+.git
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.import_linter_cache
+**/.hypothesis
+**/node_modules
+**/*.log
+
+# Generated files and reports (the build makes its own CSS, translations and static files)
+staticfiles
+static/css/app.css
+locale/*/LC_MESSAGES/*.mo
+.coverage
+coverage.xml
+htmlcov
+zap
+lighthouse-report
+.lighthouseci
+loadtests/out
+translation-review
+site

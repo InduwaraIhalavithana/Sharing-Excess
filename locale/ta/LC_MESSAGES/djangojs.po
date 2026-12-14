@@ -1,0 +1,268 @@
+#
+msgid ""
+msgstr ""
+"Language: ta\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Available %s"
+msgstr "கிடைக்கும் %s"
+
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "%s ஐத் தேர்ந்து, “தேர்ந்தெடு” அம்புக்குறியை அழுத்தவும்."
+
+msgid "Type into this box to filter down the list of available %s."
+msgstr "கிடைக்கும் %s ஐ வடிகட்ட இங்கே தட்டச்சு செய்யவும்."
+
+msgid "Filter"
+msgstr "வடிகட்டு"
+
+msgid "Choose all %s"
+msgstr "எல்லா %s ஐயும் தேர்ந்தெடுக்கவும்"
+
+msgid "Choose selected %s"
+msgstr "தேர்ந்த %s ஐச் சேர்க்கவும்"
+
+msgid "Remove selected %s"
+msgstr "தேர்ந்த %s ஐ நீக்கவும்"
+
+msgid "Chosen %s"
+msgstr "தேர்ந்தெடுத்த %s"
+
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "%s ஐத் தேர்ந்து, “நீக்கு” அம்புக்குறியை அழுத்தவும்."
+
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "தேர்ந்தெடுத்த %s ஐ வடிகட்ட இங்கே தட்டச்சு செய்யவும்."
+
+msgid "(click to clear)"
+msgstr "(அழிக்க அழுத்தவும்)"
+
+msgid "Remove all %s"
+msgstr "எல்லா %s ஐயும் நீக்கவும்"
+
+msgid "%s selected option not visible"
+msgid_plural "%s selected options not visible"
+msgstr[0] "தேர்ந்த %s விருப்பம் தெரியவில்லை"
+msgstr[1] "தேர்ந்த %s விருப்பங்கள் தெரியவில்லை"
+
+msgid "%(sel)s of %(cnt)s selected"
+msgid_plural "%(sel)s of %(cnt)s selected"
+msgstr[0] "%(cnt)s இல் %(sel)s தேர்ந்தெடுக்கப்பட்டது"
+msgstr[1] "%(cnt)s இல் %(sel)s தேர்ந்தெடுக்கப்பட்டன"
+
+msgid "You have unsaved changes on individual editable fields. If you run an action, your unsaved changes will be lost."
+msgstr "சேமிக்கப்படாத மாற்றங்கள் உள்ளன. செயலை இயக்கினால் அவை இழக்கப்படும்."
+
+msgid "You have selected an action, but you haven’t saved your changes to individual fields yet. Please click OK to save. You’ll need to re-run the action."
+msgstr "செயலைத் தேர்ந்துள்ளீர்கள், ஆனால் மாற்றங்களைச் சேமிக்கவில்லை. சேமிக்க OK ஐ அழுத்தி, செயலை மீண்டும் இயக்கவும்."
+
+msgid "You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Run button rather than the Save button."
+msgstr "செயலைத் தேர்ந்துள்ளீர்கள், எதையும் மாற்றவில்லை. “சேமி” அல்ல, “இயக்கு” பொத்தானைத் தேடுகிறீர்கள் போலும்."
+
+msgid "Now"
+msgstr "இப்போது"
+
+msgid "Midnight"
+msgstr "நள்ளிரவு"
+
+msgid "6 a.m."
+msgstr "காலை 6"
+
+msgid "Noon"
+msgstr "நண்பகல்"
+
+msgid "6 p.m."
+msgstr "மாலை 6"
+
+msgid "Note: You are %s hour ahead of server time."
+msgid_plural "Note: You are %s hours ahead of server time."
+msgstr[0] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரம் முன்னே உள்ளீர்கள்."
+msgstr[1] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரங்கள் முன்னே உள்ளீர்கள்."
+
+msgid "Note: You are %s hour behind server time."
+msgid_plural "Note: You are %s hours behind server time."
+msgstr[0] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரம் பின்னே உள்ளீர்கள்."
+msgstr[1] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரங்கள் பின்னே உள்ளீர்கள்."
+
+msgid "Choose a Time"
+msgstr "நேரத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Choose a time"
+msgstr "நேரத்தைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Cancel"
+msgstr "ரத்து செய்யவும்"
+
+msgid "Today"
+msgstr "இன்று"
+
+msgid "Choose a Date"
+msgstr "தேதியைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Yesterday"
+msgstr "நேற்று"
+
+msgid "Tomorrow"
+msgstr "நாளை"
+
+msgid "January"
+msgstr "ஜனவரி"
+
+msgid "February"
+msgstr "பிப்ரவரி"
+
+msgid "March"
+msgstr "மார்ச்"
+
+msgid "April"
+msgstr "ஏப்ரல்"
+
+msgid "May"
+msgstr "மே"
+
+msgid "June"
+msgstr "ஜூன்"
+
+msgid "July"
+msgstr "ஜூலை"
+
+msgid "August"
+msgstr "ஆகஸ்ட்"
+
+msgid "September"
+msgstr "செப்டம்பர்"
+
+msgid "October"
+msgstr "அக்டோபர்"
+
+msgid "November"
+msgstr "நவம்பர்"
+
+msgid "December"
+msgstr "டிசம்பர்"
+
+msgctxt "abbrev. month January"
+msgid "Jan"
+msgstr "ஜன"
+
+msgctxt "abbrev. month February"
+msgid "Feb"
+msgstr "பிப்"
+
+msgctxt "abbrev. month March"
+msgid "Mar"
+msgstr "மார்"
+
+msgctxt "abbrev. month April"
+msgid "Apr"
+msgstr "ஏப்"
+
+msgctxt "abbrev. month May"
+msgid "May"
+msgstr "மே"
+
+msgctxt "abbrev. month June"
+msgid "Jun"
+msgstr "ஜூன்"
+
+msgctxt "abbrev. month July"
+msgid "Jul"
+msgstr "ஜூலை"
+
+msgctxt "abbrev. month August"
+msgid "Aug"
+msgstr "ஆக"
+
+msgctxt "abbrev. month September"
+msgid "Sep"
+msgstr "செப்"
+
+msgctxt "abbrev. month October"
+msgid "Oct"
+msgstr "அக்"
+
+msgctxt "abbrev. month November"
+msgid "Nov"
+msgstr "நவ"
+
+msgctxt "abbrev. month December"
+msgid "Dec"
+msgstr "டிச"
+
+msgid "Sunday"
+msgstr "ஞாயிறு"
+
+msgid "Monday"
+msgstr "திங்கள்"
+
+msgid "Tuesday"
+msgstr "செவ்வாய்"
+
+msgid "Wednesday"
+msgstr "புதன்"
+
+msgid "Thursday"
+msgstr "வியாழன்"
+
+msgid "Friday"
+msgstr "வெள்ளி"
+
+msgid "Saturday"
+msgstr "சனி"
+
+msgctxt "abbrev. day Sunday"
+msgid "Sun"
+msgstr "ஞாயி"
+
+msgctxt "abbrev. day Monday"
+msgid "Mon"
+msgstr "திங்"
+
+msgctxt "abbrev. day Tuesday"
+msgid "Tue"
+msgstr "செவ்"
+
+msgctxt "abbrev. day Wednesday"
+msgid "Wed"
+msgstr "புத"
+
+msgctxt "abbrev. day Thursday"
+msgid "Thur"
+msgstr "வியா"
+
+msgctxt "abbrev. day Friday"
+msgid "Fri"
+msgstr "வெள்"
+
+msgctxt "abbrev. day Saturday"
+msgid "Sat"
+msgstr "சனி"
+
+msgctxt "one letter Sunday"
+msgid "S"
+msgstr "ஞா"
+
+msgctxt "one letter Monday"
+msgid "M"
+msgstr "தி"
+
+msgctxt "one letter Tuesday"
+msgid "T"
+msgstr "செ"
+
+msgctxt "one letter Wednesday"
+msgid "W"
+msgstr "பு"
+
+msgctxt "one letter Thursday"
+msgid "T"
+msgstr "வி"
+
+msgctxt "one letter Friday"
+msgid "F"
+msgstr "வெ"
+
+msgctxt "one letter Saturday"
+msgid "S"
+msgstr "ச"

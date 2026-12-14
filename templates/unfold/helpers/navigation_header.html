@@ -1,0 +1,13 @@
+{% load static %}
+{# Replaces Unfold's header of the side menu: the site's own logo and name. #}
+<div class="adm-brand">
+  <a href="{% url 'admin:index' %}">
+    <img src="{% static 'img/logo-mark.webp' %}" alt="" width="150" height="51">
+    <strong>Sharing Excess</strong>
+    <small>{% translate "Admin panel" %}</small>
+  </a>
+  <button type="button" class="adm-brand__close xl:hidden" x-on:click="sidebarToggle()"
+          aria-label="{% translate 'Close' %}">
+    <svg class="adm-icon" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#i-x"></use></svg>
+  </button>
+</div>

@@ -1,0 +1,28 @@
+{% load static %}
+{# Replaces the right side of Unfold's top bar: language, light or dark, and the way back to the site. #}
+{% if not is_popup %}
+  <div class="adm-tools">
+    <nav class="adm-seg" aria-label="{% translate 'Language' %}">
+      {% for l in ui_languages %}
+        <a href="{{ l.url }}" lang="{{ l.code }}" title="{{ l.native }}"
+           {% if l.current %}aria-current="true"{% endif %}>{{ l.short }}</a>
+      {% endfor %}
+    </nav>
+    <form method="post" action="{% url 'set_theme' %}" class="adm-theme">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button type="submit" name="theme" value="dark" class="adm-pill adm-theme__to-dark"
+              aria-label="{% translate 'Dark' %}" title="{% translate 'Dark' %}">
+        <svg class="adm-icon" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#i-moon"></use></svg>
+      </button>
+      <button type="submit" name="theme" value="light" class="adm-pill adm-theme__to-light"
+              aria-label="{% translate 'Light' %}" title="{% translate 'Light' %}">
+        <svg class="adm-icon" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#i-sun"></use></svg>
+      </button>
+    </form>
+    <a class="adm-pill" href="{% url 'pages:home' %}">
+      <svg class="adm-icon" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#i-arrow-right"></use></svg>
+      <span class="adm-pill__text">{% translate "View site" %}</span>
+    </a>
+  </div>
+{% endif %}

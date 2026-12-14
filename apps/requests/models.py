@@ -27,14 +27,14 @@ class FoodRequest(models.Model):
     message = models.TextField(_("message"), blank=True, max_length=500)
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.PENDING)
     decline_reason = models.TextField(_("reason"), blank=True, max_length=500)
-    responded_at = models.DateTimeField(null=True, blank=True)
-    collected_at = models.DateTimeField(null=True, blank=True)
-    completed_at = models.DateTimeField(null=True, blank=True)
+    responded_at = models.DateTimeField(_("answered"), null=True, blank=True)
+    collected_at = models.DateTimeField(_("collected"), null=True, blank=True)
+    completed_at = models.DateTimeField(_("completed"), null=True, blank=True)
     # Reminders are sent once each (scheduled jobs check these).
     answer_reminded_at = models.DateTimeField(null=True, blank=True)
     pickup_reminded_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(_("requested"), auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    updated_at = models.DateTimeField(_("last changed"), auto_now=True)
 
     class Meta:
         ordering = ["-created_at", "-pk"]

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 07:36+0530\n"
+"POT-Creation-Date: 2026-12-14 06:55+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,25 +18,53 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:24 apps/pages/tours.py:73 templates/accounts/settings.html:11
+#: apps/accounts/admin.py:25 apps/pages/tours.py:73 templates/accounts/settings.html:11
 msgid "Profile"
 msgstr "சுயவிவரம்"
 
-#: apps/accounts/admin.py:25
+#: apps/accounts/admin.py:26 templates/admin_se/status_chips.html:2
 msgid "Status"
 msgstr "நிலை"
 
-#: apps/accounts/admin.py:26
+#: apps/accounts/admin.py:27
 msgid "Dates"
 msgstr "தேதிகள்"
 
-#: apps/accounts/admin.py:41
+#: apps/accounts/admin.py:32 apps/accounts/models.py:36 apps/geo/models.py:10 apps/pages/models.py:8
+msgid "name"
+msgstr "பெயர்"
+
+#: apps/accounts/admin.py:37 apps/accounts/models.py:37
+msgid "role"
+msgstr "பங்கு"
+
+#: apps/accounts/admin.py:44 apps/events/admin.py:31 apps/events/models.py:43 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:117 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:28
+msgid "status"
+msgstr "நிலை"
+
+#: apps/accounts/admin.py:47
+msgid "Suspended"
+msgstr "இடைநிறுத்தப்பட்டது"
+
+#: apps/accounts/admin.py:48
+msgid "Active"
+msgstr "செயலில்"
+
+#: apps/accounts/admin.py:48
+msgid "Inactive"
+msgstr "செயலற்றது"
+
+#: apps/accounts/admin.py:60
 msgid "Suspend the selected accounts"
 msgstr "தேர்ந்தெடுத்த கணக்குகளை இடைநிறுத்தவும்"
 
-#: apps/accounts/admin.py:45
+#: apps/accounts/admin.py:64
 msgid "Restore the selected accounts"
 msgstr "தேர்ந்தெடுத்த கணக்குகளை மீண்டும் செயல்படுத்தவும்"
+
+#: apps/accounts/apps.py:7
+msgid "Accounts"
+msgstr "கணக்குகள்"
 
 #: apps/accounts/forms.py:9
 msgid "Share food (donor)"
@@ -102,19 +130,11 @@ msgstr "அரச சார்பற்ற நிறுவனம்"
 msgid "Admin"
 msgstr "நிர்வாகி"
 
-#: apps/accounts/models.py:35 apps/events/models.py:99 apps/pages/models.py:9
+#: apps/accounts/models.py:35 apps/events/models.py:103 apps/pages/models.py:9
 msgid "email address"
 msgstr "மின்னஞ்சல் முகவரி"
 
-#: apps/accounts/models.py:36 apps/pages/models.py:8
-msgid "name"
-msgstr "பெயர்"
-
-#: apps/accounts/models.py:37
-msgid "role"
-msgstr "பங்கு"
-
-#: apps/accounts/models.py:39 apps/events/models.py:34 apps/listings/models.py:104
+#: apps/accounts/models.py:39 apps/events/models.py:34 apps/geo/models.py:19 apps/listings/models.py:104
 msgid "district"
 msgstr "மாவட்டம்"
 
@@ -210,7 +230,7 @@ msgstr "உங்கள் சுயவிவரத்திலும் நீ�
 msgid "Remove my photo"
 msgstr "எனது புகைப்படத்தை அகற்றவும்"
 
-#: apps/accounts/settings_forms.py:41
+#: apps/accounts/settings_forms.py:41 apps/geo/apps.py:7
 msgid "Districts"
 msgstr "மாவட்டங்கள்"
 
@@ -238,10 +258,22 @@ msgstr "சுயவிவரம் சேமிக்கப்பட்டத�
 msgid "Alert choices saved."
 msgstr "எச்சரிக்கைத் தேர்வுகள் சேமிக்கப்பட்டன."
 
-#: apps/core/admin.py:22
+#: apps/core/admin.py:29
 #, python-format
 msgid "Done: %(count)s."
 msgstr "முடிந்தது: %(count)s."
+
+#: apps/core/admin.py:38 apps/core/admin.py:70 apps/core/models.py:32
+msgid "action"
+msgstr "செயல்"
+
+#: apps/core/admin.py:50 apps/core/admin.py:74 apps/core/models.py:33
+msgid "record type"
+msgstr "பதிவு வகை"
+
+#: apps/core/apps.py:7 apps/dashboard/admin_nav.py:87
+msgid "System"
+msgstr "அமைப்பு"
 
 #: apps/core/images.py:20
 msgid "Each photo must be under 10 MB."
@@ -251,39 +283,83 @@ msgstr "ஒவ்வொரு புகைப்படமும் 10 MB-க்�
 msgid "That file is not a photo we can read. Use a JPEG, PNG or WebP image."
 msgstr "அந்தக் கோப்பு எங்களால் படிக்கக்கூடிய புகைப்படம் அல்ல. JPEG, PNG அல்லது WebP படத்தைப் பயன்படுத்தவும்."
 
-#: apps/core/models.py:28
+#: apps/core/labels.py:9
+msgid "Organisation approved"
+msgstr "நிறுவனம் அங்கீகரிக்கப்பட்டது"
+
+#: apps/core/labels.py:10
+msgid "Organisation rejected"
+msgstr "நிறுவனம் நிராகரிக்கப்பட்டது"
+
+#: apps/core/labels.py:11
+msgid "Account suspended"
+msgstr "கணக்கு இடைநிறுத்தப்பட்டது"
+
+#: apps/core/labels.py:12
+msgid "Account restored"
+msgstr "கணக்கு மீண்டும் செயல்படுத்தப்பட்டது"
+
+#: apps/core/labels.py:13
+msgid "Account erased"
+msgstr "கணக்கு அழிக்கப்பட்டது"
+
+#: apps/core/labels.py:14
+msgid "Listing closed"
+msgstr "உணவு வழங்கல் மூடப்பட்டது"
+
+#: apps/core/labels.py:15
+msgid "Listing deleted"
+msgstr "உணவு வழங்கல் நீக்கப்பட்டது"
+
+#: apps/core/labels.py:16
+msgid "Event cancelled"
+msgstr "நிகழ்வு ரத்து செய்யப்பட்டது"
+
+#: apps/core/labels.py:17
+msgid "Event deleted"
+msgstr "நிகழ்வு நீக்கப்பட்டது"
+
+#: apps/core/labels.py:18
+msgid "Feedback answered"
+msgstr "கருத்துக்குப் பதிலளிக்கப்பட்டது"
+
+#: apps/core/labels.py:19
+msgid "Feedback reopened"
+msgstr "கருத்து மீண்டும் திறக்கப்பட்டது"
+
+#: apps/core/labels.py:20
+msgid "Report: action taken"
+msgstr "புகார்: நடவடிக்கை எடுக்கப்பட்டது"
+
+#: apps/core/labels.py:21
+msgid "Report dismissed"
+msgstr "புகார் தள்ளுபடி செய்யப்பட்டது"
+
+#: apps/core/models.py:30
 msgid "by"
 msgstr "செய்தவர்"
 
-#: apps/core/models.py:30
-msgid "action"
-msgstr "செயல்"
-
-#: apps/core/models.py:31
-msgid "record type"
-msgstr "பதிவு வகை"
-
-#: apps/core/models.py:32 apps/reports/models.py:29
+#: apps/core/models.py:34 apps/reports/models.py:29
 msgid "record number"
 msgstr "பதிவு எண்"
 
-#: apps/core/models.py:33
+#: apps/core/models.py:35
 msgid "record"
 msgstr "பதிவு"
 
-#: apps/core/models.py:34 templates/dashboard/_incoming.html:10
+#: apps/core/models.py:36 templates/dashboard/_incoming.html:10
 msgid "details"
 msgstr "விவரங்கள்"
 
-#: apps/core/models.py:35 apps/privacy/models.py:25
+#: apps/core/models.py:37 apps/privacy/models.py:25
 msgid "when"
 msgstr "எப்போது"
 
-#: apps/core/models.py:39
+#: apps/core/models.py:41
 msgid "audit log entry"
 msgstr "தணிக்கைப் பதிவு"
 
-#: apps/core/models.py:40
+#: apps/core/models.py:42
 msgid "audit log"
 msgstr "தணிக்கைப் பதிவேடு"
 
@@ -332,6 +408,54 @@ msgstr "Sharing Excess"
 #: apps/core/views.py:89 templates/base.html:8 templates/base.html:13
 msgid "Free food and essentials for people who need them most in Sri Lanka, nearest first."
 msgstr "இலங்கையில் மிகவும் தேவைப்படுவோருக்கு இலவச உணவும் அத்தியாவசியப் பொருட்களும், அருகிலுள்ளவை முதலில்."
+
+#: apps/dashboard/admin_dashboard.py:50
+msgid "Organisations waiting for approval"
+msgstr "அங்கீகரிக்க வேண்டிய நிறுவனங்கள்"
+
+#: apps/dashboard/admin_dashboard.py:57
+msgid "Open reports"
+msgstr "திறந்த புகார்கள்"
+
+#: apps/dashboard/admin_dashboard.py:64
+msgid "Feedback to answer"
+msgstr "பதிலளிக்க வேண்டிய கருத்துகள்"
+
+#: apps/dashboard/admin_dashboard.py:71
+msgid "Messages to handle"
+msgstr "கவனிக்க வேண்டிய செய்திகள்"
+
+#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:17
+msgid "Food on offer now"
+msgstr "இப்போது கிடைக்கும் உணவு"
+
+#: apps/dashboard/admin_dashboard.py:98
+msgid "Requests open"
+msgstr "திறந்த கோரிக்கைகள்"
+
+#: apps/dashboard/admin_dashboard.py:106
+msgid "Members"
+msgstr "உறுப்பினர்கள்"
+
+#: apps/dashboard/admin_dashboard.py:114
+msgid "Approved organisations"
+msgstr "அங்கீகரிக்கப்பட்ட நிறுவனங்கள்"
+
+#: apps/dashboard/admin_nav.py:69
+msgid "People"
+msgstr "நபர்கள்"
+
+#: apps/dashboard/admin_nav.py:73
+msgid "Sharing"
+msgstr "பகிர்வு"
+
+#: apps/dashboard/admin_nav.py:83
+msgid "Reports and messages"
+msgstr "புகார்களும் செய்திகளும்"
+
+#: apps/dashboard/admin_nav.py:96 apps/pages/help.py:69 config/urls.py:18 templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
+msgid "Home"
+msgstr "முகப்பு"
 
 #: apps/dashboard/apps.py:8 apps/pages/help.py:76 templates/dashboard/home.html:2 templates/listings/_request_panel.html:35 templates/partials/header.html:29
 msgid "Dashboard"
@@ -393,7 +517,7 @@ msgstr "உங்கள் நிகழ்வுகள்"
 msgid "Publish food drives and volunteer days here. People can join, and you see who is coming."
 msgstr "உணவு சேகரிப்புகளையும் தன்னார்வப் பணி நாட்களையும் இங்கே வெளியிடுங்கள். மக்கள் இணையலாம்; யார் வருகிறார்கள் என்பதை நீங்கள் காண்பீர்கள்."
 
-#: apps/dashboard/tours.py:62 apps/organisations/models.py:10
+#: apps/dashboard/tours.py:62 apps/organisations/models.py:10 templates/admin/index.html:81
 msgid "Waiting for approval"
 msgstr "ஒப்புதலுக்குக் காத்திருக்கிறது"
 
@@ -401,7 +525,7 @@ msgstr "ஒப்புதலுக்குக் காத்திருக�
 msgid "The admin checks each organisation. You will get a notification when it is done."
 msgstr "நிர்வாகி ஒவ்வொரு நிறுவனத்தையும் சரிபார்ப்பார். முடிந்ததும் உங்களுக்கு அறிவிப்பு வரும்."
 
-#: apps/events/admin.py:37
+#: apps/events/admin.py:49
 msgid "Cancel the selected events"
 msgstr "தேர்ந்தெடுத்த நிகழ்வுகளை ரத்து செய்யவும்"
 
@@ -533,9 +657,13 @@ msgstr "தொடர்புக் கைபேசி"
 msgid "contact email"
 msgstr "தொடர்பு மின்னஞ்சல்"
 
-#: apps/events/models.py:43 apps/feedback/models.py:29 apps/listings/models.py:117 apps/organisations/models.py:17 apps/reports/models.py:31 apps/requests/models.py:28
-msgid "status"
-msgstr "நிலை"
+#: apps/events/models.py:44 apps/events/models.py:104 apps/notifications/models.py:17 apps/organisations/models.py:22 apps/ratings/models.py:21
+msgid "created"
+msgstr "உருவாக்கப்பட்டது"
+
+#: apps/events/models.py:45 apps/listings/models.py:119 apps/requests/models.py:37
+msgid "last changed"
+msgstr "கடைசி மாற்றம்"
 
 #: apps/events/models.py:49
 msgid "event"
@@ -545,19 +673,39 @@ msgstr "நிகழ்வு"
 msgid "events"
 msgstr "நிகழ்வுகள்"
 
-#: apps/events/models.py:88
+#: apps/events/models.py:71 apps/listings/models.py:175
+msgid "order"
+msgstr "வரிசை"
+
+#: apps/events/models.py:75
+msgid "event photo"
+msgstr "நிகழ்வுப் படம்"
+
+#: apps/events/models.py:76
+msgid "event photos"
+msgstr "நிகழ்வுப் படங்கள்"
+
+#: apps/events/models.py:85 apps/notifications/models.py:11
+msgid "person"
+msgstr "நபர்"
+
+#: apps/events/models.py:87
+msgid "signed up"
+msgstr "இணைந்த நேரம்"
+
+#: apps/events/models.py:92
 msgid "event sign-up"
 msgstr "நிகழ்வில் இணைவு"
 
-#: apps/events/models.py:89
+#: apps/events/models.py:93
 msgid "event sign-ups"
 msgstr "நிகழ்வு இணைவுகள்"
 
-#: apps/events/models.py:103
+#: apps/events/models.py:107
 msgid "event email subscriber"
 msgstr "நிகழ்வு மின்னஞ்சல் சந்தாதாரர்"
 
-#: apps/events/models.py:104
+#: apps/events/models.py:108
 msgid "event email subscribers"
 msgstr "நிகழ்வு மின்னஞ்சல் சந்தாதாரர்கள்"
 
@@ -679,7 +827,7 @@ msgstr "நிகழ்வு ரத்து செய்யப்பட்ட�
 msgid "You will no longer get event emails."
 msgstr "இனி உங்களுக்கு நிகழ்வு மின்னஞ்சல்கள் வராது."
 
-#: apps/feedback/admin.py:29
+#: apps/feedback/admin.py:39
 msgid "Reopen"
 msgstr "மீண்டும் திறக்கவும்"
 
@@ -718,6 +866,10 @@ msgstr "பதில்"
 #: apps/feedback/models.py:30 apps/pages/models.py:12
 msgid "sent"
 msgstr "அனுப்பிய நாள்"
+
+#: apps/feedback/models.py:31
+msgid "replied"
+msgstr "பதில் அனுப்பிய நேரம்"
 
 #: apps/feedback/models.py:35 apps/feedback/models.py:36
 msgid "feedback"
@@ -768,11 +920,39 @@ msgstr "கருத்து கிடைக்கவில்லை."
 msgid "Thank you. The admin reads every message and replies here."
 msgstr "நன்றி. நிர்வாகி ஒவ்வொரு செய்தியையும் படித்து இங்கே பதிலளிப்பார்."
 
-#: apps/listings/admin.py:40
+#: apps/geo/models.py:11
+msgid "name in Sinhala"
+msgstr "சிங்களப் பெயர்"
+
+#: apps/geo/models.py:12
+msgid "name in Tamil"
+msgstr "தமிழ்ப் பெயர்"
+
+#: apps/geo/models.py:15
+msgid "neighbouring districts"
+msgstr "அயல் மாவட்டங்கள்"
+
+#: apps/geo/models.py:20
+msgid "districts"
+msgstr "மாவட்டங்கள்"
+
+#: apps/listings/admin.py:35 apps/listings/models.py:97
+msgid "food"
+msgstr "உணவு"
+
+#: apps/listings/admin.py:39 apps/listings/models.py:102
+msgid "quantity left"
+msgstr "மீதமுள்ள அளவு"
+
+#: apps/listings/admin.py:61
+msgid "All"
+msgstr "அனைத்தும்"
+
+#: apps/listings/admin.py:71
 msgid "Close the selected listings"
 msgstr "தேர்ந்தெடுத்த உணவு வழங்கல்களை மூடவும்"
 
-#: apps/listings/admin.py:42
+#: apps/listings/admin.py:73
 msgid "Closed by the admin."
 msgstr "நிர்வாகியால் மூடப்பட்டது."
 
@@ -990,10 +1170,6 @@ msgstr "மூடப்பட்டது"
 msgid "donor"
 msgstr "நன்கொடையாளர்"
 
-#: apps/listings/models.py:97
-msgid "food"
-msgstr "உணவு"
-
 #: apps/listings/models.py:99
 msgid "category"
 msgstr "வகை"
@@ -1005,10 +1181,6 @@ msgstr "அலகு"
 #: apps/listings/models.py:101
 msgid "total quantity"
 msgstr "மொத்த அளவு"
-
-#: apps/listings/models.py:102
-msgid "quantity left"
-msgstr "மீதமுள்ள அளவு"
 
 #: apps/listings/models.py:106
 msgid "town or area"
@@ -1049,6 +1221,18 @@ msgstr "உணவு வழங்கல்"
 #: apps/listings/models.py:130
 msgid "food listings"
 msgstr "உணவு வழங்கல்கள்"
+
+#: apps/listings/models.py:174
+msgid "small photo"
+msgstr "சிறு படம்"
+
+#: apps/listings/models.py:179
+msgid "listing photo"
+msgstr "உணவுப் படம்"
+
+#: apps/listings/models.py:180
+msgid "listing photos"
+msgstr "உணவுப் படங்கள்"
 
 #: apps/listings/services.py:58
 msgid "This food listing no longer exists."
@@ -1151,6 +1335,10 @@ msgstr "முதலில் ஒரு புகைப்படத்தைத�
 #: apps/listings/views.py:317
 msgid "Photo added."
 msgstr "புகைப்படம் சேர்க்கப்பட்டது."
+
+#: apps/notifications/admin.py:19 apps/pages/models.py:10 apps/requests/models.py:27
+msgid "message"
+msgstr "செய்தி"
 
 #: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:71 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
 msgid "Notifications"
@@ -1328,33 +1516,57 @@ msgstr "உங்கள் தரவு பதிவிறக்கத் தய
 msgid "The file is kept for 48 hours."
 msgstr "கோப்பு 48 மணி நேரம் வைக்கப்படும்."
 
-#: apps/notifications/models.py:11
+#: apps/notifications/models.py:13
 msgid "kind"
 msgstr "வகை"
 
-#: apps/notifications/models.py:19
+#: apps/notifications/models.py:15
+msgid "link"
+msgstr "இணைப்பு"
+
+#: apps/notifications/models.py:16
+msgid "read"
+msgstr "படித்த நேரம்"
+
+#: apps/notifications/models.py:21
 msgid "notification"
 msgstr "அறிவிப்பு"
 
-#: apps/notifications/models.py:20
+#: apps/notifications/models.py:22
 msgid "notifications"
 msgstr "அறிவிப்புகள்"
 
-#: apps/notifications/models.py:39
+#: apps/notifications/models.py:44
 msgid "browser subscription"
 msgstr "உலாவிச் சந்தா"
 
-#: apps/notifications/models.py:40
+#: apps/notifications/models.py:45
 msgid "browser subscriptions"
 msgstr "உலாவிச் சந்தாக்கள்"
 
-#: apps/organisations/admin.py:24
+#: apps/organisations/admin.py:24 apps/organisations/models.py:17
+msgid "organisation name"
+msgstr "நிறுவனத்தின் பெயர்"
+
+#: apps/organisations/admin.py:41
+msgid "Approve"
+msgstr "அங்கீகரிக்கவும்"
+
+#: apps/organisations/admin.py:45
+msgid "Reject"
+msgstr "நிராகரிக்கவும்"
+
+#: apps/organisations/admin.py:52
 msgid "Approve the selected organisations"
 msgstr "தேர்ந்தெடுத்த நிறுவனங்களை அங்கீகரிக்கவும்"
 
-#: apps/organisations/admin.py:28
+#: apps/organisations/admin.py:56
 msgid "Reject the selected organisations (write the reason on each first)"
 msgstr "தேர்ந்தெடுத்த நிறுவனங்களை நிராகரிக்கவும் (முதலில் ஒவ்வொன்றுக்கும் காரணத்தை எழுதவும்)"
+
+#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
+msgid "Organisations"
+msgstr "நிறுவனங்கள்"
 
 #: apps/organisations/models.py:11
 msgid "Approved"
@@ -1365,22 +1577,26 @@ msgid "Rejected"
 msgstr "நிராகரிக்கப்பட்டது"
 
 #: apps/organisations/models.py:15
-msgid "organisation name"
-msgstr "நிறுவனத்தின் பெயர்"
+msgid "account"
+msgstr "கணக்கு"
 
-#: apps/organisations/models.py:16
+#: apps/organisations/models.py:18
 msgid "about the organisation"
 msgstr "நிறுவனம் பற்றி"
 
-#: apps/organisations/models.py:18
+#: apps/organisations/models.py:20
 msgid "reason for rejecting"
 msgstr "நிராகரிப்பதற்கான காரணம்"
 
-#: apps/organisations/models.py:23
+#: apps/organisations/models.py:21
+msgid "reviewed"
+msgstr "பரிசீலித்த நேரம்"
+
+#: apps/organisations/models.py:25
 msgid "NGO profile"
 msgstr "அரச சார்பற்ற நிறுவனச் சுயவிவரம்"
 
-#: apps/organisations/models.py:24
+#: apps/organisations/models.py:26
 msgid "NGO profiles"
 msgstr "அரச சார்பற்ற நிறுவனச் சுயவிவரங்கள்"
 
@@ -1391,6 +1607,10 @@ msgstr "நிறுவனம் கிடைக்கவில்லை."
 #: apps/organisations/services.py:36
 msgid "Give a reason so the organisation knows what to fix."
 msgstr "நிறுவனம் எதைச் சரிசெய்ய வேண்டும் என்று அறிய ஒரு காரணத்தைக் கொடுக்கவும்."
+
+#: apps/pages/apps.py:7 templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
+msgid "Pages"
+msgstr "பக்கங்கள்"
 
 #: apps/pages/help.py:12
 msgid "How do I ask for something?"
@@ -1488,17 +1708,9 @@ msgstr "பொருட்களைக் கேட்டல்"
 msgid "Giving things"
 msgstr "பொருட்களைக் கொடுத்தல்"
 
-#: apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
-msgid "Organisations"
-msgstr "நிறுவனங்கள்"
-
 #: apps/pages/help.py:63
 msgid "Account and safety"
 msgstr "கணக்கும் பாதுகாப்பும்"
-
-#: apps/pages/help.py:69 templates/404.html:10 templates/partials/nav_links.html:2 templates/partials/tabbar.html:3
-msgid "Home"
-msgstr "முகப்பு"
 
 #: apps/pages/help.py:70 templates/pages/home.html:121 templates/partials/footer.html:10 templates/partials/nav_links.html:3 templates/partials/tabbar.html:4
 msgid "Find"
@@ -1527,10 +1739,6 @@ msgstr "அமைப்புகள்"
 #: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "தனியுரிமையும் உங்கள் தரவும்"
-
-#: apps/pages/models.py:10 apps/requests/models.py:27
-msgid "message"
-msgstr "செய்தி"
 
 #: apps/pages/models.py:11
 msgid "handled"
@@ -1997,11 +2205,11 @@ msgstr "ஒப்படைப்பு நிறைவுற்றதாகக�
 msgid "You have already rated this handover."
 msgstr "இந்த ஒப்படைப்பை ஏற்கனவே மதிப்பிட்டுள்ளீர்கள்."
 
-#: apps/reports/admin.py:24
+#: apps/reports/admin.py:34
 msgid "Mark as action taken"
 msgstr "நடவடிக்கை எடுக்கப்பட்டதாகக் குறிக்கவும்"
 
-#: apps/reports/admin.py:30
+#: apps/reports/admin.py:40
 msgid "Dismiss"
 msgstr "தள்ளுபடி செய்யவும்"
 
@@ -2052,6 +2260,10 @@ msgstr "நிர்வாகக் குறிப்பு"
 #: apps/reports/models.py:33
 msgid "reported"
 msgstr "புகாரளித்த நாள்"
+
+#: apps/reports/models.py:34
+msgid "resolved"
+msgstr "தீர்த்த நேரம்"
 
 #: apps/reports/models.py:38
 msgid "report"
@@ -2147,6 +2359,18 @@ msgstr "வரவில்லை"
 msgid "quantity"
 msgstr "அளவு"
 
+#: apps/requests/models.py:30
+msgid "answered"
+msgstr "பதிலளித்த நேரம்"
+
+#: apps/requests/models.py:31
+msgid "collected"
+msgstr "பெறப்பட்ட நேரம்"
+
+#: apps/requests/models.py:32
+msgid "completed"
+msgstr "நிறைவான நேரம்"
+
 #: apps/requests/models.py:36
 msgid "requested"
 msgstr "கோரிய நாள்"
@@ -2215,6 +2439,10 @@ msgstr "சிங்களம்"
 msgid "Tamil"
 msgstr "தமிழ்"
 
+#: config/settings/base.py:228 config/urls.py:17
+msgid "Sharing Excess admin"
+msgstr "Sharing Excess நிர்வாகம்"
+
 #: templates/404.html:2
 msgid "Page not found"
 msgstr "பக்கம் கிடைக்கவில்லை"
@@ -2252,10 +2480,6 @@ msgstr "Sharing Excess இல் %(name)s."
 #, python-format
 msgid "member since %(since)s %(year)s"
 msgstr "%(year)s %(since)s முதல் உறுப்பினர்"
-
-#: templates/accounts/profile.html:17
-msgid "Food on offer now"
-msgstr "இப்போது கிடைக்கும் உணவு"
 
 #: templates/accounts/profile.html:21 templates/pages/home.html:66
 msgid "Nothing on offer right now."
@@ -2328,6 +2552,100 @@ msgstr "உங்கள் தரவு"
 #: templates/accounts/settings.html:66
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr "நீங்கள் ஒப்புக்கொண்டவற்றைப் பாருங்கள், உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் பதிவிறக்குங்கள், அல்லது உங்கள் கணக்கை நீக்குங்கள்."
+
+#: templates/admin/index.html:12
+msgid "Hello, admin"
+msgstr "வணக்கம், நிர்வாகி"
+
+#: templates/admin/index.html:15
+#, python-format
+msgid "%(n)s thing needs you today."
+msgid_plural "%(n)s things need you today."
+msgstr[0] "இன்று %(n)s விஷயம் உங்களுக்காகக் காத்திருக்கிறது."
+msgstr[1] "இன்று %(n)s விஷயங்கள் உங்களுக்காகக் காத்திருக்கின்றன."
+
+#: templates/admin/index.html:17
+msgid "Nothing is waiting for you."
+msgstr "உங்களுக்காக எதுவும் காத்திருக்கவில்லை."
+
+#: templates/admin/index.html:37
+msgid "Needs you"
+msgstr "உங்கள் கவனம் தேவை"
+
+#: templates/admin/index.html:40
+msgid "All clear"
+msgstr "எல்லாம் சரி"
+
+#: templates/admin/index.html:52
+#, python-format
+msgid "+%(n)s this week"
+msgstr "இந்த வாரம் +%(n)s"
+
+#: templates/admin/index.html:59
+msgid "Last 14 days"
+msgstr "கடந்த 14 நாட்கள்"
+
+#: templates/admin/index.html:61
+msgid "Listings posted"
+msgstr "வெளியிட்ட உணவு வழங்கல்கள்"
+
+#: templates/admin/index.html:62
+msgid "Handovers completed"
+msgstr "நிறைவான ஒப்படைப்புகள்"
+
+#: templates/admin/index.html:91
+msgid "Review"
+msgstr "பரிசீலிக்கவும்"
+
+#: templates/admin/index.html:94
+msgid "No organisation is waiting."
+msgstr "எந்த நிறுவனமும் காத்திருக்கவில்லை."
+
+#: templates/admin/index.html:99
+msgid "Latest activity"
+msgstr "சமீபத்திய செயல்கள்"
+
+#: templates/admin/index.html:112
+msgid "No admin actions yet."
+msgstr "இதுவரை நிர்வாகச் செயல்கள் இல்லை."
+
+#: templates/admin/index.html:117
+msgid "What is being shared"
+msgstr "இப்போது பகிரப்படுபவை"
+
+#: templates/admin/index.html:127
+msgid "Nothing is on offer right now."
+msgstr "இப்போது எதுவும் கிடைக்கவில்லை."
+
+#: templates/admin/submit_line.html:11
+msgid "Save"
+msgstr "சேமிக்கவும்"
+
+#: templates/admin/submit_line.html:30
+msgid "Save and continue editing"
+msgstr "சேமித்துத் தொடர்ந்து திருத்தவும்"
+
+#: templates/admin/submit_line.html:32
+msgid "Save and view"
+msgstr "சேமித்துப் பார்க்கவும்"
+
+#: templates/admin/submit_line.html:39
+msgid "Save and add another"
+msgstr "சேமித்து மேலும் சேர்க்கவும்"
+
+#: templates/admin/submit_line.html:45
+msgid "Save as new"
+msgstr "புதிதாகச் சேமிக்கவும்"
+
+#: templates/admin/submit_line.html:55 templates/unfold/helpers/navigation_header.html:10
+msgid "Close"
+msgstr "மூடவும்"
+
+#: templates/admin/submit_line.html:64
+#, python-format
+#| msgid "Cannot delete %(name)s"
+msgid "Delete %(name)s"
+msgstr "%(name)s ஐ நீக்கவும்"
 
 #: templates/allauth/layouts/entrance.html:5
 msgid "Good food, nearest first."
@@ -2713,10 +3031,6 @@ msgstr "காட்டவும்"
 #: templates/events/list.html:34 templates/pages/home.html:132
 msgid "Happening now"
 msgstr "இப்போது நடைபெறுகிறது"
-
-#: templates/events/list.html:41 templates/notifications/list.html:29 templates/requests/list.html:16
-msgid "Pages"
-msgstr "பக்கங்கள்"
 
 #: templates/events/list.html:42 templates/notifications/list.html:30 templates/requests/list.html:17
 msgid "Previous"
@@ -3887,7 +4201,7 @@ msgstr "மெனு"
 msgid "Account menu"
 msgstr "கணக்கு மெனு"
 
-#: templates/partials/header.html:28
+#: templates/partials/header.html:28 templates/unfold/helpers/navigation_header.html:7
 msgid "Admin panel"
 msgstr "நிர்வாகப் பலகை"
 
@@ -3903,7 +4217,7 @@ msgstr "இந்தப் பக்கத்தை எனக்குக் க
 msgid "Two hands passing on a basket of food, books and clothes, with a heart above"
 msgstr "உணவு, புத்தகங்கள், ஆடைகள் நிறைந்த கூடையை இரு கைகள் பரிமாறுகின்றன, மேலே ஓர் இதயம்"
 
-#: templates/partials/lang_switch.html:1
+#: templates/partials/lang_switch.html:1 templates/unfold/helpers/userlinks.html:5
 msgid "Language"
 msgstr "மொழி"
 
@@ -3943,11 +4257,11 @@ msgstr "நான்"
 msgid "Theme"
 msgstr "தோற்றம்"
 
-#: templates/partials/theme_switch.html:3
+#: templates/partials/theme_switch.html:3 templates/unfold/helpers/userlinks.html:19
 msgid "Light"
 msgstr "ஒளி"
 
-#: templates/partials/theme_switch.html:4
+#: templates/partials/theme_switch.html:4 templates/unfold/helpers/userlinks.html:15
 msgid "Dark"
 msgstr "இருள்"
 
@@ -4174,6 +4488,10 @@ msgstr "முடிவடைந்தவை"
 msgid "Nothing here yet."
 msgstr "இங்கே இன்னும் எதுவும் இல்லை."
 
+#: templates/unfold/helpers/userlinks.html:25
+msgid "View site"
+msgstr "தளத்தைப் பார்க்கவும்"
+
 #: allauth
 msgid "This account is currently inactive."
 msgstr "இந்தக் கணக்கு தற்போது செயலில் இல்லை."
@@ -4295,11 +4613,7 @@ msgstr ""
 
 #: allauth
 msgid "Mark selected email addresses as verified"
-msgstr ""
-
-#: allauth
-msgid "Accounts"
-msgstr "கணக்குகள்"
+msgstr "தேர்ந்தெடுத்த மின்னஞ்சல் முகவரிகளைச் சரிபார்க்கப்பட்டதாகக் குறிக்கவும்"
 
 #: allauth
 msgid "Forgot your password?"
@@ -4397,10 +4711,6 @@ msgstr "முதன்மை"
 #: allauth
 msgid "email addresses"
 msgstr "மின்னஞ்சல் முகவரிகள்"
-
-#: allauth
-msgid "created"
-msgstr "உருவாக்கப்பட்டது"
 
 #: allauth
 msgid "key"
@@ -5022,3 +5332,1163 @@ msgstr "இந்தக் கடவுச்சொல் முழுவது�
 #: allauth
 msgid "Your password can’t be entirely numeric."
 msgstr "உங்கள் கடவுச்சொல் எண்கள் மட்டுமாக இருக்கக் கூடாது."
+
+#: allauth
+#, python-format
+msgid " By %(filter_title)s "
+msgstr " %(filter_title)s வாரியாக "
+
+#: allauth
+#, python-format
+msgid "%(app)s administration"
+msgstr "%(app)s நிர்வாகம்"
+
+#: allauth
+#, python-format
+msgid "%(class_name)s %(instance)s"
+msgstr "%(class_name)s %(instance)s"
+
+#: allauth
+#, python-format
+msgid "%(count)s %(name)s was changed successfully."
+msgid_plural "%(count)s %(name)s were changed successfully."
+msgstr[0] "%(count)s %(name)s வெற்றிகரமாக மாற்றப்பட்டது."
+msgstr[1] "%(count)s %(name)s வெற்றிகரமாக மாற்றப்பட்டன."
+
+#: allauth
+msgid "%(counter)s entry"
+msgid_plural "%(counter)s entries"
+msgstr[0] "%(counter)s பதிவு"
+msgstr[1] "%(counter)s பதிவுகள்"
+
+#: allauth
+#, python-format
+msgid "%(counter)s result"
+msgid_plural "%(counter)s results"
+msgstr[0] "%(counter)s முடிவு"
+msgstr[1] "%(counter)s முடிவுகள்"
+
+#: allauth
+#, python-format
+msgid "%(full_result_count)s total"
+msgstr "மொத்தம் %(full_result_count)s"
+
+#: allauth
+#, python-format
+msgid "%(name)s with ID “%(key)s” doesn’t exist. Perhaps it was deleted?"
+msgstr "“%(key)s” எண் கொண்ட %(name)s இல்லை. அது நீக்கப்பட்டிருக்கலாம்."
+
+#: allauth
+#, python-format
+msgid "%(total_count)s selected"
+msgid_plural "All %(total_count)s selected"
+msgstr[0] "%(total_count)s தேர்ந்தெடுக்கப்பட்டது"
+msgstr[1] "%(total_count)s உம் தேர்ந்தெடுக்கப்பட்டன"
+
+#: allauth
+#, python-format
+msgid "0 of %(cnt)s selected"
+msgstr "%(cnt)s இல் 0 தேர்ந்தெடுக்கப்பட்டது"
+
+#: allauth
+msgid "Action"
+msgstr "செயல்"
+
+#: allauth
+msgid "Action:"
+msgstr "செயல்:"
+
+#: allauth
+msgid "Add"
+msgstr "சேர்க்கவும்"
+
+#: allauth
+#, python-format
+msgid "Add %(name)s"
+msgstr "%(name)s சேர்க்கவும்"
+
+#: allauth
+#, python-format
+msgid "Add %s"
+msgstr "%s சேர்க்கவும்"
+
+#: allauth
+#, python-format
+msgid "Add another %(model)s"
+msgstr "மேலும் %(model)s சேர்க்கவும்"
+
+#: allauth
+#, python-format
+msgid "Add another %(verbose_name)s"
+msgstr "மேலும் %(verbose_name)s சேர்க்கவும்"
+
+#: allauth
+msgid "Add link"
+msgstr "சேர்க்கும் இணைப்பு"
+
+#: allauth
+msgid "Add row"
+msgstr "வரிசையைச் சேர்க்கவும்"
+
+#: allauth
+#, python-brace-format
+msgid "Added {name} “{object}”."
+msgstr "{name} “{object}” சேர்க்கப்பட்டது."
+
+#: allauth
+#, python-format
+msgid "Added “%(object)s”."
+msgstr "“%(object)s” சேர்க்கப்பட்டது."
+
+#: allauth
+msgid "Added."
+msgstr "சேர்க்கப்பட்டது."
+
+#: allauth
+msgid "Added:"
+msgstr "சேர்க்கப்பட்டது:"
+
+#: allauth
+msgid "Addition"
+msgstr "சேர்த்தல்"
+
+#: allauth
+msgid "Administration"
+msgstr "நிர்வாகம்"
+
+#: allauth
+msgid "After you’ve created a user, you’ll be able to edit more user options."
+msgstr "பயனரை உருவாக்கிய பிறகு மேலும் விவரங்களைத் திருத்தலாம்."
+
+#: allauth
+msgid "All applications"
+msgstr "எல்லாப் பகுதிகளும்"
+
+#: allauth
+msgid "All dates"
+msgstr "எல்லாத் தேதிகளும்"
+
+#: allauth
+msgid "Any date"
+msgstr "எந்தத் தேதியும்"
+
+#: allauth
+msgid "Apply Filters"
+msgstr "வடிகட்டிகளைப் பயன்படுத்தவும்"
+
+#: allauth
+msgid "April"
+msgstr "ஏப்ரல்"
+
+#: allauth
+#, python-format
+msgid "Are you sure you want to delete the %(object_name)s “%(escaped_object)s”? All of the following related items will be deleted:"
+msgstr "%(object_name)s “%(escaped_object)s” ஐ நிச்சயமாக நீக்க வேண்டுமா? பின்வரும் தொடர்புடைய அனைத்தும் நீக்கப்படும்:"
+
+#: allauth
+#, python-format
+msgid "Are you sure you want to delete the selected %(objects_name)s? All of the following objects and their related items will be deleted:"
+msgstr "தேர்ந்தெடுத்த %(objects_name)s ஐ நிச்சயமாக நீக்க வேண்டுமா? பின்வரும் பதிவுகளும் தொடர்புடைய அனைத்தும் நீக்கப்படும்:"
+
+#: allauth
+msgid "August"
+msgstr "ஆகஸ்ட்"
+
+#: allauth
+msgid "Authentication and Authorization"
+msgstr "உள்நுழைவும் அனுமதியும்"
+
+#: allauth
+msgid "Available shortcuts"
+msgstr "குறுக்குவிசைகள்"
+
+#: allauth
+msgid "Breadcrumbs"
+msgstr "வழித்தடம்"
+
+#: allauth
+#, python-format
+msgid "Cannot delete %(name)s"
+msgstr "%(name)s நீக்க முடியாது"
+
+#: allauth
+msgid "Change"
+msgstr "மாற்றவும்"
+
+#: allauth
+#, python-format
+msgid "Change %s"
+msgstr "%s மாற்றவும்"
+
+#: allauth
+#, python-format
+msgid "Change history: %s"
+msgstr "மாற்ற வரலாறு: %s"
+
+#: allauth
+msgid "Change my password"
+msgstr "எனது கடவுச்சொல்லை மாற்றவும்"
+
+#: allauth
+msgid "Change or view list link"
+msgstr "பட்டியல் இணைப்பு"
+
+#: allauth
+#, python-format
+msgid "Change password: %s"
+msgstr "கடவுச்சொல்லை மாற்றவும்: %s"
+
+#: allauth
+#, python-format
+msgid "Change selected %(model)s"
+msgstr "தேர்ந்தெடுத்த %(model)s ஐ மாற்றவும்"
+
+#: allauth
+msgid "Change:"
+msgstr "மாற்றம்:"
+
+#: allauth
+#, python-brace-format
+msgid "Changed {fields} for {name} “{object}”."
+msgstr "{name} “{object}” இல் {fields} மாற்றப்பட்டது."
+
+#: allauth
+#, python-brace-format
+msgid "Changed {fields}."
+msgstr "{fields} மாற்றப்பட்டது."
+
+#: allauth
+#, python-format
+msgid "Changed “%(object)s” — %(changes)s"
+msgstr "“%(object)s” மாற்றப்பட்டது — %(changes)s"
+
+#: allauth
+msgid "Changed:"
+msgstr "மாற்றப்பட்டது:"
+
+#: allauth
+msgid "Changelist shortcuts"
+msgstr "பட்டியல் குறுக்குவிசைகள்"
+
+#: allauth
+msgid "Choose file to upload"
+msgstr "பதிவேற்ற ஒரு கோப்பைத் தேர்ந்தெடுக்கவும்"
+
+#: allauth
+msgid "Clear"
+msgstr "அழிக்கவும்"
+
+#: allauth
+msgid "Clear all filters"
+msgstr "எல்லா வடிகட்டிகளையும் நீக்கவும்"
+
+#: allauth
+msgid "Clear selection"
+msgstr "தேர்வை நீக்கவும்"
+
+#: allauth
+msgid "Click here to select the objects across all pages"
+msgstr "எல்லாப் பக்கங்களிலுமுள்ள பதிவுகளைத் தேர்ந்தெடுக்க இங்கே அழுத்தவும்"
+
+#: allauth
+msgid "Click to cancel"
+msgstr "ரத்து செய்ய அழுத்தவும்"
+
+#: allauth
+msgid "Click to download"
+msgstr "பதிவிறக்க அழுத்தவும்"
+
+#: allauth
+msgid "Collapse"
+msgstr "சுருக்கவும்"
+
+#: allauth
+msgid "Command tool shortcuts"
+msgstr "கட்டளைக் கருவிக் குறுக்குவிசைகள்"
+
+#: allauth
+msgid "Conflicting form data submitted. Please try again."
+msgstr "முரண்படும் தரவு அனுப்பப்பட்டது. மீண்டும் முயற்சிக்கவும்."
+
+#: allauth
+msgid "Create new record"
+msgstr "புதிய பதிவை உருவாக்கவும்"
+
+#: allauth
+msgid "Current file"
+msgstr "தற்போதைய கோப்பு"
+
+#: allauth
+msgid "Currently:"
+msgstr "தற்போது:"
+
+#: allauth
+msgid "Database error"
+msgstr "தரவுத்தளப் பிழை"
+
+#: allauth
+msgid "Date"
+msgstr "தேதி"
+
+#: allauth
+msgid "Date from"
+msgstr "தேதி முதல்"
+
+#: allauth
+msgid "Date to"
+msgstr "தேதி வரை"
+
+#: allauth
+msgid "Date/time"
+msgstr "தேதி/நேரம்"
+
+#: allauth
+msgid "Date:"
+msgstr "தேதி:"
+
+#: allauth
+msgid "December"
+msgstr "டிசம்பர்"
+
+#: allauth
+msgid "Default"
+msgstr "இயல்புநிலை"
+
+#: allauth
+msgid "Delete multiple objects"
+msgstr "பல பதிவுகளை நீக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Delete selected %(model)s"
+msgstr "தேர்ந்தெடுத்த %(model)s ஐ நீக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Delete selected %(verbose_name_plural)s"
+msgstr "தேர்ந்தெடுத்த %(verbose_name_plural)s நீக்கவும்"
+
+#: allauth
+msgid "Delete?"
+msgstr "நீக்கவா?"
+
+#: allauth
+#, python-brace-format
+msgid "Deleted {name} “{object}”."
+msgstr "{name} “{object}” நீக்கப்பட்டது."
+
+#: allauth
+#, python-format
+msgid "Deleted “%(object)s.”"
+msgstr "“%(object)s” நீக்கப்பட்டது."
+
+#: allauth
+msgid "Deleted:"
+msgstr "நீக்கப்பட்டது:"
+
+#: allauth
+#, python-format
+msgid "Deleting %(class_name)s %(instance)s would require deleting the following protected related objects: %(related_objects)s"
+msgstr "%(class_name)s %(instance)s ஐ நீக்க, பின்வரும் பாதுகாக்கப்பட்ட பதிவுகளையும் நீக்க வேண்டும்: %(related_objects)s"
+
+#: allauth
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would require deleting the following protected related objects:"
+msgstr "%(object_name)s “%(escaped_object)s” ஐ நீக்க, பின்வரும் பாதுகாக்கப்பட்ட பதிவுகளையும் நீக்க வேண்டும்:"
+
+#: allauth
+#, python-format
+msgid "Deleting the %(object_name)s “%(escaped_object)s” would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "%(object_name)s “%(escaped_object)s” ஐ நீக்கினால் தொடர்புடைய பதிவுகளும் நீங்கும். ஆனால் பின்வரும் வகைப் பதிவுகளை நீக்க உங்கள் கணக்கிற்கு அனுமதி இல்லை:"
+
+#: allauth
+#, python-format
+msgid "Deleting the selected %(objects_name)s would require deleting the following protected related objects:"
+msgstr "தேர்ந்தெடுத்த %(objects_name)s ஐ நீக்க, பின்வரும் பாதுகாக்கப்பட்ட பதிவுகளையும் நீக்க வேண்டும்:"
+
+#: allauth
+#, python-format
+msgid "Deleting the selected %(objects_name)s would result in deleting related objects, but your account doesn't have permission to delete the following types of objects:"
+msgstr "தேர்ந்தெடுத்த %(objects_name)s ஐ நீக்கினால் தொடர்புடைய பதிவுகளும் நீங்கும். ஆனால் பின்வரும் வகைகளை நீக்க உங்கள் கணக்கிற்கு அனுமதி இல்லை:"
+
+#: allauth
+msgid "Deletion"
+msgstr "நீக்கம்"
+
+#: allauth
+msgid "Designates whether this user should be treated as active. Unselect this instead of deleting accounts."
+msgstr "இப்பயனரைச் செயலில் உள்ளவராகக் கருத வேண்டுமா என்பது. கணக்கை நீக்குவதற்குப் பதிலாக இதைத் தேர்வுநீக்கவும்."
+
+#: allauth
+msgid "Disable password-based authentication"
+msgstr "கடவுச்சொல் உள்நுழைவை முடக்கவும்"
+
+#: allauth
+msgid "Disabled"
+msgstr "முடக்கப்பட்டது"
+
+#: allauth
+msgid "Empty"
+msgstr "வெற்று"
+
+#: allauth
+msgid "Enable password-based authentication"
+msgstr "கடவுச்சொல் உள்நுழைவை இயக்கவும்"
+
+#: allauth
+msgid "Enable password-based authentication for this user by setting a password."
+msgstr "கடவுச்சொல்லை அமைத்து இப்பயனருக்குக் கடவுச்சொல் உள்நுழைவை இயக்கவும்."
+
+#: allauth
+msgid "Enabled"
+msgstr "இயக்கத்தில்"
+
+#: allauth
+#, python-format
+msgid "Enter a new password for the user <strong>%(username)s</strong>."
+msgstr "<strong>%(username)s</strong> பயனருக்குப் புதிய கடவுச்சொல்லை உள்ளிடவும்."
+
+#: allauth
+msgid "Enter the same password as before, for verification."
+msgstr "சரிபார்க்க அதே கடவுச்சொல்லை மீண்டும் உள்ளிடவும்."
+
+#: allauth
+msgid "Error:"
+msgstr "பிழை:"
+
+#: allauth
+msgid "False"
+msgstr "இல்லை"
+
+#: allauth
+msgid "February"
+msgstr "பிப்ரவரி"
+
+#: allauth
+msgid "Filter"
+msgstr "வடிகட்டு"
+
+#: allauth
+msgid "Filter navigation items"
+msgstr "பட்டி உருப்படிகளை வடிகட்டவும்"
+
+#: allauth
+msgid "Friday"
+msgstr "வெள்ளி"
+
+#: allauth
+msgid "From"
+msgstr "இருந்து"
+
+#: allauth
+msgid "General"
+msgstr "பொது"
+
+#: allauth
+msgid "Global shortcuts"
+msgstr "பொதுக் குறுக்குவிசைகள்"
+
+#: allauth
+msgid "Go back"
+msgstr "பின்செல்"
+
+#: allauth
+msgid "Has date"
+msgstr "தேதி உள்ளது"
+
+#: allauth
+msgid "Hide counts"
+msgstr "எண்ணிக்கையை மறைக்கவும்"
+
+#: allauth
+msgid "History"
+msgstr "வரலாறு"
+
+#: allauth
+msgid "Hold down “Control”, or “Command” on a Mac, to select more than one."
+msgstr "ஒன்றுக்கு மேல் தேர்ந்தெடுக்க “Control” (Mac இல் “Command”) விசையை அழுத்திப் பிடிக்கவும்."
+
+#: allauth
+msgid "Image preview"
+msgstr "பட முன்னோட்டம்"
+
+#: allauth
+msgid "Important dates"
+msgstr "முக்கியத் தேதிகள்"
+
+#: allauth
+msgid "Invalid filter has been entered."
+msgstr "செல்லாத வடிகட்டி."
+
+#: allauth
+msgid "Invalid password format or unknown hashing algorithm."
+msgstr "கடவுச்சொல் வடிவம் செல்லாது."
+
+#: allauth
+msgid "Items must be selected in order to perform actions on them. No items have been changed."
+msgstr "செயலைச் செய்ய உருப்படிகளைத் தேர்ந்தெடுக்க வேண்டும். எதுவும் மாற்றப்படவில்லை."
+
+#: allauth
+msgid "January"
+msgstr "ஜனவரி"
+
+#: allauth
+msgid "July"
+msgstr "ஜூலை"
+
+#: allauth
+msgid "June"
+msgstr "ஜூன்"
+
+#: allauth
+msgid "Log out"
+msgstr "வெளியேறவும்"
+
+#: allauth
+msgid "Lookup"
+msgstr "தேடுக"
+
+#: allauth
+msgid "March"
+msgstr "மார்ச்"
+
+#: allauth
+msgid "May"
+msgstr "மே"
+
+#: allauth
+msgid "Model name"
+msgstr "பதிவு வகை"
+
+#: allauth
+#, python-format
+msgid "Models in the %(name)s application"
+msgstr "%(name)s பகுதியின் பதிவு வகைகள்"
+
+#: allauth
+msgid "Monday"
+msgstr "திங்கள்"
+
+#: allauth
+msgid "My actions"
+msgstr "எனது செயல்கள்"
+
+#: allauth
+msgid "Navigate"
+msgstr "நகரவும்"
+
+#: allauth
+msgid "New password"
+msgstr "புதிய கடவுச்சொல்"
+
+#: allauth
+msgid "New password confirmation"
+msgstr "புதிய கடவுச்சொல் உறுதிப்படுத்தல்"
+
+#: allauth
+msgid "No"
+msgstr "இல்லை"
+
+#: allauth
+msgid "No action selected."
+msgstr "எந்தச் செயலும் தேர்ந்தெடுக்கப்படவில்லை."
+
+#: allauth
+msgid "No data"
+msgstr "தரவு இல்லை"
+
+#: allauth
+msgid "No date"
+msgstr "தேதி இல்லை"
+
+#: allauth
+msgid "No fields changed."
+msgstr "எதுவும் மாற்றப்படவில்லை."
+
+#: allauth
+msgid "No password set."
+msgstr "கடவுச்சொல் அமைக்கப்படவில்லை."
+
+#: allauth
+msgid "No results found"
+msgstr "முடிவுகள் இல்லை"
+
+#: allauth
+msgid "No, take me back"
+msgstr "இல்லை, திரும்பிச் செல்லவும்"
+
+#: allauth
+msgid "None"
+msgstr "எதுவும் இல்லை"
+
+#: allauth
+msgid "None available"
+msgstr "எதுவும் இல்லை"
+
+#: allauth
+msgid "Not empty"
+msgstr "வெற்று அல்ல"
+
+#: allauth
+msgid "Not enough data."
+msgstr "போதிய தரவு இல்லை."
+
+#: allauth
+msgid "Nothing matched your search"
+msgstr "உங்கள் தேடலுக்குப் பொருந்துவது எதுவுமில்லை"
+
+#: allauth
+msgid "November"
+msgstr "நவம்பர்"
+
+#: allauth
+msgid "Objects"
+msgstr "பதிவுகள்"
+
+#: allauth
+msgid "October"
+msgstr "அக்டோபர்"
+
+#: allauth
+msgid "Old password"
+msgstr "பழைய கடவுச்சொல்"
+
+#: allauth
+msgid "Open command tool"
+msgstr "கட்டளைக் கருவியைத் திறக்கவும்"
+
+#: allauth
+msgid "Open selection"
+msgstr "தேர்வைத் திறக்கவும்"
+
+#: allauth
+msgid "Open selection in new tab"
+msgstr "தேர்வைப் புதிய தாவலில் திறக்கவும்"
+
+#: allauth
+msgid "Open shortcuts list"
+msgstr "குறுக்குவிசைப் பட்டியலைத் திறக்கவும்"
+
+#: allauth
+msgid "Password change"
+msgstr "கடவுச்சொல் மாற்றம்"
+
+#: allauth
+msgid "Password change successful"
+msgstr "கடவுச்சொல் மாற்றப்பட்டது"
+
+#: allauth
+msgid "Password changed successfully."
+msgstr "கடவுச்சொல் வெற்றிகரமாக மாற்றப்பட்டது."
+
+#: allauth
+msgid "Password confirmation"
+msgstr "கடவுச்சொல் உறுதிப்படுத்தல்"
+
+#: allauth
+msgid "Password-based authentication"
+msgstr "கடவுச்சொல் உள்நுழைவு"
+
+#: allauth
+msgid "Password-based authentication was disabled."
+msgstr "கடவுச்சொல் உள்நுழைவு முடக்கப்பட்டது."
+
+#: allauth
+msgid "Past 7 days"
+msgstr "கடந்த 7 நாட்கள்"
+
+#: allauth
+msgid "Permissions"
+msgstr "அனுமதிகள்"
+
+#: allauth
+msgid "Personal info"
+msgstr "தனிப்பட்ட தகவல்"
+
+#: allauth
+msgid "Please correct the error below."
+msgid_plural "Please correct the errors below."
+msgstr[0] "கீழே உள்ள பிழையைத் திருத்தவும்."
+msgstr[1] "கீழே உள்ள பிழைகளைத் திருத்தவும்."
+
+#: allauth
+msgid "Please enter your old password, for security’s sake, and then enter your new password twice so we can verify you typed it in correctly."
+msgstr "பாதுகாப்பிற்காகப் பழைய கடவுச்சொல்லை உள்ளிட்டு, புதிய கடவுச்சொல்லைச் சரிபார்க்க இருமுறை உள்ளிடவும்."
+
+#: allauth
+msgid "Popup closing…"
+msgstr "சாளரம் மூடப்படுகிறது…"
+
+#: allauth
+msgid "Raw passwords are not stored, so there is no way to see the user’s password."
+msgstr "கடவுச்சொற்கள் நேரடியாகச் சேமிக்கப்படுவதில்லை; எனவே பயனரின் கடவுச்சொல்லைப் பார்க்க முடியாது."
+
+#: allauth
+msgid "Raw passwords are not stored, so there is no way to see this "
+msgstr "கடவுச்சொற்கள் நேரடியாகச் சேமிக்கப்படுவதில்லை; எனவே பார்க்க முடியாது "
+
+#: allauth
+msgid "Recent actions"
+msgstr "சமீபத்திய செயல்கள்"
+
+#: allauth
+msgid "Recent searches"
+msgstr "சமீபத்திய தேடல்கள்"
+
+#: allauth
+msgid "Record picture"
+msgstr "பதிவின் படம்"
+
+#: allauth
+msgid "Remove from sorting"
+msgstr "வரிசைப்படுத்தலிலிருந்து நீக்கவும்"
+
+#: allauth
+msgid "Reset filters"
+msgstr "வடிகட்டிகளை மீட்டமைக்கவும்"
+
+#: allauth
+msgid "Reset password"
+msgstr "கடவுச்சொல்லை மீட்டமைக்கவும்"
+
+#: allauth
+msgid "Reset to default"
+msgstr "இயல்புநிலைக்கு மீட்டமைக்கவும்"
+
+#: allauth
+msgid "Return to site"
+msgstr "தளத்திற்குத் திரும்பவும்"
+
+#: allauth
+msgid "Run"
+msgstr "இயக்கவும்"
+
+#: allauth
+msgid "Run the selected action"
+msgstr "தேர்ந்தெடுத்த செயலை இயக்கவும்"
+
+#: allauth
+msgid "Saturday"
+msgstr "சனி"
+
+#: allauth
+#, python-format
+msgid "Search %(name)s"
+msgstr "%(name)s தேடவும்"
+
+#: allauth
+msgid "Search apps and models..."
+msgstr "தேடவும்..."
+
+#: allauth
+msgid "Select"
+msgstr "தேர்ந்தெடுக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Select %s"
+msgstr "%s தேர்ந்தெடுக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Select %s to change"
+msgstr "மாற்ற %s தேர்ந்தெடுக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Select %s to view"
+msgstr "பார்க்க %s தேர்ந்தெடுக்கவும்"
+
+#: allauth
+msgid "Select action to run"
+msgstr "இயக்கும் செயலைத் தேர்ந்தெடுக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Select all %(total_count)s %(module_name)s"
+msgstr "அனைத்து %(total_count)s %(module_name)s ஐயும் தேர்ந்தெடுக்கவும்"
+
+#: allauth
+msgid "Select all objects on this page for an action"
+msgstr "இப்பக்கத்தின் அனைத்துப் பதிவுகளையும் தேர்ந்தெடுக்கவும்"
+
+#: allauth
+msgid "Select record"
+msgstr "பதிவைத் தேர்ந்தெடுக்கவும்"
+
+#: allauth
+msgid "Select this object for an action - {}"
+msgstr "செயலுக்காக இப்பதிவைத் தேர்ந்தெடுக்கவும் - {}"
+
+#: allauth
+msgid "Select value"
+msgstr "மதிப்பைத் தேர்ந்தெடுக்கவும்"
+
+#: allauth
+msgid "September"
+msgstr "செப்டம்பர்"
+
+#: allauth
+msgid "Set password"
+msgstr "கடவுச்சொல்லை அமைக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Set password: %s"
+msgstr "கடவுச்சொல்லை அமைக்கவும்: %s"
+
+#: allauth
+msgid "Show all"
+msgstr "அனைத்தையும் காட்டவும்"
+
+#: allauth
+msgid "Show counts"
+msgstr "எண்ணிக்கையைக் காட்டவும்"
+
+#: allauth
+msgid "Sidebar"
+msgstr "பக்கப்பட்டி"
+
+#: allauth
+msgid "Site administration"
+msgstr "தள நிர்வாகம்"
+
+#: allauth
+msgid "Sites"
+msgstr "வலைத்தளங்கள்"
+
+#: allauth
+msgid "Skip to main content"
+msgstr "முதன்மை உள்ளடக்கத்திற்குச் செல்லவும்"
+
+#: allauth
+#, python-format
+msgid "Sorting priority: %(priority_number)s"
+msgstr "வரிசைப்படுத்தல் முன்னுரிமை: %(priority_number)s"
+
+#: allauth
+msgid "Start typing to filter…"
+msgstr "வடிகட்ட தட்டச்சு செய்யவும்…"
+
+#: allauth
+msgid "Submit"
+msgstr "சமர்ப்பிக்கவும்"
+
+#: allauth
+#, python-format
+msgid "Successfully deleted %(count)d %(items)s."
+msgstr "%(count)d %(items)s நீக்கப்பட்டன."
+
+#: allauth
+msgid "Summary"
+msgstr "சுருக்கம்"
+
+#: allauth
+msgid "Sunday"
+msgstr "ஞாயிறு"
+
+#: allauth
+#, python-format
+msgid "The %(name)s “%(obj)s” was deleted successfully."
+msgstr "%(name)s “%(obj)s” வெற்றிகரமாக நீக்கப்பட்டது."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully."
+msgstr "{name} “{obj}” வெற்றிகரமாகச் சேர்க்கப்பட்டது."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was added successfully. You may add another {name} below."
+msgstr "{name} “{obj}” வெற்றிகரமாகச் சேர்க்கப்பட்டது. கீழே மேலும் {name} சேர்க்கலாம்."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully."
+msgstr "{name} “{obj}” வெற்றிகரமாக மாற்றப்பட்டது."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully. You may add another {name} below."
+msgstr "{name} “{obj}” வெற்றிகரமாக மாற்றப்பட்டது. கீழே மேலும் {name} சேர்க்கலாம்."
+
+#: allauth
+#, python-brace-format
+msgid "The {name} “{obj}” was changed successfully. You may edit it again below."
+msgstr "{name} “{obj}” வெற்றிகரமாக மாற்றப்பட்டது. கீழே அதை மீண்டும் திருத்தலாம்."
+
+#: allauth
+msgid "This action will <strong>enable</strong> password-based authentication for this user."
+msgstr "இப்பயனருக்குக் கடவுச்சொல் உள்நுழைவு <strong>இயக்கப்படும்</strong>."
+
+#: allauth
+msgid "This item will be deleted."
+msgstr "இந்த உருப்படி நீக்கப்படும்."
+
+#: allauth
+msgid "This month"
+msgstr "இந்த மாதம்"
+
+#: allauth
+msgid "This object doesn’t have a change history. It probably wasn’t added via this admin site."
+msgstr "இப்பதிவுக்கு மாற்ற வரலாறு இல்லை. இது நிர்வாகப் பலகை வழியாகச் சேர்க்கப்படாமல் இருக்கலாம்."
+
+#: allauth
+msgid "This page yielded into no results."
+msgstr "இப்பக்கத்தில் காட்ட எதுவும் இல்லை."
+
+#: allauth
+msgid "This year"
+msgstr "இந்த ஆண்டு"
+
+#: allauth
+msgid "Thursday"
+msgstr "வியாழன்"
+
+#: allauth
+msgid "Time"
+msgstr "நேரம்"
+
+#: allauth
+msgid "Time:"
+msgstr "நேரம்:"
+
+#: allauth
+msgid "To"
+msgstr "வரை"
+
+#: allauth
+msgid "Today"
+msgstr "இன்று"
+
+#: allauth
+msgid "Toggle dark/light mode"
+msgstr "ஒளி/இருள் தோற்றத்தை மாற்றவும்"
+
+#: allauth
+msgid "Toggle filter"
+msgstr "வடிகட்டியைக் காட்டு அல்லது மறை"
+
+#: allauth
+msgid "Toggle navigation"
+msgstr "பட்டியைக் காட்டு அல்லது மறை"
+
+#: allauth
+msgid "Toggle password visibility"
+msgstr "கடவுச்சொல்லைக் காட்டு அல்லது மறை"
+
+#: allauth
+msgid "Toggle sidebar"
+msgstr "பக்கப்பட்டியைக் காட்டு அல்லது மறை"
+
+#: allauth
+msgid "Toggle sorting"
+msgstr "வரிசையை மாற்றவும்"
+
+#: allauth
+msgid "True"
+msgstr "ஆம்"
+
+#: allauth
+msgid "Tuesday"
+msgstr "செவ்வாய்"
+
+#: allauth
+msgid "Type to search"
+msgstr "தேட தட்டச்சு செய்யவும்"
+
+#: allauth
+msgid "Unknown"
+msgstr "தெரியாது"
+
+#: allauth
+msgid "Unknown content"
+msgstr "தெரியாத உள்ளடக்கம்"
+
+#: allauth
+msgid "User"
+msgstr "பயனர்"
+
+#: allauth
+msgid "Value"
+msgstr "மதிப்பு"
+
+#: allauth
+#, python-format
+msgid "View %s"
+msgstr "%s பார்க்கவும்"
+
+#: allauth
+msgid "View on site"
+msgstr "தளத்தில் பார்க்கவும்"
+
+#: allauth
+#, python-format
+msgid "View selected %(model)s"
+msgstr "தேர்ந்தெடுத்த %(model)s ஐப் பார்க்கவும்"
+
+#: allauth
+msgid "Wednesday"
+msgstr "புதன்"
+
+#: allauth
+msgid "Welcome back to"
+msgstr "மீண்டும் வரவேற்கிறோம்"
+
+#: allauth
+msgid "Welcome,"
+msgstr "வணக்கம்,"
+
+#: allauth
+msgid "We’re sorry, but the requested page could not be found."
+msgstr "மன்னிக்கவும், நீங்கள் கேட்ட பக்கம் கிடைக்கவில்லை."
+
+#: allauth
+msgid "Whether the user will be able to authenticate using a password or not. If disabled, they may still be able to authenticate using other backends, such as Single Sign-On or LDAP."
+msgstr "பயனர் கடவுச்சொல் மூலம் உள்நுழைய முடியுமா என்பது. முடக்கினால் வேறு வழிகளில் உள்நுழைய முடியலாம்."
+
+#: allauth
+msgid "Yes"
+msgstr "ஆம்"
+
+#: allauth
+msgid "Yes, I’m sure"
+msgstr "ஆம், உறுதி"
+
+#: allauth
+msgid "You don’t have permission to view or edit anything."
+msgstr "எதையும் பார்க்கவோ திருத்தவோ உங்களுக்கு அனுமதி இல்லை."
+
+#: allauth
+msgid "You have been successfully logged out from the administration"
+msgstr "நிர்வாகப் பலகையிலிருந்து வெளியேறிவிட்டீர்கள்."
+
+#: allauth
+msgid "You may edit it again below."
+msgstr "கீழே அதை மீண்டும் திருத்தலாம்."
+
+#: allauth
+msgid "Your password was changed."
+msgstr "உங்கள் கடவுச்சொல் மாற்றப்பட்டது."
+
+#: allauth
+msgid "action flag"
+msgstr "செயல் வகை"
+
+#: allauth
+msgid "action time"
+msgstr "செயல் நேரம்"
+
+#: allauth
+msgid "active"
+msgstr "செயலில்"
+
+#: allauth
+msgid "and"
+msgstr "மற்றும்"
+
+#: allauth
+msgid "block size"
+msgstr "தொகுதி அளவு"
+
+#: allauth
+msgid "change message"
+msgstr "மாற்ற விவரம்"
+
+#: allauth
+msgid "checksum"
+msgstr "சரிபார்ப்பு மதிப்பு"
+
+#: allauth
+msgid "content type"
+msgstr "உள்ளடக்க வகை"
+
+#: allauth
+msgid "date joined"
+msgstr "இணைந்த தேதி"
+
+#: allauth
+msgid "display name"
+msgstr "காட்சிப் பெயர்"
+
+#: allauth
+msgid "domain name"
+msgstr "களப் பெயர்"
+
+#: allauth
+msgid "entry"
+msgid_plural "entries"
+msgstr[0] "பதிவு"
+msgstr[1] "பதிவுகள்"
+
+#: allauth
+msgid "groups"
+msgstr "குழுக்கள்"
+
+#: allauth
+msgid "hash"
+msgstr "ஹாஷ் மதிப்பு"
+
+#: allauth
+msgid "last login"
+msgstr "கடைசி உள்நுழைவு"
+
+#: allauth
+msgid "log entries"
+msgstr "பதிவேட்டு உள்ளீடுகள்"
+
+#: allauth
+msgid "log entry"
+msgstr "பதிவேட்டு உள்ளீடு"
+
+#: allauth
+msgid "memory cost"
+msgstr "நினைவக அளவு"
+
+#: allauth
+msgid "object id"
+msgstr "பதிவு எண்"
+
+#: allauth
+msgid "object repr"
+msgstr "பதிவு"
+
+#: allauth
+msgid "parallelism"
+msgstr "இணைநிலை எண்"
+
+#: allauth
+msgid "password"
+msgstr "கடவுச்சொல்"
+
+#: allauth
+msgid "permissions"
+msgstr "அனுமதிகள்"
+
+#: allauth
+msgid "salt"
+msgstr "உப்பு மதிப்பு"
+
+#: allauth
+msgid "site"
+msgstr "வலைத்தளம்"
+
+#: allauth
+msgid "sites"
+msgstr "வலைத்தளங்கள்"
+
+#: allauth
+msgid "time cost"
+msgstr "நேர அளவு"
+
+#: allauth
+msgid "variety"
+msgstr "வகை"
+
+#: allauth
+msgid "version"
+msgstr "பதிப்பு"
+
+#: allauth
+msgid "work factor"
+msgstr "வேலைக் காரணி"

@@ -1,0 +1,268 @@
+#
+msgid ""
+msgstr ""
+"Language: si\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Available %s"
+msgstr "ඇති %s"
+
+msgid "Choose %s by selecting them and then select the \"Choose\" arrow button."
+msgstr "%s තෝරා, “තෝරන්න” ඊතල බොත්තම ඔබන්න."
+
+msgid "Type into this box to filter down the list of available %s."
+msgstr "ඇති %s පෙරීමට මෙහි ටයිප් කරන්න."
+
+msgid "Filter"
+msgstr "පෙරන්න"
+
+msgid "Choose all %s"
+msgstr "සියලු %s තෝරන්න"
+
+msgid "Choose selected %s"
+msgstr "තේරූ %s එක් කරන්න"
+
+msgid "Remove selected %s"
+msgstr "තේරූ %s ඉවත් කරන්න"
+
+msgid "Chosen %s"
+msgstr "තේරූ %s"
+
+msgid "Remove %s by selecting them and then select the \"Remove\" arrow button."
+msgstr "%s තෝරා, “ඉවත් කරන්න” ඊතල බොත්තම ඔබන්න."
+
+msgid "Type into this box to filter down the list of selected %s."
+msgstr "තේරූ %s පෙරීමට මෙහි ටයිප් කරන්න."
+
+msgid "(click to clear)"
+msgstr "(ඉවත් කිරීමට ඔබන්න)"
+
+msgid "Remove all %s"
+msgstr "සියලු %s ඉවත් කරන්න"
+
+msgid "%s selected option not visible"
+msgid_plural "%s selected options not visible"
+msgstr[0] "තේරූ %sක් නොපෙනේ"
+msgstr[1] "තේරූ %sක් නොපෙනේ"
+
+msgid "%(sel)s of %(cnt)s selected"
+msgid_plural "%(sel)s of %(cnt)s selected"
+msgstr[0] "%(cnt)s න් %(sel)sක් තෝරා ඇත"
+msgstr[1] "%(cnt)s න් %(sel)sක් තෝරා ඇත"
+
+msgid "You have unsaved changes on individual editable fields. If you run an action, your unsaved changes will be lost."
+msgstr "සුරැකී නැති වෙනස්කම් ඇත. ක්‍රියාවක් කළහොත් ඒවා නැති වේ."
+
+msgid "You have selected an action, but you haven’t saved your changes to individual fields yet. Please click OK to save. You’ll need to re-run the action."
+msgstr "ඔබ ක්‍රියාවක් තෝරා ඇති නමුත් වෙනස්කම් සුරැකී නැත. සුරැකීමට OK ඔබා, ක්‍රියාව නැවත කරන්න."
+
+msgid "You have selected an action, and you haven’t made any changes on individual fields. You’re probably looking for the Run button rather than the Save button."
+msgstr "ඔබ ක්‍රියාවක් තෝරා ඇති අතර කිසිවක් වෙනස් කර නැත. ඔබට අවශ්‍ය “සුරකින්න” නොව “ක්‍රියාත්මක කරන්න” බොත්තම විය හැක."
+
+msgid "Now"
+msgstr "දැන්"
+
+msgid "Midnight"
+msgstr "මධ්‍යම රාත්‍රිය"
+
+msgid "6 a.m."
+msgstr "පෙ.ව. 6"
+
+msgid "Noon"
+msgstr "මධ්‍යාහ්නය"
+
+msgid "6 p.m."
+msgstr "ප.ව. 6"
+
+msgid "Note: You are %s hour ahead of server time."
+msgid_plural "Note: You are %s hours ahead of server time."
+msgstr[0] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් ඉදිරියෙන්."
+msgstr[1] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් ඉදිරියෙන්."
+
+msgid "Note: You are %s hour behind server time."
+msgid_plural "Note: You are %s hours behind server time."
+msgstr[0] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් පිටුපසින්."
+msgstr[1] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් පිටුපසින්."
+
+msgid "Choose a Time"
+msgstr "වේලාවක් තෝරන්න"
+
+msgid "Choose a time"
+msgstr "වේලාවක් තෝරන්න"
+
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"
+
+msgid "Today"
+msgstr "අද"
+
+msgid "Choose a Date"
+msgstr "දිනයක් තෝරන්න"
+
+msgid "Yesterday"
+msgstr "ඊයේ"
+
+msgid "Tomorrow"
+msgstr "හෙට"
+
+msgid "January"
+msgstr "ජනවාරි"
+
+msgid "February"
+msgstr "පෙබරවාරි"
+
+msgid "March"
+msgstr "මාර්තු"
+
+msgid "April"
+msgstr "අප්‍රේල්"
+
+msgid "May"
+msgstr "මැයි"
+
+msgid "June"
+msgstr "ජූනි"
+
+msgid "July"
+msgstr "ජූලි"
+
+msgid "August"
+msgstr "අගෝස්තු"
+
+msgid "September"
+msgstr "සැප්තැම්බර්"
+
+msgid "October"
+msgstr "ඔක්තෝබර්"
+
+msgid "November"
+msgstr "නොවැම්බර්"
+
+msgid "December"
+msgstr "දෙසැම්බර්"
+
+msgctxt "abbrev. month January"
+msgid "Jan"
+msgstr "ජන"
+
+msgctxt "abbrev. month February"
+msgid "Feb"
+msgstr "පෙබ"
+
+msgctxt "abbrev. month March"
+msgid "Mar"
+msgstr "මාර්"
+
+msgctxt "abbrev. month April"
+msgid "Apr"
+msgstr "අප්‍රේ"
+
+msgctxt "abbrev. month May"
+msgid "May"
+msgstr "මැයි"
+
+msgctxt "abbrev. month June"
+msgid "Jun"
+msgstr "ජූනි"
+
+msgctxt "abbrev. month July"
+msgid "Jul"
+msgstr "ජූලි"
+
+msgctxt "abbrev. month August"
+msgid "Aug"
+msgstr "අගෝ"
+
+msgctxt "abbrev. month September"
+msgid "Sep"
+msgstr "සැප්"
+
+msgctxt "abbrev. month October"
+msgid "Oct"
+msgstr "ඔක්"
+
+msgctxt "abbrev. month November"
+msgid "Nov"
+msgstr "නොවැ"
+
+msgctxt "abbrev. month December"
+msgid "Dec"
+msgstr "දෙසැ"
+
+msgid "Sunday"
+msgstr "ඉරිදා"
+
+msgid "Monday"
+msgstr "සඳුදා"
+
+msgid "Tuesday"
+msgstr "අඟහරුවාදා"
+
+msgid "Wednesday"
+msgstr "බදාදා"
+
+msgid "Thursday"
+msgstr "බ්‍රහස්පතින්දා"
+
+msgid "Friday"
+msgstr "සිකුරාදා"
+
+msgid "Saturday"
+msgstr "සෙනසුරාදා"
+
+msgctxt "abbrev. day Sunday"
+msgid "Sun"
+msgstr "ඉරි"
+
+msgctxt "abbrev. day Monday"
+msgid "Mon"
+msgstr "සඳු"
+
+msgctxt "abbrev. day Tuesday"
+msgid "Tue"
+msgstr "අඟ"
+
+msgctxt "abbrev. day Wednesday"
+msgid "Wed"
+msgstr "බදා"
+
+msgctxt "abbrev. day Thursday"
+msgid "Thur"
+msgstr "බ්‍රහ"
+
+msgctxt "abbrev. day Friday"
+msgid "Fri"
+msgstr "සිකු"
+
+msgctxt "abbrev. day Saturday"
+msgid "Sat"
+msgstr "සෙන"
+
+msgctxt "one letter Sunday"
+msgid "S"
+msgstr "ඉ"
+
+msgctxt "one letter Monday"
+msgid "M"
+msgstr "ස"
+
+msgctxt "one letter Tuesday"
+msgid "T"
+msgstr "අ"
+
+msgctxt "one letter Wednesday"
+msgid "W"
+msgstr "බ"
+
+msgctxt "one letter Thursday"
+msgid "T"
+msgstr "බ්‍ර"
+
+msgctxt "one letter Friday"
+msgid "F"
+msgstr "සි"
+
+msgctxt "one letter Saturday"
+msgid "S"
+msgstr "සෙ"

@@ -3,6 +3,7 @@ from typing import Any
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
+from unfold.decorators import display
 
 from apps.core.admin import run_for_each
 from apps.events.models import CommunityEvent, EventImage, EventSignup, EventSubscriber
@@ -17,17 +18,28 @@ class EventImageInline(TabularInline):
 class EventSignupInline(TabularInline):
     model = EventSignup
     extra = 0
+    fields = ["user", "created_at"]
     readonly_fields = ["user", "created_at"]
     can_delete = False
 
 
 @admin.register(CommunityEvent)
 class CommunityEventAdmin(ModelAdmin):
-    list_display = ["title", "owner", "type", "district", "starts_at", "capacity", "status"]
+    list_display = ["title", "owner", "type", "district", "starts_at", "capacity", "status_label"]
+
+    @display(
+        description=_("status"),
+        ordering="status",
+        label={"published": "success", "cancelled": "danger"},
+    )
+    def status_label(self, obj: Any) -> tuple[str, str]:
+        return obj.status, obj.get_status_display()
+
     list_filter = ["status", "type", "district"]
     search_fields = ["title", "owner__email", "location"]
     date_hierarchy = "starts_at"
     readonly_fields = ["status", "created_at", "updated_at"]
+    exclude = ["point"]
     inlines = [EventImageInline, EventSignupInline]
     actions = ["cancel_selected"]
 

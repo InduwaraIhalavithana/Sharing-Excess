@@ -41,8 +41,8 @@ class CommunityEvent(models.Model):
     contact_phone = models.CharField(_("contact phone"), max_length=20, blank=True)
     contact_email = models.EmailField(_("contact email"), blank=True)
     status = models.CharField(_("status"), max_length=10, choices=Status.choices, default=Status.PUBLISHED)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(_("created"), auto_now_add=True)
+    updated_at = models.DateTimeField(_("last changed"), auto_now=True)
 
     class Meta:
         ordering = ["starts_at"]
@@ -68,10 +68,12 @@ class CommunityEvent(models.Model):
 class EventImage(models.Model):
     event = models.ForeignKey(CommunityEvent, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(_("photo"), upload_to="events/%Y/%m/")
-    position = models.PositiveSmallIntegerField(default=1)
+    position = models.PositiveSmallIntegerField(_("order"), default=1)
 
     class Meta:
         ordering = ["position"]
+        verbose_name = _("event photo")
+        verbose_name_plural = _("event photos")
 
     def __str__(self) -> str:
         return f"{self.event} #{self.position}"
@@ -79,8 +81,10 @@ class EventImage(models.Model):
 
 class EventSignup(models.Model):
     event = models.ForeignKey(CommunityEvent, on_delete=models.CASCADE, related_name="signups")
-    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="event_signups")
-    created_at = models.DateTimeField(auto_now_add=True)
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="event_signups", verbose_name=_("person")
+    )
+    created_at = models.DateTimeField(_("signed up"), auto_now_add=True)
     reminded_hour_at = models.DateTimeField(null=True, blank=True)
     reminded_start_at = models.DateTimeField(null=True, blank=True)
 
@@ -97,7 +101,7 @@ class EventSubscriber(models.Model):
     """Anyone, signed in or not, can get an email when an NGO publishes a new event."""
 
     email = models.EmailField(_("email address"), unique=True)
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(_("created"), auto_now_add=True)
 
     class Meta:
         verbose_name = _("event email subscriber")

@@ -1,34 +1,132 @@
 {% extends "admin/base.html" %}
-{% load i18n unfold %}
+{% load i18n unfold static %}
 {% block breadcrumbs %}{% endblock %}
 {% block title %}{{ title }} | {{ site_title }}{% endblock %}
 {% block branding %}{% include "unfold/helpers/site_branding.html" %}{% endblock %}
 {% block content %}
-{% include "unfold/helpers/messages.html" %}
-<div class="flex flex-col gap-6">
-  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-    {% for k in kpis %}
-    {% component "unfold/components/card.html" %}
-      <a href="{% url k.link %}" class="block">
-        {% component "unfold/components/text.html" %}{{ k.title }}{% endcomponent %}
-        {% component "unfold/components/title.html" %}{{ k.value }}{% endcomponent %}
-      </a>
-    {% endcomponent %}
-    {% endfor %}
+{% static 'img/icons.svg' as icons %}
+<div class="adm-home">
+  <div class="adm-hero">
+    <div>
+      <p class="adm-hero__date">{{ today|date:"l, j F" }}</p>
+      <h1>{% translate "Hello, admin" %} <span class="adm-wave" aria-hidden="true">👋</span></h1>
+      <p>
+        {% if todo_total %}
+          {% blocktranslate count n=todo_total %}{{ n }} thing needs you today.{% plural %}{{ n }} things need you today.{% endblocktranslate %}
+        {% else %}
+          {% translate "Nothing is waiting for you." %}
+        {% endif %}
+      </p>
+    </div>
+    <div class="adm-hero__art" aria-hidden="true">
+      <span class="adm-float adm-float--1">🍛</span>
+      <span class="adm-float adm-float--2">🍞</span>
+      <span class="adm-float adm-float--3">🥕</span>
+      <span class="adm-float adm-float--4">📚</span>
+      <img src="{% static 'img/logo-mark.webp' %}" alt="" width="200" height="68">
+    </div>
   </div>
-  <div class="grid gap-4 md:grid-cols-3">
+  <div class="adm-todos">
     {% for t in todo %}
-    {% component "unfold/components/card.html" with title=t.title %}
-      <a href="{% url t.link %}?{{ t.query }}" class="block">
-        {% component "unfold/components/title.html" %}{{ t.value }}{% endcomponent %}
-        {% component "unfold/components/text.html" %}{% if t.value %}Needs your attention{% else %}All clear{% endif %}{% endcomponent %}
+      <a class="adm-todo adm-tone-{{ t.tone }}{% if not t.value %} adm-todo--clear{% endif %}" href="{{ t.link }}">
+        <span class="adm-badge-icon"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-{{ t.icon }}"></use></svg></span>
+        <b>{{ t.value }}</b>
+        <span class="adm-todo__label">{{ t.label }}</span>
+        <span class="adm-todo__state">
+          {% if t.value %}
+            {% translate "Needs you" %}
+            <svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-arrow-right"></use></svg>
+          {% else %}
+            {% translate "All clear" %}
+            <svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-circle-check"></use></svg>
+          {% endif %}
+        </span>
       </a>
-    {% endcomponent %}
     {% endfor %}
   </div>
-  {% component "unfold/components/card.html" with title="Last 14 days" %}
-    {% component "unfold/components/chart/bar.html" with data=chart height=280 %}{% endcomponent %}
-  {% endcomponent %}
-  {% include "unfold/helpers/app_list_default.html" %}
+  <div class="adm-kpis">
+    {% for k in kpis %}
+      <a class="adm-kpi adm-tone-{{ k.tone }}" href="{{ k.link }}">
+        <span class="adm-badge-icon"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-{{ k.icon }}"></use></svg></span>
+        <span class="adm-kpi__text"><b>{{ k.value }}</b><span>{{ k.label }}</span></span>
+        {% if k.new %}<small>{% blocktranslate with n=k.new %}+{{ n }} this week{% endblocktranslate %}</small>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+  <div class="adm-cols">
+    <section class="adm-card">
+      <header>
+        <h2><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-trending-up"></use></svg> {% translate "Last 14 days" %}</h2>
+        <p class="adm-legend">
+          <span><i class="adm-dot"></i>{% translate "Listings posted" %}</span>
+          <span><i class="adm-dot"></i>{% translate "Handovers completed" %}</span>
+        </p>
+      </header>
+      <div class="adm-chart">
+        {% for d in chart %}
+          <div class="adm-day">
+            <svg viewBox="0 0 22 100" preserveAspectRatio="none" role="img"
+                 aria-label="{{ d.day|date:'j/n' }}: {{ d.posted }}, {{ d.handed }}">
+              <title>{{ d.posted }} · {{ d.handed }}</title>
+              <rect class="adm-day__a" x="0" y="{{ d.ya }}" width="10" height="{{ d.ha }}" rx="2"></rect>
+              <rect class="adm-day__b" x="12" y="{{ d.yb }}" width="10" height="{{ d.hb }}" rx="2"></rect>
+            </svg>
+            <time datetime="{{ d.day|date:'Y-m-d' }}">{{ d.day|date:"j" }}</time>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="adm-card">
+      <header>
+        <h2><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-hand-heart"></use></svg> {% translate "Waiting for approval" %}</h2>
+      </header>
+      {% if pending_ngo %}
+        <div class="adm-person">
+          <span class="adm-avatar" aria-hidden="true">{{ pending_ngo.org_name|slice:":1"|upper }}</span>
+          <p><b>{{ pending_ngo.org_name }}</b>
+            <small>{{ pending_ngo.created_at|date:"SHORT_DATE_FORMAT" }}</small></p>
+        </div>
+        {% if pending_ngo.description %}<p class="adm-quote">{{ pending_ngo.description|truncatechars:160 }}</p>{% endif %}
+        <a class="adm-button" href="{% url 'admin:organisations_ngoprofile_change' pending_ngo.pk %}">
+          <svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-eye"></use></svg> {% translate "Review" %}
+        </a>
+      {% else %}
+        <p class="adm-empty"><span aria-hidden="true">🎉</span>{% translate "No organisation is waiting." %}</p>
+      {% endif %}
+    </section>
+    <section class="adm-card">
+      <header>
+        <h2><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-eye"></use></svg> {% translate "Latest activity" %}</h2>
+      </header>
+      {% if activity %}
+        <ul class="adm-acts">
+          {% for a in activity %}
+            <li class="adm-tone-{{ a.tone }}">
+              <span class="adm-badge-icon"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-{{ a.icon }}"></use></svg></span>
+              <p><b>{{ a.label }}</b><small>{{ a.who }}</small></p>
+              <time datetime="{{ a.when|date:'c' }}">{{ a.when|date:"SHORT_DATE_FORMAT" }}</time>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="adm-empty"><span aria-hidden="true">🌱</span>{% translate "No admin actions yet." %}</p>
+      {% endif %}
+    </section>
+    <section class="adm-card">
+      <header>
+        <h2><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-package"></use></svg> {% translate "What is being shared" %}</h2>
+      </header>
+      {% for s in shares %}
+        <div class="adm-share">
+          <span class="adm-share__emoji" aria-hidden="true">{{ s.emoji }}</span>
+          <p>{{ s.label }}</p>
+          <b>{{ s.percent }}%</b>
+          <progress class="adm-bar" max="100" value="{{ s.percent }}" aria-label="{{ s.label }}"></progress>
+        </div>
+      {% empty %}
+        <p class="adm-empty"><span aria-hidden="true">🧺</span>{% translate "Nothing is on offer right now." %}</p>
+      {% endfor %}
+    </section>
+  </div>
 </div>
 {% endblock %}
