@@ -51,7 +51,7 @@
       <form class="panel stack panel--warm" method="post" action="{% url 'events:subscribe' %}">
         {% csrf_token %}
         <h2 class="h3">{% translate "Get event emails" %}</h2>
-        <p class="muted text-sm">{% translate "One email when an NGO publishes a new event. Unsubscribe any time." %}</p>
+        <p class="muted text-sm">{% translate "One email when an NGO publishes a new event. We first send a link to confirm your address. Unsubscribe any time." %}</p>
         <label class="sr-only" for="sub-email">{% translate "Email address" %}</label>
         <input id="sub-email" class="input" type="email" name="email" required autocomplete="email" placeholder="{% translate 'you@example.com' %}">
         <label class="hp" aria-hidden="true">{% translate "Leave this empty" %}<input type="text" name="website" tabindex="-1" autocomplete="off"></label>

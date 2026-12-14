@@ -16,9 +16,11 @@ from django.db.models import Q, Sum
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
+from django.utils.translation import gettext
 
 from apps.accounts.models import User
 from apps.events.models import CommunityEvent, EventSubscriber
+from apps.events.services import CONFIRM_DAYS, confirm_token
 from apps.listings.models import Listing, Unit
 from apps.listings.services import format_quantity
 from apps.notifications import alerts, live
@@ -146,14 +148,28 @@ def unsubscribe_token(email: str) -> str:
 
 
 @shared_task(ignore_result=True)
+def send_subscription_confirmation(email: str, lang: str) -> None:
+    """In the language of the page the address was typed into."""
+    with translation.override(lang):
+        url = absolute(reverse("events:confirm")[3:], lang) + "?t=" + confirm_token(email)
+        context = {"url": url, "days": CONFIRM_DAYS, "LANGUAGE_CODE": lang}
+        send_email.delay(
+            email,
+            f"Sharing Excess · {gettext('Confirm your event emails')}",
+            render_to_string("emails/confirm_events.txt", context),
+            render_to_string("emails/confirm_events.html", context),
+        )
+
+
+@shared_task(ignore_result=True)
 def email_event_subscribers(event_id: int) -> int:
-    """A new event: one email to every subscriber, in English with Sinhala and Tamil lines (they have no account,
-    so no language choice), each with its own unsubscribe link."""
+    """A new event: one email to every confirmed subscriber, in English with Sinhala and Tamil lines (they have no
+    account, so no language choice), each with its own unsubscribe link."""
     event = CommunityEvent.objects.select_related("district", "owner__ngo_profile").filter(pk=event_id).first()
     if event is None or event.status != CommunityEvent.Status.PUBLISHED:
         return 0
     sent = 0
-    for sub in EventSubscriber.objects.all().iterator():
+    for sub in EventSubscriber.objects.filter(confirmed_at__isnull=False).iterator():
         url = absolute(reverse("events:detail", args=[event.pk])[3:], "en")
         stop = absolute(reverse("events:unsubscribe")[3:], "en") + "?t=" + unsubscribe_token(sub.email)
         context = {"event": event, "url": url, "unsubscribe_url": stop}

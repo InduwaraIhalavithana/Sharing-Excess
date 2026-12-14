@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{% translate "Confirm your event emails" %} · {% translate "Sharing Excess" %}{% endblock %}
+{% block main %}
+<section class="hero hero--events">
+  <div class="wrap stack prose-page">
+    <span class="hero__icon" data-reveal="zoom">{% icon "calendar-heart" %}</span>
+    <h1 data-reveal>{% translate "Confirm your event emails" %}</h1>
+  </div>
+</section>
+<svg class="wave wave--events" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 C 240 66 480 0 720 24 C 960 48 1200 6 1440 32 V56 H0Z" fill="currentColor"/></svg>
+<section class="band">
+  <div class="wrap stack prose-page">
+    <form class="panel stack panel--warm" method="post">
+      {% csrf_token %}
+      <p>{% blocktranslate with email=subscriber.email %}Send an email to {{ email }} when an NGO publishes a new event?{% endblocktranslate %}</p>
+      <button type="submit" class="btn btn--leaf">{% translate "Confirm" %}</button>
+      <p class="muted text-sm">{% translate "If you did not ask for this, close this page. Nothing will be sent." %}</p>
+    </form>
+  </div>
+</section>
+{% endblock main %}

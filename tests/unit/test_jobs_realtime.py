@@ -199,7 +199,7 @@ def test_vapid_keys_are_added_once(tmp_path, settings):
 def test_subscribers_get_an_email_with_a_working_unsubscribe_link(
     client, make_ngo, kandy, django_capture_on_commit_callbacks
 ):
-    EventSubscriber.objects.create(email="fan@example.com")
+    EventSubscriber.objects.create(email="fan@example.com", confirmed_at=timezone.now())
     with django_capture_on_commit_callbacks(execute=True):
         create_event(
             make_ngo(), EventInput("Rice drive", "food_drive", kandy, "Hall", timezone.now() + timedelta(days=1))

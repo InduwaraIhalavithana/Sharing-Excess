@@ -6,7 +6,7 @@ from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.translation import gettext as _
-from django.views.decorators.http import require_POST, require_safe
+from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.errors import DomainError
@@ -96,11 +96,33 @@ def subscribe(request: HttpRequest) -> HttpResponse:
         messages.error(request, _("Too many attempts. Please try again in an hour."))
         return redirect("events:list")
     try:
-        services.subscribe(request.POST.get("email", ""))
-        messages.success(request, _("Subscribed. We will email you when an NGO publishes a new event."))
+        services.subscribe(request.POST.get("email", ""), request.LANGUAGE_CODE)
+        # The same words whether or not the address is already on the list, so the page does not tell who is.
+        messages.success(
+            request,
+            _(
+                "Check your email and open the link to confirm. If this address already gets event emails, "
+                "there is nothing more to do."
+            ),
+        )
     except DomainError as exc:
         messages.error(request, str(exc.message))
     return redirect("events:list")
+
+
+@require_http_methods(["GET", "HEAD", "POST"])
+def confirm(request: HttpRequest) -> HttpResponse:
+    """The link in the confirmation email. Opening it changes nothing, because mail scanners open links; the
+    button does."""
+    subscriber = services.pending_confirmation(request.GET.get("t", ""))
+    if subscriber is None:
+        messages.error(request, _("That link has expired or is not valid. Subscribe again to get a new one."))
+        return redirect("events:list")
+    if request.method == "POST":
+        services.confirm(subscriber)
+        messages.success(request, _("Confirmed. We will email you when an NGO publishes a new event."))
+        return redirect("events:list")
+    return render(request, "events/confirm.html", {"subscriber": subscriber})
 
 
 # ---------- Approved NGOs: create, edit, cancel, attendees ----------

@@ -116,6 +116,13 @@ def on_stock_changed(listing_id: int, **_: Any) -> None:
     broadcast_stock.delay(listing_id)
 
 
+@subscribe("event_email_requested")
+def on_event_email_requested(email: str, lang: str, **_: Any) -> None:
+    from apps.notifications.tasks import send_subscription_confirmation
+
+    send_subscription_confirmation.delay(email, lang)
+
+
 @subscribe("event_published")
 def on_event_published(event_id: int, **_: Any) -> None:
     from apps.notifications.tasks import email_event_subscribers

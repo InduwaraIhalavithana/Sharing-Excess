@@ -102,6 +102,9 @@ class EventSubscriber(models.Model):
 
     email = models.EmailField(_("email address"), unique=True)
     created_at = models.DateTimeField(_("created"), auto_now_add=True)
+    requested_at = models.DateTimeField(_("confirmation sent"), null=True, blank=True, editable=False)
+    # Empty until the person at this address presses Confirm; no event email goes there before that.
+    confirmed_at = models.DateTimeField(_("confirmed"), null=True, blank=True, editable=False)
 
     class Meta:
         verbose_name = _("event email subscriber")

@@ -1,0 +1,10 @@
+{% autoescape off %}{% translate "Confirm your event emails" %}
+
+{% translate "Someone, we hope you, asked for an email from Sharing Excess when an NGO publishes a new event." %}
+
+{% translate "Open this link and press Confirm:" %}
+{{ url }}
+
+--
+{% blocktranslate %}The link works for {{ days }} days. If you did not ask for this, ignore this email and nothing more will be sent.{% endblocktranslate %}
+{% endautoescape %}

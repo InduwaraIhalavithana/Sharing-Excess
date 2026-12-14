@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 10:11+0530\n"
+"POT-Creation-Date: 2026-12-14 16:41+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/admin.py:25 apps/pages/tours.py:73 templates/accounts/settings.html:11
+#: apps/accounts/adapters.py:33 apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+msgid "Sharing Excess"
+msgstr "Sharing Excess"
+
+#: apps/accounts/admin.py:25 apps/pages/tours.py:74 templates/accounts/settings.html:11
 msgid "Profile"
 msgstr "சுயவிவரம்"
 
@@ -250,11 +254,11 @@ msgstr "எல்லா வகை உணவுக்கும் அனைத்
 msgid "Email me new food that matches"
 msgstr "பொருந்தும் புதிய உணவு பற்றி எனக்கு மின்னஞ்சல் அனுப்பவும்"
 
-#: apps/accounts/views.py:96
+#: apps/accounts/views.py:97
 msgid "Profile saved."
 msgstr "சுயவிவரம் சேமிக்கப்பட்டது."
 
-#: apps/accounts/views.py:109
+#: apps/accounts/views.py:110
 msgid "Alert choices saved."
 msgstr "எச்சரிக்கைத் தேர்வுகள் சேமிக்கப்பட்டன."
 
@@ -400,10 +404,6 @@ msgstr "{h} மணி நேரத்துக்கு முன்"
 #, python-brace-format
 msgid "{d}d ago"
 msgstr "{d} நாட்களுக்கு முன்"
-
-#: apps/core/views.py:87 apps/core/views.py:88 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
-msgid "Sharing Excess"
-msgstr "Sharing Excess"
 
 #: apps/core/views.py:89 templates/base.html:8 templates/base.html:13
 msgid "Free food and essentials for people who need them most in Sri Lanka, nearest first."
@@ -701,129 +701,145 @@ msgstr "நிகழ்வில் இணைவு"
 msgid "event sign-ups"
 msgstr "நிகழ்வு இணைவுகள்"
 
+#: apps/events/models.py:105
+msgid "confirmation sent"
+msgstr "உறுதிப்படுத்தல் அனுப்பப்பட்டது"
+
 #: apps/events/models.py:107
+msgid "confirmed"
+msgstr "உறுதிப்படுத்திய நாள்"
+
+#: apps/events/models.py:110
 msgid "event email subscriber"
 msgstr "நிகழ்வு மின்னஞ்சல் சந்தாதாரர்"
 
-#: apps/events/models.py:108
+#: apps/events/models.py:111
 msgid "event email subscribers"
 msgstr "நிகழ்வு மின்னஞ்சல் சந்தாதாரர்கள்"
 
-#: apps/events/services.py:37
+#: apps/events/services.py:39
 msgid "Only NGO accounts can do this."
 msgstr "இதை அரச சார்பற்ற நிறுவனக் கணக்குகள் மட்டுமே செய்ய முடியும்."
 
-#: apps/events/services.py:39 apps/requests/services.py:44
+#: apps/events/services.py:41 apps/requests/services.py:46
 msgid "Your organisation is waiting for admin approval."
 msgstr "உங்கள் நிறுவனம் நிர்வாகியின் ஒப்புதலுக்காகக் காத்திருக்கிறது."
 
-#: apps/events/services.py:44
+#: apps/events/services.py:46
 msgid "Give the event a title."
 msgstr "நிகழ்வுக்கு ஒரு தலைப்பைக் கொடுக்கவும்."
 
-#: apps/events/services.py:46
+#: apps/events/services.py:48
 msgid "Choose an event type."
 msgstr "நிகழ்வு வகையைத் தேர்ந்தெடுக்கவும்."
 
-#: apps/events/services.py:48
+#: apps/events/services.py:50
 msgid "The event must start in the future."
 msgstr "நிகழ்வு எதிர்காலத்தில் தொடங்க வேண்டும்."
 
-#: apps/events/services.py:50
+#: apps/events/services.py:52
 msgid "The event must end after it starts."
 msgstr "நிகழ்வு தொடங்கிய பிறகே முடிய வேண்டும்."
 
-#: apps/events/services.py:53
+#: apps/events/services.py:55
 msgid "Places must be at least 1."
 msgstr "இடங்கள் குறைந்தது 1 ஆக இருக்க வேண்டும்."
 
-#: apps/events/services.py:56
+#: apps/events/services.py:58
 #, python-format
 msgid "%(count)s people have already joined, so places cannot be fewer than that."
 msgstr "ஏற்கனவே %(count)s பேர் இணைந்துள்ளதால், இடங்களை அதைவிடக் குறைக்க முடியாது."
 
-#: apps/events/services.py:64 apps/events/services.py:137
+#: apps/events/services.py:66 apps/events/services.py:139
 msgid "Event not found."
 msgstr "நிகழ்வு கிடைக்கவில்லை."
 
-#: apps/events/services.py:66 apps/events/services.py:95 apps/events/services.py:177
+#: apps/events/services.py:68 apps/events/services.py:97 apps/events/services.py:214
 msgid "You can only change your own events."
 msgstr "உங்கள் சொந்த நிகழ்வுகளை மட்டுமே மாற்ற முடியும்."
 
-#: apps/events/services.py:132
+#: apps/events/services.py:134
 msgid "Sign in to join events."
 msgstr "நிகழ்வுகளில் இணைய உள்நுழையவும்."
 
-#: apps/events/services.py:134
+#: apps/events/services.py:136
 msgid "The admin moderates events and does not join them."
 msgstr "நிர்வாகி நிகழ்வுகளை மேற்பார்வையிடுவார்; அவற்றில் இணைவதில்லை."
 
-#: apps/events/services.py:139
+#: apps/events/services.py:141
 msgid "This event was cancelled."
 msgstr "இந்த நிகழ்வு ரத்து செய்யப்பட்டது."
 
-#: apps/events/services.py:141
+#: apps/events/services.py:143
 msgid "You are the organiser of this event."
 msgstr "நீங்கள் இந்த நிகழ்வின் ஏற்பாட்டாளர்."
 
-#: apps/events/services.py:143
+#: apps/events/services.py:145
 msgid "This event has already taken place."
 msgstr "இந்த நிகழ்வு ஏற்கனவே நடந்து முடிந்தது."
 
-#: apps/events/services.py:148 templates/events/detail.html:54
+#: apps/events/services.py:150 templates/events/detail.html:54
 msgid "Sorry, this event is full."
 msgstr "மன்னிக்கவும், இந்த நிகழ்வில் இடங்கள் நிரம்பிவிட்டன."
 
-#: apps/events/services.py:163 apps/pages/views.py:90
+#: apps/events/services.py:169 apps/pages/views.py:90 apps/pages/views.py:93
 msgid "Enter a valid email address."
 msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
 
-#: apps/events/services.py:180
+#: apps/events/services.py:217
 #, python-format
 msgid "An event can have up to %(count)s photos."
 msgstr "ஒரு நிகழ்வுக்கு %(count)s புகைப்படங்கள் வரை இருக்கலாம்."
 
-#: apps/events/services.py:191 apps/listings/services.py:270
+#: apps/events/services.py:229 apps/listings/services.py:271
 msgid "Photo not found."
 msgstr "புகைப்படம் கிடைக்கவில்லை."
 
-#: apps/events/views.py:76
+#: apps/events/views.py:77
 msgid "You have joined. See you there!"
 msgstr "நீங்கள் இணைந்துவிட்டீர்கள். அங்கே சந்திப்போம்!"
 
-#: apps/events/views.py:86
+#: apps/events/views.py:87
 msgid "You have left this event."
 msgstr "இந்த நிகழ்விலிருந்து விலகிவிட்டீர்கள்."
 
-#: apps/events/views.py:95 apps/pages/views.py:94
+#: apps/events/views.py:96 apps/pages/views.py:97
 msgid "Too many attempts. Please try again in an hour."
 msgstr "அதிக முயற்சிகள். ஒரு மணி நேரத்தில் மீண்டும் முயற்சிக்கவும்."
 
-#: apps/events/views.py:99
-msgid "Subscribed. We will email you when an NGO publishes a new event."
-msgstr "சந்தா செய்யப்பட்டது. அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது உங்களுக்கு மின்னஞ்சல் அனுப்புவோம்."
+#: apps/events/views.py:104
+msgid "Check your email and open the link to confirm. If this address already gets event emails, there is nothing more to do."
+msgstr "உறுதிப்படுத்த உங்கள் மின்னஞ்சலைப் பார்த்து இணைப்பைத் திறக்கவும். இந்த முகவரிக்கு ஏற்கனவே நிகழ்வு மின்னஞ்சல்கள் வருகின்றன என்றால், வேறு எதுவும் செய்யத் தேவையில்லை."
 
 #: apps/events/views.py:119
+msgid "That link has expired or is not valid. Subscribe again to get a new one."
+msgstr "அந்த இணைப்பு காலாவதியாகிவிட்டது அல்லது செல்லாது. புதிய இணைப்பைப் பெற மீண்டும் சந்தா செய்யவும்."
+
+#: apps/events/views.py:123
+msgid "Confirmed. We will email you when an NGO publishes a new event."
+msgstr "உறுதிப்படுத்தப்பட்டது. ஒரு அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது உங்களுக்கு மின்னஞ்சல் அனுப்புவோம்."
+
+#: apps/events/views.py:143
 msgid "Your event is published."
 msgstr "உங்கள் நிகழ்வு வெளியிடப்பட்டது."
 
-#: apps/events/views.py:122
+#: apps/events/views.py:146
 msgid "Only approved NGOs can publish events."
 msgstr "அங்கீகரிக்கப்பட்ட அரச சார்பற்ற நிறுவனங்கள் மட்டுமே நிகழ்வுகளை வெளியிட முடியும்."
 
-#: apps/events/views.py:146 apps/listings/views.py:289 apps/requests/views.py:131
+#: apps/events/views.py:171 apps/listings/views.py:289 apps/requests/views.py:131
 msgid "Saved."
 msgstr "சேமிக்கப்பட்டது."
 
-#: apps/events/views.py:157 apps/listings/views.py:327
+#: apps/events/views.py:182 apps/listings/views.py:327
 msgid "Photo removed."
 msgstr "புகைப்படம் அகற்றப்பட்டது."
 
-#: apps/events/views.py:168
+#: apps/events/views.py:193
 msgid "Event cancelled. Everyone who joined has been told."
 msgstr "நிகழ்வு ரத்து செய்யப்பட்டது. இணைந்த அனைவருக்கும் தெரிவிக்கப்பட்டது."
 
-#: apps/events/views.py:187
+#: apps/events/views.py:212
 msgid "You will no longer get event emails."
 msgstr "இனி உங்களுக்கு நிகழ்வு மின்னஞ்சல்கள் வராது."
 
@@ -896,7 +912,7 @@ msgstr "%(count)s எழுத்துகள் அல்லது அதற்
 msgid "Choose 1 to 5 stars."
 msgstr "1 முதல் 5 நட்சத்திரங்களைத் தேர்ந்தெடுக்கவும்."
 
-#: apps/feedback/services.py:44 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:75 apps/requests/services.py:86 apps/requests/services.py:119
+#: apps/feedback/services.py:44 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:77 apps/requests/services.py:88 apps/requests/services.py:121
 msgid "Request not found."
 msgstr "கோரிக்கை கிடைக்கவில்லை."
 
@@ -1040,7 +1056,7 @@ msgstr "இது பயன்படுத்தப் பாதுகாப்�
 msgid "Add at least one photo of the food."
 msgstr "உணவின் குறைந்தது ஒரு புகைப்படத்தைச் சேர்க்கவும்."
 
-#: apps/listings/forms.py:104 apps/listings/services.py:164 apps/listings/services.py:259
+#: apps/listings/forms.py:104 apps/listings/services.py:164 apps/listings/services.py:260
 #, python-format
 msgid "You can add up to %(count)s photos."
 msgstr "நீங்கள் %(count)s புகைப்படங்கள் வரை சேர்க்கலாம்."
@@ -1238,7 +1254,7 @@ msgstr "உணவுப் படங்கள்"
 msgid "This food listing no longer exists."
 msgstr "இந்த உணவு வழங்கல் இனி இல்லை."
 
-#: apps/listings/services.py:76 apps/requests/services.py:34
+#: apps/listings/services.py:76 apps/requests/services.py:36
 msgid "Ask for more than 0."
 msgstr "0-க்கு மேல் கோரவும்."
 
@@ -1251,7 +1267,7 @@ msgstr "இந்த உணவு இனி கிடைக்காது."
 msgid "Only %(quantity)s %(unit)s left."
 msgstr "%(quantity)s %(unit)s மட்டுமே மீதமுள்ளது."
 
-#: apps/listings/services.py:124 apps/requests/services.py:32
+#: apps/listings/services.py:124 apps/requests/services.py:32 apps/requests/services.py:34
 msgid "Quantity must be a number."
 msgstr "அளவு ஒரு எண்ணாக இருக்க வேண்டும்."
 
@@ -1287,7 +1303,7 @@ msgstr "எடுத்தல், விநியோகம் அல்லது
 msgid "The preparation time cannot be in the future."
 msgstr "தயாரித்த நேரம் எதிர்காலத்தில் இருக்க முடியாது."
 
-#: apps/listings/services.py:197 apps/listings/services.py:237 apps/listings/services.py:256 apps/listings/services.py:273 apps/requests/services.py:149
+#: apps/listings/services.py:197 apps/listings/services.py:237 apps/listings/services.py:257 apps/listings/services.py:274 apps/requests/services.py:151
 msgid "You can only change your own listings."
 msgstr "உங்கள் சொந்த உணவு வழங்கல்களை மட்டுமே மாற்ற முடியும்."
 
@@ -1304,7 +1320,7 @@ msgstr "%(quantity)s %(unit)s ஏற்கனவே கோரப்பட்ட�
 msgid "Someone has already requested this food. Close the listing instead."
 msgstr "ஒருவர் ஏற்கனவே இந்த உணவைக் கோரியுள்ளார். அதற்குப் பதிலாக உணவு வழங்கலை மூடவும்."
 
-#: apps/listings/services.py:275
+#: apps/listings/services.py:276
 msgid "A listing needs at least one photo."
 msgstr "ஒரு உணவு வழங்கலுக்குக் குறைந்தது ஒரு புகைப்படம் தேவை."
 
@@ -1340,7 +1356,7 @@ msgstr "புகைப்படம் சேர்க்கப்பட்ட�
 msgid "message"
 msgstr "செய்தி"
 
-#: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:71 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
+#: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:72 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
 msgid "Notifications"
 msgstr "அறிவிப்புகள்"
 
@@ -1544,6 +1560,10 @@ msgstr "உலாவிச் சந்தா"
 msgid "browser subscriptions"
 msgstr "உலாவிச் சந்தாக்கள்"
 
+#: apps/notifications/tasks.py:158 templates/emails/confirm_events.html:2 templates/emails/confirm_events.html:4 templates/emails/confirm_events.txt:1 templates/events/confirm.html:2 templates/events/confirm.html:7
+msgid "Confirm your event emails"
+msgstr "நிகழ்வு மின்னஞ்சல்களை உறுதிப்படுத்தவும்"
+
 #: apps/organisations/admin.py:24 apps/organisations/models.py:17
 msgid "organisation name"
 msgstr "நிறுவனத்தின் பெயர்"
@@ -1564,7 +1584,7 @@ msgstr "தேர்ந்தெடுத்த நிறுவனங்கள�
 msgid "Reject the selected organisations (write the reason on each first)"
 msgstr "தேர்ந்தெடுத்த நிறுவனங்களை நிராகரிக்கவும் (முதலில் ஒவ்வொன்றுக்கும் காரணத்தை எழுதவும்)"
 
-#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:62 templates/organisations/list.html:9
+#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:63 templates/organisations/list.html:9
 msgid "Organisations"
 msgstr "நிறுவனங்கள்"
 
@@ -1728,7 +1748,7 @@ msgstr "எங்களைப் பற்றி"
 msgid "Share something"
 msgstr "ஏதாவது பகிரவும்"
 
-#: apps/pages/help.py:80 apps/pages/tours.py:66 templates/dashboard/home.html:123 templates/partials/header.html:31 templates/requests/list.html:2 templates/requests/list.html:8
+#: apps/pages/help.py:80 apps/pages/tours.py:67 templates/dashboard/home.html:123 templates/partials/header.html:31 templates/requests/list.html:2 templates/requests/list.html:8
 msgid "Requests"
 msgstr "கோரிக்கைகள்"
 
@@ -1736,7 +1756,7 @@ msgstr "கோரிக்கைகள்"
 msgid "Settings"
 msgstr "அமைப்புகள்"
 
-#: apps/pages/help.py:83 templates/accounts/settings.html:68 templates/pages/privacy.html:40 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: apps/pages/help.py:83 templates/accounts/settings.html:68 templates/pages/privacy.html:41 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "தனியுரிமையும் உங்கள் தரவும்"
 
@@ -1840,7 +1860,7 @@ msgstr "எதைக் காட்ட வேண்டும்"
 msgid "Switch between everything, food and essentials."
 msgstr "அனைத்தும், உணவு, அத்தியாவசியப் பொருட்கள் என மாற்றுங்கள்."
 
-#: apps/pages/tours.py:34 apps/pages/tours.py:53 apps/pages/tours.py:61 templates/listings/find_food.html:23
+#: apps/pages/tours.py:34 apps/pages/tours.py:53 apps/pages/tours.py:62 templates/listings/find_food.html:23
 msgid "Filters"
 msgstr "வடிகட்டிகள்"
 
@@ -1928,176 +1948,180 @@ msgstr "எப்போது வேண்டுமானாலும் தள�
 msgid "Show events in one district or of one type."
 msgstr "ஒரு மாவட்டம் அல்லது வகையின் நிகழ்வுகளை மட்டும் காணுங்கள்."
 
-#: apps/pages/tours.py:54
+#: apps/pages/tours.py:54 apps/pages/tours.py:56
 msgid "Event emails"
 msgstr "நிகழ்வு மின்னஞ்சல்கள்"
 
 #: apps/pages/tours.py:54
-msgid "Get one email when a new event is published."
-msgstr "புதிய நிகழ்வு வெளியாகும்போது ஒரு மின்னஞ்சல் பெறுங்கள்."
+msgid "Confirm your address once, then get an email for each new event."
+msgstr "உங்கள் முகவரியை ஒருமுறை உறுதிப்படுத்துங்கள்; பின்னர் ஒவ்வொரு புதிய நிகழ்வுக்கும் மின்னஞ்சல் வரும்."
 
 #: apps/pages/tours.py:56
+msgid "Press the button to start getting them."
+msgstr "அவற்றைப் பெறத் தொடங்க பொத்தானை அழுத்தவும்."
+
+#: apps/pages/tours.py:57
 msgid "When and where"
 msgstr "எப்போது, எங்கே"
 
-#: apps/pages/tours.py:56
+#: apps/pages/tours.py:57
 msgid "The time, the place and how many places are left."
 msgstr "நேரம், இடம், மீதமுள்ள இடங்கள்."
 
-#: apps/pages/tours.py:57 apps/pages/tours.py:58
+#: apps/pages/tours.py:58 apps/pages/tours.py:59
 msgid "Your event"
 msgstr "உங்கள் நிகழ்வு"
 
-#: apps/pages/tours.py:57
+#: apps/pages/tours.py:58
 msgid "Fill this in and publish. People can join at once."
 msgstr "இதை நிரப்பி வெளியிடுங்கள். மக்கள் உடனே இணையலாம்."
 
-#: apps/pages/tours.py:58
+#: apps/pages/tours.py:59
 msgid "Change the details. You can also cancel the event."
 msgstr "விவரங்களை மாற்றுங்கள். நிகழ்வை ரத்து செய்யவும் முடியும்."
 
-#: apps/pages/tours.py:59 templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:49
+#: apps/pages/tours.py:60 templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:49
 msgid "Who is coming"
 msgstr "யார் வருகிறார்கள்"
 
-#: apps/pages/tours.py:59
+#: apps/pages/tours.py:60
 msgid "Everyone who joined your event."
 msgstr "உங்கள் நிகழ்வில் இணைந்த அனைவரும்."
 
-#: apps/pages/tours.py:61
+#: apps/pages/tours.py:62
 msgid "Search by name or choose a district."
 msgstr "பெயரால் தேடுங்கள், அல்லது மாவட்டத்தைத் தேர்ந்தெடுங்கள்."
 
-#: apps/pages/tours.py:62
+#: apps/pages/tours.py:63
 msgid "Open one to see its work and its events."
 msgstr "அதன் பணியையும் நிகழ்வுகளையும் காண ஒன்றைத் திறங்கள்."
 
-#: apps/pages/tours.py:64
+#: apps/pages/tours.py:65
 msgid "The organisation"
 msgstr "நிறுவனம்"
 
-#: apps/pages/tours.py:64
+#: apps/pages/tours.py:65
 msgid "Its work and its upcoming events are here."
 msgstr "அதன் பணியும் வரவிருக்கும் நிகழ்வுகளும் இங்கே உள்ளன."
 
-#: apps/pages/tours.py:65 apps/ratings/apps.py:8 templates/accounts/_ratings.html:2
+#: apps/pages/tours.py:66 apps/ratings/apps.py:8 templates/accounts/_ratings.html:2
 msgid "Ratings"
 msgstr "மதிப்பீடுகள்"
 
-#: apps/pages/tours.py:65
+#: apps/pages/tours.py:66
 msgid "Stars given after completed handovers."
 msgstr "நிறைவடைந்த ஒப்படைப்புகளுக்குப் பின் வழங்கப்பட்ட நட்சத்திரங்கள்."
 
-#: apps/pages/tours.py:66
+#: apps/pages/tours.py:67
 msgid "Switch between the groups of requests."
 msgstr "கோரிக்கைக் குழுக்களுக்கிடையே மாறுங்கள்."
 
-#: apps/pages/tours.py:68 templates/requests/detail.html:18
+#: apps/pages/tours.py:69 templates/requests/detail.html:18
 msgid "Progress"
 msgstr "முன்னேற்றம்"
 
-#: apps/pages/tours.py:68
+#: apps/pages/tours.py:69
 msgid "Where this request stands, from asking to done."
 msgstr "கேட்பது முதல் நிறைவு வரை இந்தக் கோரிக்கையின் நிலை."
 
-#: apps/pages/tours.py:69 templates/requests/detail.html:27
+#: apps/pages/tours.py:70 templates/requests/detail.html:27
 msgid "What next"
 msgstr "அடுத்து என்ன"
 
-#: apps/pages/tours.py:69
+#: apps/pages/tours.py:70
 msgid "The buttons you can use now."
 msgstr "இப்போது நீங்கள் பயன்படுத்தக்கூடிய பொத்தான்கள்."
 
-#: apps/pages/tours.py:71
+#: apps/pages/tours.py:72
 msgid "News about your requests, listings and alerts."
 msgstr "உங்கள் கோரிக்கைகள், வழங்கல்கள், எச்சரிக்கைகள் பற்றிய செய்திகள்."
 
-#: apps/pages/tours.py:73
+#: apps/pages/tours.py:74
 msgid "Your name, phone, district, language and photo."
 msgstr "உங்கள் பெயர், தொலைபேசி, மாவட்டம், மொழி, புகைப்படம்."
 
-#: apps/pages/tours.py:74 templates/accounts/settings.html:26
+#: apps/pages/tours.py:75 templates/accounts/settings.html:26
 msgid "Food alerts"
 msgstr "உணவு எச்சரிக்கைகள்"
 
-#: apps/pages/tours.py:74
+#: apps/pages/tours.py:75
 msgid "Choose which districts and kinds you want to hear about."
 msgstr "எந்த மாவட்டங்கள், வகைகள் பற்றி அறிய வேண்டும் எனத் தேர்ந்தெடுங்கள்."
 
-#: apps/pages/tours.py:75 apps/privacy/models.py:18 templates/accounts/settings.html:45
+#: apps/pages/tours.py:76 apps/privacy/models.py:18 templates/accounts/settings.html:45
 msgid "Browser notifications"
 msgstr "உலாவி அறிவிப்புகள்"
 
-#: apps/pages/tours.py:75
+#: apps/pages/tours.py:76
 msgid "Get alerts even when the site is closed."
 msgstr "தளம் மூடியிருந்தாலும் எச்சரிக்கைகளைப் பெறுங்கள்."
 
-#: apps/pages/tours.py:78
+#: apps/pages/tours.py:79
 msgid "Your choices"
 msgstr "உங்கள் தேர்வுகள்"
 
-#: apps/pages/tours.py:78
+#: apps/pages/tours.py:79
 msgid "Agree or change your mind at any time."
 msgstr "எப்போது வேண்டுமானாலும் ஒப்புக்கொள்ளலாம் அல்லது மனதை மாற்றலாம்."
 
-#: apps/pages/tours.py:79 templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:47 templates/privacy/home.html:49
+#: apps/pages/tours.py:80 templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:47 templates/privacy/home.html:49
 msgid "Delete my account"
 msgstr "எனது கணக்கை நீக்கவும்"
 
-#: apps/pages/tours.py:79
+#: apps/pages/tours.py:80
 msgid "Leave for good. We ask you to confirm first."
 msgstr "நிரந்தரமாக வெளியேறுங்கள். முதலில் உறுதிப்படுத்தக் கேட்போம்."
 
-#: apps/pages/tours.py:81 templates/dashboard/home.html:125 templates/feedback/home.html:9
+#: apps/pages/tours.py:82 templates/dashboard/home.html:125 templates/feedback/home.html:9
 msgid "Feedback to the admin"
 msgstr "நிர்வாகிக்குக் கருத்து"
 
-#: apps/pages/tours.py:81
+#: apps/pages/tours.py:82
 msgid "Say what works and what does not."
 msgstr "எது வேலை செய்கிறது, எது இல்லை என்று சொல்லுங்கள்."
 
-#: apps/pages/tours.py:85
+#: apps/pages/tours.py:86
 msgid "This page"
 msgstr "இந்தப் பக்கம்"
 
-#: apps/pages/tours.py:85
+#: apps/pages/tours.py:86
 msgid "Fill in what is asked here. If you get stuck, use Help."
 msgstr "இங்கே கேட்பதை நிரப்புங்கள். சிக்கல் இருந்தால் உதவியைப் பயன்படுத்துங்கள்."
 
-#: apps/pages/tours.py:86 templates/partials/footer.html:14 templates/partials/help_button.html:2
+#: apps/pages/tours.py:87 templates/partials/footer.html:14 templates/partials/help_button.html:2
 msgid "Help"
 msgstr "உதவி"
 
-#: apps/pages/tours.py:86
+#: apps/pages/tours.py:87
 msgid "The Help button is on every page."
 msgstr "உதவி பொத்தான் ஒவ்வொரு பக்கத்திலும் உள்ளது."
 
-#: apps/pages/tours.py:92 templates/events/list.html:43 templates/notifications/list.html:31 templates/requests/list.html:18
+#: apps/pages/tours.py:93 templates/events/list.html:43 templates/notifications/list.html:31 templates/requests/list.html:18
 msgid "Next"
 msgstr "அடுத்து"
 
-#: apps/pages/tours.py:93
+#: apps/pages/tours.py:94
 msgid "Back"
 msgstr "பின்செல்"
 
-#: apps/pages/tours.py:94
+#: apps/pages/tours.py:95
 msgid "Done"
 msgstr "முடிந்தது"
 
-#: apps/pages/tours.py:95
+#: apps/pages/tours.py:96
 msgid "Skip the tour"
 msgstr "சுற்றுப்பயணத்தைத் தவிர்க்கவும்"
 
-#: apps/pages/tours.py:96
+#: apps/pages/tours.py:97
 #, python-brace-format
 msgid "Step {n} of {total}"
 msgstr "{total} இல் படி {n}"
 
-#: apps/pages/views.py:92
+#: apps/pages/views.py:95
 msgid "Write a little more so we can help."
 msgstr "நாங்கள் உதவ இன்னும் சிறிது எழுதவும்."
 
-#: apps/pages/views.py:97
+#: apps/pages/views.py:100
 msgid "Thank you. Your message reached the admin, who replies by email."
 msgstr "நன்றி. உங்கள் செய்தி நிர்வாகியை அடைந்தது; அவர் மின்னஞ்சல் மூலம் பதிலளிப்பார்."
 
@@ -2289,7 +2313,7 @@ msgstr "என்ன தவறு என்று எங்களிடம் �
 msgid "You cannot report yourself."
 msgstr "உங்களைப் பற்றியே புகாரளிக்க முடியாது."
 
-#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:128
+#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:130
 msgid "That is not a valid status."
 msgstr "அது சரியான நிலை அல்ல."
 
@@ -2379,27 +2403,27 @@ msgstr "கோரிய நாள்"
 msgid "food requests"
 msgstr "உணவுக் கோரிக்கைகள்"
 
-#: apps/requests/services.py:45 templates/listings/_request_panel.html:52
+#: apps/requests/services.py:47 templates/listings/_request_panel.html:52
 msgid "Only recipients and approved NGOs can request food."
 msgstr "பெறுநர்களும் அங்கீகரிக்கப்பட்ட அரச சார்பற்ற நிறுவனங்களும் மட்டுமே உணவைக் கோர முடியும்."
 
-#: apps/requests/services.py:51
+#: apps/requests/services.py:53
 msgid "You cannot request your own food."
 msgstr "உங்கள் சொந்த உணவைக் கோர முடியாது."
 
-#: apps/requests/services.py:54 apps/requests/services.py:62
+#: apps/requests/services.py:56 apps/requests/services.py:64
 msgid "You already have an open request for this food."
 msgstr "இந்த உணவுக்கு ஏற்கனவே உங்களிடம் ஒரு திறந்த கோரிக்கை உள்ளது."
 
-#: apps/requests/services.py:114
+#: apps/requests/services.py:116
 msgid "Please give a reason for declining."
 msgstr "நிராகரிப்பதற்கான காரணத்தைக் கொடுக்கவும்."
 
-#: apps/requests/services.py:118
+#: apps/requests/services.py:120
 msgid "Only the donor can answer this request."
 msgstr "இந்தக் கோரிக்கைக்கு நன்கொடையாளர் மட்டுமே பதிலளிக்க முடியும்."
 
-#: apps/requests/services.py:153
+#: apps/requests/services.py:155
 msgid "The donor closed this listing."
 msgstr "நன்கொடையாளர் இந்த உணவு வழங்கலை மூடினார்."
 
@@ -2728,7 +2752,7 @@ msgstr "உங்கள் நிறுவனம் நிர்வாகிய�
 msgid "Your organisation was not approved. Reason: %(reason)s"
 msgstr "உங்கள் நிறுவனம் அங்கீகரிக்கப்படவில்லை. காரணம்: %(reason)s"
 
-#: templates/dashboard/home.html:24 templates/pages/privacy.html:44
+#: templates/dashboard/home.html:24 templates/pages/privacy.html:45
 msgid "Contact the admin"
 msgstr "நிர்வாகியைத் தொடர்பு கொள்ளவும்"
 
@@ -2829,6 +2853,23 @@ msgstr "அமைப்புகளும் எச்சரிக்கைக�
 msgid "My public profile"
 msgstr "எனது பொது சுயவிவரம்"
 
+#: templates/emails/confirm_events.html:5 templates/emails/confirm_events.txt:3
+msgid "Someone, we hope you, asked for an email from Sharing Excess when an NGO publishes a new event."
+msgstr "ஒரு அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது Sharing Excess இலிருந்து மின்னஞ்சல் பெற ஒருவர் (நீங்கள் என நம்புகிறோம்) கேட்டுள்ளார்."
+
+#: templates/emails/confirm_events.html:6
+msgid "Confirm my email"
+msgstr "எனது மின்னஞ்சலை உறுதிப்படுத்தவும்"
+
+#: templates/emails/confirm_events.html:8 templates/emails/confirm_events.txt:9
+#, python-format
+msgid "The link works for %(days)s days. If you did not ask for this, ignore this email and nothing more will be sent."
+msgstr "இணைப்பு %(days)s நாட்களுக்குச் செல்லுபடியாகும். நீங்கள் இதைக் கேட்கவில்லை என்றால், இந்த மின்னஞ்சலைப் புறக்கணிக்கவும்; வேறு எதுவும் அனுப்பப்படாது."
+
+#: templates/emails/confirm_events.txt:5
+msgid "Open this link and press Confirm:"
+msgstr "இந்த இணைப்பைத் திறந்து உறுதிப்படுத்தவும் என்பதை அழுத்தவும்:"
+
 #: templates/emails/digest.html:3 templates/emails/digest.txt:1
 #, python-format
 msgid "Thank you, %(name)s"
@@ -2884,6 +2925,19 @@ msgstr "மின்னஞ்சல்"
 #: templates/events/attendees.html:18
 msgid "Nobody has joined yet."
 msgstr "இன்னும் யாரும் இணையவில்லை."
+
+#: templates/events/confirm.html:15
+#, python-format
+msgid "Send an email to %(email)s when an NGO publishes a new event?"
+msgstr "ஒரு அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது %(email)s க்கு மின்னஞ்சல் அனுப்பவா?"
+
+#: templates/events/confirm.html:16
+msgid "Confirm"
+msgstr "உறுதிப்படுத்தவும்"
+
+#: templates/events/confirm.html:17
+msgid "If you did not ask for this, close this page. Nothing will be sent."
+msgstr "நீங்கள் இதைக் கேட்கவில்லை என்றால், இந்தப் பக்கத்தை மூடவும். எதுவும் அனுப்பப்படாது."
 
 #: templates/events/detail.html:21
 msgid "Finished"
@@ -3052,8 +3106,8 @@ msgid "Get event emails"
 msgstr "நிகழ்வு மின்னஞ்சல்களைப் பெறவும்"
 
 #: templates/events/list.html:54
-msgid "One email when an NGO publishes a new event. Unsubscribe any time."
-msgstr "அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது ஒரு மின்னஞ்சல். எப்போது வேண்டுமானாலும் விலகலாம்."
+msgid "One email when an NGO publishes a new event. We first send a link to confirm your address. Unsubscribe any time."
+msgstr "ஒரு அரச சார்பற்ற நிறுவனம் புதிய நிகழ்வை வெளியிடும்போது ஒரு மின்னஞ்சல். முதலில் உங்கள் முகவரியை உறுதிப்படுத்த ஓர் இணைப்பை அனுப்புவோம். எப்போது வேண்டுமானாலும் விலகலாம்."
 
 #: templates/events/list.html:56
 msgid "you@example.com"
@@ -4041,7 +4095,6 @@ msgid "Your profile photo, if you add one, is shown with your name wherever your
 msgstr "நீங்கள் சுயவிவரப் புகைப்படம் சேர்த்தால், உங்கள் பெயர் தோன்றும் எல்லா இடங்களிலும் அது உங்கள் பெயருடன் காட்டப்படும்."
 
 #: templates/pages/privacy.html:20
-#| msgid "A recipient's public profile shows other people only the first name, role, date joined and rating score. The recipient, the admin and a donor they have asked for food see the whole profile."
 msgid "A recipient's public profile shows other people only the first name, role, date joined and rating score, with no photo. The recipient, the admin and a donor they have asked for food see the whole profile."
 msgstr "பெறுநரின் பொதுச் சுயவிவரத்தில் மற்றவர்களுக்கு முதல் பெயர், பங்கு, இணைந்த நாள், மதிப்பீட்டுப் புள்ளி ஆகியவை மட்டுமே தெரியும்; புகைப்படம் காட்டப்படாது. அந்தப் பெறுநரும் நிர்வாகியும் அவர் உணவு கேட்ட நன்கொடையாளரும் முழுச் சுயவிவரத்தையும் காண்பார்கள்."
 
@@ -4078,38 +4131,42 @@ msgid "Your data download: 48 hours, then the file is deleted."
 msgstr "உங்கள் தரவுப் பதிவிறக்கம்: 48 மணி நேரம், பின்னர் கோப்பு நீக்கப்படும்."
 
 #: templates/pages/privacy.html:31
+msgid "Event email addresses: until you unsubscribe. An address that is not confirmed is removed after 7 days."
+msgstr "நிகழ்வு மின்னஞ்சல் முகவரிகள்: நீங்கள் விலகும் வரை. உறுதிப்படுத்தப்படாத முகவரி 7 நாட்களுக்குப் பிறகு நீக்கப்படும்."
+
+#: templates/pages/privacy.html:32
 msgid "Your account: until you delete it."
 msgstr "உங்கள் கணக்கு: நீங்கள் நீக்கும் வரை."
 
-#: templates/pages/privacy.html:33
+#: templates/pages/privacy.html:34
 msgid "Your rights"
 msgstr "உங்கள் உரிமைகள்"
 
-#: templates/pages/privacy.html:35
+#: templates/pages/privacy.html:36
 msgid "Correct: change your name, phone, district and photo in your settings at any time."
 msgstr "திருத்துதல்: உங்கள் பெயர், தொலைபேசி, மாவட்டம், படம் ஆகியவற்றை எப்போது வேண்டுமானாலும் அமைப்புகளில் மாற்றலாம்."
 
-#: templates/pages/privacy.html:36
+#: templates/pages/privacy.html:37
 msgid "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once."
 msgstr "தேர்வு: மின்னஞ்சல் அறிவிப்புகள், உலாவி அறிவிப்புகள், உங்கள் இருப்பிடப் பயன்பாடு ஆகியவற்றுக்கு ஒப்புதல் தரலாம் அல்லது திரும்பப் பெறலாம். திரும்பப் பெற்றவுடன் நடைமுறைக்கு வரும்."
 
-#: templates/pages/privacy.html:37
+#: templates/pages/privacy.html:38
 msgid "Download: get everything we hold about you as a file, usually within a minute."
 msgstr "பதிவிறக்கம்: உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் ஒரு கோப்பாக, பொதுவாக ஒரு நிமிடத்துக்குள் பெறுங்கள்."
 
-#: templates/pages/privacy.html:38
+#: templates/pages/privacy.html:39
 msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."
 msgstr "நீக்குதல்: உங்கள் கணக்கை அகற்றுங்கள். திறந்த ஒப்படைப்புகள் முதலில் முடிக்கப்படும். உங்கள் மதிப்பீடுகளும் புகார்களும் மற்றவர்களின் பதிவுக்காக இருக்கும், ஆனால் உங்கள் பெயருக்குப் பதிலாக “நீக்கப்பட்ட உறுப்பினர்” எனக் காட்டப்படும்."
 
-#: templates/pages/privacy.html:41
+#: templates/pages/privacy.html:42
 msgid "Sign in and open Settings, then “Privacy and your data”."
 msgstr "உள்நுழைந்து அமைப்புகளைத் திறந்து, “தனியுரிமையும் உங்கள் தரவும்” என்பதைத் தேர்ந்தெடுக்கவும்."
 
-#: templates/pages/privacy.html:42
+#: templates/pages/privacy.html:43
 msgid "Cookies"
 msgstr "குக்கீகள்"
 
-#: templates/pages/privacy.html:43
+#: templates/pages/privacy.html:44
 msgid "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies."
 msgstr "தளத்துக்குத் தேவையான குக்கீகளை மட்டுமே பயன்படுத்துகிறோம்: உங்களை உள்நுழைந்த நிலையில் வைக்க, படிவங்களைப் பாதுகாக்க, உங்கள் மொழியையும் தோற்றத்தையும் நினைவில் வைக்க. கண்காணிப்பு அல்லது விளம்பரக் குக்கீகள் இல்லை."
 
@@ -4744,10 +4801,6 @@ msgstr "இந்தக் கணக்கு செயலில் இல்ல
 #, python-format
 msgid "We've sent a code to %(recipient)s. The code expires shortly, so please enter it soon."
 msgstr "%(recipient)s க்கு ஒரு குறியீட்டை அனுப்பியுள்ளோம். அது விரைவில் காலாவதியாகும், எனவே உடனே உள்ளிடவும்."
-
-#: allauth
-msgid "Confirm"
-msgstr "உறுதிப்படுத்தவும்"
 
 #: allauth
 msgid "Request new code"
