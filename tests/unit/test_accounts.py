@@ -11,7 +11,7 @@ from apps.organisations.models import NgoProfile
 pytestmark = pytest.mark.django_db
 
 
-def signup(client, kandy, **overrides):
+def signup(client, kandy, lang="en", **overrides):
     data = {
         "name": "Nimali Perera",
         "email": "nimali@example.com",
@@ -22,7 +22,7 @@ def signup(client, kandy, **overrides):
         "org_name": "",
     }
     data.update(overrides)
-    return client.post("/en/accounts/signup/", data)
+    return client.post(f"/{lang}/accounts/signup/", data)
 
 
 def emailed_code() -> str:
@@ -149,3 +149,30 @@ def test_names_come_from_the_single_name_field(make_user):
     user = make_user(email="names@e2e.example.test", name="Nimal Perera")
     assert user.get_full_name() == "Nimal Perera"
     assert user.get_short_name() == "Nimal"
+
+
+GREETING = {
+    "en": "Hello from Sharing Excess!",
+    "si": "Sharing Excess වෙතින් ආයුබෝවන්!",
+    "ta": "Sharing Excess இலிருந்து வணக்கம்!",
+}
+THANKS = {
+    "en": "Thank you for using Sharing Excess!",
+    "si": "Sharing Excess භාවිත කිරීම ගැන ස්තූතියි!",
+    "ta": "Sharing Excess ஐப் பயன்படுத்தியதற்கு நன்றி!",
+}
+
+
+@pytest.mark.parametrize("lang", ["en", "si", "ta"])
+def test_sign_up_emails_name_the_site(client, kandy, settings, lang):
+    settings.SITE_URL = "https://share.example.lk"
+    signup(client, kandy, lang=lang)
+    body = mail.outbox[-1].body
+    assert GREETING[lang] in body and THANKS[lang] in body
+    assert "share.example.lk" in body and "example.com" not in body.replace("nimali@example.com", "")
+
+
+def test_the_already_registered_email_says_which_address(client, kandy, make_user):
+    make_user(email="nimali@example.com")
+    signup(client, kandy)
+    assert "nimali@example.com" in mail.outbox[-1].body

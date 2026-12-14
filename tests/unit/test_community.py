@@ -1,8 +1,11 @@
 """Ratings, reports, NGO approval, events and feedback (v2 rules in docs/rules.md)."""
 
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.validators import validate_email
 from django.utils import timezone
 
 from apps.accounts.models import User
@@ -33,6 +36,7 @@ from apps.reports.models import Report
 from apps.reports.services import file_report, resolve_report
 from apps.requests.models import FoodRequest
 from apps.requests.services import change_status, create_request, respond
+from tests.unit.conftest import photo
 
 pytestmark = pytest.mark.django_db
 S = FoodRequest.Status
@@ -358,3 +362,69 @@ def test_tour_targets_on_the_organisers_event_pages(client, make_ngo, kandy):
             assert "<h1" in page.split("<main", 1)[1]
         else:
             assert 'class="panel' in page.split('class="form', 1)[1].split("</form>", 1)[0]
+
+
+# ---------- a rejected photo changes nothing ----------
+
+
+def event_form(kandy, **extra):
+    start = timezone.localtime(timezone.now() + timedelta(days=2))
+    return {
+        "title": "Rice drive",
+        "type": "food_drive",
+        "district": kandy.pk,
+        "location": "Kandy town hall",
+        "starts_at": start.strftime("%Y-%m-%dT%H:%M"),
+        **extra,
+    }
+
+
+def not_a_photo() -> SimpleUploadedFile:
+    return SimpleUploadedFile("broken.jpg", b"this is not a photo", content_type="image/jpeg")
+
+
+def stored_files(settings) -> list:
+    return [p for p in Path(settings.MEDIA_ROOT).rglob("*") if p.is_file()]
+
+
+def test_a_rejected_photo_publishes_no_event(client, make_ngo, kandy, settings, django_capture_on_commit_callbacks):
+    client.force_login(make_ngo())
+    with django_capture_on_commit_callbacks() as announced:
+        response = client.post("/en/events/new/", event_form(kandy, photos=[photo(), not_a_photo()]))
+    assert response.status_code == 200 and "not a photo we can read" in response.content.decode()
+    assert not CommunityEvent.objects.exists()
+    assert announced == []
+    assert stored_files(settings) == []
+
+
+def test_a_rejected_photo_changes_no_event(client, make_ngo, kandy, settings):
+    ngo = make_ngo()
+    event = create_event(ngo, event_input(kandy))
+    client.force_login(ngo)
+    data = event_form(kandy, title="Changed", photos=[photo(), not_a_photo()])
+    response = client.post(f"/en/events/{event.pk}/edit/", data)
+    assert response.status_code == 200 and "not a photo we can read" in response.content.decode()
+    event.refresh_from_db()
+    assert event.title == "Rice drive" and not event.images.exists()
+    assert stored_files(settings) == []
+
+
+def test_good_photos_are_saved_with_a_new_event(client, make_ngo, kandy):
+    client.force_login(make_ngo())
+    response = client.post("/en/events/new/", event_form(kandy, photos=[photo(), photo("two.png")]))
+    assert response.status_code == 302
+    assert CommunityEvent.objects.get().images.count() == 2
+
+
+def long_email() -> str:
+    """300 characters that pass Django's validator but do not fit the 254-character column."""
+    email = "a" * 64 + "@" + ".".join(["b" * 63] * 3) + "." + "c" * 40 + ".lk"
+    validate_email(email)
+    assert len(email) == 300
+    return email
+
+
+def test_a_too_long_email_is_refused_for_event_emails(client):
+    response = client.post("/en/events/subscribe/", {"email": long_email()}, follow=True)
+    assert "Enter a valid email address." in response.content.decode()
+    assert not EventSubscriber.objects.exists()

@@ -157,10 +157,13 @@ def leave_event(user: User, event_id: int) -> None:
 
 def subscribe(email: str) -> EventSubscriber:
     email = email.strip().lower()
+    invalid = DomainError(_("Enter a valid email address."))
+    if len(email) > EventSubscriber._meta.get_field("email").max_length:  # type: ignore[operator]
+        raise invalid  # the validator allows longer addresses than the column holds
     try:
         validate_email(email)
     except ValidationError:
-        raise DomainError(_("Enter a valid email address.")) from None
+        raise invalid from None
     subscriber, _created = EventSubscriber.objects.get_or_create(email=email)
     return subscriber
 
@@ -179,8 +182,9 @@ def add_images(user: User, event_id: int, uploads: list) -> int:
     if len(taken) + len(uploads) > MAX_EVENT_IMAGES:
         raise DomainError(_("An event can have up to %(count)s photos.") % {"count": MAX_EVENT_IMAGES})
     free = sorted(set(range(1, MAX_EVENT_IMAGES + 1)) - set(taken))
-    for position, upload in zip(free, uploads, strict=False):
-        EventImage.objects.create(event=event, image=to_webp(upload, 1600), position=position)
+    photos = [to_webp(upload, 1600) for upload in uploads]  # read them all before any file is stored
+    for position, photo in zip(free, photos, strict=False):
+        EventImage.objects.create(event=event, image=photo, position=position)
     return len(uploads)
 
 

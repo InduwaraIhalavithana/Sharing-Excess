@@ -30,6 +30,8 @@ def _quantity(value: Any) -> Decimal:
         qty = Decimal(str(value)).quantize(Decimal("0.01"))
     except (InvalidOperation, ValueError):
         raise DomainError(_("Quantity must be a number.")) from None
+    if not qty.is_finite():  # "NaN" parses, but cannot be compared
+        raise DomainError(_("Quantity must be a number."))
     if qty <= 0:
         raise DomainError(_("Ask for more than 0."))
     return qty

@@ -239,6 +239,7 @@ def delete_listing(actor: User, listing_id: int) -> None:
         raise DomainError(_("Someone has already requested this food. Close the listing instead."))
     for image in listing.images.all():  # type: ignore[attr-defined]
         image.image.delete(save=False)
+        image.thumbnail.delete(save=False)
     listing.delete()
 
 
