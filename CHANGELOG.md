@@ -17,6 +17,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- The production image no longer copies `.env`, database dumps, uploads or `.git` into itself (`.dockerignore`).
 - The browser tab shows the SE dragon (it showed the React logo).
 - "Sign in" in the header now leads to the dashboard, not back to the page it was clicked on.
 
