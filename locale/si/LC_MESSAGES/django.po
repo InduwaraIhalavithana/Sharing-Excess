@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 06:55+0530\n"
+"POT-Creation-Date: 2026-12-14 10:11+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -250,11 +250,11 @@ msgstr "සියලු ආහාර වර්ග සඳහා සියල්�
 msgid "Email me new food that matches"
 msgstr "ගැළපෙන නව ආහාර ගැන මට ඊමේල් කරන්න"
 
-#: apps/accounts/views.py:77
+#: apps/accounts/views.py:96
 msgid "Profile saved."
 msgstr "පැතිකඩ සුරැකිණි."
 
-#: apps/accounts/views.py:90
+#: apps/accounts/views.py:109
 msgid "Alert choices saved."
 msgstr "ඇඟවීම් තේරීම් සුරැකිණි."
 
@@ -425,7 +425,7 @@ msgstr "පිළිතුරු දිය යුතු ප්‍රතිචා
 msgid "Messages to handle"
 msgstr "බැලිය යුතු පණිවිඩ"
 
-#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:17
+#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:18
 msgid "Food on offer now"
 msgstr "දැන් ලබා ගත හැකි ආහාර"
 
@@ -811,11 +811,11 @@ msgstr "ඔබගේ වැඩසටහන පළ විය."
 msgid "Only approved NGOs can publish events."
 msgstr "වැඩසටහන් පළ කළ හැක්කේ අනුමත රාජ්‍ය නොවන සංවිධානවලට පමණි."
 
-#: apps/events/views.py:146 apps/listings/views.py:291 apps/requests/views.py:131
+#: apps/events/views.py:146 apps/listings/views.py:289 apps/requests/views.py:131
 msgid "Saved."
 msgstr "සුරැකිණි."
 
-#: apps/events/views.py:157 apps/listings/views.py:329
+#: apps/events/views.py:157 apps/listings/views.py:327
 msgid "Photo removed."
 msgstr "ඡායාරූපය ඉවත් කළා."
 
@@ -1308,31 +1308,31 @@ msgstr "කෙනෙක් දැනටමත් මෙම ආහාර ඉල�
 msgid "A listing needs at least one photo."
 msgstr "ආහාර දීමනාවකට අවම වශයෙන් එක් ඡායාරූපයක් අවශ්‍යයි."
 
-#: apps/listings/views.py:198
+#: apps/listings/views.py:196
 msgid "Too many requests in a short time. Please try again later."
 msgstr "කෙටි කාලයක් තුළ ඉල්ලීම් වැඩියි. කරුණාකර පසුව නැවත උත්සාහ කරන්න."
 
-#: apps/listings/views.py:209
+#: apps/listings/views.py:207
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr "ඔබ වෙනුවෙන් වෙන් කර ඇත. දායකයාට දැනුම් දී ඇති අතර ඉක්මනින් පිළිතුරු ලැබෙනු ඇත."
 
-#: apps/listings/views.py:220 apps/requests/views.py:121
+#: apps/listings/views.py:218 apps/requests/views.py:121
 msgid "Request cancelled. The food is back on offer."
 msgstr "ඉල්ලීම අවලංගු කළා. ආහාර නැවත ලබා ගත හැක."
 
-#: apps/listings/views.py:258
+#: apps/listings/views.py:256
 msgid "Your food is live. People nearby can request it now."
 msgstr "ඔබගේ ආහාර දැන් පළ වී ඇත. අසල සිටින අයට දැන් එය ඉල්ලිය හැක."
 
-#: apps/listings/views.py:302
+#: apps/listings/views.py:300
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr "ආහාර දීමනාව වසා දැමිණි. පිළිතුරු නොදුන් ඉල්ලීම් ප්‍රතික්ෂේප විය; පිළිගත් ඒවා ඉදිරියට යයි."
 
-#: apps/listings/views.py:315
+#: apps/listings/views.py:313
 msgid "Choose a photo first."
 msgstr "පළමුව ඡායාරූපයක් තෝරන්න."
 
-#: apps/listings/views.py:317
+#: apps/listings/views.py:315
 msgid "Photo added."
 msgstr "ඡායාරූපය එක් කළා."
 
@@ -1736,7 +1736,7 @@ msgstr "ඉල්ලීම්"
 msgid "Settings"
 msgstr "සැකසුම්"
 
-#: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: apps/pages/help.py:83 templates/accounts/settings.html:68 templates/pages/privacy.html:40 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr "පෞද්ගලිකත්වය සහ ඔබගේ දත්ත"
 
@@ -1985,8 +1985,8 @@ msgid "Ratings"
 msgstr "ඇගයීම්"
 
 #: apps/pages/tours.py:65
-msgid "What people said after a completed handover."
-msgstr "සම්පූර්ණ වූ භාරදීමකින් පසු අය පැවසූ දේ."
+msgid "Stars given after completed handovers."
+msgstr "සම්පූර්ණ වූ භාරදීම්වලින් පසු ලැබුණු තරු."
 
 #: apps/pages/tours.py:66
 msgid "Switch between the groups of requests."
@@ -2024,7 +2024,7 @@ msgstr "ආහාර ඇඟවීම්"
 msgid "Choose which districts and kinds you want to hear about."
 msgstr "ඔබට දැනගැනීමට අවශ්‍ය දිස්ත්‍රික්ක සහ වර්ග තෝරන්න."
 
-#: apps/pages/tours.py:75 apps/privacy/models.py:18 templates/accounts/settings.html:44
+#: apps/pages/tours.py:75 apps/privacy/models.py:18 templates/accounts/settings.html:45
 msgid "Browser notifications"
 msgstr "බ්‍රවුසර දැනුම්දීම්"
 
@@ -2169,15 +2169,15 @@ msgstr "අනෙක් පුද්ගලයා තම ගිණුම මක�
 msgid "Your choice is saved."
 msgstr "ඔබගේ තේරීම සුරැකිණි."
 
-#: apps/privacy/views.py:53
+#: apps/privacy/views.py:63
 msgid "Your file is being prepared. You will get a notification when it is ready, usually within a minute."
 msgstr "ඔබගේ ගොනුව සකස් වෙමින් පවතී. එය සූදානම් වූ විට, සාමාන්‍යයෙන් මිනිත්තුවක් ඇතුළත, ඔබට දැනුම්දීමක් ලැබේ."
 
-#: apps/privacy/views.py:81
+#: apps/privacy/views.py:91
 msgid "Type your email address exactly to confirm."
 msgstr "තහවුරු කිරීමට ඔබගේ ඊමේල් ලිපිනය නිවැරදිව ටයිප් කරන්න."
 
-#: apps/privacy/views.py:89
+#: apps/privacy/views.py:99
 msgid "Your account and personal data have been deleted."
 msgstr "ඔබගේ ගිණුම සහ පුද්ගලික දත්ත මකා දමා ඇත."
 
@@ -2476,12 +2476,12 @@ msgstr "තවම ඇගයීම් නැත. සම්පූර්ණ කළ 
 msgid "%(name)s on Sharing Excess."
 msgstr "Sharing Excess හි %(name)s."
 
-#: templates/accounts/profile.html:13
+#: templates/accounts/profile.html:14
 #, python-format
 msgid "member since %(since)s %(year)s"
 msgstr "%(year)s %(since)s සිට සාමාජික"
 
-#: templates/accounts/profile.html:21 templates/pages/home.html:66
+#: templates/accounts/profile.html:22 templates/pages/home.html:66
 msgid "Nothing on offer right now."
 msgstr "දැනට කිසිවක් ලබා ගත නොහැක."
 
@@ -2510,46 +2510,50 @@ msgid "Notifications are blocked for this site in your browser settings."
 msgstr "ඔබගේ බ්‍රවුසර සැකසුම්වල මෙම වෙබ් අඩවියට දැනුම්දීම් අවහිර කර ඇත."
 
 #: templates/accounts/settings.html:43
+msgid "Notifications could not be turned on in this browser."
+msgstr "මෙම බ්‍රවුසරයේ දැනුම්දීම් ක්‍රියාත්මක කළ නොහැකි විය."
+
+#: templates/accounts/settings.html:44
 msgid "This browser cannot show notifications. On iPhone, add the site to your home screen first."
 msgstr "මෙම බ්‍රවුසරයට දැනුම්දීම් පෙන්විය නොහැක. iPhone හි, පළමුව වෙබ් අඩවිය ඔබගේ මුල් තිරයට එක් කරන්න."
 
-#: templates/accounts/settings.html:45
+#: templates/accounts/settings.html:46
 msgid "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately."
 msgstr "වෙබ් අඩවිය වසා ඇති විටද මෙම උපාංගයේ ඔබගේ දැනුම්දීම් ලබාගන්න. සෑම දුරකථනයක්ම හෝ පරිගණකයක්ම වෙන වෙනම සක්‍රිය කළ යුතුය."
 
-#: templates/accounts/settings.html:53
+#: templates/accounts/settings.html:54
 msgid "Sign-in and security"
 msgstr "පිවිසුම සහ ආරක්ෂාව"
 
-#: templates/accounts/settings.html:54 templates/partials/header.html:36
+#: templates/accounts/settings.html:55 templates/partials/header.html:36
 msgid "Change password"
 msgstr "මුරපදය වෙනස් කරන්න"
 
-#: templates/accounts/settings.html:55 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:37
+#: templates/accounts/settings.html:56 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:37
 msgid "Email address"
 msgstr "ඊමේල් ලිපිනය"
 
-#: templates/accounts/settings.html:58
+#: templates/accounts/settings.html:59
 msgid "Look"
 msgstr "පෙනුම"
 
-#: templates/accounts/settings.html:59
+#: templates/accounts/settings.html:60
 msgid "Language and light or dark theme are at the top of every page and are remembered on this device."
 msgstr "භාෂාව සහ ආලෝක හෝ අඳුරු තේමාව සෑම පිටුවකම ඉහළින් ඇති අතර මෙම උපාංගයේ මතක තබා ගනී."
 
-#: templates/accounts/settings.html:60
+#: templates/accounts/settings.html:61
 msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
 msgstr "අඩු දත්ත ප්‍රකාරය ඔබ ඉල්ලන තුරු ඡායාරූප සහ සිතියම් සඟවා, ඔබගේ දුරකථනයේම අකුරු භාවිත කරයි. එය මෙම උපාංගයේ මතක තබා ගනී."
 
-#: templates/accounts/settings.html:62 templates/dashboard/home.html:127
+#: templates/accounts/settings.html:63 templates/dashboard/home.html:127
 msgid "Show the tour again"
 msgstr "සංචාරය නැවත පෙන්වන්න"
 
-#: templates/accounts/settings.html:65
+#: templates/accounts/settings.html:66
 msgid "Your data"
 msgstr "ඔබගේ දත්ත"
 
-#: templates/accounts/settings.html:66
+#: templates/accounts/settings.html:67
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr "ඔබ එකඟ වූ දේ බලන්න, අප සතු ඔබ පිළිබඳ සියලු දත්ත බාගන්න, නැතහොත් ඔබගේ ගිණුම මකන්න."
 
@@ -2643,7 +2647,6 @@ msgstr "වසන්න"
 
 #: templates/admin/submit_line.html:64
 #, python-format
-#| msgid "Cannot delete %(name)s"
 msgid "Delete %(name)s"
 msgstr "%(name)s මකන්න"
 
@@ -2725,7 +2728,7 @@ msgstr "ඔබගේ සංවිධානය පරිපාලක අනුම
 msgid "Your organisation was not approved. Reason: %(reason)s"
 msgstr "ඔබගේ සංවිධානය අනුමත නොකෙරිණි. හේතුව: %(reason)s"
 
-#: templates/dashboard/home.html:24 templates/pages/privacy.html:43
+#: templates/dashboard/home.html:24 templates/pages/privacy.html:44
 msgid "Contact the admin"
 msgstr "පරිපාලක අමතන්න"
 
@@ -4038,70 +4041,75 @@ msgid "Your profile photo, if you add one, is shown with your name wherever your
 msgstr "ඔබ පැතිකඩ ඡායාරූපයක් එක් කළහොත්, ඔබගේ නම පෙන්වන සෑම තැනකම එය ඔබගේ නම සමඟ පෙන්වයි."
 
 #: templates/pages/privacy.html:20
+#| msgid "A recipient's public profile shows other people only the first name, role, date joined and rating score. The recipient, the admin and a donor they have asked for food see the whole profile."
+msgid "A recipient's public profile shows other people only the first name, role, date joined and rating score, with no photo. The recipient, the admin and a donor they have asked for food see the whole profile."
+msgstr "ලබන්නෙකුගේ පොදු පැතිකඩ අනෙක් අයට පෙන්වන්නේ මුල් නම, භූමිකාව, එක් වූ දිනය සහ ඇගයීම් ලකුණු පමණි; ඡායාරූපයක් නොපෙන්වයි. එම ලබන්නාට, පරිපාලකට සහ ඔවුන් ආහාර ඉල්ලා ඇති දායකයාට සම්පූර්ණ පැතිකඩ පෙනේ."
+
+#: templates/pages/privacy.html:21
 msgid "A donor's exact pickup address and phone number, and a recipient's phone number and email, are shared only between the two people in an accepted request."
 msgstr "දායකයාගේ නිශ්චිත ගැනීමේ ලිපිනය සහ දුරකථන අංකය, සහ ලබන්නාගේ දුරකථන අංකය සහ ඊමේල් බෙදාගන්නේ පිළිගත් ඉල්ලීමක දෙදෙනා අතර පමණි."
 
-#: templates/pages/privacy.html:21
+#: templates/pages/privacy.html:22
 msgid "The admin sees accounts and records to approve NGOs, handle reports and keep the platform safe. Admin actions are logged."
 msgstr "රාජ්‍ය නොවන සංවිධාන අනුමත කිරීමට, වාර්තා හැසිරවීමට සහ වේදිකාව ආරක්ෂිතව තබා ගැනීමට පරිපාලකට ගිණුම් සහ වාර්තා පෙනේ. පරිපාලක ක්‍රියා සටහන් වේ."
 
-#: templates/pages/privacy.html:22
+#: templates/pages/privacy.html:23
 msgid "We never sell your data or share it with advertisers."
 msgstr "අපි ඔබගේ දත්ත කිසි විටෙක විකුණන්නේ හෝ දැන්වීම්කරුවන් සමඟ බෙදාගන්නේ නැත."
 
-#: templates/pages/privacy.html:24
+#: templates/pages/privacy.html:25
 msgid "How long we keep it"
 msgstr "අප එය තබා ගන්නා කාලය"
 
-#: templates/pages/privacy.html:26
+#: templates/pages/privacy.html:27
 msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered."
 msgstr "ගැනීමේ ලිපින සහ දුරකථන අංක: භාරදීම සම්පූර්ණ වී හෝ දීමනාව තවදුරටත් ලබා නොදෙන විට දින 30කට පසු ඉවත් කෙරේ."
 
-#: templates/pages/privacy.html:27
+#: templates/pages/privacy.html:28
 msgid "Listing photos: removed 90 days after the listing expires or is closed."
 msgstr "දීමනා ඡායාරූප: දීමනාව කල් ඉකුත් වී හෝ වසා දැමූ පසු දින 90කින් ඉවත් කෙරේ."
 
-#: templates/pages/privacy.html:28 templates/privacy/home.html:56
+#: templates/pages/privacy.html:29 templates/privacy/home.html:56
 msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
 msgstr "දැනුම්දීම්: දින 180. සම්බන්ධතා පිටුවෙන් එවූ පණිවිඩ: වසර 1. පරිපාලක ක්‍රියා ලොගය: වසර 2."
 
-#: templates/pages/privacy.html:29 templates/privacy/home.html:57
+#: templates/pages/privacy.html:30 templates/privacy/home.html:57
 msgid "Your data download: 48 hours, then the file is deleted."
 msgstr "ඔබගේ දත්ත බාගැනීම: පැය 48, ඉන්පසු ගොනුව මකා දමයි."
 
-#: templates/pages/privacy.html:30
+#: templates/pages/privacy.html:31
 msgid "Your account: until you delete it."
 msgstr "ඔබගේ ගිණුම: ඔබ එය මකන තුරු."
 
-#: templates/pages/privacy.html:32
+#: templates/pages/privacy.html:33
 msgid "Your rights"
 msgstr "ඔබගේ අයිතිවාසිකම්"
 
-#: templates/pages/privacy.html:34
+#: templates/pages/privacy.html:35
 msgid "Correct: change your name, phone, district and photo in your settings at any time."
 msgstr "නිවැරදි කිරීම: ඔබගේ නම, දුරකථනය, දිස්ත්‍රික්කය සහ ඡායාරූපය ඕනෑම වේලාවක සැකසුම් තුළ වෙනස් කරන්න."
 
-#: templates/pages/privacy.html:35
+#: templates/pages/privacy.html:36
 msgid "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once."
 msgstr "තේරීම: ඊමේල් දැනුම්දීම්, බ්‍රවුසර දැනුම්දීම් සහ ඔබගේ ස්ථානය භාවිතයට එකඟ වන්න හෝ කැමැත්ත ඉවත් කරන්න. ඉවත් කළ විගස එය ක්‍රියාත්මක වේ."
 
-#: templates/pages/privacy.html:36
+#: templates/pages/privacy.html:37
 msgid "Download: get everything we hold about you as a file, usually within a minute."
 msgstr "බාගැනීම: අප සතු ඔබ පිළිබඳ සියල්ල ගොනුවක් ලෙස, සාමාන්‍යයෙන් මිනිත්තුවක් ඇතුළත ලබා ගන්න."
 
-#: templates/pages/privacy.html:37
+#: templates/pages/privacy.html:38
 msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."
 msgstr "මැකීම: ඔබගේ ගිණුම ඉවත් කරන්න. විවෘත භාරදීම් පළමුව අවසන් කෙරේ. ඔබගේ ශ්‍රේණිගත කිරීම් සහ වාර්තා අන් අයගේ වාර්තා සඳහා රැඳේ, නමුත් ඔබගේ නම වෙනුවට “මකා දැමූ සාමාජිකයෙක්” ලෙස පෙන්වයි."
 
-#: templates/pages/privacy.html:40
+#: templates/pages/privacy.html:41
 msgid "Sign in and open Settings, then “Privacy and your data”."
 msgstr "පිවිස සැකසුම් විවෘත කර, “පෞද්ගලිකත්වය සහ ඔබගේ දත්ත” තෝරන්න."
 
-#: templates/pages/privacy.html:41
+#: templates/pages/privacy.html:42
 msgid "Cookies"
 msgstr "කුකීස්"
 
-#: templates/pages/privacy.html:42
+#: templates/pages/privacy.html:43
 msgid "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies."
 msgstr "අපි භාවිත කරන්නේ වෙබ් අඩවියට අවශ්‍ය කුකීස් පමණි: ඔබව පිවිසී තබා ගැනීමට, පෝරම ආරක්ෂා කිරීමට සහ ඔබගේ භාෂාව සහ තේමාව මතක තබා ගැනීමට. ලුහුබැඳීමේ හෝ දැන්වීම් කුකීස් නැත."
 

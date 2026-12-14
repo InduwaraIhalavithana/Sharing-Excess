@@ -17,6 +17,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Fixed
 
+- Deleting an account also clears the contact details and photos of its events, and stops event emails to its
+  verified addresses.
+- A recipient's public profile shows other people only the first name, role, date joined and rating score. The
+  recipient, the admin and a donor they have asked for food see all of it. The privacy page says so.
+- Browser push accepts only the push services of known browsers, both when a browser subscribes and when a message
+  is sent. A refused browser is told, instead of looking switched on.
+- Opening a find link with a location in it no longer records location consent; pressing "Use my location" does.
 - The production image no longer copies `.env`, database dumps, uploads or `.git` into itself (`.dockerignore`).
   CI plants fake ones, builds the image and fails if any of them is inside.
 - Behind nginx every visitor now has their own rate limits (sign-in, contact, reports, event subscriptions). Before,

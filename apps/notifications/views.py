@@ -1,5 +1,7 @@
 import hashlib
 import json
+import logging
+import re
 
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -12,6 +14,8 @@ from apps.notifications import services
 from apps.notifications.kinds import render as render_kind
 from apps.notifications.models import Notification, PushSubscription
 from apps.privacy.services import set_consent
+
+log = logging.getLogger("sharing_excess.web")
 
 
 @login_required
@@ -53,9 +57,14 @@ def push_subscribe(request: AuthedRequest) -> HttpResponse:
     try:
         data = json.loads(request.body or b"{}")
         endpoint, keys = data["endpoint"], data["keys"]
-        if not str(endpoint).startswith("https://"):
-            raise ValueError
     except (ValueError, KeyError, TypeError):
+        return JsonResponse({"ok": False}, status=400)
+    if not services.is_push_endpoint(endpoint):
+        # Only the host name is logged, so a browser we should add is noticed. It came from the user, so nothing but
+        # host-name characters is kept (the two replace calls are the form CodeQL recognises).
+        host = str(endpoint).removeprefix("https://").split("/")[0].split("@")[-1].lower()
+        host = re.sub(r"[^a-z0-9.-]", "", host)[:60].replace("\r", "").replace("\n", "")
+        log.warning("push service refused", extra={"host": host})
         return JsonResponse({"ok": False}, status=400)
     PushSubscription.objects.update_or_create(
         endpoint=endpoint,

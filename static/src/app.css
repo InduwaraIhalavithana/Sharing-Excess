@@ -360,6 +360,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .h3 { font-size: var(--t-lg); }
 .lede { font-size: var(--t-lg); max-width: 60ch; }
 .prose { max-width: 70ch; }
+.profile-solo { max-width: 40rem; }  /* the little others see of a recipient: one centred column */
 .prose-page { max-width: 78ch; }
 .prose-page h2 { margin-top: var(--s4); font-size: var(--t-xl); }
 .prose-page ul { margin: 0; padding-inline-start: 1.2em; display: grid; gap: var(--s2); }

@@ -10,7 +10,7 @@ How Sharing Excess protects people's data, and what is checked automatically. Th
 | Consent | Settings → Privacy and your data | Email alerts, browser notifications, location. Every change is a new dated row (`privacy.Consent`), so the history is kept. Withdrawing takes effect at once. |
 | Access and portability | same page → Prepare my data | Needs a fresh sign-in. A Celery job writes one JSON file to `PRIVATE_ROOT/exports/` (outside `MEDIA_ROOT`, never served by nginx). The download link works only for the owner, for 48 hours. One new file an hour. |
 | Correction | Settings | Name, phone, district, photo, language. |
-| Erasure | same page → Delete my account | Needs a fresh sign-in and the email typed. Open handovers end first. Personal fields, photos, messages, feedback, notifications, consents, push subscriptions and sessions are deleted; the user row stays as an inactive "Deleted member" so ratings and reports keep their history. The admin account is refused. Logged as `user.erase`. |
+| Erasure | same page → Delete my account | Needs a fresh sign-in and the email typed. Open handovers end first. Personal fields, photos, messages, feedback, notifications, consents, push subscriptions, event contact details and photos, event-email subscriptions for verified addresses and sessions are deleted; the user row stays as an inactive "Deleted member" so ratings and reports keep their history. The admin account is refused. Logged as `user.erase`. |
 
 Retention runs nightly at 04:00 (`apps.privacy.tasks.apply_retention`):
 

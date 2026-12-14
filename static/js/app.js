@@ -265,14 +265,22 @@
       }
       button.disabled = true;
       if (status) status.textContent = button.dataset.labelBusy;
+      const failed = () => { button.disabled = false; if (status) status.textContent = button.dataset.labelFailed; };
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
+        async (pos) => {
+          if (button.dataset.consentUrl) {
+            // Signed in: record that they chose this before the location is used.
+            const saved = await fetch(button.dataset.consentUrl, {
+              method: "POST", credentials: "same-origin", headers: { "X-CSRFToken": csrfToken() },
+            }).catch(() => null);
+            if (!saved || saved.status !== 204) { failed(); return; }
+          }
           form.querySelector("[data-geo-lat]").value = pos.coords.latitude.toFixed(3);
           form.querySelector("[data-geo-lng]").value = pos.coords.longitude.toFixed(3);
           form.querySelector("select[name=near]").value = "";
           location.href = form.action + "?" + new URLSearchParams(new FormData(form)).toString();
         },
-        () => { button.disabled = false; if (status) status.textContent = button.dataset.labelFailed; },
+        failed,
         { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 }
       );
     });
@@ -588,7 +596,11 @@
             const sub = await registration.pushManager.subscribe({
               userVisibleOnly: true, applicationServerKey: keyBytes(box.dataset.key),
             });
-            await post(box.dataset.subscribeUrl, sub.toJSON());
+            const saved = await post(box.dataset.subscribeUrl, sub.toJSON());
+            if (!saved.ok) {
+              await sub.unsubscribe();
+              say(box.dataset.labelRefused);
+            }
           }
         }
       } catch (e) {

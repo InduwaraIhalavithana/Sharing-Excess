@@ -1,16 +1,17 @@
 {% extends "base.html" %}
-{% block title %}{{ person.name }} · {% translate "Sharing Excess" %}{% endblock %}
-{% block description %}{% blocktranslate with name=person.name %}{{ name }} on Sharing Excess.{% endblocktranslate %}{% endblock %}
+{% block title %}{{ shown_name }} · {% translate "Sharing Excess" %}{% endblock %}
+{% block description %}{% blocktranslate with name=shown_name %}{{ name }} on Sharing Excess.{% endblocktranslate %}{% endblock %}
 {% block head %}<meta name="robots" content="noindex">{% endblock %}
 {% block main %}
 <section class="band">
-  <div class="wrap split split--dash">
+  <div class="wrap {% if full %}split split--dash{% else %}stack profile-solo{% endif %}">
     <div class="stack">
       <div class="row">
-        {% include "partials/avatar.html" with person=person cls="avatar--big" %}
+        {% if full %}{% include "partials/avatar.html" with person=person cls="avatar--big" %}
+        {% else %}<span class="avatar avatar--big" aria-hidden="true">{{ shown_name|slice:":1"|upper }}</span>{% endif %}
         <div class="stack stack--tight">
-          <h1 class="detail__title">{{ person.name }}</h1>
-          <p class="muted">{{ person.get_role_display }}{% if person.district %} · {{ person.district.label }}{% endif %} · {% blocktranslate with since=person.date_joined|when:"day" year=person.date_joined.year %}member since {{ since }} {{ year }}{% endblocktranslate %}</p>
+          <h1 class="detail__title">{{ shown_name }}</h1>
+          <p class="muted">{{ person.get_role_display }}{% if full and person.district %} · {{ person.district.label }}{% endif %} · {% blocktranslate with since=person.date_joined|when:"day" year=person.date_joined.year %}member since {{ since }} {{ year }}{% endblocktranslate %}</p>
         </div>
       </div>
       {% if person.role == "donor" %}

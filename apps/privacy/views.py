@@ -45,6 +45,16 @@ def consent(request: AuthedRequest) -> HttpResponse:
 
 @login_required
 @require_POST
+def use_location(request: AuthedRequest) -> HttpResponse:
+    """Sent by the "Use my location" button. Only pressing it is consent: a link with a place in it is not, so
+    opening a page never records anything. A withdrawn choice stays withdrawn."""
+    if services.latest_consent(request.user, "location") is None:
+        services.set_consent(request.user, "location", True)
+    return HttpResponse(status=204)
+
+
+@login_required
+@require_POST
 @reauthentication_required
 def request_export(request: AuthedRequest) -> HttpResponse:
     services.request_export(request.user)

@@ -40,6 +40,7 @@
            data-subscribe-url="{% url 'notifications:push_subscribe' %}" data-unsubscribe-url="{% url 'notifications:push_unsubscribe' %}"
            data-label-on="{% translate 'Turn off on this device' %}" data-label-off="{% translate 'Turn on for this device' %}"
            data-label-denied="{% translate 'Notifications are blocked for this site in your browser settings.' %}"
+           data-label-refused="{% translate 'Notifications could not be turned on in this browser.' %}"
            data-label-unsupported="{% translate 'This browser cannot show notifications. On iPhone, add the site to your home screen first.' %}">
         <h2 class="h3">{% translate "Browser notifications" %}</h2>
         <p class="muted text-sm">{% translate "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately." %}</p>

@@ -62,7 +62,7 @@ TOURS: dict[str, list[Step]] = {
         (".grid-cards", _("Organisations"), _("Open one to see its work and its events.")),
     ],
     "organisations:detail": [("main h1", _("The organisation"), _("Its work and its upcoming events are here."))],
-    "people:profile": [("main aside", _("Ratings"), _("What people said after a completed handover."))],
+    "people:profile": [("main aside", _("Ratings"), _("Stars given after completed handovers."))],
     "requests:list": [(".tabs", _("Requests"), _("Switch between the groups of requests."))],
     "requests:detail": [
         (".timeline", _("Progress"), _("Where this request stands, from asking to done.")),

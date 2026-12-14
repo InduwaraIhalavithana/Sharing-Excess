@@ -8,7 +8,7 @@ import zlib
 import pytest
 from playwright.sync_api import Browser, Page, expect
 
-from tests.e2e.conftest import BASE_URL, LANGS, WIDTHS, horizontal_overflow, latest_code
+from tests.e2e.conftest import BASE_URL, LANGS, LOCAL_URL, WIDTHS, horizontal_overflow, latest_code
 
 pytestmark = pytest.mark.e2e
 
@@ -29,9 +29,9 @@ def _png(width: int = 64, height: int = 48) -> bytes:
 PNG = _png()
 
 
-def sign_up(page: Page, role: str, lang: str = "en") -> str:
+def sign_up(page: Page, role: str, lang: str = "en", base: str = BASE_URL) -> str:
     email = f"e2e-{role}-{int(time.time() * 1000)}@e2e.example.test"
-    page.goto(f"{BASE_URL}/{lang}/accounts/signup/")
+    page.goto(f"{base}/{lang}/accounts/signup/")
     page.fill("#id_name", f"E2E {role.title()}")
     page.fill("#id_email", email)
     page.fill("#id_password1", "rice-and-curry-e2e-42")
@@ -92,6 +92,29 @@ def test_donor_posts_food_and_a_recipient_gets_it(browser: Browser):
     finally:
         donor_ctx.close()
         recipient_ctx.close()
+
+
+def test_only_pressing_use_my_location_records_consent(browser: Browser):
+    # "localhost" is a secure context, which the browser needs before it gives a location.
+    context = browser.new_context(
+        reduced_motion="reduce", geolocation={"latitude": 7.29, "longitude": 80.63}, permissions=["geolocation"]
+    )
+    page = context.new_page()
+
+    def location_choice() -> str:
+        page.goto(f"{LOCAL_URL}/en/settings/privacy/")
+        return page.locator("li.consent-row").filter(has_text="Using my location").inner_text()
+
+    try:
+        sign_up(page, "recipient", base=LOCAL_URL)
+        page.goto(f"{LOCAL_URL}/en/food/?lat=7.29&lng=80.63")  # a link someone sent
+        assert "Not asked yet" in location_choice()
+        page.goto(f"{LOCAL_URL}/en/food/")
+        page.click("[data-geo-button]")
+        page.wait_for_url(re.compile(r"lat=7\.290"))
+        assert "Not asked yet" not in location_choice()
+    finally:
+        context.close()
 
 
 SIGNED_IN_PAGES = [
