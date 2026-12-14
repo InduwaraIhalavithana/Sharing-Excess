@@ -571,6 +571,14 @@ def test_other_push_addresses_are_refused(client, recipient, endpoint):
     assert not PushSubscription.objects.exists()
 
 
+def test_a_refused_push_service_is_logged_by_host_name_only(client, recipient, caplog):
+    client.force_login(recipient)
+    _subscribe_browser(client, "https://user@Evil.example\n/private-token")
+    record = next(r for r in caplog.records if r.getMessage() == "push service refused")
+    assert record.host == "evil.example"
+    assert "private-token" not in str(vars(record))
+
+
 def test_the_worker_never_posts_to_an_unknown_address(recipient, settings):
     settings.VAPID_PRIVATE_KEY = "test-private-key"
     PushSubscription.objects.create(user=recipient, endpoint="https://evil.example/x", p256dh="k", auth="a")

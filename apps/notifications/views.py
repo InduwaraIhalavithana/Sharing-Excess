@@ -1,6 +1,7 @@
 import hashlib
 import json
 import logging
+import re
 
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
@@ -59,8 +60,11 @@ def push_subscribe(request: AuthedRequest) -> HttpResponse:
     except (ValueError, KeyError, TypeError):
         return JsonResponse({"ok": False}, status=400)
     if not services.is_push_endpoint(endpoint):
-        # Only the start of the address is logged, so a browser we should add is noticed.
-        log.warning("push service refused", extra={"endpoint_start": str(endpoint)[:40]})
+        # Only the host name is logged, so a browser we should add is noticed. It came from the user, so nothing but
+        # host-name characters is kept (the two replace calls are the form CodeQL recognises).
+        host = str(endpoint).removeprefix("https://").split("/")[0].split("@")[-1].lower()
+        host = re.sub(r"[^a-z0-9.-]", "", host)[:60].replace("\r", "").replace("\n", "")
+        log.warning("push service refused", extra={"host": host})
         return JsonResponse({"ok": False}, status=400)
     PushSubscription.objects.update_or_create(
         endpoint=endpoint,
