@@ -23,8 +23,20 @@ Retention runs nightly at 04:00 (`apps.privacy.tasks.apply_retention`):
 | Contact-page messages | 1 year |
 | Admin action log | 2 years |
 
+## Rate limits
+
+Sign-in, sign-up and password reset are limited by allauth (`ACCOUNT_RATE_LIMITS`); contact, reports, event
+subscriptions and food requests by `apps/core/ratelimit.py`. Both find the visitor's address the same way. In
+production nginx adds it as the last `X-Forwarded-For` entry and `ALLAUTH_TRUSTED_PROXY_COUNT = 1` trusts only that
+entry. In development the header is ignored. **If a CDN or a second proxy is put in front of nginx, raise the count**,
+or every visitor will share one limit again.
+
 ## Automatic checks in CI
 
+- **Image contents** (`scripts/check_image_contents.py`): the production image holds no `.env`, database dump, upload,
+  data export, `.git` or `.venv`.
+- **Separate rate limits** (`scripts/check_visitor_limits.py`): against the production build behind nginx, one visitor
+  using up a limit does not block a second, and cannot get past it by forging headers.
 - **OWASP ZAP baseline** against the running Docker stack. `scripts/zap_gate.py` fails the build on any High alert
   and on any Medium alert except the accepted one below. The report is kept as the `zap-report` artifact.
 - **pip-audit** on the locked dependencies.

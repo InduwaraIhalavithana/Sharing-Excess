@@ -123,10 +123,13 @@ jobs:
           path: zap/zap.json
           if-no-files-found: ignore
       - name: Production build behind nginx (HTTPS, compression, caching)
-        run: docker compose --profile prodlike up -d --build app ws proxy
+        run: |
+          docker compose --profile prodlike up -d --build app ws proxy
+          for i in $(seq 1 30); do curl -skf https://localhost:8205/health/ >/dev/null && break; sleep 2; done
+      - name: Behind nginx, two visitors have separate rate limits
+        run: python3 scripts/check_visitor_limits.py
       - name: Lighthouse (phone settings, median of 3 runs)
         run: |
-          for i in $(seq 1 30); do curl -skf https://localhost:8205/health/ >/dev/null && break; sleep 2; done
           npx -y @lhci/cli@0.16.1 autorun
       - name: Keep the Lighthouse reports
         if: always()
@@ -145,5 +148,10 @@ jobs:
     needs: [checks, tests]
     steps:
       - uses: actions/checkout@v4
+      # A fresh checkout has no secrets or data, so put fake ones in place: the check below must have something to catch.
+      - name: Plant fake secrets and data
+        run: python3 scripts/check_image_contents.py --plant
       - name: Build the production image
         run: docker build --target prod -t sharing-excess:ci .
+      - name: The image holds no .env, dumps, uploads, .git or .venv
+        run: python3 scripts/check_image_contents.py sharing-excess:ci

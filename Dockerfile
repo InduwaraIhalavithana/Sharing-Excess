@@ -67,5 +67,5 @@ COPY --from=prod /app/staticfiles /srv/static
 # ---------- the same, with a self-signed certificate, for local measurements only ----------
 FROM proxy AS proxy-local
 RUN apk add --no-cache openssl && mkdir -p /etc/nginx/certs \
- && openssl req -x509 -nodes -newkey rsa:2048 -days 30 -subj "/CN=proxy" \
+ && openssl req -x509 -nodes -newkey rsa:2048 -days 30 -subj "/CN=proxy" -addext "subjectAltName=DNS:proxy,DNS:localhost" \
     -keyout /etc/nginx/certs/privkey.pem -out /etc/nginx/certs/fullchain.pem 2>/dev/null
