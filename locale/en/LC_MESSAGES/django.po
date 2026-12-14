@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 06:55+0530\n"
+"POT-Creation-Date: 2026-12-14 10:11+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -250,11 +250,11 @@ msgstr ""
 msgid "Email me new food that matches"
 msgstr ""
 
-#: apps/accounts/views.py:77
+#: apps/accounts/views.py:96
 msgid "Profile saved."
 msgstr ""
 
-#: apps/accounts/views.py:90
+#: apps/accounts/views.py:109
 msgid "Alert choices saved."
 msgstr ""
 
@@ -425,7 +425,7 @@ msgstr ""
 msgid "Messages to handle"
 msgstr ""
 
-#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:17
+#: apps/dashboard/admin_dashboard.py:90 templates/accounts/profile.html:18
 msgid "Food on offer now"
 msgstr ""
 
@@ -811,11 +811,11 @@ msgstr ""
 msgid "Only approved NGOs can publish events."
 msgstr ""
 
-#: apps/events/views.py:146 apps/listings/views.py:291 apps/requests/views.py:131
+#: apps/events/views.py:146 apps/listings/views.py:289 apps/requests/views.py:131
 msgid "Saved."
 msgstr ""
 
-#: apps/events/views.py:157 apps/listings/views.py:329
+#: apps/events/views.py:157 apps/listings/views.py:327
 msgid "Photo removed."
 msgstr ""
 
@@ -1308,31 +1308,31 @@ msgstr ""
 msgid "A listing needs at least one photo."
 msgstr ""
 
-#: apps/listings/views.py:198
+#: apps/listings/views.py:196
 msgid "Too many requests in a short time. Please try again later."
 msgstr ""
 
-#: apps/listings/views.py:209
+#: apps/listings/views.py:207
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr ""
 
-#: apps/listings/views.py:220 apps/requests/views.py:121
+#: apps/listings/views.py:218 apps/requests/views.py:121
 msgid "Request cancelled. The food is back on offer."
 msgstr ""
 
-#: apps/listings/views.py:258
+#: apps/listings/views.py:256
 msgid "Your food is live. People nearby can request it now."
 msgstr ""
 
-#: apps/listings/views.py:302
+#: apps/listings/views.py:300
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr ""
 
-#: apps/listings/views.py:315
+#: apps/listings/views.py:313
 msgid "Choose a photo first."
 msgstr ""
 
-#: apps/listings/views.py:317
+#: apps/listings/views.py:315
 msgid "Photo added."
 msgstr ""
 
@@ -1736,7 +1736,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: apps/pages/help.py:83 templates/accounts/settings.html:67 templates/pages/privacy.html:39 templates/privacy/home.html:2 templates/privacy/home.html:8
+#: apps/pages/help.py:83 templates/accounts/settings.html:68 templates/pages/privacy.html:40 templates/privacy/home.html:2 templates/privacy/home.html:8
 msgid "Privacy and your data"
 msgstr ""
 
@@ -1985,7 +1985,7 @@ msgid "Ratings"
 msgstr ""
 
 #: apps/pages/tours.py:65
-msgid "What people said after a completed handover."
+msgid "Stars given after completed handovers."
 msgstr ""
 
 #: apps/pages/tours.py:66
@@ -2024,7 +2024,7 @@ msgstr ""
 msgid "Choose which districts and kinds you want to hear about."
 msgstr ""
 
-#: apps/pages/tours.py:75 apps/privacy/models.py:18 templates/accounts/settings.html:44
+#: apps/pages/tours.py:75 apps/privacy/models.py:18 templates/accounts/settings.html:45
 msgid "Browser notifications"
 msgstr ""
 
@@ -2169,15 +2169,15 @@ msgstr ""
 msgid "Your choice is saved."
 msgstr ""
 
-#: apps/privacy/views.py:53
+#: apps/privacy/views.py:63
 msgid "Your file is being prepared. You will get a notification when it is ready, usually within a minute."
 msgstr ""
 
-#: apps/privacy/views.py:81
+#: apps/privacy/views.py:91
 msgid "Type your email address exactly to confirm."
 msgstr ""
 
-#: apps/privacy/views.py:89
+#: apps/privacy/views.py:99
 msgid "Your account and personal data have been deleted."
 msgstr ""
 
@@ -2476,12 +2476,12 @@ msgstr ""
 msgid "%(name)s on Sharing Excess."
 msgstr ""
 
-#: templates/accounts/profile.html:13
+#: templates/accounts/profile.html:14
 #, python-format
 msgid "member since %(since)s %(year)s"
 msgstr ""
 
-#: templates/accounts/profile.html:21 templates/pages/home.html:66
+#: templates/accounts/profile.html:22 templates/pages/home.html:66
 msgid "Nothing on offer right now."
 msgstr ""
 
@@ -2510,46 +2510,50 @@ msgid "Notifications are blocked for this site in your browser settings."
 msgstr ""
 
 #: templates/accounts/settings.html:43
+msgid "Notifications could not be turned on in this browser."
+msgstr ""
+
+#: templates/accounts/settings.html:44
 msgid "This browser cannot show notifications. On iPhone, add the site to your home screen first."
 msgstr ""
 
-#: templates/accounts/settings.html:45
+#: templates/accounts/settings.html:46
 msgid "Get your notifications on this device even when the site is closed. Each phone or computer is turned on separately."
 msgstr ""
 
-#: templates/accounts/settings.html:53
+#: templates/accounts/settings.html:54
 msgid "Sign-in and security"
 msgstr ""
 
-#: templates/accounts/settings.html:54 templates/partials/header.html:36
+#: templates/accounts/settings.html:55 templates/partials/header.html:36
 msgid "Change password"
 msgstr ""
 
-#: templates/accounts/settings.html:55 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:37
+#: templates/accounts/settings.html:56 templates/events/list.html:55 templates/pages/contact.html:20 templates/partials/header.html:37
 msgid "Email address"
 msgstr ""
 
-#: templates/accounts/settings.html:58
+#: templates/accounts/settings.html:59
 msgid "Look"
 msgstr ""
 
-#: templates/accounts/settings.html:59
+#: templates/accounts/settings.html:60
 msgid "Language and light or dark theme are at the top of every page and are remembered on this device."
 msgstr ""
 
-#: templates/accounts/settings.html:60
+#: templates/accounts/settings.html:61
 msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
 msgstr ""
 
-#: templates/accounts/settings.html:62 templates/dashboard/home.html:127
+#: templates/accounts/settings.html:63 templates/dashboard/home.html:127
 msgid "Show the tour again"
 msgstr ""
 
-#: templates/accounts/settings.html:65
+#: templates/accounts/settings.html:66
 msgid "Your data"
 msgstr ""
 
-#: templates/accounts/settings.html:66
+#: templates/accounts/settings.html:67
 msgid "See what you agreed to, download everything we hold about you, or delete your account."
 msgstr ""
 
@@ -2724,7 +2728,7 @@ msgstr ""
 msgid "Your organisation was not approved. Reason: %(reason)s"
 msgstr ""
 
-#: templates/dashboard/home.html:24 templates/pages/privacy.html:43
+#: templates/dashboard/home.html:24 templates/pages/privacy.html:44
 msgid "Contact the admin"
 msgstr ""
 
@@ -4037,70 +4041,74 @@ msgid "Your profile photo, if you add one, is shown with your name wherever your
 msgstr ""
 
 #: templates/pages/privacy.html:20
-msgid "A donor's exact pickup address and phone number, and a recipient's phone number and email, are shared only between the two people in an accepted request."
+msgid "A recipient's public profile shows other people only the first name, role, date joined and rating score, with no photo. The recipient, the admin and a donor they have asked for food see the whole profile."
 msgstr ""
 
 #: templates/pages/privacy.html:21
-msgid "The admin sees accounts and records to approve NGOs, handle reports and keep the platform safe. Admin actions are logged."
+msgid "A donor's exact pickup address and phone number, and a recipient's phone number and email, are shared only between the two people in an accepted request."
 msgstr ""
 
 #: templates/pages/privacy.html:22
+msgid "The admin sees accounts and records to approve NGOs, handle reports and keep the platform safe. Admin actions are logged."
+msgstr ""
+
+#: templates/pages/privacy.html:23
 msgid "We never sell your data or share it with advertisers."
 msgstr ""
 
-#: templates/pages/privacy.html:24
+#: templates/pages/privacy.html:25
 msgid "How long we keep it"
 msgstr ""
 
-#: templates/pages/privacy.html:26
+#: templates/pages/privacy.html:27
 msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the listing is no longer offered."
 msgstr ""
 
-#: templates/pages/privacy.html:27
+#: templates/pages/privacy.html:28
 msgid "Listing photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
-#: templates/pages/privacy.html:28 templates/privacy/home.html:56
+#: templates/pages/privacy.html:29 templates/privacy/home.html:56
 msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
 msgstr ""
 
-#: templates/pages/privacy.html:29 templates/privacy/home.html:57
+#: templates/pages/privacy.html:30 templates/privacy/home.html:57
 msgid "Your data download: 48 hours, then the file is deleted."
 msgstr ""
 
-#: templates/pages/privacy.html:30
+#: templates/pages/privacy.html:31
 msgid "Your account: until you delete it."
 msgstr ""
 
-#: templates/pages/privacy.html:32
+#: templates/pages/privacy.html:33
 msgid "Your rights"
 msgstr ""
 
-#: templates/pages/privacy.html:34
+#: templates/pages/privacy.html:35
 msgid "Correct: change your name, phone, district and photo in your settings at any time."
 msgstr ""
 
-#: templates/pages/privacy.html:35
+#: templates/pages/privacy.html:36
 msgid "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once."
 msgstr ""
 
-#: templates/pages/privacy.html:36
+#: templates/pages/privacy.html:37
 msgid "Download: get everything we hold about you as a file, usually within a minute."
 msgstr ""
 
-#: templates/pages/privacy.html:37
+#: templates/pages/privacy.html:38
 msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."
 msgstr ""
 
-#: templates/pages/privacy.html:40
+#: templates/pages/privacy.html:41
 msgid "Sign in and open Settings, then “Privacy and your data”."
 msgstr ""
 
-#: templates/pages/privacy.html:41
+#: templates/pages/privacy.html:42
 msgid "Cookies"
 msgstr ""
 
-#: templates/pages/privacy.html:42
+#: templates/pages/privacy.html:43
 msgid "We use only the cookies the site needs: to keep you signed in, protect forms, and remember your language and theme. No tracking or advertising cookies."
 msgstr ""
 

@@ -1,3 +1,5 @@
+from typing import Any
+
 from django.conf import settings as django_settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -16,24 +18,42 @@ from apps.listings.selectors import available
 from apps.organisations.models import NgoProfile
 from apps.privacy.services import set_consent
 from apps.ratings.selectors import recent_for, summary_for
+from apps.requests.models import FoodRequest
+
+
+def _sees_full_profile(viewer: Any, person: User) -> bool:
+    """Donor and NGO profiles are public. A recipient's district, photo, full name and rating comments are shown only
+    to themself, the admin and a donor they have asked for food."""
+    if person.role != User.Role.RECIPIENT:
+        return True
+    if not is_active_member(viewer):
+        return False
+    if viewer.pk == person.pk or viewer.is_admin:
+        return True
+    return FoodRequest.objects.filter(recipient=person, listing__donor=viewer).exists()
 
 
 @require_safe
 def profile(request: HttpRequest, pk: int) -> HttpResponse:
-    """A public profile: name, role, district, ratings and current food. Never an email, phone or address."""
+    """A public profile: name, role, district, ratings and current food. Never an email, phone or address.
+    Others see less of a recipient (see _sees_full_profile)."""
     person = User.objects.select_related("district").filter(pk=pk).first()
     if person is None or person.is_admin or not is_active_member(person):
         raise Http404
     ngo = NgoProfile.objects.filter(user=person, status=NgoProfile.Status.APPROVED).first()
     if ngo:
         return redirect("organisations:detail", pk=ngo.pk)
+    full = _sees_full_profile(request.user, person)
     return render(
         request,
         "accounts/profile.html",
         {
             "person": person,
+            "full": full,
+            "limited": not full,
+            "shown_name": person.name if full else person.get_short_name(),
             "rating": summary_for(person),
-            "ratings": recent_for(person, 10),
+            "ratings": recent_for(person, 10) if full else [],
             "listings": available().filter(donor=person).select_related("district").prefetch_related("images")[:12],
         },
     )

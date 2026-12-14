@@ -96,8 +96,6 @@ def find_food(request: HttpRequest) -> HttpResponse:
         location_allowed = latest is None or latest.granted
         if not location_allowed:
             filters.point, filters.radius = None, None  # they withdrew consent: never use a location
-        elif filters.point is not None and latest is None:
-            privacy.set_consent(request.user, "location", True)  # they chose "Use my location"
     qs = filters.queryset()
     page = Paginator(qs, PER_PAGE).get_page(request.GET.get("page"))
     context = {

@@ -94,6 +94,7 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | W6 | Closed listings, pending NGOs, the admin and suspended people have no public page | `test_public_pages.py::test_closed_listings_are_hidden_except_from_their_donor`, `::test_ngo_directory_lists_approved_ngos_only`, `::test_admin_and_suspended_profiles_are_hidden_and_ngos_redirect` |
 | W7 | Public forms are rate-limited and have a honeypot | `test_public_pages.py::test_subscribing_to_event_emails`, `::test_contact_form_validates_saves_and_limits` |
 | W8 | Filters survive a language switch; empty filters stay out of the address | `tests/e2e/test_food_flow.py::test_filters_update_results_and_survive_a_language_switch` |
+| W9 | A recipient's public profile shows others only the first name, role, date joined and rating score; the recipient, the admin and a donor they asked see all of it | `test_privacy_security.py::test_others_see_little_of_a_recipient`, `::test_the_recipient_admin_and_their_donor_see_the_whole_profile` |
 
 ## Signed-in areas (Phase 4)
 
@@ -133,15 +134,16 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | J11 | Every scheduled job names a real task | `test_jobs_realtime.py::test_beat_schedule_names_real_tasks` |
 | J12 | Live updates: the bell and the donor's waiting requests, and the stock on a listing page, arrive without reloading | `test_jobs_realtime.py::test_listing_pages_receive_live_stock`, `::test_people_receive_their_bell_and_donors_their_dashboard`, `tests/e2e/test_live.py::test_requests_and_stock_arrive_live` |
 | J13 | Metrics are hidden without the token; traces are off without a collector | `test_jobs_realtime.py::test_metrics_need_the_token`, `::test_tracing_is_off_without_a_collector` |
+| J14 | Browser push goes only to the push services of known browsers | `test_privacy_security.py::test_other_push_addresses_are_refused`, `::test_the_worker_never_posts_to_an_unknown_address` |
 
 ## Privacy and security (Phase 6)
 
 | # | Rule | Test |
 |---|---|---|
 | P1 | Consents (email alerts, browser notifications, location) are kept as a dated history and take effect at once: withdrawing push removes every subscribed browser, withdrawing email alerts switches them off | `test_privacy_security.py::test_consents_are_kept_as_history_and_take_effect`, `::test_consent_page_agree_and_withdraw`, `::test_email_alert_choice_in_settings_is_recorded_as_consent` |
-| P2 | A withdrawn location consent hides "Use my location" and the location is never used | `test_privacy_security.py::test_withdrawn_location_is_never_used` |
+| P2 | Only pressing "Use my location" records location consent, never opening a link; a withdrawn consent hides the button and the location is never used | `test_privacy_security.py::test_opening_a_link_with_a_location_records_no_consent`, `::test_withdrawn_location_is_never_used`, `tests/e2e/test_signed_in.py::test_only_pressing_use_my_location_records_consent` |
 | P3 | Downloading your data needs a fresh sign-in; the JSON file is ready within minutes, kept outside the public media folder, valid 48 hours and only for its owner; others appear by name only; at most one new file an hour | `test_privacy_security.py::test_export_needs_a_fresh_sign_in`, `::test_export_contains_my_data_and_only_i_can_download_it`, `::test_export_files_are_not_in_the_public_media_folder`, `::test_expired_exports_are_gone`, `::test_one_export_an_hour` |
-| P4 | Deleting an account needs a fresh sign-in and the email typed; open handovers end first (held food goes back on offer); personal data is removed; ratings stay with comments removed; reports lose the reporter; the person is signed out everywhere; the admin account cannot be deleted this way | `test_privacy_security.py::test_deleting_needs_a_fresh_sign_in_and_the_email_typed`, `::test_deleting_an_account_ends_handovers_and_removes_personal_data`, `::test_deleting_a_donor_closes_their_food_and_wipes_private_details`, `::test_the_admin_account_cannot_be_deleted_this_way` |
+| P4 | Deleting an account needs a fresh sign-in and the email typed; open handovers end first (held food goes back on offer); personal data is removed, event contact details, photos and event emails included; ratings stay with comments removed; reports lose the reporter; the person is signed out everywhere; the admin account cannot be deleted this way | `test_privacy_security.py::test_deleting_needs_a_fresh_sign_in_and_the_email_typed`, `::test_deleting_an_account_ends_handovers_and_removes_personal_data`, `::test_deleting_a_donor_closes_their_food_and_wipes_private_details`, `::test_deleting_an_ngo_clears_event_contacts_photos_and_event_emails`, `::test_the_admin_account_cannot_be_deleted_this_way` |
 | P5 | Retention, nightly: contact details 30 days after a handover or the end of a listing, photos 90 days after a listing ends, notifications 180 days, data files after 48 hours, contact messages 1 year, admin log 2 years | `test_privacy_security.py::test_retention_rules` |
 | S1 | Signed-in pages send guests to sign in; strangers get 404 for others' listings, requests and events (no hint that they exist); wrong roles get 403 | `test_privacy_security.py::test_guests_are_sent_to_sign_in`, `::test_access_control_matrix` |
 | S2 | Every form post needs a CSRF token | `test_privacy_security.py::test_posts_need_a_csrf_token` |

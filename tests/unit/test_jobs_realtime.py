@@ -120,9 +120,15 @@ def push_keys(settings):
 def test_push_goes_to_each_browser_and_dead_ones_are_removed(recipient, push_keys, django_capture_on_commit_callbacks):
     from pywebpush import WebPushException
 
-    alive = PushSubscription.objects.create(user=recipient, endpoint="https://push.example/alive", p256dh="k", auth="a")
-    gone = PushSubscription.objects.create(user=recipient, endpoint="https://push.example/gone", p256dh="k", auth="a")
-    flaky = PushSubscription.objects.create(user=recipient, endpoint="https://push.example/flaky", p256dh="k", auth="a")
+    alive = PushSubscription.objects.create(
+        user=recipient, endpoint="https://fcm.googleapis.com/fcm/send/alive", p256dh="k", auth="a"
+    )
+    gone = PushSubscription.objects.create(
+        user=recipient, endpoint="https://fcm.googleapis.com/fcm/send/gone", p256dh="k", auth="a"
+    )
+    flaky = PushSubscription.objects.create(
+        user=recipient, endpoint="https://fcm.googleapis.com/fcm/send/flaky", p256dh="k", auth="a"
+    )
 
     def fake_webpush(subscription_info, data, **kwargs):
         endpoint = subscription_info["endpoint"]
@@ -151,12 +157,14 @@ def test_saving_and_removing_a_browser_subscription(client, recipient):
         content_type="application/json",
     )
     assert bad.status_code == 400
-    sub = '{"endpoint": "https://push.example/1", "keys": {"p256dh": "abc", "auth": "def"}}'
+    sub = '{"endpoint": "https://fcm.googleapis.com/fcm/send/1", "keys": {"p256dh": "abc", "auth": "def"}}'
     assert client.post("/en/notifications/push/subscribe/", sub, content_type="application/json").json() == {"ok": True}
     recipient.refresh_from_db()
     assert recipient.alert_push and PushSubscription.objects.get().p256dh == "abc"
     client.post(
-        "/en/notifications/push/unsubscribe/", '{"endpoint": "https://push.example/1"}', content_type="application/json"
+        "/en/notifications/push/unsubscribe/",
+        '{"endpoint": "https://fcm.googleapis.com/fcm/send/1"}',
+        content_type="application/json",
     )
     recipient.refresh_from_db()
     assert not recipient.alert_push and not PushSubscription.objects.exists()

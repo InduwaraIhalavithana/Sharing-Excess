@@ -24,7 +24,7 @@ from apps.listings.services import format_quantity
 from apps.notifications import alerts, live
 from apps.notifications.kinds import EMAIL_KINDS, render
 from apps.notifications.models import Notification, PushSubscription
-from apps.notifications.services import notify
+from apps.notifications.services import is_push_endpoint, notify
 from apps.requests.models import FoodRequest
 
 log = logging.getLogger("sharing_excess.jobs")
@@ -92,6 +92,9 @@ def send_push(notification_id: int) -> None:
         text = render(n.kind, n.params)
     payload = json.dumps({"title": text.title, "body": text.body, "url": absolute(n.link, lang), "tag": n.kind})
     for sub in PushSubscription.objects.filter(user=n.user):
+        if not is_push_endpoint(sub.endpoint):  # saved before the check existed
+            log.warning("push skipped: unknown push service", extra={"subscription": sub.pk})
+            continue
         try:
             webpush(
                 subscription_info={"endpoint": sub.endpoint, "keys": {"p256dh": sub.p256dh, "auth": sub.auth}},

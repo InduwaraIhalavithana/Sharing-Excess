@@ -237,7 +237,7 @@ def erase_account(user: User) -> None:
     "Deleted member". The admin account cannot be deleted here."""
     from allauth.account.models import EmailAddress
 
-    from apps.events.models import CommunityEvent, EventSignup
+    from apps.events.models import CommunityEvent, EventImage, EventSignup, EventSubscriber
     from apps.events.services import cancel_event
     from apps.feedback.models import Feedback
     from apps.listings.models import Listing, ListingImage
@@ -252,6 +252,8 @@ def erase_account(user: User) -> None:
         raise NotAllowed(_("The admin account cannot be deleted here."))
     S = FoodRequest.Status
     reason = str(_("The other person deleted their account."))
+    # Read before anything is erased. An address counts only once it was proved to be theirs.
+    addresses = {user.email, *EmailAddress.objects.filter(user=user, verified=True).values_list("email", flat=True)}
     for request in FoodRequest.objects.filter(recipient=user, status__in=[S.PENDING, S.ACCEPTED]):
         change_status(user, request.pk, S.CANCELLED, reason)
     for listing in Listing.objects.filter(donor=user).exclude(status=Listing.Status.CLOSED):
@@ -274,6 +276,12 @@ def erase_account(user: User) -> None:
             fb.image.delete(save=False)
     Feedback.objects.filter(author=user).delete()
     EventSignup.objects.filter(user=user).delete()
+    for photo in EventImage.objects.filter(event__owner=user):
+        photo.image.delete(save=False)
+    EventImage.objects.filter(event__owner=user).delete()
+    CommunityEvent.objects.filter(owner=user).update(contact_phone="", contact_email="")  # cancelled ones too
+    for address in addresses:
+        EventSubscriber.objects.filter(email__iexact=address).delete()
     NgoProfile.objects.filter(user=user).update(org_name=ERASED_NAME, description="", status=NgoProfile.Status.REJECTED)
     Notification.objects.filter(user=user).delete()
     PushSubscription.objects.filter(user=user).delete()
