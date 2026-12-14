@@ -21,6 +21,7 @@ Retention runs nightly at 04:00 (`apps.privacy.tasks.apply_retention`):
 | Notifications | 180 days |
 | Data export files | 48 hours |
 | Contact-page messages | 1 year |
+| Event-email address that was never confirmed | 7 days |
 | Admin action log | 2 years |
 
 ## Rate limits

@@ -60,5 +60,6 @@ class CommunityEventAdmin(ModelAdmin):
 
 @admin.register(EventSubscriber)
 class EventSubscriberAdmin(ModelAdmin):
-    list_display = ["email", "created_at"]
+    list_display = ["email", "created_at", "confirmed_at"]
+    readonly_fields = ["confirmed_at"]  # only the person at the address can confirm it
     search_fields = ["email"]

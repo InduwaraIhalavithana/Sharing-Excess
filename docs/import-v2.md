@@ -15,7 +15,7 @@ accounts and passwords; nobody signs up again.
 | NGO name, description, approval | NGO profile |
 | Alert districts and food types | Alert choices |
 | Listings and their photos | Listings (the district's centre as the map point; v2 kept no position) |
-| Requests, ratings, reports, events (with photos), sign-ups, event subscribers, feedback | Same records |
+| Requests, ratings, reports, events (with photos), sign-ups, event subscribers, feedback | Same records. Event subscribers arrive unconfirmed: they get no event emails until they subscribe again and confirm, and are removed after 7 days |
 
 What does **not** move:
 

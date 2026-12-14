@@ -14,7 +14,15 @@ from django.utils import timezone
 from apps.accounts.models import User
 from apps.core.models import AuditLog
 from apps.events.models import CommunityEvent, EventImage, EventSubscriber
-from apps.events.services import EventInput, add_images, cancel_event, create_event, join_event, subscribe
+from apps.events.services import (
+    EventInput,
+    add_images,
+    cancel_event,
+    confirm,
+    create_event,
+    join_event,
+    subscribe,
+)
 from apps.feedback.services import submit_feedback
 from apps.listings.models import Listing, ListingImage
 from apps.notifications.models import Notification, PushSubscription
@@ -262,7 +270,7 @@ def test_deleting_an_ngo_clears_event_contacts_photos_and_event_emails(
     assert not any(f.exists() for f in files)
     assert not EventSubscriber.objects.exists()
     mailoutbox.clear()
-    subscribe("still@e2e.example.test")
+    confirm(subscribe("still@e2e.example.test"))
     other = make_ngo(email="other-ngo@e2e.example.test", org_name="Other")
     with django_capture_on_commit_callbacks(execute=True):
         create_event(other, EventInput("Next", "food_drive", kandy, "Hall", when))

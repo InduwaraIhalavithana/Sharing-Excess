@@ -51,8 +51,9 @@ TOURS: dict[str, list[Step]] = {
     ],
     "events:list": [
         (".filters-inline", _("Filters"), _("Show events in one district or of one type.")),
-        ("main aside", _("Event emails"), _("Get one email when a new event is published.")),
+        ("main aside", _("Event emails"), _("Confirm your address once, then get an email for each new event.")),
     ],
+    "events:confirm": [(".prose-page .panel", _("Event emails"), _("Press the button to start getting them."))],
     "events:detail": [(".facts", _("When and where"), _("The time, the place and how many places are left."))],
     "events:create": [(".form .panel", _("Your event"), _("Fill this in and publish. People can join at once."))],
     "events:edit": [(".form .panel", _("Your event"), _("Change the details. You can also cancel the event."))],

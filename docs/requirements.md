@@ -34,7 +34,7 @@ over fast, fair and private. (Essentials were added in Phase 8, 2026-11-30, at t
 | FR-7 | Contact details (address, phone) are shown only to the donor and the one recipient whose request was accepted |
 | FR-8 | Handovers move through collected → completed (or no-show); after completion each side can rate the other once (1–5 stars + comment) |
 | FR-9 | Listings expire automatically at their expiry time and leave the feed at once |
-| FR-10 | Approved NGOs publish community events (food drive, volunteering, distribution, awareness, workshop, other) with photos, capacity and public contact; signed-in users join; anyone can subscribe to event emails |
+| FR-10 | Approved NGOs publish community events (food drive, volunteering, distribution, awareness, workshop, other) with photos, capacity and public contact; signed-in users join; anyone can subscribe to event emails, which start once the address is confirmed from an emailed link |
 | FR-11 | People choose which districts or distance and food categories trigger alerts, by in-app notification, email and browser push |
 | FR-12 | Anyone, signed in or not, can report a listing, user, event or request; the admin actions or dismisses reports |
 | FR-13 | Signed-in users send private feedback to the admin and receive replies |

@@ -1,9 +1,11 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 
+from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -155,7 +157,14 @@ def leave_event(user: User, event_id: int) -> None:
     EventSignup.objects.filter(event_id=event_id, user=user).delete()
 
 
-def subscribe(email: str) -> EventSubscriber:
+CONFIRM_SALT = "event-subscribe-confirm"  # not the unsubscribe salt: neither link can stand in for the other
+CONFIRM_DAYS = 7
+CONFIRM_RESEND_AFTER = timedelta(hours=1)
+
+
+def subscribe(email: str, lang: str = "en") -> EventSubscriber:
+    """Save the address and email it a confirmation link, at most once an hour. Nothing else is sent to it until
+    the link is used."""
     email = email.strip().lower()
     invalid = DomainError(_("Enter a valid email address."))
     if len(email) > EventSubscriber._meta.get_field("email").max_length:  # type: ignore[operator]
@@ -165,7 +174,32 @@ def subscribe(email: str) -> EventSubscriber:
     except ValidationError:
         raise invalid from None
     subscriber, _created = EventSubscriber.objects.get_or_create(email=email)
+    now = timezone.now()
+    due = EventSubscriber.objects.filter(
+        Q(requested_at__isnull=True) | Q(requested_at__lt=now - CONFIRM_RESEND_AFTER),
+        pk=subscriber.pk,
+        confirmed_at__isnull=True,
+    ).update(requested_at=now)  # one statement, so two clicks at once send one email
+    if due:
+        emit("event_email_requested", email=email, lang=lang)
     return subscriber
+
+
+def confirm_token(email: str) -> str:
+    return signing.dumps(email, salt=CONFIRM_SALT)
+
+
+def pending_confirmation(token: str) -> EventSubscriber | None:
+    """The subscriber a confirmation link belongs to; None if it is forged, too old or the address is gone."""
+    try:
+        email = signing.loads(token, salt=CONFIRM_SALT, max_age=timedelta(days=CONFIRM_DAYS))
+    except signing.BadSignature:
+        return None
+    return EventSubscriber.objects.filter(email=email).first()
+
+
+def confirm(subscriber: EventSubscriber) -> None:
+    EventSubscriber.objects.filter(pk=subscriber.pk, confirmed_at__isnull=True).update(confirmed_at=timezone.now())
 
 
 def unsubscribe(email: str) -> None:

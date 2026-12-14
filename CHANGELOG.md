@@ -15,6 +15,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Raw internals are no longer shown (map coordinates, "ngo.approved" codes), and the unused Groups page is gone.
 - Changing the language or theme keeps what you typed but have not saved.
 
+### Changed (event emails)
+
+- Event emails start only after the address is confirmed: subscribing sends a link (in the page's language, valid 7
+  days) and the page it opens has a Confirm button. Addresses subscribed or imported before this count as
+  unconfirmed; unconfirmed addresses are removed after 7 days. Unsubscribe links already sent keep working.
+
 ### Fixed
 
 - Deleting an account also clears the contact details and photos of its events, and stops event emails to its

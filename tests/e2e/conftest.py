@@ -115,6 +115,23 @@ def latest_code(to: str, timeout: float = 15) -> str:
     raise AssertionError(f"no code emailed to {to}")
 
 
+def latest_link(to: str, contains: str, timeout: float = 15) -> str:
+    """The link holding `contains` in the newest email to this address in Mailpit."""
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        url = f"{MAILPIT_URL}/api/v1/search?query=" + urllib.parse.quote(f"to:{to}") + "&limit=1"
+        with urllib.request.urlopen(url, timeout=5) as resp:  # noqa: S310  local test inbox
+            found = json.load(resp)["messages"]
+        if found:
+            with urllib.request.urlopen(f"{MAILPIT_URL}/api/v1/message/{found[0]['ID']}", timeout=5) as resp:  # noqa: S310
+                body = json.load(resp)["Text"]
+            match = re.search(r"https?://\S+" + re.escape(contains) + r"\S*", body)
+            if match:
+                return match.group(0)
+        time.sleep(0.5)
+    raise AssertionError(f"no {contains} link emailed to {to}")
+
+
 import urllib.parse  # noqa: E402  (used above; kept at the end to group test helpers)
 
 

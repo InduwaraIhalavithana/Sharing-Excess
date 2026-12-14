@@ -6,6 +6,7 @@ app_name = "events"
 urlpatterns = [
     path("", views.event_list, name="list"),
     path("subscribe/", views.subscribe, name="subscribe"),
+    path("confirm/", views.confirm, name="confirm"),
     path("unsubscribe/", views.unsubscribe, name="unsubscribe"),
     path("new/", views.create, name="create"),
     path("<int:pk>/edit/", views.edit, name="edit"),

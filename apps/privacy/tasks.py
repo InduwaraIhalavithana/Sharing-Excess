@@ -4,6 +4,7 @@ import logging
 from datetime import timedelta
 
 from celery import shared_task
+from django.db.models import Q
 from django.utils import timezone
 
 from apps.notifications.services import notify
@@ -38,6 +39,8 @@ def build_export(export_id: int) -> None:
 @shared_task(ignore_result=True)
 def apply_retention() -> dict[str, int]:
     from apps.core.models import AuditLog
+    from apps.events.models import EventSubscriber
+    from apps.events.services import CONFIRM_DAYS
     from apps.listings.models import Listing, ListingImage
     from apps.notifications.models import Notification
     from apps.pages.models import ContactMessage
@@ -83,6 +86,10 @@ def apply_retention() -> dict[str, int]:
     done["audit_entries"], _ = AuditLog.objects.filter(created_at__lt=now - timedelta(days=AUDIT_DAYS)).delete()
     done["contact_messages"], _ = ContactMessage.objects.filter(
         created_at__lt=now - timedelta(days=CONTACT_MESSAGES_DAYS)
+    ).delete()
+    cutoff = now - timedelta(days=CONFIRM_DAYS)  # by then the confirmation link has stopped working
+    done["unconfirmed_event_emails"], _ = EventSubscriber.objects.filter(
+        Q(requested_at__lt=cutoff) | Q(requested_at__isnull=True, created_at__lt=cutoff), confirmed_at__isnull=True
     ).delete()
     log.info("retention", extra=done)
     return done

@@ -2,11 +2,14 @@
 
 import json
 import re
+import time
+from urllib.parse import urlsplit
 
 import pytest
 from playwright.sync_api import Browser, Page, expect
 
-from tests.e2e.conftest import BASE_URL, LANGS, overflow_report
+from tests.e2e.conftest import BASE_URL, LANGS, THEMES, WIDTHS, latest_link, overflow_report, set_theme
+from tests.e2e.test_accessibility import violations
 from tests.e2e.test_signed_in import post_listing, sign_up
 
 pytestmark = [pytest.mark.e2e, pytest.mark.usefixtures("warm_fonts")]
@@ -69,6 +72,36 @@ def test_every_signed_in_page_has_a_tour_that_works(page: Page, console_errors, 
     for path in SIGNED_IN:
         page.goto(f"{BASE_URL}/{lang}/{path}")
         run_tour(page, f"/{lang}/{path}")
+    assert console_errors == [], "\n".join(console_errors)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_confirming_event_emails_from_the_emailed_link(page: Page, console_errors, lang):
+    """The confirm page is only reachable from the email, so its tour is checked here."""
+    email = f"e2e-events-{lang}-{int(time.time() * 1000)}@e2e.example.test"
+    page.set_viewport_size({"width": 390, "height": 800})
+    page.goto(f"{BASE_URL}/{lang}/events/")
+    page.fill("#sub-email", email)
+    page.click("main aside button[type=submit]")
+    link = urlsplit(latest_link(email, "/events/confirm/"))
+    page.goto(f"{BASE_URL}{link.path}?{link.query}")  # SITE_URL need not be the address the test browser uses
+    run_tour(page, f"{link.path} at 390px")
+    for width in WIDTHS:
+        page.set_viewport_size({"width": width, "height": 800})
+        assert overflow_report(page)["max"] <= 0, width
+    for theme in THEMES:
+        set_theme(page, theme)
+        page.reload()
+        assert violations(page) == [], theme
+    page.set_viewport_size({"width": 1280, "height": 800})
+    other = LANGS[(LANGS.index(lang) + 1) % len(LANGS)]
+    for code in (other, lang):  # switching language keeps the link's token, so the button is still there
+        page.locator(f"a[data-lang-link][hreflang={code}]:visible").first.click()
+        page.wait_for_url(f"**/{code}/events/confirm/?t=*")
+        expect(page.locator("main form button[type=submit]")).to_be_visible()
+    page.click("main form button[type=submit]")
+    page.wait_for_url(f"**/{lang}/events/")
+    expect(page.locator(".toast--success")).to_be_visible()
     assert console_errors == [], "\n".join(console_errors)
 
 

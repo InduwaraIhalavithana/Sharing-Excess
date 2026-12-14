@@ -1,0 +1,8 @@
+{% extends "emails/_base.html" %}
+{% block title %}{% translate "Confirm your event emails" %}{% endblock %}
+{% block content %}
+<h1>{% translate "Confirm your event emails" %}</h1>
+<p>{% translate "Someone, we hope you, asked for an email from Sharing Excess when an NGO publishes a new event." %}</p>
+<p><a class="btn" href="{{ url }}">{% translate "Confirm my email" %}</a></p>
+{% endblock %}
+{% block foot %}{% blocktranslate %}The link works for {{ days }} days. If you did not ask for this, ignore this email and nothing more will be sent.{% endblocktranslate %}{% endblock %}
