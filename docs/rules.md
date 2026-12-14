@@ -145,7 +145,7 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | P5 | Retention, nightly: contact details 30 days after a handover or the end of a listing, photos 90 days after a listing ends, notifications 180 days, data files after 48 hours, contact messages 1 year, admin log 2 years | `test_privacy_security.py::test_retention_rules` |
 | S1 | Signed-in pages send guests to sign in; strangers get 404 for others' listings, requests and events (no hint that they exist); wrong roles get 403 | `test_privacy_security.py::test_guests_are_sent_to_sign_in`, `::test_access_control_matrix` |
 | S2 | Every form post needs a CSRF token | `test_privacy_security.py::test_posts_need_a_csrf_token` |
-| S3 | Rate limits: sign-in, sign-up and code requests (allauth), contact form, and 30 food requests an hour per person | `test_privacy_security.py::test_requesting_food_is_rate_limited` |
+| S3 | Rate limits: sign-in, sign-up and code requests (allauth), contact form, and 30 food requests an hour per person | `test_privacy_security.py::test_requesting_food_is_rate_limited`, `::test_two_visitors_behind_nginx_have_separate_limits`, `::test_a_visitor_cannot_forge_their_address`, `::test_the_header_is_ignored_without_a_proxy`, `::test_failed_sign_ins_are_limited_per_visitor` |
 | S4 | Security headers on every page: strict CSP (websockets to this host only), nosniff, referrer policy, COOP, CORP, permissions policy | `test_privacy_security.py::test_security_headers` |
 | S5 | `/.well-known/security.txt` says how to report a problem | `test_privacy_security.py::test_security_txt` |
 | S6 | At most 5 files in one form | `test_privacy_security.py::test_too_many_files_in_one_form_are_refused` |

@@ -357,3 +357,55 @@ def test_read_only_pages_refuse_other_methods(client, path):
 def test_cookies_are_secure_on_https(client):
     response = client.post("/set-theme/", {"theme": "dark"}, secure=True)
     assert response.cookies["theme"]["secure"]
+
+
+# ---------- Behind nginx: each visitor has their own limits ----------
+
+PROXY = "172.18.0.5"  # the only address Django sees behind nginx; the visitor is the last X-Forwarded-For entry
+
+
+@pytest.fixture
+def behind_nginx(settings):
+    from config.settings import prod
+
+    cache.clear()
+    settings.ALLAUTH_TRUSTED_PROXY_COUNT = getattr(prod, "ALLAUTH_TRUSTED_PROXY_COUNT", 0)
+    return settings
+
+
+def _from(address: str) -> dict:
+    return {"REMOTE_ADDR": PROXY, "HTTP_X_FORWARDED_FOR": address}
+
+
+def _contact(client, **meta) -> bool:
+    data = {"name": "Visitor", "email": "visitor@e2e.example.test", "message": "A message long enough to send."}
+    return client.post("/en/contact/", data, **meta).status_code == 302
+
+
+def test_two_visitors_behind_nginx_have_separate_limits(client, behind_nginx):
+    assert [_contact(client, **_from("203.0.113.1")) for _ in range(6)] == [True] * 5 + [False]
+    assert _contact(client, **_from("203.0.113.2"))
+
+
+def test_a_visitor_cannot_forge_their_address(client, behind_nginx):
+    # nginx adds the real address at the end, so whatever the visitor sends in front of it is ignored.
+    sent = [_contact(client, **_from(f"198.51.100.{n}, 203.0.113.1")) for n in range(6)]
+    assert sent == [True] * 5 + [False]
+
+
+def test_the_header_is_ignored_without_a_proxy(client, settings):
+    cache.clear()
+    sent = [_contact(client, REMOTE_ADDR=PROXY, HTTP_X_FORWARDED_FOR=f"203.0.113.{n}") for n in range(6)]
+    assert sent == [True] * 5 + [False]
+
+
+def test_failed_sign_ins_are_limited_per_visitor(client, behind_nginx):
+    behind_nginx.ACCOUNT_RATE_LIMITS = {"login_failed": "10/m/ip"}  # off in the other tests
+
+    def sign_in(address: str, number: int) -> bool:
+        data = {"login": f"nobody{number}@e2e.example.test", "password": "not-the-one"}  # allow-secret
+        page = client.post("/en/accounts/login/", data, **_from(address)).content.decode()
+        return "Too many failed login attempts" not in page
+
+    assert [sign_in("203.0.113.1", n) for n in range(11)] == [True] * 10 + [False]
+    assert sign_in("203.0.113.2", 11)

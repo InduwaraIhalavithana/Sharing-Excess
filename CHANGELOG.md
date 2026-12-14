@@ -18,6 +18,9 @@ versions follow [Semantic Versioning](https://semver.org/).
 ### Fixed
 
 - The production image no longer copies `.env`, database dumps, uploads or `.git` into itself (`.dockerignore`).
+  CI plants fake ones, builds the image and fails if any of them is inside.
+- Behind nginx every visitor now has their own rate limits (sign-in, contact, reports, event subscriptions). Before,
+  all visitors shared one, so anyone could use it up for everybody.
 - The browser tab shows the SE dragon (it showed the React logo).
 - "Sign in" in the header now leads to the dashboard, not back to the page it was clicked on.
 
