@@ -7,9 +7,9 @@ from celery import shared_task
 from django.db.models import Q, Sum
 
 from apps.listings.models import Listing
+from apps.requests.machine import HOLDING
 
 log = logging.getLogger("sharing_excess.jobs")
-HOLDING = ["pending", "accepted", "collected", "completed"]
 
 
 @shared_task(ignore_result=True)

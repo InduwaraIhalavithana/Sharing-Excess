@@ -52,7 +52,7 @@ RUN rm -rf static/src
 ENV DJANGO_SETTINGS_MODULE=config.settings.prod
 RUN export SECRET_KEY=build-only-not-secret-0123456789abcdef0123456789-xyz DATABASE_URL=postgis://x:x@localhost/x \
  && python manage.py collectstatic --noinput && python manage.py compilemessages -v0 \
- && useradd --create-home app && chown -R app /app
+ && useradd --create-home app && mkdir -p media private && chown -R app /app
 USER app
 EXPOSE 8004
 # Pages: gunicorn (WSGI, processes x threads). The WebSocket service runs the same image with the ASGI command:

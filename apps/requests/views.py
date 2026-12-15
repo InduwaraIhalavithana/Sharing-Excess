@@ -3,8 +3,9 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.http import Http404, HttpRequest, HttpResponse
-from django.shortcuts import redirect, render
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
+from django.shortcuts import render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_noop
 from django.views.decorators.http import require_POST, require_safe
@@ -12,6 +13,7 @@ from django.views.decorators.http import require_POST, require_safe
 from apps.accounts.typing import AuthedRequest
 from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.core.errors import DomainError
+from apps.core.redirects import safe_next
 from apps.ratings.selectors import rated_request_ids, summary_for
 from apps.ratings.services import rate as rate_handover
 from apps.requests.models import FoodRequest
@@ -92,10 +94,7 @@ def request_detail(request: AuthedRequest, pk: int) -> HttpResponse:
 
 
 def _back(request: HttpRequest, pk: int) -> HttpResponse:
-    nxt = request.POST.get("next", "")
-    if nxt.startswith("/") and not nxt.startswith("//"):
-        return redirect(nxt)
-    return redirect("requests:detail", pk=pk)
+    return HttpResponseRedirect(safe_next(request, reverse("requests:detail", args=[pk])))
 
 
 @login_required

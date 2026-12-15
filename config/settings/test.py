@@ -7,6 +7,9 @@ os.environ.setdefault("DATABASE_URL", "postgis://sharing:sharing-local@localhost
 from .base import *  # noqa: F403
 
 DEBUG = False
+# Fixed values, so that a developer's .env cannot change what the tests see.
+SITE_URL = "http://localhost:8200"
+ADMIN_EMAIL = ""
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher", *PASSWORD_HASHERS]  # noqa: F405  fast tests
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}

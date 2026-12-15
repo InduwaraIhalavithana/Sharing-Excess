@@ -21,6 +21,18 @@ x-app: &app
     redis:
       condition: service_healthy
 
+# Settings shared by the production-build services (profile "prodlike").
+x-prod-env: &prod-env
+  DJANGO_SETTINGS_MODULE: config.settings.prod
+  DATABASE_URL: postgis://sharing:${POSTGRES_PASSWORD:-sharing-local}@db:5432/sharing_excess # allow-secret: local default
+  REDIS_URL: redis://redis:6379/0
+  # A queue of their own: the development worker must not take these jobs, it keeps its files elsewhere.
+  CELERY_BROKER_URL: redis://redis:6379/1
+  EMAIL_URL: smtp://mailpit:1025
+  SITE_URL: https://localhost:8205
+  ALLOWED_HOSTS: proxy,localhost
+  DEBUG: "False"
+
 services:
   db:
     image: postgis/postgis:18-3.6
@@ -117,6 +129,7 @@ services:
 
   # Production build behind nginx (HTTPS, compression, caching), for Lighthouse and load tests:
   #   docker compose --profile prodlike up -d --build app ws proxy   → https://localhost:8205 (self-signed)
+  # The proxy also starts the background worker and the scheduler.
   app:
     profiles: ["prodlike"]
     image: sharing-excess-v3-prod
@@ -125,36 +138,63 @@ services:
       target: prod
     env_file: .env
     environment:
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      DATABASE_URL: postgis://sharing:${POSTGRES_PASSWORD:-sharing-local}@db:5432/sharing_excess
-      REDIS_URL: redis://redis:6379/0
-      EMAIL_URL: smtp://mailpit:1025
-      ALLOWED_HOSTS: proxy,localhost
+      <<: *prod-env
       CSRF_TRUSTED_ORIGINS: https://proxy,https://localhost:8205
       SECURE_HSTS_SECONDS: "0"
-      DEBUG: "False"
     volumes:
       - media:/app/media
+      - private:/app/private
     depends_on:
       db:
         condition: service_healthy
       redis:
         condition: service_healthy
+      app-volumes:
+        condition: service_completed_successfully
 
   ws:
     profiles: ["prodlike"]
     image: sharing-excess-v3-prod
     env_file: .env
-    environment:
-      DJANGO_SETTINGS_MODULE: config.settings.prod
-      DATABASE_URL: postgis://sharing:${POSTGRES_PASSWORD:-sharing-local}@db:5432/sharing_excess
-      REDIS_URL: redis://redis:6379/0
-      ALLOWED_HOSTS: proxy,localhost
-      DEBUG: "False"
+    environment: *prod-env
     command: ["uvicorn", "config.asgi:application", "--host", "0.0.0.0", "--port", "8004", "--proxy-headers",
               "--forwarded-allow-ips", "*"]
     depends_on:
       - app
+
+  # The development site writes to the same uploads volume as root; the production image runs as "app", so hand the
+  # upload and export folders to it before it starts.
+  app-volumes:
+    profiles: ["prodlike"]
+    image: sharing-excess-v3-prod
+    user: root
+    command: ["chown", "-R", "app:app", "/app/media", "/app/private"]
+    volumes:
+      - media:/app/media
+      - private:/app/private
+
+  app-worker:
+    profiles: ["prodlike"]
+    image: sharing-excess-v3-prod
+    env_file: .env
+    environment: *prod-env
+    command: ["celery", "-A", "config", "worker", "--loglevel", "info", "--concurrency", "2"]
+    volumes:
+      - media:/app/media
+      - private:/app/private
+    depends_on:
+      app:
+        condition: service_started
+
+  app-beat:
+    profiles: ["prodlike"]
+    image: sharing-excess-v3-prod
+    env_file: .env
+    environment: *prod-env
+    command: ["celery", "-A", "config", "beat", "--loglevel", "info", "--schedule", "/tmp/celerybeat-schedule"]
+    depends_on:
+      app:
+        condition: service_started
 
   proxy:
     profiles: ["prodlike"]
@@ -168,9 +208,12 @@ services:
     depends_on:
       - app
       - ws
+      - app-worker
+      - app-beat
 
 volumes:
   pgdata:
   media:
+  private:
   e2e-venv:
   uv-cache:

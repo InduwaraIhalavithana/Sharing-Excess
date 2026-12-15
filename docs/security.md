@@ -43,10 +43,8 @@ or every visitor will share one limit again.
 - **pip-audit** on the locked dependencies.
 - **CodeQL** (Python and JavaScript, security-extended queries) on every pull request and weekly.
 - **Dependabot** weekly for Python packages, Docker images and actions, waiting 7 days after each release.
-  Dependabot reads its settings from the default branch, so it starts once v3 is merged into `main`.
 - **SonarCloud** (free plan, set up 2026-11-29) runs in the unit-test job using the `SONAR_TOKEN` secret, with coverage.
-  Automatic Analysis is off. The free plan shows only the main branch, so SonarCloud's main branch is set to `v3`;
-  rename it back to `main` when v3 is merged (Administration → Branches and Pull Requests).
+  Automatic Analysis is off. The free plan shows only the main branch, `main`.
   Marked `# NOSONAR` on purpose: the v2 password hasher (standard PBKDF2-SHA256, only to verify imported hashes,
   upgraded to Argon2 at sign-in), allauth rate-limit names that contain "password", and the local test database URL.
 
