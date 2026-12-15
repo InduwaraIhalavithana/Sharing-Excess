@@ -628,8 +628,25 @@
     await show();
   }
 
+  // The file picker shows its own words, so Sinhala and Tamil pages never fall back to the browser's English.
+  function bindFilePicks(root) {
+    root.querySelectorAll("[data-filepick]").forEach((box) => {
+      if (box.dataset.bound) return;
+      box.dataset.bound = "1";
+      const input = box.querySelector("input[type=file]");
+      const name = box.querySelector("[data-filepick-name]");
+      if (!input || !name) return;
+      const show = () => {
+        const n = input.files ? input.files.length : 0;
+        name.textContent = n === 0 ? box.dataset.none : n === 1 ? input.files[0].name : box.dataset.many.replace("{n}", n);
+      };
+      input.addEventListener("change", show);
+    });
+  }
+
   function enhance(root) {
     bindGeolocation(root);
+    bindFilePicks(root);
     bindPhotoInputs(root);
     bindPickupMap(root);
     drawFoodMap(root);
