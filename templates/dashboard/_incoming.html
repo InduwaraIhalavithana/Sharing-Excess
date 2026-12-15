@@ -5,7 +5,7 @@
     <li class="req-row req-row--actions">
       {% include "partials/avatar.html" with person=r.recipient %}
       <span class="stack stack--tight">
-        <b>{% blocktranslate with who=r.recipient.name qty=r.quantity.normalize unit=r.listing.get_unit_display food=r.listing.title %}{{ who }} asks for {{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</b>
+        <b>{% blocktranslate with who=r.recipient.name qty=r.quantity.normalize unit=r.unit_label food=r.listing.title %}{{ who }} asks for {{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</b>
         {% if r.message %}<span class="muted text-sm">“{{ r.message }}”</span>{% endif %}
         <span class="muted text-sm">{{ r.created_at|ago }} · <a href="{% url 'requests:detail' r.pk %}">{% translate "details" %}</a></span>
       </span>

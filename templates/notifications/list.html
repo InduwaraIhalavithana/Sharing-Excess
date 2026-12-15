@@ -21,7 +21,7 @@
         <div class="row">
           {% if item.n.link %}<form method="post" action="{% url 'notifications:read' item.n.pk %}">{% csrf_token %}<input type="hidden" name="next" value="/{{ LANGUAGE_CODE }}{{ item.n.link }}"><button class="btn btn--leaf btn--sm" type="submit">{% translate "Open" %}</button></form>
           {% elif not item.n.read_at %}<form method="post" action="{% url 'notifications:read' item.n.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Mark as read" %}</button></form>{% endif %}
-          <form method="post" action="{% url 'notifications:delete' item.n.pk %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit" aria-label="{% translate 'Delete' %}">✕</button></form>
+          <form method="post" action="{% url 'notifications:delete' item.n.pk %}">{% csrf_token %}{% translate "Delete" as name %}{% translate "This notification is removed for good." as warning %}{% translate "Yes, delete it" as yes %}{% include "partials/confirm.html" with tone="ghost" label="✕" %}</form>
         </div>
       </li>
       {% endfor %}

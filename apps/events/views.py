@@ -9,6 +9,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
+from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.core.errors import DomainError
 from apps.core.ratelimit import allow, client_ip
 from apps.events import selectors, services
@@ -189,6 +190,9 @@ def remove_photo(request: AuthedRequest, pk: int, image_id: int) -> HttpResponse
 @require_POST
 def cancel(request: AuthedRequest, pk: int) -> HttpResponse:
     _own_event(request, pk)
+    if not confirmed(request):
+        messages.error(request, str(NOT_CONFIRMED))
+        return redirect("events:edit", pk=pk)
     services.cancel_event(request.user, pk)
     messages.success(request, _("Event cancelled. Everyone who joined has been told."))
     return redirect("events:detail", pk=pk)

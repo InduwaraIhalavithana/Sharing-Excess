@@ -10,6 +10,7 @@ from django.utils.translation import gettext_noop
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
+from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.core.errors import DomainError
 from apps.ratings.selectors import rated_request_ids, summary_for
 from apps.ratings.services import rate as rate_handover
@@ -126,6 +127,9 @@ STEP_MESSAGES: dict[str, str] = {
 @require_POST
 def step(request: AuthedRequest, pk: int) -> HttpResponse:
     target = request.POST.get("status", "")
+    if target in (S.NO_SHOW, S.CANCELLED) and not confirmed(request):
+        messages.error(request, str(NOT_CONFIRMED))
+        return _back(request, pk)
     try:
         change_status(request.user, pk, target, request.POST.get("reason", ""))
         messages.success(request, _(STEP_MESSAGES.get(target, gettext_noop("Saved."))))

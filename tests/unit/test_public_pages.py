@@ -237,7 +237,7 @@ def test_cancelling_from_the_listing_page(client, make_listing, recipient):
     listing = make_listing(quantity="5")
     request = create_request(recipient, listing.pk, 2)
     client.force_login(recipient)
-    client.post(f"/en/food/{listing.pk}/requests/{request.pk}/cancel/")
+    client.post(f"/en/food/{listing.pk}/requests/{request.pk}/cancel/", {"confirm": "yes"})
     request.refresh_from_db()
     assert request.status == FoodRequest.Status.CANCELLED
     listing.refresh_from_db()

@@ -22,7 +22,8 @@
       return values;
     });
     try {
-      sessionStorage.setItem(KEEP_KEY, JSON.stringify({ key: pageKey(target.pathname, target.search), y: window.scrollY, forms }));
+      const open = !!document.querySelector("[data-filters-toggle][aria-expanded='true']");
+      sessionStorage.setItem(KEEP_KEY, JSON.stringify({ key: pageKey(target.pathname, target.search), y: window.scrollY, forms, open }));
     } catch (e) { /* storage blocked: the switch still works */ }
     if (location.hash) link.href = target.pathname + target.search + location.hash;
   }
@@ -31,6 +32,7 @@
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(KEEP_KEY) || "null"); sessionStorage.removeItem(KEEP_KEY); } catch (e) { return; }
     if (!saved || saved.key !== pageKey(location.pathname, location.search)) return;
+    if (saved.open) document.querySelectorAll("[data-filters-toggle]").forEach((b) => b.setAttribute("aria-expanded", "true"));
     document.querySelectorAll("form[data-keep-form]").forEach((form, i) => {
       const values = saved.forms[i] || {};
       for (const [name, value] of Object.entries(values)) {
@@ -45,6 +47,20 @@
       form.dispatchEvent(new Event("change", { bubbles: true }));
     });
     if (!location.hash) window.scrollTo({ top: saved.y, behavior: "instant" });
+  }
+
+  // ---------- Small screens: the find-food filters fold behind one button that says how many are set ----------
+  function bindFilters() {
+    document.querySelectorAll("[data-filters-toggle]").forEach((button) => {
+      const form = button.closest("form");
+      const count = () => {
+        const set = [...form.querySelectorAll(".filters__more :is(input:checked, select, [data-geo-lat])")].filter((el) => el.value);
+        button.querySelector("[data-filters-count]").textContent = set.length ? "(" + set.length + ")" : "";
+      };
+      button.addEventListener("click", () => button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true")));
+      form.addEventListener("change", count);
+      count();
+    });
   }
 
   // ---------- Theme: switch at once, remember on the server (cookie) ----------
@@ -636,10 +652,12 @@
     document.querySelectorAll("form[action$='/set-theme/']").forEach(bindThemeForm);
     bindMenus();
     bindSignupRole();
+    bindFilters();
+    // Before restoring the scroll position: this class folds and hides things, which changes the page's height.
+    document.documentElement.classList.add("js");
     restoreAfterLanguageSwitch();
     focusFirstError();
     dismissToasts();
-    document.documentElement.classList.add("js");
     tintHomeMap();
     countUp();
     reveal(document);

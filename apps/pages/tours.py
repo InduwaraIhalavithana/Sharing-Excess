@@ -31,7 +31,14 @@ TOURS: dict[str, list[Step]] = {
     "pages:terms": [(".prose-page h1", _("The rules"), _("What everyone agrees to when using the site."))],
     "listings:find": [
         (".kind-tabs", _("What to show"), _("Switch between everything, food and essentials.")),
-        (".filters", _("Filters"), _("Narrow the list by word, district, distance, kind or pickup.")),
+        (
+            ".filters",
+            _("Filters"),
+            _(
+                "Narrow the list by word, district, distance, kind or pickup. "
+                "On smaller screens, press Filters to see them."
+            ),
+        ),
         ("#results .seg", _("List or map"), _("See the same things as a list or on a map.")),
         ("#results h2", _("Results"), _("Open a card to see the details and ask for it.")),
     ],

@@ -46,7 +46,7 @@
       <ul class="req-list">
         {% for r in handovers %}
         <li class="req-row"><span class="avatar" aria-hidden="true">{{ r.recipient.name|slice:":1"|upper }}</span>
-          <span class="stack stack--tight"><b><a class="stretched" href="{% url 'requests:detail' r.pk %}">{% blocktranslate with who=r.recipient.name qty=r.quantity.normalize unit=r.listing.get_unit_display food=r.listing.title %}{{ who }} asks for {{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</a></b>
+          <span class="stack stack--tight"><b><a class="stretched" href="{% url 'requests:detail' r.pk %}">{% blocktranslate with who=r.recipient.name qty=r.quantity.normalize unit=r.unit_label food=r.listing.title %}{{ who }} asks for {{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</a></b>
           <span class="muted text-sm">{% translate "Mark it handed over when they have the food." %}</span></span>
           <span class="chip chip--status-{{ r.status }}">{{ r.get_status_display }}</span></li>
         {% endfor %}
@@ -74,7 +74,7 @@
           <a class="request-card" href="{% url 'requests:detail' r.pk %}">
             <span class="request-card__emoji" aria-hidden="true">{{ r.listing.emoji }}</span>
             <span class="stack stack--tight">
-              <b>{% blocktranslate with qty=r.quantity.normalize unit=r.listing.get_unit_display food=r.listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</b>
+              <b>{% blocktranslate with qty=r.quantity.normalize unit=r.unit_label food=r.listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</b>
               <span class="muted text-sm">{{ r.listing.area }}, {{ r.listing.district.label }} · {{ r.listing.donor.name }}</span>
               <progress class="steps" max="3" value="{% if r.status == "collected" %}2{% elif r.status == "accepted" %}1{% else %}0{% endif %}">{{ r.get_status_display }}</progress>
             </span>
@@ -124,7 +124,7 @@
         <a href="{% url 'settings' %}">{% translate "Settings and alerts" %}</a>
         <a href="{% url 'feedback:home' %}">{% translate "Feedback to the admin" %}</a>
         <a href="{% url 'people:profile' user.pk %}">{% translate "My public profile" %}</a>
-        <button type="button" class="linkish" data-tour-start>{% translate "Show the tour again" %}</button>
+        <button type="button" class="linkish tap" data-tour-start>{% translate "Show the tour again" %}</button>
       </div>
     </aside>
   </div>

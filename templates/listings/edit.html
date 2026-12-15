@@ -7,7 +7,7 @@
     <form class="form stack" method="post" data-keep-form>
       {% csrf_token %}
       <h1 class="detail__title">{% translate "Edit listing" %}</h1>
-      <p class="muted"><a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a> · {% blocktranslate with held=listing.quantity_held.normalize unit=listing.get_unit_display %}{{ held }} {{ unit }} already requested or handed over{% endblocktranslate %}</p>
+      <p class="muted"><a href="{% url 'listings:detail' listing.pk %}">{{ listing.title }}</a> · {% blocktranslate with held=listing.quantity_held.normalize unit=listing.unit_held %}{{ held }} {{ unit }} already requested or handed over{% endblocktranslate %}</p>
       <div class="panel stack">
         {{ form.non_field_errors }}
         {{ form.title.as_field_group }}
@@ -47,11 +47,14 @@
       </div>
       <form class="panel stack stack--tight panel--danger" method="post" action="{% url 'listings:close' listing.pk %}">
         {% csrf_token %}
+        {# Pressing Enter in the reason box must not close the listing: a disabled first button stops that. #}
+        <button type="submit" disabled hidden></button>
         <h2 class="h3">{% translate "Close this listing" %}</h2>
         <p class="muted text-sm">{% translate "Unanswered requests are declined; accepted ones go ahead." %}</p>
         <label class="sr-only" for="close-reason">{% translate "Reason (optional)" %}</label>
         <input id="close-reason" class="input" name="reason" maxlength="300" placeholder="{% translate 'Reason (optional)' %}">
-        <button class="btn btn--danger btn--sm" type="submit">{% translate "Close listing" %}</button>
+        {% translate "Close listing" as label %}{% translate "A closed listing cannot be opened again." as warning %}{% translate "Yes, close the listing" as yes %}
+        {% include "partials/confirm.html" %}
       </form>
     </aside>
   </div>

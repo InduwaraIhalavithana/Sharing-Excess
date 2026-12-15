@@ -6,13 +6,14 @@ reason = what the other person typed, event = event title.
 """
 
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 from django.utils.functional import Promise
 from django.utils.translation import gettext_lazy as _
 
 from apps.geo.models import District
-from apps.listings.models import Unit
+from apps.listings.models import Unit, unit_label
 
 
 @dataclass(frozen=True)
@@ -91,7 +92,7 @@ def render(kind: str, params: dict[str, Any]) -> Text:
     title, body = KINDS[kind]
     values = dict(params)
     if "unit" in values and values["unit"] in Unit.values:
-        values["unit"] = Unit(values["unit"]).label
+        values["unit"] = unit_label(values["unit"], Decimal(values.get("qty") or 0))
     if not values.get("reason"):
         values["reason"] = "-"
     if "district" in values:  # stored as a slug, shown in the reader's language

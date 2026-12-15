@@ -2,7 +2,9 @@
 <nav class="tabbar" aria-label="{% translate 'Quick links' %}">
   <a href="{% url 'pages:home' %}"{% if section == "pages" and name == "home" %} aria-current="page"{% endif %}>{% icon "house" %}{% translate "Home" %}</a>
   <a href="{% url 'listings:find' %}"{% if section == "listings" and name == "find" %} aria-current="page"{% endif %}>{% icon "search" %}{% translate "Find" %}</a>
-  <a href="{% if user.is_authenticated and user.role == 'donor' %}{% url 'listings:post' %}{% elif user.is_authenticated %}{% url 'listings:find' %}{% else %}{% url 'account_signup' %}{% endif %}" aria-label="{% translate 'Share something' %}"><span class="tabbar__plus">{% icon "plus" %}</span></a>
+  {% if user.is_authenticated and user.role == 'donor' %}<a href="{% url 'listings:post' %}" aria-label="{% translate 'Share food' %}"><span class="tabbar__plus">{% icon "plus" %}</span></a>
+  {% elif user.is_authenticated %}<a href="{% url 'listings:find' %}" aria-label="{% translate 'Find food' %}"><span class="tabbar__plus">{% icon "plus" %}</span></a>
+  {% else %}<a href="{% url 'account_signup' %}" aria-label="{% translate 'Create an account' %}"><span class="tabbar__plus">{% icon "plus" %}</span></a>{% endif %}
   <a href="{% url 'events:list' %}"{% if section == "events" %} aria-current="page"{% endif %}>{% icon "calendar-heart" %}{% translate "Events" %}</a>
   <a href="{% if user.is_authenticated %}{% url 'dashboard:home' %}{% else %}{% url 'account_login' %}{% endif %}"{% if section == "dashboard" %} aria-current="page"{% endif %}>{% icon "circle-user" %}{% translate "Me" %}</a>
 </nav>

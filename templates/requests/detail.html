@@ -7,7 +7,7 @@
     <div class="stack">
       <p class="row"><span class="chip chip--status-{{ req.status }}">{{ req.get_status_display }}</span>
         <a href="{% url 'listings:detail' listing.pk %}" class="muted">{% translate "See the listing" %}</a></p>
-      <h1 class="detail__title">{% blocktranslate with qty=req.quantity.normalize unit=listing.get_unit_display food=listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</h1>
+      <h1 class="detail__title">{% blocktranslate with qty=req.quantity.normalize unit=req.unit_label food=listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</h1>
       <p class="muted">{% if mine %}{% blocktranslate with who=other.name %}From {{ who }}{% endblocktranslate %}{% else %}{% blocktranslate with who=other.name %}Requested by {{ who }}{% endblocktranslate %}{% endif %}
         · <a href="{% url 'people:profile' other.pk %}">{% translate "see profile" %}</a>{% if other_rating.count %} · ★ {{ other_rating.average }} ({{ other_rating.count }}){% endif %}
         · {{ req.created_at|when:"datetime" }}</p>
@@ -39,8 +39,8 @@
         <div class="row">
           {% if "collected" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="collected"><button class="btn btn--leaf btn--sm" type="submit">{% translate "Mark collected" %}</button></form>{% endif %}
           {% if "completed" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="completed"><button class="btn btn--leaf btn--sm" type="submit">{% translate "Mark handed over" %}</button></form>{% endif %}
-          {% if "no_show" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="no_show"><button class="btn btn--ghost btn--sm" type="submit">{% translate "They did not come" %}</button></form>{% endif %}
-          {% if "cancelled" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="cancelled"><button class="btn btn--danger btn--sm" type="submit">{% translate "Cancel request" %}</button></form>{% endif %}
+          {% if "no_show" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="no_show">{% translate "They did not come" as label %}{% translate "The request ends and the quantity goes back on offer. This cannot be undone." as warning %}{% translate "Yes, they did not come" as yes %}{% include "partials/confirm.html" with tone="ghost" %}</form>{% endif %}
+          {% if "cancelled" in actions %}<form method="post" action="{% url 'requests:step' req.pk %}">{% csrf_token %}<input type="hidden" name="status" value="cancelled">{% translate "Cancel request" as label %}{% translate "The request ends and the quantity goes back on offer. This cannot be undone." as warning %}{% translate "Yes, cancel the request" as yes %}{% include "partials/confirm.html" %}</form>{% endif %}
         </div>
       </div>
       {% endif %}

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{{ listing.title }} · {% translate "Sharing Excess" %}{% endblock %}
-{% block description %}{% blocktranslate with qty=listing.quantity_available.normalize unit=listing.get_unit_display area=listing.area district=listing.district.label %}{{ qty }} {{ unit }} left in {{ area }}, {{ district }}. Request it free on Sharing Excess.{% endblocktranslate %}{% endblock %}
+{% block description %}{% blocktranslate with qty=listing.quantity_available.normalize unit=listing.unit_left area=listing.area district=listing.district.label %}{{ qty }} {{ unit }} left in {{ area }}, {{ district }}. Request it free on Sharing Excess.{% endblocktranslate %}{% endblock %}
 {% block og_title %}{{ listing.title }}{% endblock %}
-{% block og_description %}{% blocktranslate with qty=listing.quantity_available.normalize unit=listing.get_unit_display area=listing.area district=listing.district.label %}{{ qty }} {{ unit }} left in {{ area }}, {{ district }}. Request it free on Sharing Excess.{% endblocktranslate %}{% endblock %}
+{% block og_description %}{% blocktranslate with qty=listing.quantity_available.normalize unit=listing.unit_left area=listing.area district=listing.district.label %}{{ qty }} {{ unit }} left in {{ area }}, {{ district }}. Request it free on Sharing Excess.{% endblocktranslate %}{% endblock %}
 {% block og_image %}{% if images %}{{ request.scheme }}://{{ request.get_host }}{{ images.0.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block main %}
 <section class="band">

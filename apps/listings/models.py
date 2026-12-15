@@ -76,6 +76,27 @@ class Unit(models.TextChoices):
     BAGS = "bags", _("bags")
 
 
+# One of a counted unit. Weights and volumes ("1 kg") read the same either way.
+UNIT_ONE = {
+    Unit.PACKS: _("pack"),
+    Unit.PACKETS: _("packet"),
+    Unit.PORTIONS: _("portion"),
+    Unit.PIECES: _("piece"),
+    Unit.BOXES: _("box"),
+    Unit.LOAVES: _("loaf"),
+    Unit.MEALS: _("meal"),
+    Unit.SETS: _("set"),
+    Unit.BAGS: _("bag"),
+}
+
+
+def unit_label(unit: str, quantity: Decimal) -> str:
+    """The unit's word for this quantity, in the reader's language: "1 pack", "2 packs"."""
+    if quantity == 1 and unit in UNIT_ONE:
+        return str(UNIT_ONE[Unit(unit)])
+    return str(Unit(unit).label)
+
+
 class Fulfilment(models.TextChoices):
     PICKUP = "pickup", _("Pickup")
     DELIVERY = "delivery", _("Delivery")
@@ -144,6 +165,14 @@ class Listing(models.Model):
     @property
     def quantity_held(self) -> Decimal:
         return self.quantity_total - self.quantity_available
+
+    @property
+    def unit_left(self) -> str:
+        return unit_label(self.unit, self.quantity_available)
+
+    @property
+    def unit_held(self) -> str:
+        return unit_label(self.unit, self.quantity_held)
 
     @property
     def effective_status(self) -> str:

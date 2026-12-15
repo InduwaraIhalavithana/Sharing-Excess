@@ -1,6 +1,7 @@
 {% extends "allauth/layouts/base.html" %}
 {% block body %}
 <div class="wrap auth">
+  <section class="panel auth__card prose-auth">{% block content %}{% endblock content %}</section>
   <aside class="auth__side" aria-hidden="true">
     <h2 class="text-3xl">{% translate "Good food, nearest first." %}</h2>
     <p class="on-leaf-muted">{% translate "Food and essentials, given free to the people who need them most. Nearest first, and held for you the moment you ask." %}</p>
@@ -11,6 +12,5 @@
     </ul>
     <div class="auth__map" aria-hidden="true">{% include "partials/map.svg" %}</div>
   </aside>
-  <section class="panel auth__card prose-auth">{% block content %}{% endblock content %}</section>
 </div>
 {% endblock body %}

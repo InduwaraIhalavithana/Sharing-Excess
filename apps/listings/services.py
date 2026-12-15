@@ -31,6 +31,7 @@ from apps.listings.models import (
     Listing,
     ListingImage,
     Unit,
+    unit_label,
 )
 
 GRID_DEGREES = 0.01  # about 1.1 km in Sri Lanka
@@ -80,7 +81,7 @@ class StockService:
         if quantity > listing.quantity_available:
             raise DomainError(
                 _("Only %(quantity)s %(unit)s left.")
-                % {"quantity": format_quantity(listing.quantity_available), "unit": listing.get_unit_display()}
+                % {"quantity": format_quantity(listing.quantity_available), "unit": listing.unit_left}
             )
         listing.quantity_available -= quantity
         cls.refresh_status(listing)
@@ -203,7 +204,7 @@ def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
         if new_total < held:
             raise DomainError(
                 _("%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower.")
-                % {"quantity": format_quantity(held), "unit": listing.get_unit_display()}
+                % {"quantity": format_quantity(held), "unit": unit_label(listing.unit, held)}
             )
         listing.quantity_available = new_total - held
         listing.quantity_total = new_total

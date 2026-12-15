@@ -28,6 +28,9 @@
           <label for="q">{% translate "Search" %}</label>
           <input id="q" name="q" type="search" class="input" value="{{ filters.query }}" placeholder="{% translate 'Rice, bread, school books…' %}" maxlength="80" autocomplete="off">
         </div>
+        {# Below 1100px the rest folds behind this button (app.css and app.js). Without JavaScript it all stays open. #}
+        <button type="button" class="btn btn--ghost filters__toggle" aria-expanded="false" aria-controls="filters-more" data-filters-toggle>{% translate "Filters" %} <span data-filters-count></span></button>
+        <div class="filters__more stack" id="filters-more">
         <fieldset class="field">
           <legend>{% translate "Near" %}</legend>
           <label class="sr-only" for="near">{% translate "District" %}</label>
@@ -72,6 +75,7 @@
         <div class="row">
           <button type="submit" class="btn btn--leaf btn--sm" data-no-js-only>{% translate "Show" %}</button>
           {% if filters.active or filters.near or filters.point %}<a class="btn btn--ghost btn--sm" href="{% url 'listings:find' %}">{% translate "Clear filters" %}</a>{% endif %}
+        </div>
         </div>
       </form>
     </aside>

@@ -1,0 +1,8 @@
+{# The confirm box for an action that cannot be undone. Goes inside the action's <form>. Plain <details>, so it works without JavaScript and under the security policy. Takes label, warning, yes; optionally tone and name (for an icon label). #}
+<details class="confirm">
+  <summary class="btn btn--{{ tone|default:'danger' }} btn--sm"{% if name %} aria-label="{{ name }}"{% endif %}>{{ label }}</summary>
+  <div class="confirm__box stack stack--tight">
+    <p class="text-sm">{{ warning }}</p>
+    <button class="btn btn--danger btn--sm" type="submit" name="confirm" value="yes">{{ yes }}</button>
+  </div>
+</details>

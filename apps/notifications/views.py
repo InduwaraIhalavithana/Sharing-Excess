@@ -3,6 +3,7 @@ import json
 import logging
 import re
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.http import HttpRequest, HttpResponse, JsonResponse
@@ -10,6 +11,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
+from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.notifications import services
 from apps.notifications.kinds import render as render_kind
 from apps.notifications.models import Notification, PushSubscription
@@ -46,6 +48,9 @@ def mark_read(request: AuthedRequest, pk: int | None = None) -> HttpResponse:
 @login_required
 @require_POST
 def delete(request: AuthedRequest, pk: int) -> HttpResponse:
+    if not confirmed(request):
+        messages.error(request, str(NOT_CONFIRMED))
+        return redirect("notifications:list")
     services.delete(request.user, pk)
     return redirect("notifications:list")
 
