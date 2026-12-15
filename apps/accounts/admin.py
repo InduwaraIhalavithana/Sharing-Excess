@@ -6,7 +6,7 @@ from unfold.decorators import display
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from apps.accounts.models import User
-from apps.accounts.services import set_suspended
+from apps.accounts.moderation import suspend
 from apps.core.admin import person, run_for_each
 
 
@@ -53,14 +53,15 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
 
     def get_readonly_fields(self, request, obj=None):
         fields = list(super().get_readonly_fields(request, obj))
+        fields += ["is_active", "is_suspended"]  # changed only by the suspend and restore actions, which clean up
         if obj and obj.is_admin:
-            fields += ["role", "is_active", "is_suspended"]
+            fields += ["role"]
         return fields
 
     @admin.action(description=_("Suspend the selected accounts"))
     def suspend_selected(self, request, queryset):
-        run_for_each(self, request, queryset, lambda u: set_suspended(request.user, u.pk, True))
+        run_for_each(self, request, queryset, lambda u: suspend(request.user, u.pk, True))
 
     @admin.action(description=_("Restore the selected accounts"))
     def restore_selected(self, request, queryset):
-        run_for_each(self, request, queryset, lambda u: set_suspended(request.user, u.pk, False))
+        run_for_each(self, request, queryset, lambda u: suspend(request.user, u.pk, False))

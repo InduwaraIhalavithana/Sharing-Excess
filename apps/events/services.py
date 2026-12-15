@@ -141,6 +141,8 @@ def join_event(user: User, event_id: int) -> EventSignup:
         raise DomainError(_("This event was cancelled."))
     if event.owner_id == user.pk:
         raise DomainError(_("You are the organiser of this event."))
+    if not is_active_member(event.owner):  # a suspended organiser cannot run it
+        raise DomainError(_("This event was cancelled."))
     if event.has_ended():
         raise DomainError(_("This event has already taken place."))
     existing = EventSignup.objects.filter(event=event, user=user).first()

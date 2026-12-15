@@ -451,6 +451,18 @@ TR: dict[str, tuple[str, str]] = {
     "Who came": ("පැමිණියේ කවුද", "யார் வந்தார்கள்"),
     "%(places)s places": ("ඉඩ %(places)s", "%(places)s இடங்கள்"),
     "Nobody has joined yet.": ("තවම කිසිවෙක් එක් වී නැත.", "இன்னும் யாரும் இணையவில்லை."),
+    "The account was suspended.": ("ගිණුම අත්හිටුවා ඇත.", "கணக்கு இடைநிறுத்தப்பட்டுள்ளது."),
+    "Several wrong passwords were entered for your account": (
+        "ඔබේ ගිණුමට වැරදි මුරපද කිහිපයක් ඇතුළත් කර ඇත",
+        "உங்கள் கணக்கிற்குத் தவறான கடவுச்சொற்கள் பலமுறை உள்ளிடப்பட்டன",
+    ),
+    "Sign-in from that device was paused for a few minutes. Your own devices are not affected. If it was not you, "
+    "you do not need to do anything; if you are worried, change your password in Settings.": (
+        "ඒ උපාංගයෙන් පිවිසීම මිනිත්තු කිහිපයකට නවත්වා ඇත. ඔබේ උපාංගවලට බලපෑමක් නැත. එය ඔබ නොවේ නම් කිසිවක් කළ යුතු නැත; "
+        "කනස්සල්ලක් ඇත්නම් සැකසුම්වල ඔබේ මුරපදය වෙනස් කරන්න.",
+        "அந்தச் சாதனத்திலிருந்து உள்நுழைவு சில நிமிடங்களுக்கு நிறுத்தப்பட்டது. உங்கள் சொந்தச் சாதனங்கள் பாதிக்கப்படவில்லை. "
+        "அது நீங்கள் இல்லையென்றால் எதுவும் செய்ய வேண்டாம்; கவலையாக இருந்தால் அமைப்புகளில் கடவுச்சொல்லை மாற்றுங்கள்.",
+    ),
 }
 
 PLURALS: dict[str, tuple[tuple[str, str], tuple[str, str]]] = {
