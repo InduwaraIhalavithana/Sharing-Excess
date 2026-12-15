@@ -25,7 +25,9 @@ def page(client, path):
 
 
 def test_the_emoji_check_can_fail():
-    assert EMOJI.search("Rice 🍛") and EMOJI.search("📍 Use my location") and not EMOJI.search("★ 5.0 ＋ plain text")
+    assert EMOJI.search("Rice 🍛")
+    assert EMOJI.search("📍 Use my location")
+    assert not EMOJI.search("★ 5.0 \uff0b plain text")
 
 
 def test_every_category_has_a_sprite_icon():
