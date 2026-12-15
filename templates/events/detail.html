@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block title %}{{ event.title }} · {% translate "Sharing Excess" %}{% endblock %}
-{% block description %}{{ event.get_type_display }} · {{ event.starts_at|when:"datetime" }} · {{ event.location }}, {{ event.district.label }}{% endblock %}
+{% block description %}{{ event.get_type_display }} · {{ event.starts_at|when:"datetime" }} · {% if event.location %}{{ event.location }}, {% endif %}{{ event.district.label }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ event.title }}{% endblock %}
-{% block og_description %}{{ event.get_type_display }} · {{ event.starts_at|when:"datetime" }} · {{ event.location }}, {{ event.district.label }}{% endblock %}
+{% block og_description %}{{ event.get_type_display }} · {{ event.starts_at|when:"datetime" }} · {% if event.location %}{{ event.location }}, {% endif %}{{ event.district.label }}{% endblock %}
 {% block head %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context": "https://schema.org", "@type": "Event", "name": "{{ event.title|escapejs }}", "startDate": "{{ event.starts_at|date:'c' }}"{% if event.ends_at %}, "endDate": "{{ event.ends_at|date:'c' }}"{% endif %}, "eventStatus": "https://schema.org/{% if event.status == 'cancelled' %}EventCancelled{% else %}EventScheduled{% endif %}", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "{{ event.location|escapejs }}", "address": "{{ event.location|escapejs }}, {{ event.district.name|escapejs }}, Sri Lanka"}, "organizer": {"@type": "Organization", "name": "{{ event.owner.ngo_profile.org_name|escapejs }}"}, "description": "{{ event.description|truncatechars:300|escapejs }}"}</script>{% endblock %}
 {% block main %}
 <section class="band">
@@ -13,7 +13,7 @@
         <time class="event-card__date event-card__date--big" datetime="{{ event.starts_at|date:'c' }}"><b>{{ event.starts_at|date:"j" }}</b><span>{{ event.starts_at|when:"month" }}</span></time>
         <div class="stack stack--tight">
           <p class="event-hero__when">{{ event.starts_at|when:"date" }} · {{ event.starts_at|when:"time" }}</p>
-          <p class="muted">{{ event.location }}, {{ event.district.label }}</p>
+          <p class="muted">{% if event.location %}{{ event.location }}, {% endif %}{{ event.district.label }}</p>
         </div>
       </div>
       <div class="row">
@@ -36,7 +36,7 @@
       <div class="panel stack">
         <dl class="facts">
           <div><dt>{% translate "When" %}</dt><dd>{{ event.starts_at|when:"datetime" }}{% if event.ends_at %} – {{ event.ends_at|when:"time" }}{% endif %}</dd></div>
-          <div><dt>{% translate "Where" %}</dt><dd>{{ event.location }}, {{ event.district.label }}</dd></div>
+          <div><dt>{% translate "Where" %}</dt><dd>{% if event.location %}{{ event.location }}, {% endif %}{{ event.district.label }}</dd></div>
           {% if event.capacity %}<div><dt>{% translate "Places" %}</dt><dd>{% blocktranslate with going=going places=event.capacity left=places_left %}{{ going }} of {{ places }} joined, {{ left }} left{% endblocktranslate %}
             <meter class="places" min="0" max="100" low="70" high="90" optimum="10" value="{{ filled }}">{{ filled }}%</meter></dd></div>
           {% else %}<div><dt>{% translate "Going" %}</dt><dd>{{ going }}</dd></div>{% endif %}

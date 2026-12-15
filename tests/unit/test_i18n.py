@@ -85,6 +85,7 @@ def test_every_translation_comes_from_our_dictionaries(lang):
         "account",
         "jobs",
         "privacy",
+        "privacy7b",
         "quality",
         "refresh",
         "help",

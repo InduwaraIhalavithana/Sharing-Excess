@@ -10,6 +10,7 @@ from decimal import Decimal, InvalidOperation
 from typing import Any
 
 from django.contrib.gis.geos import Point
+from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import UploadedFile
 from django.db import transaction
 from django.utils import timezone
@@ -163,6 +164,7 @@ def create_listing(donor: User, data: ListingInput, images: list[UploadedFile]) 
         raise DomainError(_("Add at least one photo of the food."))
     if len(images) > MAX_IMAGES:
         raise DomainError(_("You can add up to %(count)s photos.") % {"count": MAX_IMAGES})
+    photos = [_encode_image(upload) for upload in images]  # read them all first: a bad second photo stores nothing
     listing = Listing.objects.create(
         donor=donor,
         title=title,
@@ -182,8 +184,8 @@ def create_listing(donor: User, data: ListingInput, images: list[UploadedFile]) 
         fulfilment=data.fulfilment,
         safety_confirmed=True,
     )
-    for position, upload in enumerate(images, start=1):
-        _save_image(listing, upload, position)
+    for position, photo in enumerate(photos, start=1):
+        _save_image(listing, photo, position)
     emit("listing_created", listing_id=listing.pk)
     return listing
 
@@ -244,11 +246,14 @@ def delete_listing(actor: User, listing_id: int) -> None:
     listing.delete()
 
 
-def _save_image(listing: Listing, upload: UploadedFile, position: int) -> ListingImage:
-    """Re-encode to WebP without location data: a full-size photo and a card-size thumbnail."""
-    return ListingImage.objects.create(
-        listing=listing, image=to_webp(upload, 1600), thumbnail=to_webp(upload, 640, quality=75), position=position
-    )
+def _encode_image(upload: UploadedFile) -> tuple[ContentFile, ContentFile]:
+    """Re-encode to WebP without location data: a full-size photo and a card-size thumbnail (nothing is stored yet)."""
+    return to_webp(upload, 1600), to_webp(upload, 640, quality=75)
+
+
+def _save_image(listing: Listing, photo: tuple[ContentFile, ContentFile], position: int) -> ListingImage:
+    full, thumb = photo
+    return ListingImage.objects.create(listing=listing, image=full, thumbnail=thumb, position=position)
 
 
 @transaction.atomic
@@ -260,7 +265,7 @@ def add_image(donor: User, listing_id: int, upload: UploadedFile) -> ListingImag
     if len(positions) >= MAX_IMAGES:
         raise DomainError(_("You can add up to %(count)s photos.") % {"count": MAX_IMAGES})
     free = min(set(range(1, MAX_IMAGES + 1)) - set(positions))
-    image = _save_image(listing, upload, free)
+    image = _save_image(listing, _encode_image(upload), free)
     emit("listing_changed", listing_id=listing.pk)
     return image
 
