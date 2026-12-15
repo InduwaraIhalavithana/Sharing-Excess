@@ -34,7 +34,7 @@ def test_low_data_lists_show_no_photos_and_details_wait_for_a_tap(client, make_l
     assert '<img src="/media/' in normal
     client.cookies["low_data"] = "1"
     listed = client.get("/en/food/").content.decode()
-    assert '<img src="/media/' not in listed and listing.emoji in listed
+    assert '<img src="/media/' not in listed and "food__icon" in listed and f"#i-{listing.icon_name}" in listed
     detail = client.get(f"/en/food/{listing.pk}/").content.decode()
     assert 'data-src="/media/' in detail and "data-show-photos" in detail and '<img src="/media/' not in detail
 

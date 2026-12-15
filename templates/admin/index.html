@@ -9,7 +9,7 @@
   <div class="adm-hero">
     <div>
       <p class="adm-hero__date">{{ today|date:"l, j F" }}</p>
-      <h1>{% translate "Hello, admin" %} <span class="adm-wave" aria-hidden="true">👋</span></h1>
+      <h1>{% translate "Hello, admin" %} <svg class="adm-icon adm-wave" aria-hidden="true"><use href="{{ icons }}#i-hand-heart"></use></svg></h1>
       <p>
         {% if todo_total %}
           {% blocktranslate count n=todo_total %}{{ n }} thing needs you today.{% plural %}{{ n }} things need you today.{% endblocktranslate %}
@@ -19,10 +19,10 @@
       </p>
     </div>
     <div class="adm-hero__art" aria-hidden="true">
-      <span class="adm-float adm-float--1">🍛</span>
-      <span class="adm-float adm-float--2">🍞</span>
-      <span class="adm-float adm-float--3">🥕</span>
-      <span class="adm-float adm-float--4">📚</span>
+      <span class="adm-float adm-float--1"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-soup"></use></svg></span>
+      <span class="adm-float adm-float--2"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-croissant"></use></svg></span>
+      <span class="adm-float adm-float--3"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-apple"></use></svg></span>
+      <span class="adm-float adm-float--4"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-backpack"></use></svg></span>
       <img src="{% static 'img/logo-mark.webp' %}" alt="" width="200" height="68">
     </div>
   </div>
@@ -91,7 +91,7 @@
           <svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-eye"></use></svg> {% translate "Review" %}
         </a>
       {% else %}
-        <p class="adm-empty"><span aria-hidden="true">🎉</span>{% translate "No organisation is waiting." %}</p>
+        <p class="adm-empty"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-party-popper"></use></svg>{% translate "No organisation is waiting." %}</p>
       {% endif %}
     </section>
     <section class="adm-card">
@@ -109,7 +109,7 @@
           {% endfor %}
         </ul>
       {% else %}
-        <p class="adm-empty"><span aria-hidden="true">🌱</span>{% translate "No admin actions yet." %}</p>
+        <p class="adm-empty"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-sprout"></use></svg>{% translate "No admin actions yet." %}</p>
       {% endif %}
     </section>
     <section class="adm-card">
@@ -118,13 +118,13 @@
       </header>
       {% for s in shares %}
         <div class="adm-share">
-          <span class="adm-share__emoji" aria-hidden="true">{{ s.emoji }}</span>
+          <span class="adm-share__icon" aria-hidden="true"><svg class="adm-icon"><use href="{{ icons }}#i-{{ s.icon }}"></use></svg></span>
           <p>{{ s.label }}</p>
           <b>{{ s.percent }}%</b>
           <progress class="adm-bar" max="100" value="{{ s.percent }}" aria-label="{{ s.label }}"></progress>
         </div>
       {% empty %}
-        <p class="adm-empty"><span aria-hidden="true">🧺</span>{% translate "Nothing is on offer right now." %}</p>
+        <p class="adm-empty"><svg class="adm-icon" aria-hidden="true"><use href="{{ icons }}#i-package"></use></svg>{% translate "Nothing is on offer right now." %}</p>
       {% endfor %}
     </section>
   </div>

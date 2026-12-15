@@ -36,7 +36,7 @@
         </div>
         {{ form.pickup_lat }}{{ form.pickup_lng }}
         <div class="private-box stack">
-          <p class="row"><span class="chip">🔒 {% translate "Private" %}</span> <span class="muted text-sm">{% translate "Shown only after you accept a request." %}</span></p>
+          <p class="row"><span class="chip">{% icon "lock" %} {% translate "Private" %}</span> <span class="muted text-sm">{% translate "Shown only after you accept a request." %}</span></p>
           {{ form.pickup_address.as_field_group }}
           {{ form.contact_phone.as_field_group }}
         </div>

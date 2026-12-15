@@ -19,7 +19,21 @@
       </nav>
       {% endif %}
     {% else %}
-      <div class="empty"><b>{% translate "Nothing here yet." %}</b>
+      <div class="empty empty--rich">
+        <span class="empty__icon" aria-hidden="true">{% icon "inbox" %}</span>
+        {% if tab == "done" %}<b>{% translate "No completed requests yet." %}</b><p class="muted">{% translate "Handovers you finish are listed here." %}</p>
+        {% elif tab == "closed" %}<b>{% translate "Nothing has ended." %}</b><p class="muted">{% translate "Declined, cancelled and expired requests are listed here." %}</p>
+        {% elif user.role == "donor" %}<b>{% translate "No requests yet." %}</b><p class="muted">{% translate "When someone asks for your food, it appears here and on your dashboard." %}</p>
+        {% else %}<b>{% translate "No open requests." %}</b><p class="muted">{% translate "Find food near you and request what you need. It is held for you at once." %}</p>{% endif %}
+        {% if tab == "open" %}
+        <ol class="mini-steps">
+          {% if user.role == "donor" %}
+          <li>{% icon "plus" %} {% translate "Post food" %}</li><li>{% icon "circle-check" %} {% translate "Accept a request" %}</li><li>{% icon "handshake" %} {% translate "Hand it over" %}</li>
+          {% else %}
+          <li>{% icon "search" %} {% translate "Find food" %}</li><li>{% icon "hand-heart" %} {% translate "Ask for it" %}</li><li>{% icon "truck" %} {% translate "Pick it up" %}</li>
+          {% endif %}
+        </ol>
+        {% endif %}
         {% if user.role == "donor" %}<a class="btn btn--leaf btn--sm" href="{% url 'listings:post' %}">{% translate "Post food" %}</a>
         {% else %}<a class="btn btn--leaf btn--sm" href="{% url 'listings:find' %}">{% translate "Find food" %}</a>{% endif %}
       </div>

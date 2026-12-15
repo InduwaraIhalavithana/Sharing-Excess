@@ -12,7 +12,7 @@ from apps.accounts.models import User
 from apps.core.labels import action_label, action_style
 from apps.core.models import AuditLog
 from apps.dashboard.admin_nav import waiting
-from apps.listings.models import CATEGORY_EMOJI, Category, Listing
+from apps.listings.models import CATEGORY_ICON, Category, Listing
 from apps.listings.selectors import available
 from apps.organisations.models import NgoProfile
 from apps.requests.models import FoodRequest
@@ -63,7 +63,7 @@ def _todo(counts: dict[str, int]) -> list[dict]:
             "feedback.Feedback",
             _("Feedback to answer"),
             "message-circle",
-            "blue",
+            "bark",
             reverse("admin:feedback_feedback_changelist") + "?status__exact=open",
         ),
         (
@@ -105,7 +105,7 @@ def _kpis() -> list[dict]:
         (
             _("Members"),
             "users",
-            "blue",
+            "bark",
             members.count(),
             members.filter(date_joined__gte=week).count(),
             "accounts_user",
@@ -138,7 +138,7 @@ def _shares() -> list[dict]:
     total = sum(row["n"] for row in rows)
     return [
         {
-            "emoji": CATEGORY_EMOJI.get(row["category"], "🎁"),
+            "icon": CATEGORY_ICON.get(row["category"], "gift"),
             "label": Category(row["category"]).label,
             "percent": round(row["n"] * 100 / total),
         }

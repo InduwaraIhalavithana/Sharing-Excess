@@ -60,6 +60,23 @@ CATEGORY_EMOJI: dict[str, str] = {
 }
 
 
+# Line icon (static/img/icons.svg) for each category, used wherever a card has no photo.
+CATEGORY_ICON: dict[str, str] = {
+    Category.COOKED_MEALS: "soup",
+    Category.RICE_GRAINS: "wheat",
+    Category.VEGETABLES_FRUITS: "apple",
+    Category.BAKERY: "croissant",
+    Category.DAIRY_EGGS: "milk",
+    Category.PACKAGED: "package",
+    Category.BEVERAGES: "cup-soda",
+    Category.CLOTHES: "shirt",
+    Category.SCHOOL_SUPPLIES: "backpack",
+    Category.HOUSEHOLD: "sofa",
+    Category.BABY_HYGIENE: "baby",
+    Category.OTHER: "gift",
+}
+
+
 class Unit(models.TextChoices):
     KG = "kg", "kg"
     G = "g", "g"
@@ -185,6 +202,10 @@ class Listing(models.Model):
     @property
     def emoji(self) -> str:
         return CATEGORY_EMOJI.get(self.category, "🎁")
+
+    @property
+    def icon_name(self) -> str:
+        return CATEGORY_ICON.get(self.category, "gift")
 
     @property
     def is_essential(self) -> bool:

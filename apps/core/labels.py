@@ -15,10 +15,10 @@ ACTIONS = {
     "listing.delete": (_("Listing deleted"), "x", "red"),
     "event.cancel": (_("Event cancelled"), "calendar-heart", "mango"),
     "event.delete": (_("Event deleted"), "x", "red"),
-    "feedback.reply": (_("Feedback answered"), "message-circle", "blue"),
+    "feedback.reply": (_("Feedback answered"), "message-circle", "bark"),
     "feedback.reopen": (_("Feedback reopened"), "message-circle", "mango"),
     "report.actioned": (_("Report: action taken"), "flag", "leaf"),
-    "report.dismissed": (_("Report dismissed"), "flag", "blue"),
+    "report.dismissed": (_("Report dismissed"), "flag", "bark"),
 }
 
 
@@ -27,7 +27,7 @@ def action_label(code: str) -> str:
 
 
 def action_style(code: str) -> tuple[str, str]:
-    return ACTIONS[code][1:] if code in ACTIONS else ("eye", "blue")
+    return ACTIONS[code][1:] if code in ACTIONS else ("eye", "bark")
 
 
 def type_label(label: str) -> str:
