@@ -21,6 +21,7 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_GET, require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
+from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.core.errors import DomainError
 from apps.core.ratelimit import allow
 from apps.geo.models import District
@@ -135,7 +136,7 @@ def map_points(listings) -> list[dict]:
             "title": x.title,
             "lat": x.public_point.y,
             "lng": x.public_point.x,
-            "left": f"{x.quantity_available.normalize():f} {x.get_unit_display()}",
+            "left": f"{x.quantity_available.normalize():f} {x.unit_left}",
             "expires": x.expires_at.isoformat(),
             "url": reverse("listings:detail", args=[x.pk]),
         }
@@ -211,6 +212,8 @@ def request_food(request: AuthedRequest, pk: int) -> HttpResponse:
 @login_required
 @require_POST
 def cancel_request(request: AuthedRequest, pk: int, request_id: int) -> HttpResponse:
+    if not confirmed(request):
+        return _after(request, pk, error=str(NOT_CONFIRMED))
     try:
         change_status(request.user, request_id, FoodRequest.Status.CANCELLED)
     except DomainError as exc:
@@ -295,6 +298,9 @@ def edit_listing(request: AuthedRequest, pk: int) -> HttpResponse:
 @require_POST
 def close(request: AuthedRequest, pk: int) -> HttpResponse:
     _donor_only(request)
+    if not confirmed(request):
+        messages.error(request, str(NOT_CONFIRMED))
+        return redirect("listings:edit", pk=pk)
     try:
         close_listing(request.user, pk, request.POST.get("reason", ""))
         messages.success(request, _("Listing closed. Unanswered requests were declined; accepted ones go ahead."))

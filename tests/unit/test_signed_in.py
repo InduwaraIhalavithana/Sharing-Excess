@@ -173,7 +173,7 @@ def test_others_cannot_edit_or_close(client, make_listing, make_user):
     listing = make_listing()
     client.force_login(make_user(email="d2@e2e.example.test", role="donor"))
     assert client.get(f"/en/food/{listing.pk}/edit/").status_code == 404
-    client.post(f"/en/food/{listing.pk}/close/")
+    client.post(f"/en/food/{listing.pk}/close/", {"confirm": "yes"})
     listing.refresh_from_db()
     assert listing.status == Listing.Status.ACTIVE
 
@@ -182,7 +182,7 @@ def test_closing_from_the_edit_page(client, make_listing, recipient):
     listing = make_listing()
     request = create_request(recipient, listing.pk, 1)
     client.force_login(listing.donor)
-    client.post(f"/en/food/{listing.pk}/close/", {"reason": "All gone"})
+    client.post(f"/en/food/{listing.pk}/close/", {"reason": "All gone", "confirm": "yes"})
     listing.refresh_from_db()
     request.refresh_from_db()
     assert listing.status == Listing.Status.CLOSED and request.status == S.DECLINED
@@ -240,7 +240,7 @@ def test_request_pages_are_private(client, make_listing, recipient, make_user):
     request = create_request(recipient, listing.pk, 1)
     client.force_login(make_user(email="nosy@e2e.example.test"))
     assert client.get(f"/en/requests/{request.pk}/").status_code == 404
-    client.post(f"/en/requests/{request.pk}/step/", {"status": "cancelled"})
+    client.post(f"/en/requests/{request.pk}/step/", {"status": "cancelled", "confirm": "yes"})
     request.refresh_from_db()
     assert request.status == S.PENDING
 
@@ -269,7 +269,7 @@ def test_recipient_dashboard_lists_open_requests_and_ratings_to_give(client, mak
     change_status(done_listing.donor, done.pk, S.COMPLETED)
     client.force_login(recipient)
     page = html(client.get("/en/dashboard/"))
-    assert "1 portions of Bread" in page and "Rate your handovers" in page and 'data-tour-target="find-button"' in page
+    assert "1 portion of Bread" in page and "Rate your handovers" in page and 'data-tour-target="find-button"' in page
 
 
 def test_pending_ngo_sees_why_and_approved_ngo_runs_events(client, make_ngo, kandy, recipient):
@@ -309,7 +309,7 @@ def test_pending_ngo_sees_why_and_approved_ngo_runs_events(client, make_ngo, kan
     )
     event.refresh_from_db()
     assert event.title == "Big rice drive" and event.capacity == 30
-    client.post(f"/en/events/{event.pk}/cancel/")
+    client.post(f"/en/events/{event.pk}/cancel/", {"confirm": "yes"})
     event.refresh_from_db()
     assert event.status == CommunityEvent.Status.CANCELLED
     assert "Your events" in html(client.get("/en/dashboard/"))
@@ -340,7 +340,7 @@ def test_notifications_page_bell_and_reading(client, recipient):
     assert 'class="bell__count">1<' in html(client.get("/en/notifications/bell/"))
     client.post("/en/notifications/read/")
     assert "bell__count" not in html(client.get("/en/notifications/bell/"))
-    client.post(f"/en/notifications/{note.pk}/delete/")
+    client.post(f"/en/notifications/{note.pk}/delete/", {"confirm": "yes"})
     assert Notification.objects.filter(user=recipient).count() == 1
 
 

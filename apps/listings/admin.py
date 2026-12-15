@@ -7,20 +7,20 @@ from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin, TabularInline
 from unfold.decorators import display
 
-from apps.core.admin import run_for_each
+from apps.core.admin import NamedFields, run_for_each
 from apps.listings.models import CATEGORY_EMOJI, Listing, ListingImage
 from apps.listings.services import delete_listing
 from apps.requests.services import close_listing
 
 
-class ListingImageInline(TabularInline):
+class ListingImageInline(NamedFields, TabularInline):
     model = ListingImage
     extra = 0
     exclude = ["thumbnail"]
 
 
 @admin.register(Listing)
-class ListingAdmin(ModelAdmin):
+class ListingAdmin(NamedFields, ModelAdmin):
     list_display = ["what", "district", "category", "stock", "status_label", "expires_at"]
     list_select_related = ["donor", "district"]
     list_before_template = "admin_se/status_chips.html"

@@ -44,7 +44,8 @@ def test_guest_signs_up_from_a_listing_and_requests_it(page: Page, base_url):
     expect(page.locator(".stock--big .num")).to_have_text(str(stock_before - 1))
     expect(page.locator("#request-panel .contact")).to_have_count(0)  # no contact details before acceptance
 
-    page.click("#request-panel form[action*='/cancel/'] button")
+    page.click("#request-panel form[action*='/cancel/'] summary")
+    page.click("#request-panel form[action*='/cancel/'] button[name=confirm]")
     expect(page.locator("[data-request-form]")).to_be_visible()
     expect(page.locator(".stock--big .num")).to_have_text(str(stock_before))
 

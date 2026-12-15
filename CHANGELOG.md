@@ -5,6 +5,18 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (phones and confirmations)
+
+- Closing a listing, cancelling an event or a request, marking "They did not come" and deleting a notification now ask
+  first: the button opens a small box with a second button. It works without JavaScript, and the server changes nothing
+  without it.
+- On phones and tablets (below 1100 px), the find-food filters fold behind a "Filters" button (the search box stays).
+- On a phone, sign-up, sign-in and the other account pages show the form before the decorative panel.
+- A page your kind of account cannot open now looks like the site, in all three languages.
+- The "+" in the phone tab bar is named for where it goes, and one of a unit reads "1 pack", not "1 packs" (English and
+  Tamil).
+- Admin search boxes and date fields are named for screen readers, and small links and boxes are larger on phones.
+
 ### Changed (admin panel)
 
 - The admin panel has the site's look: logo, green sidebar, a dashboard showing what needs attention, coloured

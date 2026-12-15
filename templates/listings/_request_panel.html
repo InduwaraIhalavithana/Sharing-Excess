@@ -8,7 +8,7 @@
   {% if my_request %}
     <div class="held stack stack--tight">
       <p class="row"><span class="chip chip--status-{{ my_request.status }}">{{ my_request.get_status_display }}</span>
-        <b>{% blocktranslate with qty=my_request.quantity.normalize unit=listing.get_unit_display %}{{ qty }} {{ unit }} held for you{% endblocktranslate %}</b></p>
+        <b>{% blocktranslate with qty=my_request.quantity.normalize unit=my_request.unit_label %}{{ qty }} {{ unit }} held for you{% endblocktranslate %}</b></p>
       {% if my_request.status == "pending" %}
         <p class="muted">{% translate "The donor will accept or decline. The pickup address and phone number appear here once they accept." %}</p>
       {% endif %}
@@ -23,7 +23,9 @@
       {% endif %}
       {% if my_request.status == "pending" or my_request.status == "accepted" %}
       <form method="post" action="{% url 'listings:cancel_request' listing.pk my_request.pk %}" hx-post="{% url 'listings:cancel_request' listing.pk my_request.pk %}" hx-target="#request-panel" hx-swap="outerHTML">
-        {% csrf_token %}<button type="submit" class="btn btn--danger btn--sm">{% translate "Cancel my request" %}</button>
+        {% csrf_token %}
+        {% translate "Cancel my request" as label %}{% translate "What was held for you goes back on offer to others. This cannot be undone." as warning %}{% translate "Yes, cancel my request" as yes %}
+        {% include "partials/confirm.html" %}
       </form>
       {% endif %}
     </div>

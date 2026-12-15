@@ -45,7 +45,8 @@
         {% csrf_token %}
         <h2 class="h3">{% translate "Cancel this event" %}</h2>
         <p class="muted text-sm">{% translate "It stays listed as cancelled and everyone who joined is told." %}</p>
-        <button class="btn btn--danger btn--sm" type="submit">{% translate "Cancel event" %}</button>
+        {% translate "Cancel event" as label %}{% translate "A cancelled event cannot be published again." as warning %}{% translate "Yes, cancel the event" as yes %}
+        {% include "partials/confirm.html" %}
       </form>
       {% endif %}
     </aside>

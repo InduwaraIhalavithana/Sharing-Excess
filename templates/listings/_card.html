@@ -13,7 +13,7 @@
     <p class="food__meta"><span>{{ listing.area }}, {{ listing.district.label }}</span><span>{{ listing.get_fulfilment_display }}</span></p>
     <div class="fresh" role="presentation"></div>
     <div class="food__foot">
-      <span class="stock"><b class="num">{{ listing.quantity_available.normalize }}</b> {{ listing.get_unit_display }} {% translate "left" %}</span>
+      <span class="stock"><b class="num">{{ listing.quantity_available.normalize }}</b> {{ listing.unit_left }} {% translate "left" %}</span>
       <span class="countdown" data-label-expired="{% translate 'Expired' %}">{{ listing.expires_at|left }}</span>
     </div>
   </div>

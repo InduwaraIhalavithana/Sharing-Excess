@@ -201,3 +201,11 @@ fieldset .form-row, fieldset .flex-row { flex-wrap: wrap; overflow-wrap: anywher
 @media (min-width: 1024px) {
   #submit-row .container { height: auto; min-height: 64px; padding-block: 8px; }
 }
+
+/* Phones and tablets: finger-sized targets on Unfold's small links and boxes (they were 16 to 22 px). */
+@media (max-width: 768px) {
+  #header-inner h1 > a, .toplinks a, .adm-seg a, #searchbar-submit { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  #result_list th a { display: inline-flex; align-items: center; min-height: 44px; }
+  #main input[type="checkbox"].appearance-none { height: 24px; width: 24px; min-height: 24px; min-width: 24px; }
+  #main input[type="checkbox"].appearance-none::after { height: 100%; width: 100%; margin: -1px; } /* keep the tick centred */
+}

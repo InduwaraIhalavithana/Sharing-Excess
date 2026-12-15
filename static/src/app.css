@@ -289,7 +289,8 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--leaf); color: var(--on-leaf); font-weight: 800; font-size: .9rem; }
 
 .auth { display: grid; gap: var(--s5); padding-block: var(--s6); grid-template-columns: minmax(0, 1fr); align-items: start; }
-@media (min-width: 1000px) { .auth { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: stretch; } }
+/* The form comes first in the page, so a phone shows it first; side by side, the panel goes on the left. */
+@media (min-width: 1000px) { .auth { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: stretch; } .auth > .auth__side { grid-area: 1 / 1; } .auth > .auth__card { grid-area: 1 / 2; } }
 .auth__side { border-radius: var(--r-panel); padding: var(--s6); background: var(--leaf-deep); color: #EAF3E4; display: grid; gap: var(--s4); align-content: start; position: relative; overflow: hidden; }
 :root[data-theme="dark"] .auth__side { background: #08170F; }
 .auth__side .auth__map { position: absolute; right: -40px; bottom: -140px; width: min(300px, 50%); opacity: .35; pointer-events: none; }
@@ -436,6 +437,12 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .chip-check input:focus-visible + span { outline: 3px solid var(--turmeric); outline-offset: 2px; }
 [data-needs-location] { opacity: .6; }
 .filters-inline { gap: var(--s2); }
+.filters__toggle { display: none; }
+/* Folded while the filters sit on top of the results; from 1100px they have their own column (.split--rail). */
+@media (max-width: 1099px) {
+  .js .filters__toggle { display: inline-flex; }
+  .js .filters__toggle[aria-expanded="false"] ~ .filters__more { display: none; }
+}
 .seg__item { color: var(--muted); font: 600 var(--t-sm)/1 var(--font-body); padding: 9px 14px; border-radius: var(--r-chip); text-decoration: none; }
 .seg__item[aria-current="true"] { background: var(--leaf); color: var(--on-leaf); }
 
@@ -976,3 +983,12 @@ html:is([lang="si"], [lang="ta"]) .ticker:not(.ticker--on-leaf) li > :nth-child(
 /* Cross-page transitions (outside the layer: an at-rule of the document) */
 @view-transition { navigation: auto; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* The box that asks before something that cannot be undone (templates/partials/confirm.html). */
+.confirm > summary { list-style: none; }
+.row:has(.confirm) { align-items: flex-start; } /* an open box must not push its neighbours down */
+.confirm > summary::-webkit-details-marker { display: none; }
+.confirm__box { margin-top: var(--s2); padding: var(--s3); max-width: 320px; border-radius: var(--r-card); background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); text-align: start; }
+/* Finger-sized links and buttons that were about 20 px tall. */
+.tap { display: inline-flex; align-items: center; min-height: 44px; }
+.report > summary { padding-block: 12px; }

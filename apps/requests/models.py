@@ -3,6 +3,8 @@ from django.db import models
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
+from apps.listings.models import unit_label
+
 
 class FoodRequest(models.Model):
     """A recipient (or approved NGO) asking for all or part of a listing. Its quantity is held from the start."""
@@ -53,3 +55,7 @@ class FoodRequest(models.Model):
 
     def __str__(self) -> str:
         return f"{self.recipient} → {self.listing}"
+
+    @property
+    def unit_label(self) -> str:
+        return unit_label(self.listing.unit, self.quantity)

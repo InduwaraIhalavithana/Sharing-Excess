@@ -7,6 +7,8 @@ from django.contrib import admin, messages
 from django.contrib.auth.models import Group
 from django.contrib.sites.admin import SiteAdmin as BaseSiteAdmin
 from django.contrib.sites.models import Site
+from django.db import models
+from django.utils.text import format_lazy
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 from unfold.decorators import display
@@ -14,6 +16,21 @@ from unfold.decorators import display
 from apps.core.errors import DomainError
 from apps.core.labels import action_label, type_label
 from apps.core.models import AuditLog
+
+
+class NamedFields(admin.options.BaseModelAdmin):
+    """Unfold draws date-and-time pairs and table cells without a <label>; name those inputs for screen readers."""
+
+    def formfield_for_dbfield(self, db_field: Any, request: Any, **kwargs: Any) -> Any:
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if field is None:
+            return field
+        if isinstance(db_field, models.DateTimeField):
+            for part, word in zip(getattr(field.widget, "widgets", []), [_("Date"), _("Time")], strict=False):
+                part.attrs["aria-label"] = format_lazy("{}: {}", db_field.verbose_name, word)
+        elif db_field.name == "position":
+            field.widget.attrs["aria-label"] = db_field.verbose_name
+        return field
 
 
 def run_for_each(modeladmin: Any, request: Any, objects: Iterable[Any], action: Callable[[Any], Any]) -> None:
