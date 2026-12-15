@@ -14,6 +14,7 @@ from django.views.decorators.http import require_POST, require_safe
 from apps.accounts.typing import AuthedRequest
 from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.core.redirects import safe_next
+from apps.core.safe_input import has_nul
 from apps.notifications import services
 from apps.notifications.kinds import render as render_kind
 from apps.notifications.models import Notification, PushSubscription
@@ -92,8 +93,11 @@ def push_subscribe(request: AuthedRequest) -> HttpResponse:
 @require_POST
 def push_unsubscribe(request: AuthedRequest) -> HttpResponse:
     try:
-        endpoint = json.loads(request.body or b"{}").get("endpoint", "")
+        data = json.loads(request.body or b"{}")
     except ValueError:
+        data = None
+    endpoint = data.get("endpoint", "") if isinstance(data, dict) else ""
+    if not isinstance(endpoint, str) or has_nul(endpoint):
         endpoint = ""
     PushSubscription.objects.filter(user=request.user, endpoint=endpoint).delete()
     if not PushSubscription.objects.filter(user=request.user).exists():

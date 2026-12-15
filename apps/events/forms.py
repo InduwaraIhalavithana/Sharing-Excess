@@ -2,6 +2,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.forms import DistrictChoiceField
+from apps.core.safe_input import one_line
 from apps.events.models import CommunityEvent
 from apps.events.services import EventInput
 from apps.geo.models import District
@@ -33,13 +34,19 @@ class EventForm(forms.Form):
         max_length=20,
         widget=forms.TextInput(attrs={"type": "tel"}),
     )
-    contact_email = forms.EmailField(label=_("Public contact email (optional)"), required=False)
+    contact_email = forms.EmailField(label=_("Public contact email (optional)"), required=False, max_length=254)
     photos = PhotosField(
         label=_("Photos (optional)"),
         required=False,
         widget=MultipleFileInput(attrs={"accept": "image/*", "data-photo-input": ""}),
         help_text=_("Up to 3. They are made smaller and location data is removed."),
     )
+
+    def clean_title(self) -> str:
+        return one_line(self.cleaned_data["title"])
+
+    def clean_location(self) -> str:
+        return one_line(self.cleaned_data["location"])
 
     def to_input(self) -> EventInput:
         d = self.cleaned_data

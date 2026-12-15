@@ -5,8 +5,10 @@ import time
 import uuid
 
 from django.conf import settings
+from django.http import HttpResponseBadRequest
 
 from apps.core.metrics import observe_request
+from apps.core.safe_input import has_nul
 
 request_id_var: contextvars.ContextVar[str] = contextvars.ContextVar("request_id", default="-")
 log = logging.getLogger("sharing_excess.request")
@@ -27,6 +29,23 @@ ADMIN_POLICY = (
     "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; "
     "frame-ancestors 'none'; object-src 'none'"
 )
+
+
+class NullByteMiddleware:
+    """A NUL byte in the address, the query string or a submitted form cannot be stored by PostgreSQL and used to end
+    in a 500 on whichever view read it first. One check here answers 400 for all of them."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if has_nul(request.path_info) or self._query_has_nul(request.GET) or self._query_has_nul(request.POST):
+            return HttpResponseBadRequest("Bad request")
+        return self.get_response(request)
+
+    @staticmethod
+    def _query_has_nul(params) -> bool:
+        return any(has_nul(key, *values) for key, values in params.lists())
 
 
 class RequestIdMiddleware:
