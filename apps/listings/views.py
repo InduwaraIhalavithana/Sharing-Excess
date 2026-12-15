@@ -24,6 +24,7 @@ from apps.accounts.typing import AuthedRequest
 from apps.core.confirm import NOT_CONFIRMED, confirmed
 from apps.core.errors import DomainError
 from apps.core.ratelimit import allow
+from apps.core.safe_input import ascii_int
 from apps.geo.models import District
 from apps.listings import selectors
 from apps.listings.feed_cache import feed_version
@@ -67,8 +68,9 @@ class Filters:
                 f.point = Point(round(lng, 3), round(lat, 3), srid=4326)  # ~100 m is enough; less is kept
         except ValueError:
             pass
-        if f.point is not None and get.get("radius", "").isdigit() and int(get["radius"]) in RADII:
-            f.radius = int(get["radius"])
+        radius = ascii_int(get.get("radius", ""))
+        if f.point is not None and radius in RADII:
+            f.radius = radius
         slug = get.get("near", "")
         if slug:
             f.near = District.objects.filter(slug=slug).first()

@@ -19,6 +19,7 @@ from django.utils import timezone, translation
 from django.utils.translation import gettext
 
 from apps.accounts.models import User
+from apps.core.safe_input import one_line
 from apps.events.models import CommunityEvent, EventSubscriber
 from apps.events.services import CONFIRM_DAYS, confirm_token
 from apps.listings.models import Listing, Unit
@@ -74,7 +75,7 @@ def deliver(notification_id: int) -> None:
     max_retries=6,
 )
 def send_email(to: str, subject: str, text: str, html: str = "") -> None:
-    message = EmailMultiAlternatives(subject, text, settings.DEFAULT_FROM_EMAIL, [to])
+    message = EmailMultiAlternatives(one_line(subject), text, settings.DEFAULT_FROM_EMAIL, [to])
     if html:
         message.attach_alternative(html, "text/html")
     message.send()
