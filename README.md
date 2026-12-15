@@ -1,6 +1,6 @@
 # Sharing Excess
 
-[![CI](https://github.com/InduwaraIhalavithana/Sharing-Excess/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/InduwaraIhalavithana/Sharing-Excess/actions/workflows/ci.yml?query=branch%3Amaster) [![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=coverage)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess) [![Security](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess)
+[![CI](https://github.com/InduwaraIhalavithana/Sharing-Excess/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/InduwaraIhalavithana/Sharing-Excess/actions/workflows/ci.yml?query=branch%3Amain) [![Quality gate](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess) [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=coverage)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess) [![Security](https://sonarcloud.io/api/project_badges/measure?project=InduwaraIhalavithana_Sharing-Excess&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=InduwaraIhalavithana_Sharing-Excess)
 
 **Fighting world hunger and poverty, one district at a time.** Sharing Excess is a website where people in Sri Lanka
 give food and everyday essentials (clothes, school supplies, household items, baby and hygiene items) to the people who
@@ -82,6 +82,37 @@ docker compose exec web python -m pytest tests/unit     # unit tests (real PostG
 docker compose --profile e2e run --rm e2e               # browser tests (Playwright + axe)
 docker compose exec web python manage.py import_v2 --help   # move data from the old v2 app
 ```
+
+## Back up and restore
+
+The database and the uploaded photos live in Docker volumes, not in this folder. Start the site, then run these in
+PowerShell from the project folder. `backups\today` can be any new folder; `backups\` is never committed.
+
+```powershell
+mkdir backups\today
+docker compose exec db pg_dump -U sharing -d sharing_excess -Fc -f /tmp/site.dump
+docker compose cp db:/tmp/site.dump backups\today\database.dump
+docker compose cp web:/app/media backups\today\media
+```
+
+Keep a copy of `.env` somewhere private too: it holds the secret key and the push keys. The backup holds people's
+personal data, so treat it like the database itself and delete old copies.
+
+**Restore.** This replaces everything in the database with the backup. On a new PC, run `setup.bat` and
+`start-services.bat` first.
+
+```powershell
+docker compose stop web worker beat
+docker compose cp backups\today\database.dump db:/tmp/site.dump
+docker compose exec db dropdb -U sharing --force sharing_excess
+docker compose exec db createdb -U sharing -T template0 sharing_excess
+docker compose exec db pg_restore -U sharing -d sharing_excess --exit-on-error /tmp/site.dump
+docker compose up -d --wait web worker beat
+docker compose cp backups\today\media/. web:/app/media
+```
+
+Do not send a dump through PowerShell's `>`: it damages the file, which is why the commands write inside the container
+and copy the file out.
 
 ## Documentation
 

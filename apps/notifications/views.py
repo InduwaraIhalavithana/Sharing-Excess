@@ -6,12 +6,14 @@ import re
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_POST, require_safe
 
 from apps.accounts.typing import AuthedRequest
 from apps.core.confirm import NOT_CONFIRMED, confirmed
+from apps.core.redirects import safe_next
 from apps.notifications import services
 from apps.notifications.kinds import render as render_kind
 from apps.notifications.models import Notification, PushSubscription
@@ -39,10 +41,8 @@ def bell(request: AuthedRequest) -> HttpResponse:
 @require_POST
 def mark_read(request: AuthedRequest, pk: int | None = None) -> HttpResponse:
     services.mark_read(request.user, pk)
-    nxt = request.POST.get("next", "")
-    if pk is not None and nxt.startswith("/") and not nxt.startswith("//"):
-        return redirect(nxt)
-    return redirect("notifications:list")
+    inbox = reverse("notifications:list")
+    return HttpResponseRedirect(inbox if pk is None else safe_next(request, inbox))
 
 
 @login_required

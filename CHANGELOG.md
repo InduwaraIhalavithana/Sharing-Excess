@@ -5,6 +5,14 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed (upkeep)
+
+- Dependabot version updates run again: they were still aimed at a branch that no longer exists.
+- In the local production-style setup (`prodlike`), photo uploads work, emails are sent and data downloads are
+  produced: it now has its own background worker and scheduler, and its folders belong to the user it runs as.
+- The unit tests no longer change with the values in `.env`.
+- The README explains how to back up and restore the database and photos.
+
 ### Changed (phones and confirmations)
 
 - Closing a listing, cancelling an event or a request, marking "They did not come" and deleting a notification now ask

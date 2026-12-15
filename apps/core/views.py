@@ -3,21 +3,15 @@ from django.db import connection
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.template import loader
-from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
+
+from apps.core.redirects import safe_next
 
 THEMES = {"light", "dark", "system"}
 THEME_COOKIE = "theme"
 LOW_DATA_COOKIE = "low_data"
 YEAR = 60 * 60 * 24 * 365
-
-
-def _back(request: HttpRequest) -> str:
-    nxt = request.POST.get("next", "/")
-    if not url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
-        nxt = "/"
-    return nxt
 
 
 @never_cache
@@ -44,10 +38,8 @@ def health(request: HttpRequest) -> JsonResponse:
 def set_theme(request: HttpRequest) -> HttpResponse:
     """Remember light, dark or system in a cookie so the page is rendered in the right theme (no flash)."""
     theme = request.POST.get("theme", "system")
-    nxt = request.POST.get("next", "/")
-    if not url_has_allowed_host_and_scheme(nxt, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
-        nxt = "/"
-    response = HttpResponse(status=204) if request.headers.get("HX-Request") else HttpResponseRedirect(nxt)
+    htmx = request.headers.get("HX-Request")
+    response = HttpResponse(status=204) if htmx else HttpResponseRedirect(safe_next(request))
     if theme in THEMES:
         response.set_cookie(
             THEME_COOKIE, theme, max_age=60 * 60 * 24 * 365, samesite="Lax", httponly=True, secure=request.is_secure()
@@ -67,7 +59,7 @@ def server_error(request: HttpRequest) -> HttpResponse:
 @require_POST
 def set_low_data(request: HttpRequest) -> HttpResponse:
     """Low-data mode is kept per device (a cookie), because the data plan belongs to the phone, not the account."""
-    response = HttpResponseRedirect(_back(request))
+    response = HttpResponseRedirect(safe_next(request))
     if request.POST.get("low_data") == "on":
         response.set_cookie(
             LOW_DATA_COOKIE, "1", max_age=YEAR, samesite="Lax", httponly=True, secure=request.is_secure()

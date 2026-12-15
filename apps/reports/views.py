@@ -1,26 +1,24 @@
 from django.contrib import messages
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import redirect
+from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.core.errors import DomainError
 from apps.core.ratelimit import allow, client_ip
+from apps.core.redirects import safe_next
 from apps.reports.services import file_report
 
 
 @require_POST
 def report(request: HttpRequest) -> HttpResponse:
     """Anyone can report; ten reports an hour per person (or per address when signed out)."""
-    nxt = request.POST.get("next", "/")
-    if not nxt.startswith("/") or nxt.startswith("//"):
-        nxt = "/"
+    back = HttpResponseRedirect(safe_next(request))
     if request.POST.get("website"):  # honeypot
-        return redirect(nxt)
+        return back
     who = f"u{request.user.pk}" if request.user.is_authenticated else client_ip(request)
     if not allow(f"report:{who}", 10, 3600):
         messages.error(request, _("Too many reports. Please try again in an hour."))
-        return redirect(nxt)
+        return back
     try:
         target_id = int(request.POST.get("target_id", "0"))
         _report, created = file_report(
@@ -36,4 +34,4 @@ def report(request: HttpRequest) -> HttpResponse:
         messages.error(request, _("Choose what you are reporting."))
     except DomainError as exc:
         messages.error(request, str(exc.message))
-    return redirect(nxt)
+    return back
