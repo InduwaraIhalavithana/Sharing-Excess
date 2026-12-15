@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 19:59+0530\n"
+"POT-Creation-Date: 2026-12-15 20:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -187,7 +187,6 @@ msgid "users"
 msgstr "பயனர்கள்"
 
 #: apps/accounts/moderation.py:22
-#| msgid "Account suspended"
 msgid "The account was suspended."
 msgstr "கணக்கு இடைநிறுத்தப்பட்டுள்ளது."
 
@@ -808,7 +807,7 @@ msgstr "சரியான மின்னஞ்சல் முகவரிய�
 msgid "An event can have up to %(count)s photos."
 msgstr "ஒரு நிகழ்வுக்கு %(count)s புகைப்படங்கள் வரை இருக்கலாம்."
 
-#: apps/events/services.py:231 apps/listings/services.py:272
+#: apps/events/services.py:231 apps/listings/services.py:277
 msgid "Photo not found."
 msgstr "புகைப்படம் கிடைக்கவில்லை."
 
@@ -1069,20 +1068,20 @@ msgstr "முகவரியைப் போலவே தனிப்பட்�
 msgid "It is safe to use: food is fresh and not expired, items are clean and in good condition"
 msgstr "இது பயன்படுத்தப் பாதுகாப்பானது: உணவு புதியது, காலாவதியாகவில்லை; பொருட்கள் சுத்தமாகவும் நல்ல நிலையிலும் உள்ளன"
 
-#: apps/listings/forms.py:102 apps/listings/services.py:163
+#: apps/listings/forms.py:102 apps/listings/services.py:164
 msgid "Add at least one photo of the food."
 msgstr "உணவின் குறைந்தது ஒரு புகைப்படத்தைச் சேர்க்கவும்."
 
-#: apps/listings/forms.py:104 apps/listings/services.py:165 apps/listings/services.py:261
+#: apps/listings/forms.py:104 apps/listings/services.py:166 apps/listings/services.py:266
 #, python-format
 msgid "You can add up to %(count)s photos."
 msgstr "நீங்கள் %(count)s புகைப்படங்கள் வரை சேர்க்கலாம்."
 
-#: apps/listings/forms.py:110 apps/listings/services.py:134
+#: apps/listings/forms.py:110 apps/listings/services.py:135
 msgid "The expiry time must be in the future."
 msgstr "காலாவதி நேரம் எதிர்காலத்தில் இருக்க வேண்டும்."
 
-#: apps/listings/forms.py:112 apps/listings/services.py:136
+#: apps/listings/forms.py:112 apps/listings/services.py:137
 #, python-format
 msgid "Share it within %(days)s days."
 msgstr "%(days)s நாட்களுக்குள் பகிரவும்."
@@ -1303,77 +1302,77 @@ msgstr "உணவுப் படம்"
 msgid "listing photos"
 msgstr "உணவுப் படங்கள்"
 
-#: apps/listings/services.py:59
+#: apps/listings/services.py:60
 msgid "This food listing no longer exists."
 msgstr "இந்த உணவு வழங்கல் இனி இல்லை."
 
-#: apps/listings/services.py:77 apps/requests/services.py:36
+#: apps/listings/services.py:78 apps/requests/services.py:36
 msgid "Ask for more than 0."
 msgstr "0-க்கு மேல் கோரவும்."
 
-#: apps/listings/services.py:80 apps/requests/services.py:55
+#: apps/listings/services.py:81 apps/requests/services.py:55
 msgid "This food is no longer available."
 msgstr "இந்த உணவு இனி கிடைக்காது."
 
-#: apps/listings/services.py:83
+#: apps/listings/services.py:84
 #, python-format
 msgid "Only %(quantity)s %(unit)s left."
 msgstr "%(quantity)s %(unit)s மட்டுமே மீதமுள்ளது."
 
-#: apps/listings/services.py:125 apps/requests/services.py:32 apps/requests/services.py:34
+#: apps/listings/services.py:126 apps/requests/services.py:32 apps/requests/services.py:34
 msgid "Quantity must be a number."
 msgstr "அளவு ஒரு எண்ணாக இருக்க வேண்டும்."
 
-#: apps/listings/services.py:127
+#: apps/listings/services.py:128
 msgid "Quantity must be more than 0."
 msgstr "அளவு 0-க்கு மேல் இருக்க வேண்டும்."
 
-#: apps/listings/services.py:141
+#: apps/listings/services.py:142
 msgid "Only donors can post food."
 msgstr "நன்கொடையாளர்கள் மட்டுமே உணவைப் பகிர முடியும்."
 
-#: apps/listings/services.py:148
+#: apps/listings/services.py:149
 msgid "Please confirm that this food is safe to eat and not expired."
 msgstr "இந்த உணவு உண்பதற்குப் பாதுகாப்பானது, காலாவதியாகவில்லை என்பதை உறுதிப்படுத்தவும்."
 
-#: apps/listings/services.py:151 apps/listings/services.py:217
+#: apps/listings/services.py:152 apps/listings/services.py:219
 msgid "Say what the food is."
 msgstr "உணவு என்னவென்று குறிப்பிடவும்."
 
-#: apps/listings/services.py:153 apps/listings/services.py:219
+#: apps/listings/services.py:154 apps/listings/services.py:221
 msgid "Choose a food category."
 msgstr "உணவு வகையைத் தேர்ந்தெடுக்கவும்."
 
-#: apps/listings/services.py:155
+#: apps/listings/services.py:156
 msgid "Choose a unit."
 msgstr "ஒரு அலகைத் தேர்ந்தெடுக்கவும்."
 
-#: apps/listings/services.py:157 apps/listings/services.py:221
+#: apps/listings/services.py:158 apps/listings/services.py:223
 msgid "Choose pickup, delivery or both."
 msgstr "எடுத்தல், விநியோகம் அல்லது இரண்டையும் தேர்ந்தெடுக்கவும்."
 
-#: apps/listings/services.py:161
+#: apps/listings/services.py:162
 msgid "The preparation time cannot be in the future."
 msgstr "தயாரித்த நேரம் எதிர்காலத்தில் இருக்க முடியாது."
 
-#: apps/listings/services.py:198 apps/listings/services.py:238 apps/listings/services.py:258 apps/listings/services.py:275 apps/requests/services.py:153
+#: apps/listings/services.py:200 apps/listings/services.py:240 apps/listings/services.py:263 apps/listings/services.py:280 apps/requests/services.py:153
 msgid "You can only change your own listings."
 msgstr "உங்கள் சொந்த உணவு வழங்கல்களை மட்டுமே மாற்ற முடியும்."
 
-#: apps/listings/services.py:200 templates/listings/_request_panel.html:34
+#: apps/listings/services.py:202 templates/listings/_request_panel.html:34
 msgid "This listing is closed."
 msgstr "இந்த உணவு வழங்கல் மூடப்பட்டுள்ளது."
 
-#: apps/listings/services.py:206
+#: apps/listings/services.py:208
 #, python-format
 msgid "%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower."
 msgstr "%(quantity)s %(unit)s ஏற்கனவே கோரப்பட்டுள்ளது அல்லது ஒப்படைக்கப்பட்டுள்ளது, எனவே மொத்த அளவை அதைவிடக் குறைக்க முடியாது."
 
-#: apps/listings/services.py:240
+#: apps/listings/services.py:242
 msgid "Someone has already requested this food. Close the listing instead."
 msgstr "ஒருவர் ஏற்கனவே இந்த உணவைக் கோரியுள்ளார். அதற்குப் பதிலாக உணவு வழங்கலை மூடவும்."
 
-#: apps/listings/services.py:277
+#: apps/listings/services.py:282
 msgid "A listing needs at least one photo."
 msgstr "ஒரு உணவு வழங்கலுக்குக் குறைந்தது ஒரு புகைப்படம் தேவை."
 
@@ -2238,15 +2237,15 @@ msgstr "தரவுப் பதிவிறக்கம்"
 msgid "data exports"
 msgstr "தரவுப் பதிவிறக்கங்கள்"
 
-#: apps/privacy/services.py:51
+#: apps/privacy/services.py:52
 msgid "That is not something you can agree to here."
 msgstr "இதை இங்கே நீங்கள் ஒப்புக்கொள்ள முடியாது."
 
-#: apps/privacy/services.py:252
+#: apps/privacy/services.py:296
 msgid "The admin account cannot be deleted here."
 msgstr "நிர்வாகி கணக்கை இங்கே நீக்க முடியாது."
 
-#: apps/privacy/services.py:254
+#: apps/privacy/services.py:298
 msgid "The other person deleted their account."
 msgstr "மற்றவர் தமது கணக்கை நீக்கிவிட்டார்."
 
@@ -4282,8 +4281,9 @@ msgid "Choose: agree to or withdraw email alerts, browser notifications and the 
 msgstr "தேர்வு: மின்னஞ்சல் அறிவிப்புகள், உலாவி அறிவிப்புகள், உங்கள் இருப்பிடப் பயன்பாடு ஆகியவற்றுக்கு ஒப்புதல் தரலாம் அல்லது திரும்பப் பெறலாம். திரும்பப் பெற்றவுடன் நடைமுறைக்கு வரும்."
 
 #: templates/pages/privacy.html:38
-msgid "Download: get everything we hold about you as a file, usually within a minute."
-msgstr "பதிவிறக்கம்: உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் ஒரு கோப்பாக, பொதுவாக ஒரு நிமிடத்துக்குள் பெறுங்கள்."
+#| msgid "Download: get everything we hold about you as a file, usually within a minute."
+msgid "Download: get everything we hold about you as a file, usually within a minute. It includes your event email subscription and the admin log entries about you."
+msgstr "பதிவிறக்கம்: உங்களைப் பற்றி எங்களிடம் உள்ள அனைத்தையும் ஒரு கோப்பாக, பொதுவாக ஒரு நிமிடத்துக்குள் பெறுங்கள். உங்கள் நிகழ்வு மின்னஞ்சல் சந்தாவும் உங்களைப் பற்றிய நிர்வாகிப் பதிவுகளும் இதில் அடங்கும்."
 
 #: templates/pages/privacy.html:39
 msgid "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name."

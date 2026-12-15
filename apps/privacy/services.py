@@ -7,6 +7,7 @@ from typing import Any
 from django.conf import settings
 from django.contrib.sessions.models import Session
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
@@ -95,7 +96,10 @@ def export_path(export: DataExport):
 def collect(user: User) -> dict[str, Any]:
     """Everything Sharing Excess holds about this person. Other people appear only by name, never with their
     contact details."""
-    from apps.events.models import CommunityEvent, EventSignup
+    from allauth.account.models import EmailAddress
+
+    from apps.core.models import AuditLog
+    from apps.events.models import CommunityEvent, EventSignup, EventSubscriber
     from apps.feedback.models import Feedback
     from apps.listings.models import Listing
     from apps.notifications.models import Notification, PushSubscription
@@ -108,6 +112,10 @@ def collect(user: User) -> dict[str, Any]:
         return value.isoformat() if value else None
 
     ngo = NgoProfile.objects.filter(user=user).first()
+    addresses = {user.email, *EmailAddress.objects.filter(user=user, verified=True).values_list("email", flat=True)}
+    subscribed = EventSubscriber.objects.none()
+    for address in addresses:
+        subscribed = subscribed | EventSubscriber.objects.filter(email__iexact=address)
     return {
         "exported_at": timezone.now().isoformat(),
         "notice_version": CONSENT_VERSION,
@@ -182,8 +190,27 @@ def collect(user: User) -> dict[str, Any]:
             for x in Rating.objects.filter(ratee=user).select_related("rater")
         ],
         "reports_made": [
-            {"about": x.target_type, "reason": x.reason, "status": x.status, "when": when(x.created_at)}
+            {
+                "about": x.target_type,
+                "record_number": x.target_id,
+                "reason": x.reason,
+                "status": x.status,
+                "when": when(x.created_at),
+            }
             for x in Report.objects.filter(reporter=user)
+        ],
+        "event_email_subscription": [
+            {"email": s.email, "joined": when(s.created_at), "confirmed": when(s.confirmed_at)} for s in subscribed
+        ],
+        "audit_entries": [
+            {
+                "action": x.action,
+                "record": x.target_repr,
+                "details": x.detail,
+                "by_me": x.actor_id == user.pk,
+                "when": when(x.created_at),
+            }
+            for x in AuditLog.objects.filter(Q(actor=user) | Q(target_type="accounts.user", target_id=str(user.pk)))
         ],
         "feedback": [
             {"message": x.comment, "stars": x.rating, "reply": x.admin_reply, "when": when(x.created_at)}
@@ -228,6 +255,23 @@ def remove_export_file(export: DataExport) -> None:
 # ---------- erasure ----------
 
 ERASED_NAME = "Deleted member"
+ERASED_EVENT = "Event removed"
+EVENT_KINDS = ("event_cancelled", "event_reminder", "event_starting")
+WHO_KINDS = ("request_created", "request_cancelled", "request_collected", "request_completed")
+
+
+def _forget_name_in_notifications(user: User, names: set[str]) -> None:
+    """Other people's notifications name this person ("<who> requested your food") for 180 days. Only the
+    other party of one of their requests is touched, and only where the name is this person's."""
+    from apps.notifications.models import Notification
+    from apps.requests.models import FoodRequest
+
+    for request in FoodRequest.objects.filter(Q(recipient=user) | Q(listing__donor=user)).select_related("listing"):
+        other_id = request.listing.donor_id if request.recipient_id == user.pk else request.recipient_id
+        for note in Notification.objects.filter(user_id=other_id, kind__in=WHO_KINDS):
+            if note.params.get("who") in names and note.params.get("food") == request.listing.title:
+                note.params = {**note.params, "who": ERASED_NAME}
+                note.save(update_fields=["params"])
 
 
 @transaction.atomic
@@ -253,6 +297,10 @@ def erase_account(user: User) -> None:
     S = FoodRequest.Status
     reason = str(_("The other person deleted their account."))
     # Read before anything is erased. An address counts only once it was proved to be theirs.
+    ngo_profile = NgoProfile.objects.filter(user=user).first()
+    names = {user.name, ngo_profile.org_name if ngo_profile else ""} - {""}
+    event_titles = set(CommunityEvent.objects.filter(owner=user).values_list("title", flat=True))
+    attendees = set(EventSignup.objects.filter(event__owner=user).values_list("user_id", flat=True))
     addresses = {user.email, *EmailAddress.objects.filter(user=user, verified=True).values_list("email", flat=True)}
     for request in FoodRequest.objects.filter(recipient=user, status__in=[S.PENDING, S.ACCEPTED]):
         change_status(user, request.pk, S.CANCELLED, reason)
@@ -279,7 +327,17 @@ def erase_account(user: User) -> None:
     for photo in EventImage.objects.filter(event__owner=user):
         photo.image.delete(save=False)
     EventImage.objects.filter(event__owner=user).delete()
-    CommunityEvent.objects.filter(owner=user).update(contact_phone="", contact_email="")  # cancelled ones too
+    # Cancelled events stay on the public site for history, so the person's own words go too.
+    CommunityEvent.objects.filter(owner=user).update(
+        title=ERASED_EVENT, description="", location="", point=None, contact_phone="", contact_email=""
+    )
+    for note in Notification.objects.filter(
+        kind__in=EVENT_KINDS, user_id__in=attendees
+    ):  # attendees were told which event was cancelled
+        if note.params.get("event") in event_titles:
+            note.params = {**note.params, "event": ERASED_EVENT, **({"place": "-"} if "place" in note.params else {})}
+            note.save(update_fields=["params"])
+    _forget_name_in_notifications(user, names)
     for address in addresses:
         EventSubscriber.objects.filter(email__iexact=address).delete()
     NgoProfile.objects.filter(user=user).update(org_name=ERASED_NAME, description="", status=NgoProfile.Status.REJECTED)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 19:59+0530\n"
+"POT-Creation-Date: 2026-12-15 20:28+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -807,7 +807,7 @@ msgstr ""
 msgid "An event can have up to %(count)s photos."
 msgstr ""
 
-#: apps/events/services.py:231 apps/listings/services.py:272
+#: apps/events/services.py:231 apps/listings/services.py:277
 msgid "Photo not found."
 msgstr ""
 
@@ -1068,20 +1068,20 @@ msgstr ""
 msgid "It is safe to use: food is fresh and not expired, items are clean and in good condition"
 msgstr ""
 
-#: apps/listings/forms.py:102 apps/listings/services.py:163
+#: apps/listings/forms.py:102 apps/listings/services.py:164
 msgid "Add at least one photo of the food."
 msgstr ""
 
-#: apps/listings/forms.py:104 apps/listings/services.py:165 apps/listings/services.py:261
+#: apps/listings/forms.py:104 apps/listings/services.py:166 apps/listings/services.py:266
 #, python-format
 msgid "You can add up to %(count)s photos."
 msgstr ""
 
-#: apps/listings/forms.py:110 apps/listings/services.py:134
+#: apps/listings/forms.py:110 apps/listings/services.py:135
 msgid "The expiry time must be in the future."
 msgstr ""
 
-#: apps/listings/forms.py:112 apps/listings/services.py:136
+#: apps/listings/forms.py:112 apps/listings/services.py:137
 #, python-format
 msgid "Share it within %(days)s days."
 msgstr ""
@@ -1302,77 +1302,77 @@ msgstr ""
 msgid "listing photos"
 msgstr ""
 
-#: apps/listings/services.py:59
+#: apps/listings/services.py:60
 msgid "This food listing no longer exists."
 msgstr ""
 
-#: apps/listings/services.py:77 apps/requests/services.py:36
+#: apps/listings/services.py:78 apps/requests/services.py:36
 msgid "Ask for more than 0."
 msgstr ""
 
-#: apps/listings/services.py:80 apps/requests/services.py:55
+#: apps/listings/services.py:81 apps/requests/services.py:55
 msgid "This food is no longer available."
 msgstr ""
 
-#: apps/listings/services.py:83
+#: apps/listings/services.py:84
 #, python-format
 msgid "Only %(quantity)s %(unit)s left."
 msgstr ""
 
-#: apps/listings/services.py:125 apps/requests/services.py:32 apps/requests/services.py:34
+#: apps/listings/services.py:126 apps/requests/services.py:32 apps/requests/services.py:34
 msgid "Quantity must be a number."
 msgstr ""
 
-#: apps/listings/services.py:127
+#: apps/listings/services.py:128
 msgid "Quantity must be more than 0."
 msgstr ""
 
-#: apps/listings/services.py:141
+#: apps/listings/services.py:142
 msgid "Only donors can post food."
 msgstr ""
 
-#: apps/listings/services.py:148
+#: apps/listings/services.py:149
 msgid "Please confirm that this food is safe to eat and not expired."
 msgstr ""
 
-#: apps/listings/services.py:151 apps/listings/services.py:217
+#: apps/listings/services.py:152 apps/listings/services.py:219
 msgid "Say what the food is."
 msgstr ""
 
-#: apps/listings/services.py:153 apps/listings/services.py:219
+#: apps/listings/services.py:154 apps/listings/services.py:221
 msgid "Choose a food category."
 msgstr ""
 
-#: apps/listings/services.py:155
+#: apps/listings/services.py:156
 msgid "Choose a unit."
 msgstr ""
 
-#: apps/listings/services.py:157 apps/listings/services.py:221
+#: apps/listings/services.py:158 apps/listings/services.py:223
 msgid "Choose pickup, delivery or both."
 msgstr ""
 
-#: apps/listings/services.py:161
+#: apps/listings/services.py:162
 msgid "The preparation time cannot be in the future."
 msgstr ""
 
-#: apps/listings/services.py:198 apps/listings/services.py:238 apps/listings/services.py:258 apps/listings/services.py:275 apps/requests/services.py:153
+#: apps/listings/services.py:200 apps/listings/services.py:240 apps/listings/services.py:263 apps/listings/services.py:280 apps/requests/services.py:153
 msgid "You can only change your own listings."
 msgstr ""
 
-#: apps/listings/services.py:200 templates/listings/_request_panel.html:34
+#: apps/listings/services.py:202 templates/listings/_request_panel.html:34
 msgid "This listing is closed."
 msgstr ""
 
-#: apps/listings/services.py:206
+#: apps/listings/services.py:208
 #, python-format
 msgid "%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower."
 msgstr ""
 
-#: apps/listings/services.py:240
+#: apps/listings/services.py:242
 msgid "Someone has already requested this food. Close the listing instead."
 msgstr ""
 
-#: apps/listings/services.py:277
+#: apps/listings/services.py:282
 msgid "A listing needs at least one photo."
 msgstr ""
 
@@ -2237,15 +2237,15 @@ msgstr ""
 msgid "data exports"
 msgstr ""
 
-#: apps/privacy/services.py:51
+#: apps/privacy/services.py:52
 msgid "That is not something you can agree to here."
 msgstr ""
 
-#: apps/privacy/services.py:252
+#: apps/privacy/services.py:296
 msgid "The admin account cannot be deleted here."
 msgstr ""
 
-#: apps/privacy/services.py:254
+#: apps/privacy/services.py:298
 msgid "The other person deleted their account."
 msgstr ""
 
@@ -4281,7 +4281,7 @@ msgid "Choose: agree to or withdraw email alerts, browser notifications and the 
 msgstr ""
 
 #: templates/pages/privacy.html:38
-msgid "Download: get everything we hold about you as a file, usually within a minute."
+msgid "Download: get everything we hold about you as a file, usually within a minute. It includes your event email subscription and the admin log entries about you."
 msgstr ""
 
 #: templates/pages/privacy.html:39

@@ -35,7 +35,7 @@
     <ul>
       <li>{% translate "Correct: change your name, phone, district and photo in your settings at any time." %}</li>
       <li>{% translate "Choose: agree to or withdraw email alerts, browser notifications and the use of your location. Withdrawing takes effect at once." %}</li>
-      <li>{% translate "Download: get everything we hold about you as a file, usually within a minute." %}</li>
+      <li>{% translate "Download: get everything we hold about you as a file, usually within a minute. It includes your event email subscription and the admin log entries about you." %}</li>
       <li>{% translate "Delete: remove your account. Open handovers are ended first. Your ratings and reports stay for other people's records but show “Deleted member” instead of your name." %}</li>
     </ul>
     {% if user.is_authenticated %}<p><a href="{% url 'privacy:home' %}">{% translate "Privacy and your data" %}</a></p>
