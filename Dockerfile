@@ -60,7 +60,7 @@ EXPOSE 8004
 CMD ["gunicorn", "config.wsgi:application", "--config", "deploy/gunicorn.conf.py"]
 
 # ---------- nginx with the collected static files (production front end) ----------
-FROM nginx:1.28-alpine AS proxy
+FROM nginx:1.29-alpine AS proxy
 COPY deploy/nginx/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=prod /app/staticfiles /srv/static
 
