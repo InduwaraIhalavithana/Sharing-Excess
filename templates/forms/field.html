@@ -8,6 +8,18 @@
 <div class="field check" id="{{ field.auto_id }}_group"{% if field.errors %} data-invalid{% endif %}>{{ field }} <label for="{{ field.id_for_label }}">{{ field.label }}</label>
   {% if field.errors %}<ul class="errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
 </div>
+{% elif field.field.widget.input_type == "file" %}
+<div class="field" id="{{ field.auto_id }}_group"{% if field.errors %} data-invalid{% endif %}>
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% translate "Files chosen: {n}" as many %}
+  <label class="filepick" for="{{ field.id_for_label }}" data-filepick data-none="{% translate 'No file chosen' %}" data-many="{{ many }}">
+    {{ field }}
+    <span class="btn btn--ghost btn--sm filepick__btn" aria-hidden="true">{% icon "camera" %} {% if field.field.widget.allow_multiple_selected %}{% translate "Choose files" %}{% else %}{% translate "Choose a file" %}{% endif %}</span>
+    <span class="filepick__name" data-filepick-name>{% translate "No file chosen" %}</span>
+  </label>
+  {% if field.help_text %}<span class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</span>{% endif %}
+  {% if field.errors %}<ul class="errors">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+</div>
 {% else %}
 <div class="field" id="{{ field.auto_id }}_group"{% if field.errors %} data-invalid{% endif %}>
   <label for="{{ field.id_for_label }}">{{ field.label }}</label>

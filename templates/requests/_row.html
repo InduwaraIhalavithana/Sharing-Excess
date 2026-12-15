@@ -1,5 +1,5 @@
 <li class="req-row">
-  <span class="avatar" aria-hidden="true">{% if row.mine %}{{ row.r.listing.emoji }}{% else %}{{ row.r.recipient.name|slice:":1"|upper }}{% endif %}</span>
+  <span class="avatar" aria-hidden="true">{% if row.mine %}{% icon row.r.listing.icon_name %}{% else %}{{ row.r.recipient.name|slice:":1"|upper }}{% endif %}</span>
   <span class="stack stack--tight">
     {% if row.mine %}
       <b><a href="{% url 'requests:detail' row.r.pk %}" class="stretched">{% blocktranslate with qty=row.r.quantity.normalize unit=row.r.unit_label food=row.r.listing.title %}{{ qty }} {{ unit }} of {{ food }}{% endblocktranslate %}</a></b>

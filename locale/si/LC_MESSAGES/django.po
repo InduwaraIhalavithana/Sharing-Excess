@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 19:25+0530\n"
+"POT-Creation-Date: 2026-12-15 19:59+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,7 +42,7 @@ msgstr "නම"
 msgid "role"
 msgstr "භූමිකාව"
 
-#: apps/accounts/admin.py:44 apps/events/admin.py:31 apps/events/models.py:43 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:138 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:30
+#: apps/accounts/admin.py:44 apps/events/admin.py:31 apps/events/models.py:43 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:155 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:30
 msgid "status"
 msgstr "තත්ත්වය"
 
@@ -58,11 +58,11 @@ msgstr "සක්‍රිය"
 msgid "Inactive"
 msgstr "අක්‍රිය"
 
-#: apps/accounts/admin.py:60
+#: apps/accounts/admin.py:61
 msgid "Suspend the selected accounts"
 msgstr "තෝරාගත් ගිණුම් අත්හිටුවන්න"
 
-#: apps/accounts/admin.py:64
+#: apps/accounts/admin.py:65
 msgid "Restore the selected accounts"
 msgstr "තෝරාගත් ගිණුම් යළි සක්‍රිය කරන්න"
 
@@ -118,7 +118,7 @@ msgstr "ඇල්ගොරිතමය"
 msgid "iterations"
 msgstr "පුනරාවර්තන"
 
-#: apps/accounts/models.py:27 templates/listings/_request_panel.html:17
+#: apps/accounts/models.py:27 templates/listings/_request_panel.html:18
 msgid "Donor"
 msgstr "දායකයා"
 
@@ -138,7 +138,7 @@ msgstr "පරිපාලක"
 msgid "email address"
 msgstr "ඊමේල් ලිපිනය"
 
-#: apps/accounts/models.py:39 apps/events/models.py:34 apps/geo/models.py:19 apps/listings/models.py:125
+#: apps/accounts/models.py:39 apps/events/models.py:34 apps/geo/models.py:19 apps/listings/models.py:142
 msgid "district"
 msgstr "දිස්ත්‍රික්කය"
 
@@ -154,7 +154,7 @@ msgstr "භාෂාව"
 msgid "suspended"
 msgstr "අත්හිටුවා ඇත"
 
-#: apps/accounts/models.py:44 apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:202
+#: apps/accounts/models.py:44 apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:223
 msgid "photo"
 msgstr "ඡායාරූපය"
 
@@ -186,24 +186,24 @@ msgstr "පරිශීලකයා"
 msgid "users"
 msgstr "පරිශීලකයින්"
 
-#: apps/accounts/services.py:52 apps/feedback/services.py:65 apps/feedback/services.py:84 apps/organisations/services.py:14 apps/reports/services.py:52
-msgid "Only the admin can do this."
-msgstr "මෙය කළ හැක්කේ පරිපාලකට පමණි."
-
-#: apps/accounts/services.py:55
-msgid "Account not found."
-msgstr "ගිණුම හමු නොවීය."
-
-#: apps/accounts/services.py:57
-msgid "The admin account cannot be changed here."
-msgstr "පරිපාලක ගිණුම මෙහි වෙනස් කළ නොහැක."
-
-#: apps/accounts/services.py:75
+#: apps/accounts/moderation.py:22
 #| msgid "Account suspended"
 msgid "The account was suspended."
 msgstr "ගිණුම අත්හිටුවා ඇත."
 
-#: apps/accounts/services.py:90 apps/pages/views.py:86
+#: apps/accounts/services.py:53 apps/feedback/services.py:65 apps/feedback/services.py:84 apps/organisations/services.py:14 apps/reports/services.py:52
+msgid "Only the admin can do this."
+msgstr "මෙය කළ හැක්කේ පරිපාලකට පමණි."
+
+#: apps/accounts/services.py:56
+msgid "Account not found."
+msgstr "ගිණුම හමු නොවීය."
+
+#: apps/accounts/services.py:58
+msgid "The admin account cannot be changed here."
+msgstr "පරිපාලක ගිණුම මෙහි වෙනස් කළ නොහැක."
+
+#: apps/accounts/services.py:72 apps/pages/views.py:86
 msgid "Tell us your name."
 msgstr "ඔබගේ නම අපට කියන්න."
 
@@ -384,7 +384,7 @@ msgstr "විගණන සටහනක්"
 msgid "audit log"
 msgstr "විගණන සටහන්"
 
-#: apps/core/templatetags/site.py:110 apps/core/templatetags/site.py:143 apps/listings/models.py:112 apps/requests/models.py:20 templates/listings/_card.html:17 templates/listings/_request_panel.html:6 templates/listings/detail.html:20
+#: apps/core/templatetags/site.py:110 apps/core/templatetags/site.py:143 apps/listings/models.py:129 apps/requests/models.py:20 templates/listings/_card.html:20 templates/listings/_request_panel.html:6 templates/listings/detail.html:20
 msgid "Expired"
 msgstr "කල් ඉකුත් වී ඇත"
 
@@ -474,7 +474,7 @@ msgstr "වාර්තා සහ පණිවිඩ"
 msgid "Home"
 msgstr "මුල් පිටුව"
 
-#: apps/dashboard/apps.py:8 apps/pages/help.py:76 templates/403.html:10 templates/dashboard/home.html:2 templates/listings/_request_panel.html:37 templates/partials/header.html:29
+#: apps/dashboard/apps.py:8 apps/pages/help.py:76 templates/403.html:10 templates/dashboard/home.html:2 templates/listings/_request_panel.html:38 templates/partials/header.html:29
 msgid "Dashboard"
 msgstr "උපකරණ පුවරුව"
 
@@ -494,7 +494,7 @@ msgstr "ඉල්ලීම්වලට පිළිතුරු දෙන්න"
 msgid "Requests arrive here by themselves. Accept to share contact details, or decline with a reason."
 msgstr "ඉල්ලීම් මෙහි ඉබේම පැමිණේ. සම්බන්ධතා විස්තර බෙදාගැනීමට පිළිගන්න, නැතහොත් හේතුවක් සමඟ ප්‍රතික්ෂේප කරන්න."
 
-#: apps/dashboard/tours.py:28 templates/dashboard/home.html:55
+#: apps/dashboard/tours.py:28 templates/dashboard/home.html:114
 msgid "Your listings"
 msgstr "ඔබගේ ආහාර දීමනා"
 
@@ -510,7 +510,7 @@ msgstr "ඔබගේ බලපෑම"
 msgid "Meals and kilograms you have shared, and how people rate you."
 msgstr "ඔබ බෙදාගත් ආහාර වේල් සහ කිලෝග්‍රෑම්, සහ මිනිසුන් ඔබව ඇගයූ ආකාරය."
 
-#: apps/dashboard/tours.py:40 templates/403.html:10 templates/404.html:10 templates/dashboard/home.html:116 templates/partials/tabbar.html:6 templates/requests/list.html:24
+#: apps/dashboard/tours.py:40 templates/403.html:10 templates/404.html:10 templates/dashboard/home.html:97 templates/partials/tabbar.html:6 templates/requests/list.html:33 templates/requests/list.html:38
 msgid "Find food"
 msgstr "ආහාර සොයන්න"
 
@@ -518,7 +518,7 @@ msgstr "ආහාර සොයන්න"
 msgid "Food nearest to you comes first. Ask for what you need: it is held for you at once."
 msgstr "ඔබට ළඟම ආහාර මුලින් පෙනේ. ඔබට අවශ්‍ය දේ ඉල්ලන්න: එය ඔබ වෙනුවෙන් වහාම වෙන් කෙරේ."
 
-#: apps/dashboard/tours.py:45 templates/dashboard/home.html:70
+#: apps/dashboard/tours.py:45 templates/dashboard/home.html:62
 msgid "Your requests"
 msgstr "ඔබගේ ඉල්ලීම්"
 
@@ -526,19 +526,19 @@ msgstr "ඔබගේ ඉල්ලීම්"
 msgid "Follow each request here. The pickup address and phone appear once the donor accepts."
 msgstr "එක් එක් ඉල්ලීම මෙහි අනුගමනය කරන්න. දායකයා පිළිගත් පසු ගැනීමේ ලිපිනය සහ දුරකථනය පෙනේ."
 
-#: apps/dashboard/tours.py:53 templates/dashboard/home.html:98
+#: apps/dashboard/tours.py:55 templates/dashboard/home.html:57
 msgid "Your events"
 msgstr "ඔබගේ වැඩසටහන්"
 
-#: apps/dashboard/tours.py:54
+#: apps/dashboard/tours.py:56
 msgid "Publish food drives and volunteer days here. People can join, and you see who is coming."
 msgstr "ආහාර එකතු කිරීම් සහ ස්වේච්ඡා සේවා දින මෙහි ප්‍රකාශ කරන්න. අයට සම්බන්ධ විය හැකි අතර, එන්නේ කවුදැයි ඔබට පෙනේ."
 
-#: apps/dashboard/tours.py:62 apps/organisations/models.py:10 templates/admin/index.html:81
+#: apps/dashboard/tours.py:64 apps/organisations/models.py:10 templates/admin/index.html:81
 msgid "Waiting for approval"
 msgstr "අනුමැතිය බලාපොරොත්තුවෙන්"
 
-#: apps/dashboard/tours.py:63
+#: apps/dashboard/tours.py:65
 msgid "The admin checks each organisation. You will get a notification when it is done."
 msgstr "පරිපාලක එක් එක් සංවිධානය පරීක්ෂා කරයි. එය අවසන් වූ විට ඔබට දැනුම්දීමක් ලැබේ."
 
@@ -642,7 +642,7 @@ msgstr "සංවිධායකයා"
 msgid "title"
 msgstr "මාතෘකාව"
 
-#: apps/events/models.py:31 apps/listings/models.py:119
+#: apps/events/models.py:31 apps/listings/models.py:136
 msgid "description"
 msgstr "විස්තරය"
 
@@ -666,7 +666,7 @@ msgstr "අවසානය"
 msgid "places"
 msgstr "ඉඩ ප්‍රමාණය"
 
-#: apps/events/models.py:41 apps/listings/models.py:131
+#: apps/events/models.py:41 apps/listings/models.py:148
 msgid "contact phone"
 msgstr "සම්බන්ධතා දුරකථනය"
 
@@ -678,7 +678,7 @@ msgstr "සම්බන්ධතා ඊමේල්"
 msgid "created"
 msgstr "සෑදූ දිනය"
 
-#: apps/events/models.py:45 apps/listings/models.py:140 apps/requests/models.py:39
+#: apps/events/models.py:45 apps/listings/models.py:157 apps/requests/models.py:39
 msgid "last changed"
 msgstr "අවසන් වෙනස"
 
@@ -690,7 +690,7 @@ msgstr "වැඩසටහන"
 msgid "events"
 msgstr "වැඩසටහන්"
 
-#: apps/events/models.py:71 apps/listings/models.py:204
+#: apps/events/models.py:71 apps/listings/models.py:225
 msgid "order"
 msgstr "පිළිවෙළ"
 
@@ -969,11 +969,11 @@ msgstr "අසල්වැසි දිස්ත්‍රික්ක"
 msgid "districts"
 msgstr "දිස්ත්‍රික්ක"
 
-#: apps/listings/admin.py:35 apps/listings/models.py:118
+#: apps/listings/admin.py:35 apps/listings/models.py:135
 msgid "food"
 msgstr "ආහාරය"
 
-#: apps/listings/admin.py:39 apps/listings/models.py:123
+#: apps/listings/admin.py:39 apps/listings/models.py:140
 msgid "quantity left"
 msgstr "ඉතිරි ප්‍රමාණය"
 
@@ -1025,7 +1025,7 @@ msgstr "එය ලබා දිය යුතු අවසන් වේලාව.
 msgid "Prepared at (optional)"
 msgstr "සකස් කළ වේලාව (අත්‍යවශ්‍ය නොවේ)"
 
-#: apps/listings/forms.py:59 apps/listings/models.py:103
+#: apps/listings/forms.py:59 apps/listings/models.py:120
 msgid "Pickup or delivery"
 msgstr "ගැනීම හෝ බෙදා හැරීම"
 
@@ -1049,7 +1049,7 @@ msgstr "නගරය හෝ ප්‍රදේශය"
 msgid "Shown to everyone, e.g. Peradeniya."
 msgstr "සැමට පෙනේ, උදා. පේරාදෙණිය."
 
-#: apps/listings/forms.py:77 templates/listings/_request_panel.html:20 templates/requests/detail.html:70
+#: apps/listings/forms.py:77 templates/listings/_request_panel.html:21 templates/requests/detail.html:70
 msgid "Pickup address"
 msgstr "ගැනීමේ ලිපිනය"
 
@@ -1143,163 +1143,163 @@ msgstr "ආහාර"
 msgid "Essentials"
 msgstr "අත්‍යවශ්‍ය භාණ්ඩ"
 
-#: apps/listings/models.py:68
+#: apps/listings/models.py:85
 msgid "packs"
 msgstr "ඇසුරුම්"
 
-#: apps/listings/models.py:69
+#: apps/listings/models.py:86
 msgid "packets"
 msgstr "පැකට්"
 
-#: apps/listings/models.py:70
+#: apps/listings/models.py:87
 msgid "portions"
 msgstr "කොටස්"
 
-#: apps/listings/models.py:71
+#: apps/listings/models.py:88
 msgid "pieces"
 msgstr "කෑලි"
 
-#: apps/listings/models.py:72
+#: apps/listings/models.py:89
 msgid "boxes"
 msgstr "පෙට්ටි"
 
-#: apps/listings/models.py:73
+#: apps/listings/models.py:90
 msgid "loaves"
 msgstr "පාන් ගෙඩි"
 
-#: apps/listings/models.py:74
+#: apps/listings/models.py:91
 msgid "meals"
 msgstr "ආහාර වේල්"
 
-#: apps/listings/models.py:75
+#: apps/listings/models.py:92
 msgid "sets"
 msgstr "කට්ටල"
 
-#: apps/listings/models.py:76
+#: apps/listings/models.py:93
 msgid "bags"
 msgstr "බෑග්"
 
-#: apps/listings/models.py:81
+#: apps/listings/models.py:98
 msgid "pack"
 msgstr "ඇසුරුම්"
 
-#: apps/listings/models.py:82
+#: apps/listings/models.py:99
 msgid "packet"
 msgstr "පැකට්"
 
-#: apps/listings/models.py:83
+#: apps/listings/models.py:100
 msgid "portion"
 msgstr "කොටස්"
 
-#: apps/listings/models.py:84
+#: apps/listings/models.py:101
 msgid "piece"
 msgstr "කෑලි"
 
-#: apps/listings/models.py:85
+#: apps/listings/models.py:102
 msgid "box"
 msgstr "පෙට්ටි"
 
-#: apps/listings/models.py:86
+#: apps/listings/models.py:103
 msgid "loaf"
 msgstr "පාන් ගෙඩි"
 
-#: apps/listings/models.py:87
+#: apps/listings/models.py:104
 msgid "meal"
 msgstr "ආහාර වේල්"
 
-#: apps/listings/models.py:88
+#: apps/listings/models.py:105
 msgid "set"
 msgstr "කට්ටල"
 
-#: apps/listings/models.py:89
+#: apps/listings/models.py:106
 msgid "bag"
 msgstr "බෑග්"
 
-#: apps/listings/models.py:101
+#: apps/listings/models.py:118
 msgid "Pickup"
 msgstr "ගැනීම"
 
-#: apps/listings/models.py:102
+#: apps/listings/models.py:119
 msgid "Delivery"
 msgstr "බෙදා හැරීම"
 
-#: apps/listings/models.py:110
+#: apps/listings/models.py:127
 msgid "Available"
 msgstr "ලබා ගත හැක"
 
-#: apps/listings/models.py:111
+#: apps/listings/models.py:128
 msgid "All requested"
 msgstr "සියල්ල ඉල්ලා ඇත"
 
-#: apps/listings/models.py:113
+#: apps/listings/models.py:130
 msgid "Closed"
 msgstr "වසා ඇත"
 
-#: apps/listings/models.py:116 apps/requests/machine.py:75
+#: apps/listings/models.py:133 apps/requests/machine.py:75
 msgid "donor"
 msgstr "දායකයා"
 
-#: apps/listings/models.py:120
+#: apps/listings/models.py:137
 msgid "category"
 msgstr "ප්‍රවර්ගය"
 
-#: apps/listings/models.py:121
+#: apps/listings/models.py:138
 msgid "unit"
 msgstr "ඒකකය"
 
-#: apps/listings/models.py:122
+#: apps/listings/models.py:139
 msgid "total quantity"
 msgstr "මුළු ප්‍රමාණය"
 
-#: apps/listings/models.py:127
+#: apps/listings/models.py:144
 msgid "town or area"
 msgstr "නගරය හෝ ප්‍රදේශය"
 
-#: apps/listings/models.py:129
+#: apps/listings/models.py:146
 msgid "pickup point"
 msgstr "ගැනීමේ ස්ථානය"
 
-#: apps/listings/models.py:130
+#: apps/listings/models.py:147
 msgid "pickup address"
 msgstr "ගැනීමේ ලිපිනය"
 
-#: apps/listings/models.py:134
+#: apps/listings/models.py:151
 msgid "prepared at"
 msgstr "සකස් කළ වේලාව"
 
-#: apps/listings/models.py:135
+#: apps/listings/models.py:152
 msgid "expires at"
 msgstr "කල් ඉකුත්වන වේලාව"
 
-#: apps/listings/models.py:136
+#: apps/listings/models.py:153
 msgid "pickup or delivery"
 msgstr "ගැනීම හෝ බෙදා හැරීම"
 
-#: apps/listings/models.py:137
+#: apps/listings/models.py:154
 msgid "safe and not expired"
 msgstr "අනුභවයට ආරක්ෂිත සහ කල් ඉකුත් නොවූ"
 
-#: apps/listings/models.py:139
+#: apps/listings/models.py:156
 msgid "posted"
 msgstr "පළ කළ දිනය"
 
-#: apps/listings/models.py:150 apps/requests/models.py:26
+#: apps/listings/models.py:167 apps/requests/models.py:26
 msgid "food listing"
 msgstr "ආහාර දීමනාව"
 
-#: apps/listings/models.py:151
+#: apps/listings/models.py:168
 msgid "food listings"
 msgstr "ආහාර දීමනා"
 
-#: apps/listings/models.py:203
+#: apps/listings/models.py:224
 msgid "small photo"
 msgstr "කුඩා ඡායාරූපය"
 
-#: apps/listings/models.py:208
+#: apps/listings/models.py:229
 msgid "listing photo"
 msgstr "ආහාර ඡායාරූපය"
 
-#: apps/listings/models.py:209
+#: apps/listings/models.py:230
 msgid "listing photos"
 msgstr "ආහාර ඡායාරූප"
 
@@ -1360,7 +1360,7 @@ msgstr "සකස් කළ වේලාව අනාගතයේ විය න�
 msgid "You can only change your own listings."
 msgstr "ඔබට වෙනස් කළ හැක්කේ ඔබගේම ආහාර දීමනා පමණි."
 
-#: apps/listings/services.py:200 templates/listings/_request_panel.html:33
+#: apps/listings/services.py:200 templates/listings/_request_panel.html:34
 msgid "This listing is closed."
 msgstr "මෙම ආහාර දීමනාව වසා ඇත."
 
@@ -1409,7 +1409,7 @@ msgstr "ඡායාරූපය එක් කළා."
 msgid "message"
 msgstr "පණිවිඩය"
 
-#: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:79 templates/dashboard/home.html:122 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
+#: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:79 templates/dashboard/home.html:103 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
 msgid "Notifications"
 msgstr "දැනුම්දීම්"
 
@@ -1805,11 +1805,11 @@ msgstr "සංවිධාන"
 msgid "About"
 msgstr "අප ගැන"
 
-#: apps/pages/help.py:78 templates/dashboard/home.html:110 templates/listings/post.html:10 templates/pages/home.html:13 templates/pages/home.html:119 templates/partials/header.html:21 templates/partials/header.html:30
+#: apps/pages/help.py:78 templates/dashboard/home.html:91 templates/dashboard/home.html:130 templates/listings/post.html:10 templates/pages/home.html:13 templates/pages/home.html:119 templates/partials/header.html:21 templates/partials/header.html:30
 msgid "Share something"
 msgstr "යමක් බෙදාගන්න"
 
-#: apps/pages/help.py:80 apps/pages/tours.py:74 templates/dashboard/home.html:123 templates/partials/header.html:31 templates/requests/list.html:2 templates/requests/list.html:8
+#: apps/pages/help.py:80 apps/pages/tours.py:74 templates/dashboard/home.html:104 templates/partials/header.html:31 templates/requests/list.html:2 templates/requests/list.html:8
 msgid "Requests"
 msgstr "ඉල්ලීම්"
 
@@ -2133,7 +2133,7 @@ msgstr "මගේ ගිණුම මකන්න"
 msgid "Leave for good. We ask you to confirm first."
 msgstr "ස්ථිරවම ඉවත් වන්න. පළමුව තහවුරු කරන ලෙස අසමු."
 
-#: apps/pages/tours.py:89 templates/dashboard/home.html:125 templates/feedback/home.html:9
+#: apps/pages/tours.py:89 templates/dashboard/home.html:106 templates/feedback/home.html:9
 msgid "Feedback to the admin"
 msgstr "පරිපාලකට ප්‍රතිචාර"
 
@@ -2464,7 +2464,7 @@ msgstr "ඉල්ලූ දිනය"
 msgid "food requests"
 msgstr "ආහාර ඉල්ලීම්"
 
-#: apps/requests/services.py:47 templates/listings/_request_panel.html:54
+#: apps/requests/services.py:47 templates/listings/_request_panel.html:55
 msgid "Only recipients and approved NGOs can request food."
 msgstr "ආහාර ඉල්ලිය හැක්කේ ලබන්නන්ට සහ අනුමත රාජ්‍ය නොවන සංවිධානවලට පමණි."
 
@@ -2638,7 +2638,7 @@ msgstr "භාෂාව සහ ආලෝක හෝ අඳුරු තේමා�
 msgid "Low-data mode hides photos and maps until you ask for them, and uses your phone's own fonts. It is remembered on this device."
 msgstr "අඩු දත්ත ප්‍රකාරය ඔබ ඉල්ලන තුරු ඡායාරූප සහ සිතියම් සඟවා, ඔබගේ දුරකථනයේම අකුරු භාවිත කරයි. එය මෙම උපාංගයේ මතක තබා ගනී."
 
-#: templates/accounts/settings.html:63 templates/dashboard/home.html:127
+#: templates/accounts/settings.html:63 templates/dashboard/home.html:108
 msgid "Show the tour again"
 msgstr "සංචාරය නැවත පෙන්වන්න"
 
@@ -2857,78 +2857,82 @@ msgstr "නිම කළ යුතු භාරදීම්"
 msgid "Mark it handed over when they have the food."
 msgstr "ඔවුන්ට ආහාර ලැබුණු පසු එය භාර දුන් ලෙස සලකුණු කරන්න."
 
-#: templates/dashboard/home.html:56
-msgid "All requests"
-msgstr "සියලු ඉල්ලීම්"
+#: templates/dashboard/home.html:58 templates/events/form.html:2 templates/events/form.html:9
+msgid "New event"
+msgstr "නව වැඩසටහන"
 
-#: templates/dashboard/home.html:62 templates/events/detail.html:49
-msgid "Edit"
-msgstr "සංස්කරණය කරන්න"
+#: templates/dashboard/home.html:60
+msgid "No upcoming events."
+msgstr "ඉදිරියේ වැඩසටහන් නැත."
 
-#: templates/dashboard/home.html:67
-msgid "You have not shared food yet."
-msgstr "ඔබ තවම ආහාර බෙදාගෙන නැත."
+#: templates/dashboard/home.html:60
+msgid "Publish one so volunteers and families can join."
+msgstr "ස්වේච්ඡා සේවකයින්ට සහ පවුල්වලට එක්වීමට එකක් පළ කරන්න."
 
-#: templates/dashboard/home.html:67
-msgid "Post your first listing: it takes under a minute."
-msgstr "ඔබගේ පළමු ආහාර දීමනාව පළ කරන්න: එයට විනාඩියකටත් අඩු කාලයක් ගතවේ."
-
-#: templates/dashboard/home.html:77 templates/requests/_row.html:5 templates/requests/detail.html:10
+#: templates/dashboard/home.html:69 templates/requests/_row.html:5 templates/requests/detail.html:10
 #, python-format
 msgid "%(qty)s %(unit)s of %(food)s"
 msgstr "%(food)s %(unit)s %(qty)s"
 
-#: templates/dashboard/home.html:86
+#: templates/dashboard/home.html:78 templates/requests/list.html:27
 msgid "No open requests."
 msgstr "විවෘත ඉල්ලීම් නැත."
 
-#: templates/dashboard/home.html:86
+#: templates/dashboard/home.html:78 templates/requests/list.html:27
 msgid "Find food near you and request what you need. It is held for you at once."
 msgstr "ඔබ අසල ආහාර සොයා ඔබට අවශ්‍ය දේ ඉල්ලන්න. එය ඔබ වෙනුවෙන් වහාම වෙන් කෙරේ."
 
-#: templates/dashboard/home.html:89
+#: templates/dashboard/home.html:81
 msgid "Rate your handovers"
 msgstr "ඔබගේ භාරදීම් ඇගයීමට ලක් කරන්න"
 
-#: templates/dashboard/home.html:90
+#: templates/dashboard/home.html:82
 msgid "Rate"
 msgstr "ඇගයීම"
 
-#: templates/dashboard/home.html:93
-msgid "Food near you now"
-msgstr "දැන් ඔබ අසල ඇති ආහාර"
-
-#: templates/dashboard/home.html:94
-msgid "See all"
-msgstr "සියල්ල බලන්න"
-
-#: templates/dashboard/home.html:99 templates/events/form.html:2 templates/events/form.html:9
-msgid "New event"
-msgstr "නව වැඩසටහන"
-
-#: templates/dashboard/home.html:101
-msgid "No upcoming events. Publish one so volunteers and families can join."
-msgstr "ඉදිරි වැඩසටහන් නැත. ස්වේච්ඡා සේවකයින්ට සහ පවුල්වලට එක්විය හැකි වන සේ එකක් පළ කරන්න."
-
-#: templates/dashboard/home.html:111
+#: templates/dashboard/home.html:92
 msgid "Photo, quantity, expiry. Live in under a minute."
 msgstr "ඡායාරූපය, ප්‍රමාණය, කල් ඉකුත් වීම. විනාඩියකට අඩු කාලයකින් පළ වේ."
 
-#: templates/dashboard/home.html:117
+#: templates/dashboard/home.html:98
 msgid "Nearest first. Requests are held for you at once."
 msgstr "ළඟම මුලින්. ඉල්ලීම් ඔබ වෙනුවෙන් වහාම වෙන් කෙරේ."
 
-#: templates/dashboard/home.html:121
+#: templates/dashboard/home.html:102
 msgid "Your account"
 msgstr "ඔබගේ ගිණුම"
 
-#: templates/dashboard/home.html:124
+#: templates/dashboard/home.html:105
 msgid "Settings and alerts"
 msgstr "සැකසුම් සහ ඇඟවීම්"
 
-#: templates/dashboard/home.html:126
+#: templates/dashboard/home.html:107
 msgid "My public profile"
 msgstr "මගේ පොදු පැතිකඩ"
+
+#: templates/dashboard/home.html:115
+msgid "All requests"
+msgstr "සියලු ඉල්ලීම්"
+
+#: templates/dashboard/home.html:123 templates/events/detail.html:49
+msgid "Edit"
+msgstr "සංස්කරණය කරන්න"
+
+#: templates/dashboard/home.html:129
+msgid "You have not shared food yet."
+msgstr "ඔබ තවම ආහාර බෙදාගෙන නැත."
+
+#: templates/dashboard/home.html:129
+msgid "Post your first listing: it takes under a minute."
+msgstr "ඔබගේ පළමු ආහාර දීමනාව පළ කරන්න: එයට විනාඩියකටත් අඩු කාලයක් ගතවේ."
+
+#: templates/dashboard/home.html:135
+msgid "Food near you now"
+msgstr "දැන් ඔබ අසල ඇති ආහාර"
+
+#: templates/dashboard/home.html:136
+msgid "See all"
+msgstr "සියල්ල බලන්න"
 
 #: templates/emails/confirm_events.html:5 templates/emails/confirm_events.txt:3
 msgid "Someone, we hope you, asked for an email from Sharing Excess when an NGO publishes a new event."
@@ -2995,7 +2999,7 @@ msgstr[1] "%(n)s දෙනෙක් එක් වී ඇත"
 msgid "%(places)s places"
 msgstr "ඉඩ %(places)s"
 
-#: templates/events/attendees.html:15 templates/events/detail.html:44 templates/listings/_request_panel.html:19 templates/pages/contact.html:35 templates/requests/detail.html:69
+#: templates/events/attendees.html:15 templates/events/detail.html:44 templates/listings/_request_panel.html:20 templates/pages/contact.html:35 templates/requests/detail.html:69
 msgid "Email"
 msgstr "ඊමේල්"
 
@@ -3062,7 +3066,7 @@ msgstr "%(places)sන් %(going)s ක් එක්ව ඇත, %(left)s ක් �
 msgid "Going"
 msgstr "සහභාගී වන්නන්"
 
-#: templates/events/detail.html:43 templates/listings/_request_panel.html:18 templates/requests/detail.html:68
+#: templates/events/detail.html:43 templates/listings/_request_panel.html:19 templates/requests/detail.html:68
 msgid "Phone"
 msgstr "දුරකථනය"
 
@@ -3090,7 +3094,7 @@ msgstr "එක්වීමට පිවිසෙන්න"
 msgid "Who came"
 msgstr "පැමිණියේ කවුද"
 
-#: templates/events/detail.html:61 templates/listings/_request_panel.html:22 templates/requests/detail.html:74
+#: templates/events/detail.html:61 templates/listings/_request_panel.html:23 templates/requests/detail.html:74
 msgid "Directions"
 msgstr "මාර්ග උපදෙස්"
 
@@ -3246,15 +3250,32 @@ msgstr "ඔබගේ පණිවිඩ"
 msgid "Nothing sent yet."
 msgstr "තවම කිසිවක් යවා නැත."
 
-#: templates/listings/_card.html:8
+#: templates/forms/field.html:14
+#, python-brace-format
+msgid "Files chosen: {n}"
+msgstr "තෝරාගත් ගොනු: {n}"
+
+#: templates/forms/field.html:15 templates/forms/field.html:18
+msgid "No file chosen"
+msgstr "ගොනුවක් තෝරා නැත"
+
+#: templates/forms/field.html:17
+msgid "Choose files"
+msgstr "ගොනු තෝරන්න"
+
+#: templates/forms/field.html:17
+msgid "Choose a file"
+msgstr "ගොනුවක් තෝරන්න"
+
+#: templates/listings/_card.html:9 templates/listings/_card.html:15
 msgid "Your district"
 msgstr "ඔබගේ දිස්ත්‍රික්කය"
 
-#: templates/listings/_card.html:9
+#: templates/listings/_card.html:10 templates/listings/_card.html:15
 msgid "Next door"
 msgstr "අසල"
 
-#: templates/listings/_card.html:16 templates/listings/_results.html:12 templates/listings/_stock.html:2
+#: templates/listings/_card.html:19 templates/listings/_results.html:12 templates/listings/_stock.html:2
 msgid "left"
 msgstr "ඉතිරියි"
 
@@ -3271,92 +3292,97 @@ msgstr "කල් ඉකුත් වීමට"
 msgid "%(qty)s %(unit)s held for you"
 msgstr "%(unit)s %(qty)sක් ඔබ වෙනුවෙන් වෙන් කර ඇත"
 
-#: templates/listings/_request_panel.html:13
+#: templates/listings/_request_panel.html:12
+#, python-format
+msgid "%(qty)s %(unit)s collected by you"
+msgstr "%(unit)s %(qty)sක් ඔබ විසින් ලබාගෙන ඇත"
+
+#: templates/listings/_request_panel.html:14
 msgid "The donor will accept or decline. The pickup address and phone number appear here once they accept."
 msgstr "දායකයා පිළිගනු හෝ ප්‍රතික්ෂේප කරනු ඇත. ඔවුන් පිළිගත් පසු ගැනීමේ ලිපිනය සහ දුරකථන අංකය මෙහි පෙනේ."
 
-#: templates/listings/_request_panel.html:27
+#: templates/listings/_request_panel.html:28
 msgid "Cancel my request"
 msgstr "මගේ ඉල්ලීම අවලංගු කරන්න"
 
-#: templates/listings/_request_panel.html:27
+#: templates/listings/_request_panel.html:28
 msgid "What was held for you goes back on offer to others. This cannot be undone."
 msgstr "ඔබ වෙනුවෙන් වෙන් කළ දේ නැවත අනෙක් අයට ලබා ගත හැකි වේ. මෙය ආපසු හැරවිය නොහැක."
 
-#: templates/listings/_request_panel.html:27
+#: templates/listings/_request_panel.html:28
 msgid "Yes, cancel my request"
 msgstr "ඔව්, මගේ ඉල්ලීම අවලංගු කරන්න"
 
-#: templates/listings/_request_panel.html:33
+#: templates/listings/_request_panel.html:34
 msgid "This offer has ended."
 msgstr "මෙම පිරිනැමීම අවසන් වී ඇත."
 
-#: templates/listings/_request_panel.html:33
+#: templates/listings/_request_panel.html:34
 msgid "This food has expired."
 msgstr "මෙම ආහාර කල් ඉකුත් වී ඇත."
 
-#: templates/listings/_request_panel.html:33
+#: templates/listings/_request_panel.html:34
 msgid "All of it has been requested. Check again later: some may come back if a request is cancelled."
 msgstr "සියල්ල ඉල්ලා ඇත. පසුව නැවත බලන්න: ඉල්ලීමක් අවලංගු වුවහොත් සමහරක් නැවත ලැබිය හැක."
 
-#: templates/listings/_request_panel.html:33
+#: templates/listings/_request_panel.html:34
 msgid "All of this food has been requested. Check again later: some may come back if a request is cancelled."
 msgstr "මෙම ආහාර සියල්ල ඉල්ලා ඇත. පසුව නැවත බලන්න: ඉල්ලීමක් අවලංගු වුවහොත් කොටසක් නැවත ලැබිය හැක."
 
-#: templates/listings/_request_panel.html:34
+#: templates/listings/_request_panel.html:35
 msgid "Find other things"
 msgstr "වෙනත් දේ සොයන්න"
 
-#: templates/listings/_request_panel.html:34
+#: templates/listings/_request_panel.html:35
 msgid "Find other food"
 msgstr "වෙනත් ආහාර සොයන්න"
 
-#: templates/listings/_request_panel.html:36
+#: templates/listings/_request_panel.html:37
 msgid "This is your listing. People's requests appear on your dashboard."
 msgstr "මෙය ඔබගේ ආහාර දීමනාවයි. ඉල්ලීම් ඔබගේ උපකරණ පුවරුවේ පෙනේ."
 
-#: templates/listings/_request_panel.html:37
+#: templates/listings/_request_panel.html:38
 msgid "Edit or close"
 msgstr "සංස්කරණය කරන්න හෝ වසන්න"
 
-#: templates/listings/_request_panel.html:43
+#: templates/listings/_request_panel.html:44
 #, python-format
 msgid "How many %(unit)s do you need?"
 msgstr "ඔබට %(unit)s කීයක් අවශ්‍යද?"
 
-#: templates/listings/_request_panel.html:45
+#: templates/listings/_request_panel.html:46
 msgid "Held for you as soon as you ask. You can cancel before pickup."
 msgstr "ඔබ ඉල්ලූ සැණින් ඔබ වෙනුවෙන් වෙන් කෙරේ. ගැනීමට පෙර අවලංගු කළ හැක."
 
-#: templates/listings/_request_panel.html:48
+#: templates/listings/_request_panel.html:49
 msgid "Message to the donor (optional)"
 msgstr "දායකයාට පණිවිඩය (අත්‍යවශ්‍ය නොවේ)"
 
-#: templates/listings/_request_panel.html:51 templates/pages/about.html:51 templates/pages/home.html:78
+#: templates/listings/_request_panel.html:52 templates/pages/about.html:51 templates/pages/home.html:78 templates/requests/list.html:33
 msgid "Ask for it"
 msgstr "ඉල්ලන්න"
 
-#: templates/listings/_request_panel.html:51
+#: templates/listings/_request_panel.html:52
 msgid "Request food"
 msgstr "ආහාර ඉල්ලන්න"
 
-#: templates/listings/_request_panel.html:54
+#: templates/listings/_request_panel.html:55
 msgid "Your organisation can request food once the admin approves it."
 msgstr "පරිපාලක අනුමත කළ පසු ඔබගේ සංවිධානයට ආහාර ඉල්ලිය හැක."
 
-#: templates/listings/_request_panel.html:56
+#: templates/listings/_request_panel.html:57
 msgid "Sign in to ask for this. It is held for you the moment you ask."
 msgstr "මෙය ඉල්ලීමට පිවිසෙන්න. ඔබ ඉල්ලූ විගස එය ඔබ වෙනුවෙන් වෙන් කර තැබේ."
 
-#: templates/listings/_request_panel.html:56
+#: templates/listings/_request_panel.html:57
 msgid "Sign in to request this food. It is held for you the moment you ask."
 msgstr "මෙම ආහාර ඉල්ලීමට පිවිසෙන්න. ඔබ ඉල්ලූ සැණින් එය ඔබ වෙනුවෙන් වෙන් කෙරේ."
 
-#: templates/listings/_request_panel.html:58
+#: templates/listings/_request_panel.html:59
 msgid "Sign in to request"
 msgstr "ඉල්ලීමට පිවිසෙන්න"
 
-#: templates/listings/_request_panel.html:59 templates/listings/find_food.html:98 templates/pages/design.html:7 templates/partials/tabbar.html:7
+#: templates/listings/_request_panel.html:60 templates/listings/find_food.html:98 templates/pages/design.html:7 templates/partials/tabbar.html:7
 msgid "Create an account"
 msgstr "ගිණුමක් සාදන්න"
 
@@ -3454,22 +3480,22 @@ msgstr "බෙදාගත්තේ %(name)s"
 msgid "see profile"
 msgstr "පැතිකඩ බලන්න"
 
-#: templates/listings/detail.html:27
-msgid "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted."
-msgstr "මෙම භාණ්ඩ පිරිසිදු සහ හොඳ තත්ත්වයේ ඇති බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙන්වන්නේ ඔබේ ඉල්ලීම පිළිගත් පසුව පමණි."
-
-#: templates/listings/detail.html:27
-msgid "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted."
-msgstr "මෙම ආහාර අනුභවයට ආරක්ෂිත සහ කල් ඉකුත් නොවූ බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙනෙන්නේ ඔබගේ ඉල්ලීම පිළිගත් පසුව පමණි."
-
-#: templates/listings/detail.html:33
+#: templates/listings/detail.html:28
 msgid "Pickup area"
 msgstr "ගැනීමේ ප්‍රදේශය"
 
-#: templates/listings/detail.html:34
+#: templates/listings/detail.html:29
 #, python-format
 msgid "Around %(area)s, %(district)s. The exact place is shared once a request is accepted."
 msgstr "%(area)s, %(district)s අවට. ඉල්ලීමක් පිළිගත් පසු නිශ්චිත ස්ථානය බෙදාගනී."
+
+#: templates/listings/detail.html:31
+msgid "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted."
+msgstr "මෙම භාණ්ඩ පිරිසිදු සහ හොඳ තත්ත්වයේ ඇති බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙන්වන්නේ ඔබේ ඉල්ලීම පිළිගත් පසුව පමණි."
+
+#: templates/listings/detail.html:31
+msgid "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted."
+msgstr "මෙම ආහාර අනුභවයට ආරක්ෂිත සහ කල් ඉකුත් නොවූ බව දායකයා තහවුරු කළේය. නිශ්චිත ලිපිනය සහ දුරකථන අංකය පෙනෙන්නේ ඔබගේ ඉල්ලීම පිළිගත් පසුව පමණි."
 
 #: templates/listings/edit.html:2 templates/listings/edit.html:9
 msgid "Edit listing"
@@ -3602,7 +3628,7 @@ msgstr "අසල ඇති ආහාර කිසි විටෙක මඟ න
 msgid "Create a free account to request food and get alerts for your district."
 msgstr "ආහාර ඉල්ලීමට සහ ඔබගේ දිස්ත්‍රික්කයේ ආහාර ඇඟවීම් ලබා ගැනීමට නොමිලේ ගිණුමක් සාදන්න."
 
-#: templates/listings/post.html:2 templates/listings/post.html:47 templates/requests/list.html:23
+#: templates/listings/post.html:2 templates/listings/post.html:47 templates/requests/list.html:31 templates/requests/list.html:37
 msgid "Post food"
 msgstr "ආහාර බෙදාගන්න"
 
@@ -4666,9 +4692,41 @@ msgstr "මගේ ඉල්ලීම්"
 msgid "Ended"
 msgstr "අවසන් වූ"
 
-#: templates/requests/list.html:22
-msgid "Nothing here yet."
-msgstr "මෙහි තවම කිසිවක් නැත."
+#: templates/requests/list.html:24
+msgid "No completed requests yet."
+msgstr "සම්පූර්ණ කළ ඉල්ලීම් තවම නැත."
+
+#: templates/requests/list.html:24
+msgid "Handovers you finish are listed here."
+msgstr "ඔබ අවසන් කරන භාරදීම් මෙහි ලැයිස්තුගත වේ."
+
+#: templates/requests/list.html:25
+msgid "Nothing has ended."
+msgstr "කිසිවක් අවසන් වී නැත."
+
+#: templates/requests/list.html:25
+msgid "Declined, cancelled and expired requests are listed here."
+msgstr "ප්‍රතික්ෂේප කළ, අවලංගු කළ සහ කල් ඉකුත් වූ ඉල්ලීම් මෙහි ලැයිස්තුගත වේ."
+
+#: templates/requests/list.html:26
+msgid "No requests yet."
+msgstr "තවම ඉල්ලීම් නැත."
+
+#: templates/requests/list.html:26
+msgid "When someone asks for your food, it appears here and on your dashboard."
+msgstr "යමෙක් ඔබේ ආහාර ඉල්ලූ විට, එය මෙහිත් ඔබේ උපකරණ පුවරුවේත් පෙනේ."
+
+#: templates/requests/list.html:31
+msgid "Accept a request"
+msgstr "ඉල්ලීමක් පිළිගන්න"
+
+#: templates/requests/list.html:31
+msgid "Hand it over"
+msgstr "භාර දෙන්න"
+
+#: templates/requests/list.html:33
+msgid "Pick it up"
+msgstr "ගෙන යන්න"
 
 #: templates/unfold/helpers/userlinks.html:25
 msgid "View site"

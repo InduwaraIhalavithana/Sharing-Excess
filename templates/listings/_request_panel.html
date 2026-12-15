@@ -8,7 +8,8 @@
   {% if my_request %}
     <div class="held stack stack--tight">
       <p class="row"><span class="chip chip--status-{{ my_request.status }}">{{ my_request.get_status_display }}</span>
-        <b>{% blocktranslate with qty=my_request.quantity.normalize unit=my_request.unit_label %}{{ qty }} {{ unit }} held for you{% endblocktranslate %}</b></p>
+        <b>{% if my_request.status == "pending" or my_request.status == "accepted" %}{% blocktranslate with qty=my_request.quantity.normalize unit=my_request.unit_label %}{{ qty }} {{ unit }} held for you{% endblocktranslate %}
+        {% else %}{% blocktranslate with qty=my_request.quantity.normalize unit=my_request.unit_label %}{{ qty }} {{ unit }} collected by you{% endblocktranslate %}{% endif %}</b></p>
       {% if my_request.status == "pending" %}
         <p class="muted">{% translate "The donor will accept or decline. The pickup address and phone number appear here once they accept." %}</p>
       {% endif %}

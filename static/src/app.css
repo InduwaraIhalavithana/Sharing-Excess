@@ -411,7 +411,6 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .stretched:focus-visible { outline: none; }
 .stretched:focus-visible::after { outline: 3px solid var(--turmeric); outline-offset: -3px; }
 .food:hover { box-shadow: var(--shadow), 0 0 0 2px color-mix(in oklab, var(--leaf) 40%, transparent); }
-.food__emoji { display: grid; place-items: center; height: 100%; font-size: 4.2rem; }
 .chip--on-media { background: var(--card); }
 .food__dist--near { background: #0F5C40; } /* fixed in both themes: the light text keeps 7:1 on any photo colour */
 .food__media--cooked_meals { background: #F7D58A; }
@@ -459,7 +458,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .gallery--many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .gallery--many img:first-child { grid-column: 1 / -1; }
 .gallery img { max-height: min(56vh, 560px); }
-.gallery__empty { display: grid; place-items: center; font-size: 6rem; aspect-ratio: 21 / 9; max-height: 300px; }
+.gallery__empty { display: grid; place-items: center; aspect-ratio: 21 / 9; max-height: 300px; }
 .stock--big { font-size: 1.1rem; }
 .stock--big b { font-size: 2.4rem; }
 .fresh--big { height: 12px; }
@@ -540,7 +539,6 @@ meter.places { width: 100%; height: 10px; margin-top: 6px; }
 .request-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s4); align-items: center;
   padding: var(--s4); background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow); text-decoration: none; border-inline-start: 5px solid var(--turmeric); }
 .request-card:hover { box-shadow: var(--shadow), 0 0 0 2px color-mix(in oklab, var(--leaf) 40%, transparent); }
-.request-card__emoji { font-size: 2.2rem; }
 progress.steps { width: 120px; height: 6px; border: 0; border-radius: 99px; background: var(--line); overflow: hidden; appearance: none; }
 progress.steps::-webkit-progress-bar { background: var(--line); }
 progress.steps::-webkit-progress-value { background: var(--leaf); border-radius: 99px; }
@@ -549,7 +547,6 @@ progress.steps::-moz-progress-bar { background: var(--leaf); }
   background: linear-gradient(135deg, color-mix(in oklab, var(--turmeric) 30%, var(--card)), color-mix(in oklab, var(--leaf) 18%, var(--card)));
   box-shadow: var(--shadow); border-top: 6px solid var(--turmeric); }
 .share-card:hover { transform: translateY(-1px); }
-.share-card__plus { font-size: 2rem; line-height: 1; }
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 2px solid var(--line); }
 .tabs a { padding: 10px 14px; text-decoration: none; font-weight: 650; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -2px; }
 .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--leaf); }
@@ -840,8 +837,6 @@ html { overflow-x: clip; }
 .food__media { aspect-ratio: 16 / 10; overflow: hidden; }
 .food__media img { transition: transform .5s var(--ease); }
 .food:hover .food__media img { transform: scale(1.05); }
-.food__emoji { font-size: 4rem; filter: drop-shadow(0 10px 10px rgb(0 0 0 / .18)); transition: transform .4s; }
-.food:hover .food__emoji { transform: scale(1.15) rotate(-6deg); }
 .food__media--cooked_meals { background: radial-gradient(circle at 30% 20%, #FFE2B8, #F2A35C); }
 .food__media--rice_grains { background: radial-gradient(circle at 30% 20%, #FFF1BF, #E8C25A); }
 .food__media--vegetables_fruits { background: radial-gradient(circle at 30% 20%, #E3F2C8, #9CCB5E); }
@@ -992,3 +987,74 @@ html:is([lang="si"], [lang="ta"]) .ticker:not(.ticker--on-leaf) li > :nth-child(
 /* Finger-sized links and buttons that were about 20 px tall. */
 .tap { display: inline-flex; align-items: center; min-height: 44px; }
 .report > summary { padding-block: 12px; }
+
+/* ---------- Audit phase 7d: icons instead of emoji, no clipped badges, filled empty areas ---------- */
+.food__tags { position: absolute; inset: 10px 10px auto 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; z-index: 1; }
+.food__media .food__tags .chip, .food__media .food__tags .food__dist { position: static; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.food__media .food__tags .food__dist { margin-inline-start: auto; }
+.food__icon { display: grid; place-items: center; height: 100%; color: rgb(60 42 14 / .72); }
+.food__icon .icon { width: 3.6rem; height: 3.6rem; stroke-width: 1.6; filter: drop-shadow(0 8px 8px rgb(0 0 0 / .14)); transition: transform .4s; }
+.food:hover .food__icon .icon { transform: scale(1.12) rotate(-6deg); }
+:root[data-theme="dark"] .food__icon { color: #fffaf0; }
+.gallery__empty { color: rgb(60 42 14 / .7); }
+.gallery__empty .icon { width: 5.5rem; height: 5.5rem; stroke-width: 1.4; }
+.request-card__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--leaf-soft); color: var(--leaf); }
+.request-card__icon .icon { width: 28px; height: 28px; }
+.share-card__plus { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: color-mix(in oklab, var(--turmeric) 40%, var(--card)); color: var(--ink); }
+.share-card__plus .icon { width: 26px; height: 26px; }
+.avatar .icon { width: 1.25em; height: 1.25em; vertical-align: 0; }
+.ticker__icon { display: grid; place-items: center; color: var(--leaf); }
+.chip .icon { width: 1em; height: 1em; }
+.btn .icon { width: 1.1em; height: 1.1em; }
+
+.dash-more { margin-top: var(--s5); }
+.food-wrap { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: var(--s2); min-width: 0; }
+.food-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.status-dot { display: inline-flex; align-items: center; gap: 7px; font-weight: 650; font-size: var(--t-sm); color: var(--muted); }
+.status-dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--leaf); flex: none; }
+.status-dot--sold_out::before { background: var(--turmeric); }
+.status-dot--expired::before, .status-dot--closed::before { background: var(--line); box-shadow: inset 0 0 0 2px var(--muted); }
+
+.empty--rich { justify-items: center; text-align: center; padding-block: var(--s6); gap: var(--s3); }
+.empty--rich .empty__icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 20px; background: var(--leaf-soft); color: var(--leaf); }
+.empty--rich .empty__icon .icon { width: 32px; height: 32px; }
+.empty--rich > p { max-width: 46ch; margin: 0; }
+.mini-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.mini-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: var(--r-chip); background: var(--paddy-2); font-weight: 650; font-size: var(--t-sm); counter-increment: s; }
+.mini-steps li::before { content: counter(s); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--leaf); color: var(--on-leaf); font-size: .75rem; font-weight: 800; }
+
+/* The file picker: our own words (the browser's stay English), the same button as the rest of the site. */
+.field label.filepick, .filepick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); position: relative; padding: var(--s3); border-radius: var(--r-input); border: 1.5px dashed var(--line); background: var(--card); cursor: pointer; font-weight: 400; font-size: var(--t-base, 1rem); }
+.filepick:hover { border-color: var(--leaf); }
+.filepick:focus-within { border-color: var(--leaf); box-shadow: 0 0 0 3px color-mix(in oklab, var(--leaf) 30%, transparent); }
+.form .filepick input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
+.filepick__btn { pointer-events: none; }
+.filepick__name { color: var(--muted); font-size: var(--t-sm); min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .dash-stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .dash-stats b { font-size: 1.6rem; }
+}
+
+/* Phones: a listing is one compact row (picture or icon left, words right), so 26 listings are not 10,000 px of scrolling.
+   The badges that sit on the picture on wide screens move into the text. */
+.food__phone-tags { display: none; }
+@media (max-width: 600px) {
+  .grid-food { gap: var(--s3); grid-template-columns: minmax(0, 1fr); }
+  .grid-food .food { grid-template-rows: none; grid-template-columns: 104px minmax(0, 1fr); }
+  .grid-food .food__media { aspect-ratio: auto; height: 100%; min-height: 112px; }
+  .grid-food .food__tags { display: none; }
+  .grid-food .food__icon .icon { width: 2.6rem; height: 2.6rem; }
+  .grid-food .food__body { padding: 10px 12px; gap: 4px; }
+  .grid-food .food__title { font-size: 1rem; }
+  .grid-food .food__phone-tags { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; font-size: var(--t-xs); font-weight: 700; color: var(--leaf); }
+  .grid-food .food__phone-tags span + span::before { content: "· "; }
+}
+
+/* Phones: the status chip goes under the words instead of squeezing them (Sinhala and Tamil words are long). */
+@media (max-width: 600px) {
+  .request-card { grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); }
+  .request-card > :last-child { grid-column: 1 / -1; justify-self: start; }
+  .request-card__icon { width: 44px; height: 44px; }
+}

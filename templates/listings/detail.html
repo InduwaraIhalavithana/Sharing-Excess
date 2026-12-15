@@ -10,7 +10,7 @@
     <article class="stack">
       <div class="gallery{% if images|length > 1 %} gallery--many{% endif %}">
         {% for img in images %}<img {% if low_data %}data-src{% else %}src{% endif %}="{{ img.image.url }}" alt="{% blocktranslate with n=forloop.counter %}Photo {{ n }}{% endblocktranslate %}" {% if not forloop.first %}loading="lazy" {% endif %}decoding="async"{% if low_data %} hidden{% endif %}>
-        {% empty %}<div class="gallery__empty food__media--{{ listing.category }}" aria-hidden="true">{{ listing.emoji }}</div>{% endfor %}
+        {% empty %}<div class="gallery__empty food__media--{{ listing.category }}" aria-hidden="true">{% icon listing.icon_name %}</div>{% endfor %}
         {% if low_data and images %}<button type="button" class="btn btn--ghost btn--sm" data-show-photos>{% blocktranslate count n=images|length %}Show the photo{% plural %}Show {{ n }} photos{% endblocktranslate %}</button>{% endif %}
       </div>
       <div class="row">
@@ -24,15 +24,15 @@
         {% blocktranslate with name=listing.donor.name %}shared by {{ name }}{% endblocktranslate %}
         (<a href="{% url 'people:profile' listing.donor_id %}">{% translate "see profile" %}</a>){% if donor_rating.count %} · ★ {{ donor_rating.average }} ({{ donor_rating.count }}){% endif %}</p>
       {% if listing.description %}<p class="prose">{{ listing.description|linebreaksbr }}</p>{% endif %}
+      <div class="panel stack stack--tight">
+        <h2 class="h3 row">{% icon "map-pin" %} {% translate "Pickup area" %}</h2>
+        <p class="muted">{% blocktranslate with area=listing.area district=listing.district.label %}Around {{ area }}, {{ district }}. The exact place is shared once a request is accepted.{% endblocktranslate %}</p>
+      </div>
       <p class="muted text-sm">{% if listing.is_essential %}{% translate "The donor confirmed these items are clean and in good condition. The exact address and phone number appear only after your request is accepted." %}{% else %}{% translate "The donor confirmed the food is safe to eat and not expired. The exact address and phone number appear only after your request is accepted." %}{% endif %}</p>
     </article>
 
     <aside class="stack" data-expires-at="{{ listing.expires_at|date:'c' }}" data-window="{{ listing.shelf_minutes }}">
       {% include "listings/_request_panel.html" %}
-      <div class="panel stack stack--tight">
-        <h2 class="h3">{% translate "Pickup area" %}</h2>
-        <p class="muted">{% blocktranslate with area=listing.area district=listing.district.label %}Around {{ area }}, {{ district }}. The exact place is shared once a request is accepted.{% endblocktranslate %}</p>
-      </div>
       {% if not is_donor %}{% include "partials/report.html" with target_type="listing" target_id=listing.pk %}{% endif %}
     </aside>
   </div>
