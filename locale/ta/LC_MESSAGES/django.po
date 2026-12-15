@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 16:17+0530\n"
+"POT-Creation-Date: 2026-12-15 19:59+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/adapters.py:33 apps/core/views.py:79 apps/core/views.py:80 templates/403.html:2 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+#: apps/accounts/adapters.py:89 apps/core/views.py:79 apps/core/views.py:80 templates/403.html:2 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr "Sharing Excess"
 
@@ -58,11 +58,11 @@ msgstr "செயலில்"
 msgid "Inactive"
 msgstr "செயலற்றது"
 
-#: apps/accounts/admin.py:60
+#: apps/accounts/admin.py:61
 msgid "Suspend the selected accounts"
 msgstr "தேர்ந்தெடுத்த கணக்குகளை இடைநிறுத்தவும்"
 
-#: apps/accounts/admin.py:64
+#: apps/accounts/admin.py:65
 msgid "Restore the selected accounts"
 msgstr "தேர்ந்தெடுத்த கணக்குகளை மீண்டும் செயல்படுத்தவும்"
 
@@ -186,19 +186,24 @@ msgstr "பயனர்"
 msgid "users"
 msgstr "பயனர்கள்"
 
-#: apps/accounts/services.py:52 apps/feedback/services.py:65 apps/feedback/services.py:84 apps/organisations/services.py:14 apps/reports/services.py:52
+#: apps/accounts/moderation.py:22
+#| msgid "Account suspended"
+msgid "The account was suspended."
+msgstr "கணக்கு இடைநிறுத்தப்பட்டுள்ளது."
+
+#: apps/accounts/services.py:53 apps/feedback/services.py:65 apps/feedback/services.py:84 apps/organisations/services.py:14 apps/reports/services.py:52
 msgid "Only the admin can do this."
 msgstr "இதை நிர்வாகி மட்டுமே செய்ய முடியும்."
 
-#: apps/accounts/services.py:55
+#: apps/accounts/services.py:56
 msgid "Account not found."
 msgstr "கணக்கு கிடைக்கவில்லை."
 
-#: apps/accounts/services.py:57
+#: apps/accounts/services.py:58
 msgid "The admin account cannot be changed here."
 msgstr "நிர்வாகக் கணக்கை இங்கே மாற்ற முடியாது."
 
-#: apps/accounts/services.py:71 apps/pages/views.py:86
+#: apps/accounts/services.py:72 apps/pages/views.py:86
 msgid "Tell us your name."
 msgstr "உங்கள் பெயரைச் சொல்லவும்."
 
@@ -766,7 +771,7 @@ msgstr "ஏற்கனவே %(count)s பேர் இணைந்துள்
 msgid "Event not found."
 msgstr "நிகழ்வு கிடைக்கவில்லை."
 
-#: apps/events/services.py:68 apps/events/services.py:97 apps/events/services.py:214
+#: apps/events/services.py:68 apps/events/services.py:97 apps/events/services.py:216
 msgid "You can only change your own events."
 msgstr "உங்கள் சொந்த நிகழ்வுகளை மட்டுமே மாற்ற முடியும்."
 
@@ -778,7 +783,7 @@ msgstr "நிகழ்வுகளில் இணைய உள்நுழை�
 msgid "The admin moderates events and does not join them."
 msgstr "நிர்வாகி நிகழ்வுகளை மேற்பார்வையிடுவார்; அவற்றில் இணைவதில்லை."
 
-#: apps/events/services.py:141
+#: apps/events/services.py:141 apps/events/services.py:145
 msgid "This event was cancelled."
 msgstr "இந்த நிகழ்வு ரத்து செய்யப்பட்டது."
 
@@ -786,24 +791,24 @@ msgstr "இந்த நிகழ்வு ரத்து செய்யப்
 msgid "You are the organiser of this event."
 msgstr "நீங்கள் இந்த நிகழ்வின் ஏற்பாட்டாளர்."
 
-#: apps/events/services.py:145
+#: apps/events/services.py:147
 msgid "This event has already taken place."
 msgstr "இந்த நிகழ்வு ஏற்கனவே நடந்து முடிந்தது."
 
-#: apps/events/services.py:150 templates/events/detail.html:54
+#: apps/events/services.py:152 templates/events/detail.html:54
 msgid "Sorry, this event is full."
 msgstr "மன்னிக்கவும், இந்த நிகழ்வில் இடங்கள் நிரம்பிவிட்டன."
 
-#: apps/events/services.py:169 apps/pages/views.py:90 apps/pages/views.py:93
+#: apps/events/services.py:171 apps/pages/views.py:90 apps/pages/views.py:93
 msgid "Enter a valid email address."
 msgstr "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்."
 
-#: apps/events/services.py:217
+#: apps/events/services.py:219
 #, python-format
 msgid "An event can have up to %(count)s photos."
 msgstr "ஒரு நிகழ்வுக்கு %(count)s புகைப்படங்கள் வரை இருக்கலாம்."
 
-#: apps/events/services.py:229 apps/listings/services.py:272
+#: apps/events/services.py:231 apps/listings/services.py:272
 msgid "Photo not found."
 msgstr "புகைப்படம் கிடைக்கவில்லை."
 
@@ -924,7 +929,7 @@ msgstr "%(count)s எழுத்துகள் அல்லது அதற்
 msgid "Choose 1 to 5 stars."
 msgstr "1 முதல் 5 நட்சத்திரங்களைத் தேர்ந்தெடுக்கவும்."
 
-#: apps/feedback/services.py:44 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:77 apps/requests/services.py:88 apps/requests/services.py:121
+#: apps/feedback/services.py:44 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:79 apps/requests/services.py:90 apps/requests/services.py:123
 msgid "Request not found."
 msgstr "கோரிக்கை கிடைக்கவில்லை."
 
@@ -1306,7 +1311,7 @@ msgstr "இந்த உணவு வழங்கல் இனி இல்ல�
 msgid "Ask for more than 0."
 msgstr "0-க்கு மேல் கோரவும்."
 
-#: apps/listings/services.py:80
+#: apps/listings/services.py:80 apps/requests/services.py:55
 msgid "This food is no longer available."
 msgstr "இந்த உணவு இனி கிடைக்காது."
 
@@ -1351,7 +1356,7 @@ msgstr "எடுத்தல், விநியோகம் அல்லது
 msgid "The preparation time cannot be in the future."
 msgstr "தயாரித்த நேரம் எதிர்காலத்தில் இருக்க முடியாது."
 
-#: apps/listings/services.py:198 apps/listings/services.py:238 apps/listings/services.py:258 apps/listings/services.py:275 apps/requests/services.py:151
+#: apps/listings/services.py:198 apps/listings/services.py:238 apps/listings/services.py:258 apps/listings/services.py:275 apps/requests/services.py:153
 msgid "You can only change your own listings."
 msgstr "உங்கள் சொந்த உணவு வழங்கல்களை மட்டுமே மாற்ற முடியும்."
 
@@ -1579,6 +1584,14 @@ msgstr "உங்கள் தரவு பதிவிறக்கத் தய
 #: apps/notifications/kinds.py:63
 msgid "The file is kept for 48 hours."
 msgstr "கோப்பு 48 மணி நேரம் வைக்கப்படும்."
+
+#: apps/notifications/kinds.py:65
+msgid "Several wrong passwords were entered for your account"
+msgstr "உங்கள் கணக்கிற்குத் தவறான கடவுச்சொற்கள் பலமுறை உள்ளிடப்பட்டன"
+
+#: apps/notifications/kinds.py:67
+msgid "Sign-in from that device was paused for a few minutes. Your own devices are not affected. If it was not you, you do not need to do anything; if you are worried, change your password in Settings."
+msgstr "அந்தச் சாதனத்திலிருந்து உள்நுழைவு சில நிமிடங்களுக்கு நிறுத்தப்பட்டது. உங்கள் சொந்தச் சாதனங்கள் பாதிக்கப்படவில்லை. அது நீங்கள் இல்லையென்றால் எதுவும் செய்ய வேண்டாம்; கவலையாக இருந்தால் அமைப்புகளில் கடவுச்சொல்லை மாற்றுங்கள்."
 
 #: apps/notifications/models.py:13
 msgid "kind"
@@ -2361,7 +2374,7 @@ msgstr "என்ன தவறு என்று எங்களிடம் �
 msgid "You cannot report yourself."
 msgstr "உங்களைப் பற்றியே புகாரளிக்க முடியாது."
 
-#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:130
+#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:132
 msgid "That is not a valid status."
 msgstr "அது சரியான நிலை அல்ல."
 
@@ -2459,19 +2472,19 @@ msgstr "பெறுநர்களும் அங்கீகரிக்க�
 msgid "You cannot request your own food."
 msgstr "உங்கள் சொந்த உணவைக் கோர முடியாது."
 
-#: apps/requests/services.py:56 apps/requests/services.py:64
+#: apps/requests/services.py:58 apps/requests/services.py:66
 msgid "You already have an open request for this food."
 msgstr "இந்த உணவுக்கு ஏற்கனவே உங்களிடம் ஒரு திறந்த கோரிக்கை உள்ளது."
 
-#: apps/requests/services.py:116
+#: apps/requests/services.py:118
 msgid "Please give a reason for declining."
 msgstr "நிராகரிப்பதற்கான காரணத்தைக் கொடுக்கவும்."
 
-#: apps/requests/services.py:120
+#: apps/requests/services.py:122
 msgid "Only the donor can answer this request."
 msgstr "இந்தக் கோரிக்கைக்கு நன்கொடையாளர் மட்டுமே பதிலளிக்க முடியும்."
 
-#: apps/requests/services.py:155
+#: apps/requests/services.py:157
 msgid "The donor closed this listing."
 msgstr "நன்கொடையாளர் இந்த உணவு வழங்கலை மூடினார்."
 

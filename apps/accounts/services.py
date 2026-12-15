@@ -47,7 +47,8 @@ def ensure_admin(email: str, password: str) -> tuple[User, bool]:
 
 @transaction.atomic
 def set_suspended(admin: User, user_id: int, suspended: bool) -> User:
-    """Suspend or restore an account. A suspended person cannot sign in or act; the admin account is protected."""
+    """Suspend or restore an account. A suspended person cannot sign in or act; the admin account is protected.
+    The admin panel calls `moderation.suspend`, which also takes the person's food and events off the site."""
     if not admin.is_admin:
         raise NotAllowed(_("Only the admin can do this."))
     user = User.objects.select_for_update().filter(pk=user_id).first()

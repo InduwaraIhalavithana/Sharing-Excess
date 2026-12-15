@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 16:17+0530\n"
+"POT-Creation-Date: 2026-12-15 19:59+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/adapters.py:33 apps/core/views.py:79 apps/core/views.py:80 templates/403.html:2 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+#: apps/accounts/adapters.py:89 apps/core/views.py:79 apps/core/views.py:80 templates/403.html:2 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr ""
 
@@ -58,11 +58,11 @@ msgstr ""
 msgid "Inactive"
 msgstr ""
 
-#: apps/accounts/admin.py:60
+#: apps/accounts/admin.py:61
 msgid "Suspend the selected accounts"
 msgstr ""
 
-#: apps/accounts/admin.py:64
+#: apps/accounts/admin.py:65
 msgid "Restore the selected accounts"
 msgstr ""
 
@@ -186,19 +186,23 @@ msgstr ""
 msgid "users"
 msgstr ""
 
-#: apps/accounts/services.py:52 apps/feedback/services.py:65 apps/feedback/services.py:84 apps/organisations/services.py:14 apps/reports/services.py:52
+#: apps/accounts/moderation.py:22
+msgid "The account was suspended."
+msgstr ""
+
+#: apps/accounts/services.py:53 apps/feedback/services.py:65 apps/feedback/services.py:84 apps/organisations/services.py:14 apps/reports/services.py:52
 msgid "Only the admin can do this."
 msgstr ""
 
-#: apps/accounts/services.py:55
+#: apps/accounts/services.py:56
 msgid "Account not found."
 msgstr ""
 
-#: apps/accounts/services.py:57
+#: apps/accounts/services.py:58
 msgid "The admin account cannot be changed here."
 msgstr ""
 
-#: apps/accounts/services.py:71 apps/pages/views.py:86
+#: apps/accounts/services.py:72 apps/pages/views.py:86
 msgid "Tell us your name."
 msgstr ""
 
@@ -766,7 +770,7 @@ msgstr ""
 msgid "Event not found."
 msgstr ""
 
-#: apps/events/services.py:68 apps/events/services.py:97 apps/events/services.py:214
+#: apps/events/services.py:68 apps/events/services.py:97 apps/events/services.py:216
 msgid "You can only change your own events."
 msgstr ""
 
@@ -778,7 +782,7 @@ msgstr ""
 msgid "The admin moderates events and does not join them."
 msgstr ""
 
-#: apps/events/services.py:141
+#: apps/events/services.py:141 apps/events/services.py:145
 msgid "This event was cancelled."
 msgstr ""
 
@@ -786,24 +790,24 @@ msgstr ""
 msgid "You are the organiser of this event."
 msgstr ""
 
-#: apps/events/services.py:145
+#: apps/events/services.py:147
 msgid "This event has already taken place."
 msgstr ""
 
-#: apps/events/services.py:150 templates/events/detail.html:54
+#: apps/events/services.py:152 templates/events/detail.html:54
 msgid "Sorry, this event is full."
 msgstr ""
 
-#: apps/events/services.py:169 apps/pages/views.py:90 apps/pages/views.py:93
+#: apps/events/services.py:171 apps/pages/views.py:90 apps/pages/views.py:93
 msgid "Enter a valid email address."
 msgstr ""
 
-#: apps/events/services.py:217
+#: apps/events/services.py:219
 #, python-format
 msgid "An event can have up to %(count)s photos."
 msgstr ""
 
-#: apps/events/services.py:229 apps/listings/services.py:272
+#: apps/events/services.py:231 apps/listings/services.py:272
 msgid "Photo not found."
 msgstr ""
 
@@ -924,7 +928,7 @@ msgstr ""
 msgid "Choose 1 to 5 stars."
 msgstr ""
 
-#: apps/feedback/services.py:44 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:77 apps/requests/services.py:88 apps/requests/services.py:121
+#: apps/feedback/services.py:44 apps/ratings/services.py:15 apps/ratings/services.py:21 apps/requests/services.py:79 apps/requests/services.py:90 apps/requests/services.py:123
 msgid "Request not found."
 msgstr ""
 
@@ -1306,7 +1310,7 @@ msgstr ""
 msgid "Ask for more than 0."
 msgstr ""
 
-#: apps/listings/services.py:80
+#: apps/listings/services.py:80 apps/requests/services.py:55
 msgid "This food is no longer available."
 msgstr ""
 
@@ -1351,7 +1355,7 @@ msgstr ""
 msgid "The preparation time cannot be in the future."
 msgstr ""
 
-#: apps/listings/services.py:198 apps/listings/services.py:238 apps/listings/services.py:258 apps/listings/services.py:275 apps/requests/services.py:151
+#: apps/listings/services.py:198 apps/listings/services.py:238 apps/listings/services.py:258 apps/listings/services.py:275 apps/requests/services.py:153
 msgid "You can only change your own listings."
 msgstr ""
 
@@ -1578,6 +1582,14 @@ msgstr ""
 
 #: apps/notifications/kinds.py:63
 msgid "The file is kept for 48 hours."
+msgstr ""
+
+#: apps/notifications/kinds.py:65
+msgid "Several wrong passwords were entered for your account"
+msgstr ""
+
+#: apps/notifications/kinds.py:67
+msgid "Sign-in from that device was paused for a few minutes. Your own devices are not affected. If it was not you, you do not need to do anything; if you are worried, change your password in Settings."
 msgstr ""
 
 #: apps/notifications/models.py:13
@@ -2361,7 +2373,7 @@ msgstr ""
 msgid "You cannot report yourself."
 msgstr ""
 
-#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:130
+#: apps/reports/services.py:54 apps/requests/machine.py:57 apps/requests/services.py:132
 msgid "That is not a valid status."
 msgstr ""
 
@@ -2459,19 +2471,19 @@ msgstr ""
 msgid "You cannot request your own food."
 msgstr ""
 
-#: apps/requests/services.py:56 apps/requests/services.py:64
+#: apps/requests/services.py:58 apps/requests/services.py:66
 msgid "You already have an open request for this food."
 msgstr ""
 
-#: apps/requests/services.py:116
+#: apps/requests/services.py:118
 msgid "Please give a reason for declining."
 msgstr ""
 
-#: apps/requests/services.py:120
+#: apps/requests/services.py:122
 msgid "Only the donor can answer this request."
 msgstr ""
 
-#: apps/requests/services.py:155
+#: apps/requests/services.py:157
 msgid "The donor closed this listing."
 msgstr ""
 

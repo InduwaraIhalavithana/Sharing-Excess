@@ -51,6 +51,8 @@ def create_request(
         listing = StockService.lock(listing_id)
         if listing.donor_id == recipient.pk:
             raise DomainError(_("You cannot request your own food."))
+        if not is_active_member(listing.donor):  # a suspended or deleted donor can no longer answer
+            raise DomainError(_("This food is no longer available."))
         open_statuses = [S.PENDING, S.ACCEPTED]
         if FoodRequest.objects.filter(listing=listing, recipient=recipient, status__in=open_statuses).exists():
             raise Conflict(_("You already have an open request for this food."))
