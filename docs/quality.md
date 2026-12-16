@@ -25,6 +25,12 @@ What is measured, how, and the latest numbers (2026-11-29, Phase 7). Rules and t
 | /si/ | 88-97 | 100 | 100 | 100 | 2.5-2.9 s | 0 |
 | /ta/food/ | 88-99 | 100 | 100 | 100 | 2.0-2.3 s | 0-0.03 |
 
+Measured again on 2026-12-16 after the look polish (audit 3, phase 5; 4 runs of /en/ and /si/, one of the others):
+/en/ 93-97, /en/food/ 99, /en/events/ 99, /si/ 87-90, /ta/food/ 98; accessibility, best practices and SEO 100 on every
+page; CLS 0 everywhere; LCP 1.7-2.8 s; blocking time 40-320 ms. The home hero fade-in did not cost a measurable score
+(/en/ is a few points under the 11-29 range, inside the run-to-run spread). /si/ LCP of 2.8 s is over the 2.5 s warning,
+as before (see below).
+
 Ranges are from several runs on a laptop, where the CPU is shared with the whole stack. CI checks the median of three
 runs (`lighthouserc.json`): performance ≥ 85, the other categories ≥ 95, layout shift < 0.1, and warns when
 LCP > 2.5 s or blocking time > 300 ms.
@@ -82,6 +88,14 @@ two runs each). The 11-29 numbers above did not come back on this machine, even 
   the same instant, while 200 others browse. Alone, one signed-in view takes 16 ms (6 queries, 2 ms in the database)
   at 2,000 and at 20,000 listings, and 50 people reading it for 40 s have p95 57-77 ms. The race is limited by the
   number of CPUs, not by the page or the number of listings; this target is still over on this machine.
+- **Decision (2026-12-16): the 800 ms target is not a meaningful gate for this burst on this machine, so it is not
+  chased any further.** 50 people asking for the same 10 portions in the same millisecond line up on one row lock and
+  on 6 shared CPUs. A refused request costs 8-10 ms and an accepted one 20 ms, so a stock check before the lock would
+  gain little. What matters is held: exactly 10 of 10 portions go out, nothing is oversold (`loadtest --check`) and no
+  request fails. The 800 ms threshold stays in `loadtests/k6/load.js` (k6 is not in CI), so on this laptop k6 reports that one
+  threshold as crossed; read it together with the stock check. The target is judged again on a machine with CPUs
+  of its own, not on the laptop. Run-to-run spread on this machine is large (0.5-2.3 s for the same
+  mix), so a single run proves nothing either way.
 - What did grow with the number of listings was "just shared" on Home and Find food: it read every live listing to
   show five (22.5 ms at 20,000). The index `listing_active_newest` brings it to 0.07 ms.
 
