@@ -1,8 +1,13 @@
+import logging
+
+from django.conf import settings
 from django.core.cache import cache
 from django.db import connection
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.template import loader
+from django.templatetags.static import static
+from django.utils import translation
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
@@ -14,22 +19,45 @@ LOW_DATA_COOKIE = "low_data"
 YEAR = 60 * 60 * 24 * 365
 
 
+health_log = logging.getLogger("sharing_excess.health")
+# (check, exception class name) already reported, so a probe every few seconds cannot flood the log
+_health_reported: set[tuple[str, str]] = set()
+
+
+def _health_check(checks: dict[str, str], name: str, probe) -> None:
+    """Run one probe. A failure is logged once per kind (check + exception class name, never the message, which can hold
+    a connection string) and reported again only after the check has been healthy in between."""
+    try:
+        ok = probe()
+    except Exception as exc:
+        ok = False
+        key = (name, type(exc).__name__)
+        if key not in _health_reported:
+            _health_reported.add(key)
+            health_log.warning("health check failed: %s (%s)", name, key[1])
+    if ok:
+        _health_reported.difference_update({k for k in _health_reported if k[0] == name})
+    checks[name] = "ok" if ok else "down"
+
+
+def _probe_database() -> bool:
+    with connection.cursor() as cur:
+        cur.execute("SELECT 1")
+    return True
+
+
+def _probe_cache() -> bool:
+    cache.set("health", "1", 5)
+    return cache.get("health") == "1"
+
+
 @never_cache
 @require_safe
 def health(request: HttpRequest) -> JsonResponse:
     """Liveness and dependencies: the database and the cache must both answer."""
-    checks = {}
-    try:
-        with connection.cursor() as cur:
-            cur.execute("SELECT 1")
-        checks["database"] = "ok"
-    except Exception:
-        checks["database"] = "down"
-    try:
-        cache.set("health", "1", 5)
-        checks["cache"] = "ok" if cache.get("health") == "1" else "down"
-    except Exception:
-        checks["cache"] = "down"
+    checks: dict[str, str] = {}
+    _health_check(checks, "database", _probe_database)
+    _health_check(checks, "cache", _probe_cache)
     ok = all(v == "ok" for v in checks.values())
     return JsonResponse({"status": "ok" if ok else "degraded", **checks}, status=200 if ok else 503)
 
@@ -51,9 +79,43 @@ def not_found(request: HttpRequest, exception: Exception | None = None) -> HttpR
     return render(request, "404.html", status=404)
 
 
+PLAIN_500 = (
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sharing Excess</title></head>'
+    "<body><h1>Something went wrong</h1><p>The problem has been logged. Please try again in a moment.</p>"
+    '<p><a href="/">Home</a></p></body></html>'
+)
+
+
+def _error_page_context(request: HttpRequest) -> dict:
+    """Language from the address (/si/...), then the language cookie, else English; theme from its cookie. Nothing
+    here reads the database, the session or a context processor, which may be what failed."""
+    codes = {code for code, _name in settings.LANGUAGES}
+    first = request.path.lstrip("/").split("/", 1)[0]
+    lang = first if first in codes else request.COOKIES.get(settings.LANGUAGE_COOKIE_NAME, "")
+    if lang not in codes:
+        lang = settings.LANGUAGE_CODE
+    theme = request.COOKIES.get(THEME_COOKIE, "")
+    try:
+        css = static("css/app.css")  # can raise when the static manifest is missing
+    except Exception:
+        css = f"{settings.STATIC_URL}css/app.css"
+    return {
+        "lang": lang,
+        "theme": theme if theme in THEMES - {"system"} else "",
+        "css": css,
+        "home": f"/{lang}/",
+    }
+
+
 def server_error(request: HttpRequest) -> HttpResponse:
-    """Rendered without the database or context processors, which may be what failed."""
-    return HttpResponse(loader.get_template("500.html").render(), status=500)
+    """The 500 page, in the reader's language and theme, built without the database or a tag that can fail."""
+    try:
+        context = _error_page_context(request)
+        with translation.override(context["lang"]):
+            return HttpResponse(loader.get_template("500.html").render(context), status=500)
+    except Exception:
+        logging.getLogger("sharing_excess.web").exception("the 500 page itself failed")
+        return HttpResponse(PLAIN_500, status=500)
 
 
 @require_POST

@@ -1,21 +1,19 @@
-{% load static %}<!doctype html>
-<html lang="en">
+{% load i18n %}<!doctype html>
+<html lang="{{ lang }}"{% if theme %} data-theme="{{ theme }}"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sharing Excess · Something went wrong</title>
+  <title>{% translate "Something went wrong" %} · {% translate "Sharing Excess" %}</title>
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{{ css }}">
 </head>
 <body>
 <main class="band">
   <div class="wrap stack error-page">
     <p class="error-page__code" aria-hidden="true">500</p>
-    <h1>Something went wrong</h1>
-    <p lang="si">යමක් වැරදී ඇත. කරුණාකර මද වේලාවකින් නැවත උත්සාහ කරන්න.</p>
-    <p lang="ta">ஏதோ தவறு நடந்தது. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</p>
-    <p class="lede">The problem has been logged. Please try again in a moment.</p>
-    <p><a class="btn btn--leaf" href="/">Home · මුල් පිටුව · முகப்பு</a></p>
+    <h1>{% translate "Something went wrong" %}</h1>
+    <p class="lede">{% translate "The problem has been logged. Please try again in a moment." %}</p>
+    <p><a class="btn btn--leaf" href="{{ home }}">{% translate "Home" %}</a></p>
   </div>
 </main>
 </body>

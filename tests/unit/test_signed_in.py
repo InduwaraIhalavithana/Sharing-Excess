@@ -155,7 +155,7 @@ def test_editing_a_listing_and_its_photos(client, make_listing, recipient):
         "description": "",
         "area": "Peradeniya",
         "pickup_address": "12 Temple Road",
-        "contact_phone": "077",
+        "contact_phone": "0771234567",
     }
     assert "cannot be lower" in html(client.post(f"/en/food/{listing.pk}/edit/", form))
     client.post(f"/en/food/{listing.pk}/edit/", {**form, "quantity_total": "8"})

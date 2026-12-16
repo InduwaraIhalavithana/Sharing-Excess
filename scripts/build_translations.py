@@ -26,6 +26,7 @@ import privacy_si_ta  # noqa: E402
 import public_si_ta  # noqa: E402
 import quality_si_ta  # noqa: E402
 import refresh_si_ta  # noqa: E402
+import robust_si_ta  # noqa: E402
 import safety7e_si_ta  # noqa: E402
 import site_si_ta  # noqa: E402
 
@@ -179,6 +180,7 @@ def main() -> None:
                     or quality_si_ta.TR.get(e.msgid)
                     or refresh_si_ta.TR.get(e.msgid)
                     or safety7e_si_ta.TR.get(e.msgid)
+                    or robust_si_ta.TR.get(e.msgid)
                     or help_si_ta.TR.get(e.msgid)
                     or allauth_si_ta.TR.get(e.msgid)
                     or django_si_ta.TR.get(e.msgid)

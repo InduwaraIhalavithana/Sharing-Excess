@@ -2,6 +2,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.forms import DistrictChoiceField
+from apps.core.phone import validate_phone
 from apps.core.safe_input import one_line
 from apps.events.models import CommunityEvent
 from apps.events.services import EventInput
@@ -32,6 +33,7 @@ class EventForm(forms.Form):
         label=_("Public contact phone (optional)"),
         required=False,
         max_length=20,
+        validators=[validate_phone],
         widget=forms.TextInput(attrs={"type": "tel"}),
     )
     contact_email = forms.EmailField(label=_("Public contact email (optional)"), required=False, max_length=254)

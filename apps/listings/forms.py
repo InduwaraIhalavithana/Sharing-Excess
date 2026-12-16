@@ -6,6 +6,7 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.forms import DistrictChoiceField
+from apps.core.phone import validate_phone
 from apps.geo.models import District
 from apps.listings.models import MAX_DAYS_AHEAD, MAX_IMAGES, Fulfilment, Unit, grouped_categories
 from apps.listings.services import ListingInput
@@ -82,6 +83,7 @@ class ListingForm(forms.Form):
     contact_phone = forms.CharField(
         label=_("Contact phone"),
         max_length=20,
+        validators=[validate_phone],
         widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
         help_text=_("Private, like the address."),
     )
