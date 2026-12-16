@@ -1,5 +1,5 @@
-"""Nightly self-check: for every open listing, available + held must equal the total. A drift is a bug: it is
-logged as an error (which reaches Sentry) rather than silently "fixed"."""
+"""Nightly self-check: for every listing (closed and expired ones too), available + held must equal the total.
+A drift is a bug: it is logged as an error (which reaches Sentry) rather than silently "fixed"."""
 
 import logging
 

@@ -1,0 +1,174 @@
+{
+ "account": {
+  "district": "Kandy",
+  "email": "recipient@e2e.example.test",
+  "joined": "<time>",
+  "language": "en",
+  "last_sign_in": null,
+  "name": "Ravi Recipient",
+  "phone": "0771234567",
+  "photo": false,
+  "role": "recipient"
+ },
+ "alert_choices": {
+  "browser": false,
+  "distance_km": null,
+  "districts": [],
+  "email": true,
+  "food_types": []
+ },
+ "audit_entries": [],
+ "browsers_with_notifications": [
+  {
+   "browser": "",
+   "since": "<time>"
+  }
+ ],
+ "consents": [
+  {
+   "agreed": true,
+   "purpose": "push",
+   "version": "2026-11",
+   "when": "<time>"
+  }
+ ],
+ "event_email_subscription": [
+  {
+   "confirmed": "<time>",
+   "email": "recipient@e2e.example.test",
+   "joined": "<time>"
+  },
+  {
+   "confirmed": null,
+   "email": "second@e2e.example.test",
+   "joined": "<time>"
+  }
+ ],
+ "events_joined": [
+  {
+   "starts": "<time>",
+   "title": "Drive"
+  }
+ ],
+ "events_organised": [],
+ "exported_at": "<time>",
+ "feedback": [
+  {
+   "message": "My private feedback",
+   "reply": "",
+   "stars": null,
+   "when": "<time>"
+  }
+ ],
+ "listings": [],
+ "notice_version": "2026-11",
+ "notifications": [
+  {
+   "details": {
+    "food": "Bread",
+    "stars": 4
+   },
+   "kind": "rating_received",
+   "read": false,
+   "when": "<time>"
+  },
+  {
+   "details": {
+    "food": "Bread",
+    "qty": "1",
+    "unit": "portions",
+    "who": "Dana Donor"
+   },
+   "kind": "request_completed",
+   "read": false,
+   "when": "<time>"
+  },
+  {
+   "details": {
+    "food": "Bread",
+    "qty": "1",
+    "unit": "portions"
+   },
+   "kind": "request_accepted",
+   "read": false,
+   "when": "<time>"
+  },
+  {
+   "details": {
+    "area": "Peradeniya",
+    "district": "kandy",
+    "food": "Bread",
+    "qty": "9",
+    "unit": "portions"
+   },
+   "kind": "food_alert",
+   "read": false,
+   "when": "<time>"
+  },
+  {
+   "details": {
+    "area": "Peradeniya",
+    "district": "kandy",
+    "food": "Rice",
+    "qty": "8",
+    "unit": "portions"
+   },
+   "kind": "food_alert",
+   "read": false,
+   "when": "<time>"
+  },
+  {
+   "details": {},
+   "kind": "ngo_approved",
+   "read": false,
+   "when": "<time>"
+  }
+ ],
+ "organisation": null,
+ "ratings_given": [
+  {
+   "comment": "Lovely people",
+   "score": 5,
+   "to": "Dana Donor",
+   "when": "<time>"
+  }
+ ],
+ "ratings_received": [
+  {
+   "comment": "Polite",
+   "from": "Dana Donor",
+   "score": 4,
+   "when": "<time>"
+  }
+ ],
+ "reports_made": [
+  {
+   "about": "listing",
+   "reason": "Looks old",
+   "record_number": "<n>",
+   "status": "open",
+   "when": "<time>"
+  }
+ ],
+ "requests_made": [
+  {
+   "completed": "<time>",
+   "donor": "Dana Donor",
+   "food": "Bread",
+   "message": "",
+   "quantity": "1.00",
+   "requested": "<time>",
+   "status": "completed"
+  },
+  {
+   "completed": null,
+   "donor": "Dana Donor",
+   "food": "Rice",
+   "message": "Private message",
+   "quantity": "2.00",
+   "requested": "<time>",
+   "status": "pending"
+  }
+ ],
+ "requests_received": []
+}

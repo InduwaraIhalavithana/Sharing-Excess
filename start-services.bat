@@ -17,6 +17,7 @@ if not exist "%ROOT%.env" (
     goto :fail
 )
 call :ensure_docker_running || goto :fail
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\check-project-folder.ps1" || goto :fail
 
 REM -- Port 8200 must be free, unless it is already this project's site.
 REM    (Docker prints Unix line endings, which findstr /x never matches, so ask Docker for the container id instead.)

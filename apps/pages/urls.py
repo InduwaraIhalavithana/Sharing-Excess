@@ -11,5 +11,4 @@ urlpatterns = [
     path("privacy/", views.privacy, name="privacy"),
     path("terms/", views.terms, name="terms"),
     path("offline/", views.offline, name="offline"),
-    path("design/", views.design, name="design"),
 ]

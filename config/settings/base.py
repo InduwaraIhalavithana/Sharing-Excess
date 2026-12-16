@@ -32,7 +32,6 @@ INSTALLED_APPS = [
     "django.forms",
     "allauth",
     "allauth.account",
-    "django_cotton",
     "channels",
     "apps.core",
     "apps.geo",

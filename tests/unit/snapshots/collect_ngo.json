@@ -1,0 +1,73 @@
+{
+ "account": {
+  "district": "Kandy",
+  "email": "ngo@e2e.example.test",
+  "joined": "<time>",
+  "language": "en",
+  "last_sign_in": null,
+  "name": "Nimal NGO",
+  "phone": "",
+  "photo": false,
+  "role": "ngo"
+ },
+ "alert_choices": {
+  "browser": false,
+  "distance_km": null,
+  "districts": [],
+  "email": true,
+  "food_types": []
+ },
+ "audit_entries": [],
+ "browsers_with_notifications": [],
+ "consents": [],
+ "event_email_subscription": [],
+ "events_joined": [],
+ "events_organised": [
+  {
+   "place": "Hall",
+   "starts": "<time>",
+   "status": "published",
+   "title": "Drive"
+  }
+ ],
+ "exported_at": "<time>",
+ "feedback": [],
+ "listings": [],
+ "notice_version": "2026-11",
+ "notifications": [
+  {
+   "details": {
+    "area": "Peradeniya",
+    "district": "kandy",
+    "food": "Bread",
+    "qty": "9",
+    "unit": "portions"
+   },
+   "kind": "food_alert",
+   "read": false,
+   "when": "<time>"
+  },
+  {
+   "details": {
+    "area": "Peradeniya",
+    "district": "kandy",
+    "food": "Rice",
+    "qty": "8",
+    "unit": "portions"
+   },
+   "kind": "food_alert",
+   "read": false,
+   "when": "<time>"
+  }
+ ],
+ "organisation": {
+  "about": "",
+  "name": "Hope Kitchen",
+  "status": "approved"
+ },
+ "ratings_given": [],
+ "ratings_received": [],
+ "reports_made": [],
+ "requests_made": [],
+ "requests_received": []
+}

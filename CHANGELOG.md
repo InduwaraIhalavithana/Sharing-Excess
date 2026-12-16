@@ -5,6 +5,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed (audit 3 cleanup)
+
+- The v2 importer (`manage.py import_v2`, `core.ImportedRecord` and its table), its guide, and the clickable
+  mock-ups in `docs/design/refresh/` with the development-only `/design/` page. The password hasher for imported v2
+  accounts stays, so people who never signed in since the move can still sign in.
+- The unused `django-cotton` package.
+
 ### Changed (speed)
 
 - Home and Find food no longer read every live listing to show the five newest ("just shared"): a database index makes

@@ -43,23 +43,6 @@ def grouped_categories() -> list[tuple[Any, list[tuple[str, Any]]]]:
     ]
 
 
-# Shown on a card when the donor's photo is still loading or missing.
-CATEGORY_EMOJI: dict[str, str] = {
-    Category.COOKED_MEALS: "🍛",
-    Category.RICE_GRAINS: "🍚",
-    Category.VEGETABLES_FRUITS: "🥬",
-    Category.BAKERY: "🍞",
-    Category.DAIRY_EGGS: "🥚",
-    Category.PACKAGED: "📦",
-    Category.BEVERAGES: "🥤",
-    Category.CLOTHES: "👕",
-    Category.SCHOOL_SUPPLIES: "📚",
-    Category.HOUSEHOLD: "🍳",
-    Category.BABY_HYGIENE: "🍼",
-    Category.OTHER: "🎁",
-}
-
-
 # Line icon (static/img/icons.svg) for each category, used wherever a card has no photo.
 CATEGORY_ICON: dict[str, str] = {
     Category.COOKED_MEALS: "soup",
@@ -203,10 +186,6 @@ class Listing(models.Model):
         if self.status in (self.Status.ACTIVE, self.Status.SOLD_OUT) and self.expires_at <= timezone.now():
             return self.Status.EXPIRED
         return self.status
-
-    @property
-    def emoji(self) -> str:
-        return CATEGORY_EMOJI.get(self.category, "🎁")
 
     @property
     def icon_name(self) -> str:

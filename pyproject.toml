@@ -9,7 +9,6 @@ dependencies = [
     "django>=6.0.11,<6.2",
     "django-allauth>=65.22.1",
     "django-unfold>=0.110.1",
-    "django-cotton>=2.9.0",
     "django-environ>=0.12",
     "channels>=4.3.2",
     "channels-redis>=4.3.0",
@@ -58,18 +57,19 @@ target-version = "py313"
 extend-exclude = ["**/migrations/**", "spikes"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF", "PT"]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF", "PT", "C90", "PLR0912", "PLR0915"]
 ignore = [
     "S101",    # assert is fine in tests
     "RUF012",  # Django class attributes (list_display, fields, Meta) are lists by convention
 ]
 
+[tool.ruff.lint.mccabe]
+max-complexity = 10  # a function with more branches than this is split into smaller ones (audit 3, Low 5)
+
 [tool.ruff.lint.per-file-ignores]
-# The mock-up builder writes long HTML strings with emoji; it is a design sketch, not app code.
-"docs/design/refresh/build.py" = ["E501", "B905", "RUF001"]
-"tests/**" = ["S105", "S106", "S107", "PT018"]  # throwaway test passwords; readable combined asserts
+"tests/**" = ["S105", "S106", "S107", "PT018", "C90", "PLR0912", "PLR0915"]  # throwaway passwords; long scenario tests
 "locale/*.py" = ["E501", "RUF001"]  # translation tables: long natural sentences, Sinhala/Tamil script
-"scripts/*.py" = ["S603"]  # runs manage.py with fixed arguments
+"scripts/*.py" = ["S603", "C90", "PLR0912"]  # runs manage.py with fixed arguments; one-off build scripts
 
 [tool.mypy]
 python_version = "3.13"

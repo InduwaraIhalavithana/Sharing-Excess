@@ -7,7 +7,7 @@
 v2 is a React SPA. v3 is a website only; it should be fast on phones, indexable by search engines, accessible, and teach a different front-end approach from the owner's React projects.
 
 ## Decision
-Render pages with **Django templates** (components via django-cotton), add interactivity with **HTMX** and **Alpine.js** (CSP build), style with **Tailwind CSS v4**. Every page works without JavaScript; HTMX improves it.
+Render pages with **Django templates** (components are plain template includes; django-cotton was tried and removed unused on 2026-12-16), add interactivity with **HTMX** and **Alpine.js** (CSP build), style with **Tailwind CSS v4**. Every page works without JavaScript; HTMX improves it.
 
 ## Alternatives considered
 - **React / Next.js**: already used in ConferenceHub and SmartAgri; duplicate skills; more JavaScript to ship.

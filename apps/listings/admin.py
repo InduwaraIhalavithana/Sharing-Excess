@@ -8,7 +8,7 @@ from unfold.admin import ModelAdmin, TabularInline
 from unfold.decorators import display
 
 from apps.core.admin import NamedFields, run_for_each
-from apps.listings.models import CATEGORY_EMOJI, Listing, ListingImage
+from apps.listings.models import Listing, ListingImage
 from apps.listings.services import delete_listing
 from apps.requests.services import close_listing
 
@@ -34,7 +34,7 @@ class ListingAdmin(NamedFields, ModelAdmin):
 
     @display(description=_("food"), header=True, ordering="title")
     def what(self, obj: Listing) -> list[str]:
-        return [obj.title, obj.donor.name or obj.donor.email, CATEGORY_EMOJI.get(obj.category, "🎁")]
+        return [obj.title, obj.donor.name or obj.donor.email]
 
     @display(description=_("quantity left"), ordering="quantity_available")
     def stock(self, obj: Listing) -> str:

@@ -25,8 +25,8 @@
 {% if just_shared %}
 <div class="marquee" aria-label="{% translate 'Just shared' %}">
   <ul class="marquee__track">
-    {% for x in just_shared %}<li><span aria-hidden="true">{{ x.emoji }}</span><a href="{% url 'listings:detail' x.pk %}">{{ x.title }}</a> <em>{{ x.district.label }}</em></li>{% endfor %}
-    {% for x in just_shared %}<li aria-hidden="true"><span>{{ x.emoji }}</span><span>{{ x.title }}</span> <em>{{ x.district.label }}</em></li>{% endfor %}
+    {% for x in just_shared %}<li><span class="marquee__icon" aria-hidden="true">{% icon x.icon_name %}</span><a href="{% url 'listings:detail' x.pk %}">{{ x.title }}</a> <em>{{ x.district.label }}</em></li>{% endfor %}
+    {% for x in just_shared %}<li aria-hidden="true"><span class="marquee__icon">{% icon x.icon_name %}</span><span>{{ x.title }}</span> <em>{{ x.district.label }}</em></li>{% endfor %}
   </ul>
 </div>
 {% endif %}
@@ -48,9 +48,9 @@
       <a class="btn btn--ghost" href="{% url 'listings:find' %}">{% translate "See everything" %} {% icon "arrow-right" %}</a>
     </div>
     <p class="tiles-label" data-reveal>{% icon "soup" %} {% translate "Food" %}</p>
-    <div class="tiles" data-stagger>{% for value, emoji, label in food_kinds %}<a class="tile tile--{{ value }}" href="{% url 'listings:find' %}?category={{ value }}"><span class="tile__emoji" aria-hidden="true">{{ emoji }}</span><b>{{ label }}</b></a>{% endfor %}</div>
+    <div class="tiles" data-stagger>{% for value, icon_name, label in food_kinds %}<a class="tile tile--{{ value }}" href="{% url 'listings:find' %}?category={{ value }}"><span class="tile__icon" aria-hidden="true">{% icon icon_name %}</span><b>{{ label }}</b></a>{% endfor %}</div>
     <p class="tiles-label" data-reveal>{% icon "gift" %} {% translate "Essentials" %}</p>
-    <div class="tiles" data-stagger>{% for value, emoji, label in essential_kinds %}<a class="tile tile--essential" href="{% url 'listings:find' %}?category={{ value }}"><span class="tile__emoji" aria-hidden="true">{{ emoji }}</span><b>{{ label }}</b></a>{% endfor %}</div>
+    <div class="tiles" data-stagger>{% for value, icon_name, label in essential_kinds %}<a class="tile tile--essential" href="{% url 'listings:find' %}?category={{ value }}"><span class="tile__icon" aria-hidden="true">{% icon icon_name %}</span><b>{{ label }}</b></a>{% endfor %}</div>
   </div>
 </section>
 
@@ -101,7 +101,7 @@
       <div class="stack">
         {% if just_shared %}
         <ul class="feed" data-stagger>
-          {% for x in just_shared|slice:":6" %}<li><a href="{% url 'listings:detail' x.pk %}"><span class="feed__em" aria-hidden="true">{{ x.emoji }}</span><span><b>{{ x.title }}</b><small>{{ x.area }}, {{ x.district.label }}</small></span><time datetime="{{ x.created_at|date:'c' }}">{{ x.created_at|ago }}</time></a></li>{% endfor %}
+          {% for x in just_shared|slice:":6" %}<li><a href="{% url 'listings:detail' x.pk %}"><span class="feed__em" aria-hidden="true">{% icon x.icon_name %}</span><span><b>{{ x.title }}</b><small>{{ x.area }}, {{ x.district.label }}</small></span><time datetime="{{ x.created_at|date:'c' }}">{{ x.created_at|ago }}</time></a></li>{% endfor %}
         </ul>
         {% else %}<p class="muted">{% translate "Nothing yet today. Be the first to share." %}</p>{% endif %}
         <a class="btn btn--leaf" href="{% url 'listings:find' %}">{% icon "search" %} {% translate "Find food and essentials" %}</a>

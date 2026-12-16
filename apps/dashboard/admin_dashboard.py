@@ -15,10 +15,10 @@ from apps.dashboard.admin_nav import waiting
 from apps.listings.models import CATEGORY_ICON, Category, Listing
 from apps.listings.selectors import available
 from apps.organisations.models import NgoProfile
+from apps.requests.machine import OPEN
 from apps.requests.models import FoodRequest
 
 DAYS = 14
-OPEN_REQUESTS = ["pending", "accepted", "collected"]
 BAR_MAX = 100  # the chart's SVG height
 
 
@@ -83,7 +83,7 @@ def _todo(counts: dict[str, int]) -> list[dict]:
 def _kpis() -> list[dict]:
     week = timezone.now() - timedelta(days=7)
     members = User.objects.exclude(role=User.Role.ADMIN)
-    open_requests = FoodRequest.objects.filter(status__in=OPEN_REQUESTS)
+    open_requests = FoodRequest.objects.filter(status__in=OPEN)
     approved = NgoProfile.objects.filter(status=NgoProfile.Status.APPROVED)
     rows = [
         (

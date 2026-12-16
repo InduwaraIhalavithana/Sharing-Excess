@@ -256,7 +256,7 @@ which has short answers and a tour for each page.
 ### US-34 Import v2 data
 - **As** the owner **I want** v2 accounts and photos moved to v3 **so that** nobody has to sign up again.
 - Priority: Must · Size: S · Phase: 8
-- [ ] Dry-run first; refuses production without a flag; old passwords keep working
+- [x] Done and later removed (2026-12-16, audit 3): the importer ran once and v2 is gone. The password hasher for imported v2 accounts stays.
 
 ### US-35 Easy start and stop
 - **As** the owner **I want** `setup.bat`, `start-services.bat` and `stop-services.bat` **so that** I can run the project with a double-click.

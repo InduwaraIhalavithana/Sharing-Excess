@@ -10,6 +10,7 @@ from django.utils import timezone
 from apps.notifications.services import notify
 from apps.privacy import services
 from apps.privacy.models import DataExport
+from apps.requests.machine import OPEN
 
 log = logging.getLogger("sharing_excess.jobs")
 
@@ -64,7 +65,7 @@ def apply_retention() -> dict[str, int]:
         count += 1
     done["expired_listing_photos"] = count
 
-    still_open = FoodRequest.objects.filter(status__in=["pending", "accepted", "collected"]).values("listing_id")
+    still_open = FoodRequest.objects.filter(status__in=OPEN).values("listing_id")
     recent = FoodRequest.objects.filter(completed_at__gte=now - timedelta(days=LISTING_CONTACT_DAYS)).values(
         "listing_id"
     )
