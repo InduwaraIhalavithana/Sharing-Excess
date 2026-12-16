@@ -18,6 +18,9 @@ if errorlevel 1 (
     goto :done
 )
 
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\check-project-folder.ps1"
+if errorlevel 1 goto :done
+
 echo  Stopping the site, database, Redis and mail inbox ^(your data is kept^)...
 docker compose stop
 if errorlevel 1 (

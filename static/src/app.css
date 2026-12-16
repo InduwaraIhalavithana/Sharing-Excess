@@ -1,5 +1,5 @@
 /* Sharing Excess v3 stylesheet. Source for the Tailwind v4 CLI (static/src/app.css -> static/css/app.css).
-   Design: docs/design/refresh (2026-11-30), built on the Phase 0 components. */
+   Design: docs/design/README.md (2026-11-30), built on the Phase 0 components. */
 @import "tailwindcss";
 @source "../../templates";
 @source "../../apps";
@@ -36,7 +36,7 @@
 
 /* ---------- Tokens ----------
    One colour family, taken from the Sharing Excess logo (leaf green #62A115, pistachio #ACCC6E, dragon gold #FFD900),
-   plus a warm orange for giving and one calm blue that marks essentials. Approved design: docs/design/refresh.
+   plus a warm orange for giving and one calm blue that marks essentials. Approved design: docs/design/README.md.
    Light = "sunlit harvest": warm cream, green leads, gold highlights.
    Dark  = "golden night": deep night-green, gold leads, a lantern glow.
    Old token names (leaf, paddy, turmeric...) are kept so every component follows the new palette. */
@@ -626,7 +626,7 @@ html:not(.js) .help [data-tour-start] { display: none; }
 [hidden] { display: none !important; }
 
 /* ====================================================================================================================
-   Design refresh (2026-11-30, approved mock-ups in docs/design/refresh). Later rules override the Phase 0 ones above.
+   Design refresh (approved 2026-11-30, see docs/design/README.md). Later rules override the Phase 0 ones above.
    ==================================================================================================================== */
 body {
   background-color: var(--paddy);
@@ -744,6 +744,8 @@ html { overflow-x: clip; }
 .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
 .marquee li { display: inline-flex; gap: 8px; align-items: center; font-weight: 650; white-space: nowrap; }
 .marquee a { text-decoration: none; }
+.marquee__icon { display: inline-grid; place-items: center; color: var(--turmeric); }
+.marquee__icon .icon { width: 18px; height: 18px; }
 .marquee em { font-style: normal; color: var(--turmeric); }
 
 .stats--icons { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s4); }
@@ -762,8 +764,9 @@ html { overflow-x: clip; }
 .tile { --c: var(--leaf); text-decoration: none; border-radius: var(--r-card); padding: 18px 12px 16px; text-align: center; display: grid; gap: 6px; justify-items: center;
   background: linear-gradient(160deg, color-mix(in oklab, var(--c) 20%, var(--card)), var(--card)); border: 1px solid color-mix(in oklab, var(--c) 25%, transparent); transition: transform .25s var(--ease), box-shadow .25s; }
 .tile:hover { transform: translateY(-6px) rotate(-1.5deg); box-shadow: var(--shadow-lg); }
-.tile__emoji { font-size: 2.5rem; line-height: 1; transition: transform .3s; }
-.tile:hover .tile__emoji { transform: scale(1.18) rotate(8deg); }
+.tile__icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: var(--c); background: color-mix(in oklab, var(--c) 16%, var(--card)); transition: transform .3s; }
+.tile__icon .icon { width: 30px; height: 30px; }
+.tile:hover .tile__icon { transform: scale(1.12) rotate(6deg); }
 .tile b { font-size: var(--t-sm); }
 .tile small { color: var(--muted); font-weight: 650; }
 .tile--cooked_meals, .tile--packaged { --c: var(--mango); } .tile--rice_grains { --c: var(--gold-ink); } .tile--bakery { --c: #9A5A22; }
@@ -824,7 +827,8 @@ html { overflow-x: clip; }
 .feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; margin: 0; padding: 0; list-style: none; }
 .feed li > a { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); text-decoration: none; transition: transform .2s; }
 .feed li > a:hover { transform: translateX(6px); }
-.feed__em { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; background: var(--card-2); flex: none; }
+.feed__em { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--leaf); background: var(--card-2); flex: none; }
+.feed__em .icon { width: 24px; height: 24px; }
 .feed li > a > span:not(.feed__em) { min-width: 0; overflow-wrap: anywhere; }
 .feed small { color: var(--muted); display: block; }
 .feed time { margin-inline-start: auto; font-size: var(--t-xs); font-weight: 700; color: var(--leaf); white-space: nowrap; }

@@ -14,11 +14,12 @@ class BusinessCollector(Collector):
     def collect(self):
         from apps.listings.selectors import available
         from apps.notifications.models import PushSubscription
+        from apps.requests.machine import OPEN
         from apps.requests.models import FoodRequest
 
         yield GaugeMetricFamily("se_listings_available", "Food listings on offer now", value=available().count())
         requests = GaugeMetricFamily("se_requests_open", "Requests in progress", labels=["status"])
-        for status in ("pending", "accepted", "collected"):
+        for status in OPEN:
             requests.add_metric([status], FoodRequest.objects.filter(status=status).count())
         yield requests
         yield GaugeMetricFamily(

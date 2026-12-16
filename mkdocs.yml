@@ -10,8 +10,8 @@ strict: true
 
 theme:
   name: material
-  logo: design/refresh/assets/logo-mark.png
-  favicon: design/refresh/assets/logo-mark.png
+  logo: design/assets/logo-mark.png
+  favicon: design/assets/logo-mark.png
   font: false  # no Google Fonts: the system font keeps the site fast and private
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -50,7 +50,6 @@ nav:
   - Design: design/README.md
   - Quality: quality.md
   - Privacy and security: security.md
-  - Moving from v2: import-v2.md
   - Glossary (EN / SI / TA): glossary.md
   - Retrospectives: retros.md
   - Changelog: changelog.md
@@ -59,7 +58,6 @@ exclude_docs: |
   adr/0000-template.md
   design/*.py
   design/*.html
-  design/refresh/*.py
   design/assets/fonts/
 
 markdown_extensions:

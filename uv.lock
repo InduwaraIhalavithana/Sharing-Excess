@@ -630,18 +630,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-cotton"
-version = "2.10.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/5c/c8/848f62999522d5c30a0abbb840afb91fad0aa67152c6e625942971c944e4/django_cotton-2.10.0.tar.gz", hash = "sha256:1bccaeaa2999776e9abed0ee8527c9ae8395b0420d1967724ad6288152d3fd28", size = 40715, upload-time = "2026-12-07T14:54:50.607Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/dd/ed19ac2dfcb7da974659404adc37147ac77da330dc02576d18e8c623aefb/django_cotton-2.10.0-py3-none-any.whl", hash = "sha256:01006d6c1ef6f367522b10d1a02b841015f7f6a598547ef1b44d1d7193b04e49", size = 39716, upload-time = "2026-12-07T14:54:51.456Z" },
-]
-
-[[package]]
 name = "django-environ"
 version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1943,7 +1931,6 @@ dependencies = [
     { name = "channels-redis" },
     { name = "django" },
     { name = "django-allauth" },
-    { name = "django-cotton" },
     { name = "django-environ" },
     { name = "django-unfold" },
     { name = "gunicorn" },
@@ -1988,7 +1975,6 @@ requires-dist = [
     { name = "channels-redis", specifier = ">=4.3.0" },
     { name = "django", specifier = ">=6.0.11,<6.2" },
     { name = "django-allauth", specifier = ">=65.22.1" },
-    { name = "django-cotton", specifier = ">=2.9.0" },
     { name = "django-environ", specifier = ">=0.12" },
     { name = "django-unfold", specifier = ">=0.110.1" },
     { name = "gunicorn", specifier = ">=27.0.1" },

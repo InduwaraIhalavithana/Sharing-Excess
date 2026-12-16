@@ -50,12 +50,15 @@ def test_a_failing_handler_is_logged_and_others_still_run(caplog):
 
 
 def test_subscribing_twice_registers_once():
-    def handler(**_):
-        return None
+    calls = []
+
+    def handler(**payload):
+        calls.append(payload)
 
     events.subscribe("test_once")(handler)
     events.subscribe("test_once")(handler)
-    assert events.handlers_for("test_once").count(handler) == 1
+    events.dispatch("test_once", {"n": 1})
+    assert calls == [{"n": 1}]
 
 
 # ---------- notifications ----------

@@ -193,23 +193,20 @@ def create_listing(donor: User, data: ListingInput, images: list[UploadedFile]) 
 EDITABLE = {"title", "description", "category", "area", "pickup_address", "contact_phone", "fulfilment", "expires_at"}
 
 
-@transaction.atomic
-def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
-    listing = StockService.lock(listing_id)
-    if listing.donor_id != donor.pk:
-        raise NotAllowed(_("You can only change your own listings."))
-    if listing.status == Listing.Status.CLOSED:
-        raise DomainError(_("This listing is closed."))
-    if "quantity_total" in changes:
-        new_total = _quantity(changes.pop("quantity_total"))
-        held = listing.quantity_held
-        if new_total < held:
-            raise DomainError(
-                _("%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower.")
-                % {"quantity": format_quantity(held), "unit": unit_label(listing.unit, held)}
-            )
-        listing.quantity_available = new_total - held
-        listing.quantity_total = new_total
+def _change_total(listing: Listing, new_total: Any) -> None:
+    """A new total keeps what is held: the rest is what stays on offer."""
+    new_total = _quantity(new_total)
+    held = listing.quantity_held
+    if new_total < held:
+        raise DomainError(
+            _("%(quantity)s %(unit)s is already requested or handed over, so the total cannot be lower.")
+            % {"quantity": format_quantity(held), "unit": unit_label(listing.unit, held)}
+        )
+    listing.quantity_available = new_total - held
+    listing.quantity_total = new_total
+
+
+def _check_changes(changes: dict[str, Any]) -> None:
     unknown = set(changes) - EDITABLE
     if unknown:
         raise ValueError(f"not editable: {sorted(unknown)}")
@@ -221,6 +218,18 @@ def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
         raise DomainError(_("Choose a food category."))
     if "fulfilment" in changes and changes["fulfilment"] not in Fulfilment.values:
         raise DomainError(_("Choose pickup, delivery or both."))
+
+
+@transaction.atomic
+def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
+    listing = StockService.lock(listing_id)
+    if listing.donor_id != donor.pk:
+        raise NotAllowed(_("You can only change your own listings."))
+    if listing.status == Listing.Status.CLOSED:
+        raise DomainError(_("This listing is closed."))
+    if "quantity_total" in changes:
+        _change_total(listing, changes.pop("quantity_total"))
+    _check_changes(changes)
     for field, value in changes.items():
         setattr(listing, field, value.strip() if isinstance(value, str) else value)
     StockService.refresh_status(listing)

@@ -75,16 +75,6 @@ msgstr "මධ්‍යාහ්නය"
 msgid "6 p.m."
 msgstr "ප.ව. 6"
 
-msgid "Note: You are %s hour ahead of server time."
-msgid_plural "Note: You are %s hours ahead of server time."
-msgstr[0] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් ඉදිරියෙන්."
-msgstr[1] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් ඉදිරියෙන්."
-
-msgid "Note: You are %s hour behind server time."
-msgid_plural "Note: You are %s hours behind server time."
-msgstr[0] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් පිටුපසින්."
-msgstr[1] "සටහන: ඔබ සේවාදායක වේලාවට වඩා පැය %sක් පිටුපසින්."
-
 msgid "Choose a Time"
 msgstr "වේලාවක් තෝරන්න"
 

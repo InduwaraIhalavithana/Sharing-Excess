@@ -75,16 +75,6 @@ msgstr "நண்பகல்"
 msgid "6 p.m."
 msgstr "மாலை 6"
 
-msgid "Note: You are %s hour ahead of server time."
-msgid_plural "Note: You are %s hours ahead of server time."
-msgstr[0] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரம் முன்னே உள்ளீர்கள்."
-msgstr[1] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரங்கள் முன்னே உள்ளீர்கள்."
-
-msgid "Note: You are %s hour behind server time."
-msgid_plural "Note: You are %s hours behind server time."
-msgstr[0] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரம் பின்னே உள்ளீர்கள்."
-msgstr[1] "குறிப்பு: சேவையக நேரத்தை விட %s மணிநேரங்கள் பின்னே உள்ளீர்கள்."
-
 msgid "Choose a Time"
 msgstr "நேரத்தைத் தேர்ந்தெடுக்கவும்"
 

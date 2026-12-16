@@ -13,6 +13,7 @@ echo.
 
 call :find_docker || goto :fail
 call :ensure_docker_running || goto :fail
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\check-project-folder.ps1" || goto :fail
 
 echo  [1/5] Settings file...
 if exist "%ROOT%.env" (

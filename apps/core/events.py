@@ -37,7 +37,3 @@ def dispatch(name: str, payload: dict[str, Any]) -> None:
             handler(**payload)
         except Exception:
             log.exception("event handler failed", extra={"event": name, "handler": handler.__qualname__})
-
-
-def handlers_for(name: str) -> list[Handler]:
-    return list(_handlers.get(name, ()))

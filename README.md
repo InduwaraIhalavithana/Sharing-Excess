@@ -80,8 +80,21 @@ Ports: site 8200, PostGIS 8201, Redis 8202, mail inbox 8203.
 docker compose exec web python manage.py seed_demo      # demo donors, NGOs, food, essentials and events
 docker compose exec web python -m pytest tests/unit     # unit tests (real PostGIS)
 docker compose --profile e2e run --rm e2e               # browser tests (Playwright + axe)
-docker compose exec web python manage.py import_v2 --help   # move data from the old v2 app
 ```
+
+## A second copy (another checkout or worktree)
+
+`compose.yaml` fixes the project name `sharing-excess-v3`, so a second folder would share the first one's containers
+and database volume. The three launchers therefore refuse to run in a folder that is not the one that owns the
+project (`scripts/check-project-folder.ps1`). To run a copy on purpose, give it its own name and ports and always pass
+the name to compose:
+
+```powershell
+docker compose -p my-copy -f compose.yaml -f my-ports.yaml up -d --build web worker beat css
+```
+
+`my-ports.yaml` replaces the `ports:` of each service with `!override` (see the throwaway stacks in the audit notes),
+and the copy gets its own `.env`. Open it as `127.0.0.1:<port>`, not `localhost`, so it cannot clear the real site's cookies.
 
 ## Back up and restore
 

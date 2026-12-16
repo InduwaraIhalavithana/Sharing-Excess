@@ -80,6 +80,8 @@ jobs:
       - run: uv sync --frozen --all-groups
       - name: Translations compile
         run: uv run python manage.py compilemessages -v0
+      - name: Sinhala and Tamil files are current (rebuild changes nothing)
+        run: uv run python scripts/check_translations_current.py
       - name: Migrations are complete
         run: uv run python manage.py makemigrations --check --dry-run --settings=config.settings.test
       - name: Production settings pass Django's deployment checks

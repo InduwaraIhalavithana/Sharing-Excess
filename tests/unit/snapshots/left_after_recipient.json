@@ -1,0 +1,305 @@
+{
+ "consents": 0,
+ "emails": [
+  "admin@e2e.example.test",
+  "donor@e2e.example.test",
+  "fan@e2e.example.test",
+  "ngo@e2e.example.test"
+ ],
+ "event_images": 1,
+ "events": [
+  [
+   "Drive",
+   "published",
+   "",
+   "Hall",
+   "0771234567",
+   "",
+   true
+  ]
+ ],
+ "exports": 0,
+ "feedback": 0,
+ "listing_images": 2,
+ "listings": [
+  [
+   "Bread",
+   "active",
+   "12 Temple Road",
+   "0771234567",
+   ""
+  ],
+  [
+   "Rice",
+   "active",
+   "12 Temple Road",
+   "0771234567",
+   ""
+  ]
+ ],
+ "ngo": [
+  [
+   "Hope Kitchen",
+   "",
+   "approved"
+  ]
+ ],
+ "notifications": [
+  [
+   "event_reminder",
+   [
+    [
+     "event",
+     "Drive"
+    ],
+    [
+     "place",
+     "Hall"
+    ]
+   ]
+  ],
+  [
+   "food_alert",
+   [
+    [
+     "area",
+     "Peradeniya"
+    ],
+    [
+     "district",
+     "kandy"
+    ],
+    [
+     "food",
+     "Bread"
+    ],
+    [
+     "qty",
+     "9"
+    ],
+    [
+     "unit",
+     "portions"
+    ]
+   ]
+  ],
+  [
+   "food_alert",
+   [
+    [
+     "area",
+     "Peradeniya"
+    ],
+    [
+     "district",
+     "kandy"
+    ],
+    [
+     "food",
+     "Bread"
+    ],
+    [
+     "qty",
+     "9"
+    ],
+    [
+     "unit",
+     "portions"
+    ]
+   ]
+  ],
+  [
+   "food_alert",
+   [
+    [
+     "area",
+     "Peradeniya"
+    ],
+    [
+     "district",
+     "kandy"
+    ],
+    [
+     "food",
+     "Rice"
+    ],
+    [
+     "qty",
+     "8"
+    ],
+    [
+     "unit",
+     "portions"
+    ]
+   ]
+  ],
+  [
+   "food_alert",
+   [
+    [
+     "area",
+     "Peradeniya"
+    ],
+    [
+     "district",
+     "kandy"
+    ],
+    [
+     "food",
+     "Rice"
+    ],
+    [
+     "qty",
+     "8"
+    ],
+    [
+     "unit",
+     "portions"
+    ]
+   ]
+  ],
+  [
+   "rating_received",
+   [
+    [
+     "food",
+     "Bread"
+    ],
+    [
+     "stars",
+     5
+    ]
+   ]
+  ],
+  [
+   "request_cancelled",
+   [
+    [
+     "food",
+     "Rice"
+    ],
+    [
+     "qty",
+     "2"
+    ],
+    [
+     "unit",
+     "portions"
+    ],
+    [
+     "who",
+     "Deleted member"
+    ]
+   ]
+  ],
+  [
+   "request_created",
+   [
+    [
+     "food",
+     "Bread"
+    ],
+    [
+     "qty",
+     "1"
+    ],
+    [
+     "unit",
+     "portions"
+    ],
+    [
+     "who",
+     "Deleted member"
+    ]
+   ]
+  ],
+  [
+   "request_created",
+   [
+    [
+     "food",
+     "Rice"
+    ],
+    [
+     "qty",
+     "2"
+    ],
+    [
+     "unit",
+     "portions"
+    ],
+    [
+     "who",
+     "Deleted member"
+    ]
+   ]
+  ]
+ ],
+ "push": 0,
+ "ratings": [
+  [
+   4,
+   "Polite"
+  ],
+  [
+   5,
+   ""
+  ]
+ ],
+ "reports": [
+  [
+   "Looks old",
+   true
+  ]
+ ],
+ "requests": [
+  [
+   "Bread",
+   "completed",
+   ""
+  ],
+  [
+   "Rice",
+   "cancelled",
+   ""
+  ]
+ ],
+ "signups": 1,
+ "subscribers": [
+  "other@e2e.example.test"
+ ],
+ "users": [
+  [
+   "Dana Donor",
+   "e2e.example.test",
+   "",
+   false,
+   false,
+   true
+  ],
+  [
+   "Deleted member",
+   "deleted.invalid",
+   "",
+   false,
+   true,
+   false
+  ],
+  [
+   "Fiona Fan",
+   "e2e.example.test",
+   "",
+   false,
+   false,
+   true
+  ],
+  [
+   "Nimal NGO",
+   "e2e.example.test",
+   "",
+   false,
+   false,
+   true
+  ]
+ ]
+}

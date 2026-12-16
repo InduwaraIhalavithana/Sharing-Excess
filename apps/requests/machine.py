@@ -39,6 +39,8 @@ TRANSITIONS: dict[str, dict[Actor, frozenset[str]]] = {
 RELEASES_STOCK = frozenset({S.DECLINED, S.CANCELLED, S.NO_SHOW, S.EXPIRED})
 # Requests in these statuses hold part of the listing's quantity.
 HOLDING = frozenset({S.PENDING, S.ACCEPTED, S.COLLECTED, S.COMPLETED})
+# Requests still in progress, in the order they happen. A tuple, so metrics list them the same way every run.
+OPEN = (S.PENDING, S.ACCEPTED, S.COLLECTED)
 # Contact details are shared between donor and recipient in these statuses.
 SHARED = frozenset({S.ACCEPTED, S.COLLECTED, S.COMPLETED})
 FINAL = frozenset({S.DECLINED, S.CANCELLED, S.NO_SHOW, S.EXPIRED, S.COMPLETED})

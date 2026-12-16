@@ -1,8 +1,7 @@
 # Design
 
-The approved design (2026-11-30). Open [`refresh/index.html`](refresh/index.html) in a browser to click through the
-mock-ups; the sun and moon buttons switch light and dark. Rebuild them with `python docs/design/refresh/build.py`.
-Previews are in `refresh/preview/`.
+The approved design (2026-11-30). The clickable mock-ups were removed on 2026-12-16 once the real pages replaced them;
+they stay in git history (before the audit 3 cleanup). The pages themselves are the reference now.
 
 ## Direction
 
@@ -26,8 +25,6 @@ hero illustration is original (`templates/partials/hero_art.html`).
 
 ## Files
 
-- `refresh/build.py`: builds the mock-up pages from shared parts.
-- `refresh/assets/`: the mock-ups' stylesheet, script, icons, hero illustration and the logo cut-out.
-- `assets/`: fonts and the district map shared by the mock-ups.
+- `assets/`: the logo cut-out (used by the docs site), fonts and the district map.
 - `_frame.html`: opens any page in a frame of a given width (`?w=390&src=...`), for checking phone widths on a desktop
   browser.
