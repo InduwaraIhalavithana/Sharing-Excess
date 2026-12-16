@@ -166,7 +166,12 @@ class Listing(models.Model):
         ordering = ["-created_at"]
         verbose_name = _("food listing")
         verbose_name_plural = _("food listings")
-        indexes = [models.Index(fields=["status", "expires_at"]), GinIndex(fields=["search_vector"])]
+        indexes = [
+            models.Index(fields=["status", "expires_at"]),
+            GinIndex(fields=["search_vector"]),
+            # "Just shared" on Home and Find food: the newest few live listings, without reading all of them.
+            models.Index(fields=["-created_at"], name="listing_active_newest", condition=Q(status="active")),
+        ]
         constraints = [
             # The last line of defence: no code path can promise more food than there is.
             models.CheckConstraint(

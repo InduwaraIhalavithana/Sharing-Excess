@@ -68,6 +68,23 @@ Two scenarios run at the same time:
 | Failed requests | 0 of 6,580 | < 1% |
 | Portions held in the race | exactly 10 of 10; 40 people told it is gone | nothing oversold |
 
+Measured again on 2026-12-16 (Docker VM with 6 CPUs shared with k6, nginx and PostgreSQL; 20,000 live listings; p95,
+two runs each). The 11-29 numbers above did not come back on this machine, even with only the 26 demo listings:
+
+| Measure | Before the index | After the index | Target |
+|---|---|---|---|
+| Home | 908, 870 ms | 163, 131 ms | < 400 ms |
+| Find food | 748, 841 ms | 138, 109 ms | < 300 ms |
+| A listing, not signed in | 593, 666 ms | 89, 99 ms | < 300 ms |
+| Listing while signed in, during the race | 1729, 1672 ms | 1411, 1123 ms | < 800 ms |
+
+- "Listing while signed in" is the race itself: 50 people each open the listing, ask for a portion and open it again in
+  the same instant, while 200 others browse. Alone, one signed-in view takes 16 ms (6 queries, 2 ms in the database)
+  at 2,000 and at 20,000 listings, and 50 people reading it for 40 s have p95 57-77 ms. The race is limited by the
+  number of CPUs, not by the page or the number of listings; this target is still over on this machine.
+- What did grow with the number of listings was "just shared" on Home and Find food: it read every live listing to
+  show five (22.5 ms at 20,000). The index `listing_active_newest` brings it to 0.07 ms.
+
 What changed to get here (the first run gave p95 ≈ 8 s at 30 requests a second):
 
 1. **Pages on gunicorn, live updates on uvicorn.** Under ASGI, Django runs one ordinary view at a time per process.

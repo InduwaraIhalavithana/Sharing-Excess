@@ -5,6 +5,12 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (speed)
+
+- Home and Find food no longer read every live listing to show the five newest ("just shared"): a database index makes
+  that query 300 times faster at 20,000 listings (22.5 ms to 0.07 ms), and both pages answer about 4 times faster
+  under the k6 load test.
+
 ### Fixed (upkeep)
 
 - Dependabot version updates run again: they were still aimed at a branch that no longer exists.
