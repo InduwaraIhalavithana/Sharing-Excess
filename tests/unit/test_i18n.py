@@ -89,6 +89,7 @@ def test_every_translation_comes_from_our_dictionaries(lang):
         "quality",
         "refresh",
         "safety7e",
+        "robust",
         "help",
         "allauth",
         "django",

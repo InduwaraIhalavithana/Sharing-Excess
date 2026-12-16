@@ -304,7 +304,7 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .auth__card h1 { font-size: var(--t-2xl); }
 
 .form { display: grid; gap: var(--s4); }
-.form .field { display: grid; gap: 6px; }
+.form .field { display: grid; gap: 6px; align-content: start; }
 .form .field > label, .form legend { font-weight: 650; font-size: var(--t-sm); }
 .form input:where([type="text"], [type="email"], [type="password"], [type="tel"], [type="number"], [type="search"], [type="url"]),
 .form select, .form textarea { width: 100%; min-height: 46px; padding: 10px 14px; border-radius: var(--r-input); border: 1.5px solid var(--line);

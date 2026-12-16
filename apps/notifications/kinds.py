@@ -5,6 +5,7 @@ Parameters hold only names, numbers and codes: food = listing title, qty + unit,
 reason = what the other person typed, event = event title.
 """
 
+import logging
 from dataclasses import dataclass
 from decimal import Decimal
 from typing import Any
@@ -15,11 +16,14 @@ from django.utils.translation import gettext_lazy as _
 from apps.geo.models import District
 from apps.listings.models import Unit, unit_label
 
+log = logging.getLogger("sharing_excess.notifications")
+
 
 @dataclass(frozen=True)
 class Text:
     title: str
     body: str
+    fallback: bool = False  # True for the plain line of a row that cannot be built: shown in the inbox, never sent
 
 
 KINDS: dict[str, tuple[Promise, Promise]] = {
@@ -96,14 +100,32 @@ EMAIL_KINDS = frozenset(
 )
 
 
+_warned: set[str] = set()  # kinds already reported in this process, so a bad row warns once, not on every page view
+
+
+def _fallback(kind: str, problem: str, detail: str = "") -> Text:
+    """A plain line for a row that cannot be built. The log holds the kind and the missing name, never the values."""
+    if kind not in _warned:
+        _warned.add(kind)
+        log.warning("notification cannot be shown: %s", problem, extra={"kind": kind[:60], "detail": detail[:60]})
+    return Text(str(_("Notification")), str(_("This notification can no longer be shown.")), fallback=True)
+
+
 def render(kind: str, params: dict[str, Any]) -> Text:
+    if kind not in KINDS:
+        return _fallback(kind, "unknown kind")
     title, body = KINDS[kind]
-    values = dict(params)
-    if "unit" in values and values["unit"] in Unit.values:
-        values["unit"] = unit_label(values["unit"], Decimal(values.get("qty") or 0))
-    if not values.get("reason"):
-        values["reason"] = "-"
-    if "district" in values:  # stored as a slug, shown in the reader's language
-        district = District.objects.filter(slug=values["district"]).first()
-        values["district"] = district.label if district else values["district"]
-    return Text(str(title) % values, str(body) % values)
+    try:
+        values = dict(params)
+        if "unit" in values and values["unit"] in Unit.values:
+            values["unit"] = unit_label(values["unit"], Decimal(values.get("qty") or 0))
+        if not values.get("reason"):
+            values["reason"] = "-"
+        if "district" in values:  # stored as a slug, shown in the reader's language
+            district = District.objects.filter(slug=values["district"]).first()
+            values["district"] = district.label if district else values["district"]
+        return Text(str(title) % values, str(body) % values)
+    except KeyError as missing:  # a parameter the text needs was never stored
+        return _fallback(kind, "missing parameter", str(missing.args[0]))
+    except (TypeError, ValueError, ArithmeticError):  # a stored value the text cannot format
+        return _fallback(kind, "bad parameter")

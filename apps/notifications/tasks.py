@@ -50,6 +50,8 @@ def deliver(notification_id: int) -> None:
         lang = user.language or "en"
         with translation.override(lang):
             text = render(n.kind, n.params)
+            if text.fallback:
+                return  # a row that cannot be built is not worth an email (the bell is already refreshed)
             context = {
                 "title": text.title,
                 "body": text.body,
@@ -93,6 +95,8 @@ def send_push(notification_id: int) -> None:
     lang = n.user.language or "en"
     with translation.override(lang):
         text = render(n.kind, n.params)
+    if text.fallback:
+        return
     payload = json.dumps({"title": text.title, "body": text.body, "url": absolute(n.link, lang), "tag": n.kind})
     for sub in PushSubscription.objects.filter(user=n.user):
         if not is_push_endpoint(sub.endpoint):  # saved before the check existed

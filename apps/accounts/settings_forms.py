@@ -2,6 +2,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.forms import DistrictChoiceField
+from apps.core.phone import validate_phone
 from apps.geo.models import District
 from apps.listings.models import Category
 
@@ -20,6 +21,7 @@ class ProfileForm(forms.Form):
         label=_("Phone (optional)"),
         max_length=20,
         required=False,
+        validators=[validate_phone],
         widget=forms.TextInput(attrs={"type": "tel", "autocomplete": "tel"}),
         help_text=_("Shared only with the other person in an accepted request."),
     )
