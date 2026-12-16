@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 20:28+0530\n"
+"POT-Creation-Date: 2026-12-15 23:09+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,11 +18,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/adapters.py:89 apps/core/views.py:79 apps/core/views.py:80 templates/403.html:2 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
+#: apps/accounts/adapters.py:89 apps/core/views.py:79 apps/core/views.py:80 templates/403.html:2 templates/404.html:2 templates/accounts/profile.html:2 templates/accounts/settings.html:2 templates/allauth/layouts/base.html:2 templates/base.html:7 templates/base.html:10 templates/base.html:12 templates/dashboard/home.html:2 templates/events/attendees.html:2 templates/events/confirm.html:2 templates/events/detail.html:2 templates/events/form.html:2 templates/events/list.html:3 templates/events/list.html:5 templates/events/unsubscribe.html:2 templates/feedback/home.html:2 templates/listings/detail.html:2 templates/listings/edit.html:2 templates/listings/find_food.html:3 templates/listings/find_food.html:5 templates/listings/post.html:2 templates/notifications/list.html:2 templates/organisations/detail.html:2 templates/organisations/list.html:2 templates/organisations/list.html:4 templates/pages/about.html:3 templates/pages/about.html:5 templates/pages/contact.html:2 templates/pages/contact.html:4 templates/pages/help.html:2 templates/pages/offline.html:7 templates/pages/privacy.html:2 templates/pages/terms.html:2 templates/partials/footer.html:6 templates/partials/footer.html:26 templates/partials/header.html:4 templates/privacy/delete.html:2 templates/privacy/home.html:2 templates/requests/detail.html:2 templates/requests/list.html:2
 msgid "Sharing Excess"
 msgstr ""
 
-#: apps/accounts/admin.py:25 apps/pages/tours.py:81 templates/accounts/settings.html:11
+#: apps/accounts/admin.py:25 apps/pages/tours.py:82 templates/accounts/settings.html:11
 msgid "Profile"
 msgstr ""
 
@@ -90,11 +90,11 @@ msgstr ""
 msgid "I want to"
 msgstr ""
 
-#: apps/accounts/forms.py:26 apps/accounts/settings_forms.py:27 apps/events/forms.py:19 apps/listings/forms.py:71 templates/events/list.html:19 templates/listings/find_food.html:36 templates/organisations/list.html:21
+#: apps/accounts/forms.py:26 apps/accounts/settings_forms.py:27 apps/events/forms.py:20 apps/listings/forms.py:71 templates/events/list.html:19 templates/listings/find_food.html:36 templates/organisations/list.html:21
 msgid "District"
 msgstr ""
 
-#: apps/accounts/forms.py:26 apps/accounts/settings_forms.py:27 apps/events/forms.py:19 apps/listings/forms.py:71
+#: apps/accounts/forms.py:26 apps/accounts/settings_forms.py:27 apps/events/forms.py:20 apps/listings/forms.py:71
 msgid "Choose a district"
 msgstr ""
 
@@ -549,55 +549,55 @@ msgstr ""
 msgid "Events"
 msgstr ""
 
-#: apps/events/forms.py:12
+#: apps/events/forms.py:13
 msgid "Title"
 msgstr ""
 
-#: apps/events/forms.py:13 templates/events/list.html:24
+#: apps/events/forms.py:14 templates/events/list.html:24
 msgid "Type"
 msgstr ""
 
-#: apps/events/forms.py:14
+#: apps/events/forms.py:15
 msgid "Starts"
 msgstr ""
 
-#: apps/events/forms.py:16
+#: apps/events/forms.py:17
 msgid "Ends (optional)"
 msgstr ""
 
-#: apps/events/forms.py:22
+#: apps/events/forms.py:23
 msgid "Place"
 msgstr ""
 
-#: apps/events/forms.py:22
+#: apps/events/forms.py:23
 msgid "Shown to everyone, e.g. Kandy town hall."
 msgstr ""
 
-#: apps/events/forms.py:25
+#: apps/events/forms.py:26
 msgid "Places (optional)"
 msgstr ""
 
-#: apps/events/forms.py:25
+#: apps/events/forms.py:26
 msgid "Leave empty if anyone can come."
 msgstr ""
 
-#: apps/events/forms.py:28
+#: apps/events/forms.py:29
 msgid "Description"
 msgstr ""
 
-#: apps/events/forms.py:31
+#: apps/events/forms.py:32
 msgid "Public contact phone (optional)"
 msgstr ""
 
-#: apps/events/forms.py:36
+#: apps/events/forms.py:37
 msgid "Public contact email (optional)"
 msgstr ""
 
-#: apps/events/forms.py:38
+#: apps/events/forms.py:39
 msgid "Photos (optional)"
 msgstr ""
 
-#: apps/events/forms.py:41
+#: apps/events/forms.py:42
 msgid "Up to 3. They are made smaller and location data is removed."
 msgstr ""
 
@@ -843,11 +843,11 @@ msgstr ""
 msgid "Only approved NGOs can publish events."
 msgstr ""
 
-#: apps/events/views.py:172 apps/listings/views.py:292 apps/requests/views.py:134
+#: apps/events/views.py:172 apps/listings/views.py:294 apps/requests/views.py:134
 msgid "Saved."
 msgstr ""
 
-#: apps/events/views.py:183 apps/listings/views.py:333
+#: apps/events/views.py:183 apps/listings/views.py:335
 msgid "Photo removed."
 msgstr ""
 
@@ -855,7 +855,7 @@ msgstr ""
 msgid "Event cancelled. Everyone who joined has been told."
 msgstr ""
 
-#: apps/events/views.py:216
+#: apps/events/views.py:218
 msgid "You will no longer get event emails."
 msgstr ""
 
@@ -1376,31 +1376,31 @@ msgstr ""
 msgid "A listing needs at least one photo."
 msgstr ""
 
-#: apps/listings/views.py:197
+#: apps/listings/views.py:199
 msgid "Too many requests in a short time. Please try again later."
 msgstr ""
 
-#: apps/listings/views.py:208
+#: apps/listings/views.py:210
 msgid "Held for you. The donor has been told and will answer soon."
 msgstr ""
 
-#: apps/listings/views.py:221 apps/requests/views.py:121
+#: apps/listings/views.py:223 apps/requests/views.py:121
 msgid "Request cancelled. The food is back on offer."
 msgstr ""
 
-#: apps/listings/views.py:259
+#: apps/listings/views.py:261
 msgid "Your food is live. People nearby can request it now."
 msgstr ""
 
-#: apps/listings/views.py:306
+#: apps/listings/views.py:308
 msgid "Listing closed. Unanswered requests were declined; accepted ones go ahead."
 msgstr ""
 
-#: apps/listings/views.py:319
+#: apps/listings/views.py:321
 msgid "Choose a photo first."
 msgstr ""
 
-#: apps/listings/views.py:321
+#: apps/listings/views.py:323
 msgid "Photo added."
 msgstr ""
 
@@ -1408,7 +1408,7 @@ msgstr ""
 msgid "message"
 msgstr ""
 
-#: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:79 templates/dashboard/home.html:103 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
+#: apps/notifications/apps.py:8 apps/pages/help.py:81 apps/pages/tours.py:80 templates/dashboard/home.html:103 templates/notifications/list.html:2 templates/notifications/list.html:8 templates/partials/header.html:32
 msgid "Notifications"
 msgstr ""
 
@@ -1620,7 +1620,7 @@ msgstr ""
 msgid "browser subscriptions"
 msgstr ""
 
-#: apps/notifications/tasks.py:158 templates/emails/confirm_events.html:2 templates/emails/confirm_events.html:4 templates/emails/confirm_events.txt:1 templates/events/confirm.html:2 templates/events/confirm.html:7
+#: apps/notifications/tasks.py:159 templates/emails/confirm_events.html:2 templates/emails/confirm_events.html:4 templates/emails/confirm_events.txt:1 templates/events/confirm.html:2 templates/events/confirm.html:7
 msgid "Confirm your event emails"
 msgstr ""
 
@@ -1644,7 +1644,7 @@ msgstr ""
 msgid "Reject the selected organisations (write the reason on each first)"
 msgstr ""
 
-#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:70 templates/organisations/list.html:9
+#: apps/organisations/apps.py:7 apps/pages/help.py:62 apps/pages/tours.py:71 templates/organisations/list.html:9
 msgid "Organisations"
 msgstr ""
 
@@ -1808,7 +1808,7 @@ msgstr ""
 msgid "Share something"
 msgstr ""
 
-#: apps/pages/help.py:80 apps/pages/tours.py:74 templates/dashboard/home.html:104 templates/partials/header.html:31 templates/requests/list.html:2 templates/requests/list.html:8
+#: apps/pages/help.py:80 apps/pages/tours.py:75 templates/dashboard/home.html:104 templates/partials/header.html:31 templates/requests/list.html:2 templates/requests/list.html:8
 msgid "Requests"
 msgstr ""
 
@@ -1920,7 +1920,7 @@ msgstr ""
 msgid "Switch between everything, food and essentials."
 msgstr ""
 
-#: apps/pages/tours.py:36 apps/pages/tours.py:60 apps/pages/tours.py:69 templates/listings/find_food.html:23 templates/listings/find_food.html:32
+#: apps/pages/tours.py:36 apps/pages/tours.py:60 apps/pages/tours.py:70 templates/listings/find_food.html:23 templates/listings/find_food.html:32
 msgid "Filters"
 msgstr ""
 
@@ -2008,7 +2008,7 @@ msgstr ""
 msgid "Show events in one district or of one type."
 msgstr ""
 
-#: apps/pages/tours.py:61 apps/pages/tours.py:63
+#: apps/pages/tours.py:61 apps/pages/tours.py:63 apps/pages/tours.py:64
 msgid "Event emails"
 msgstr ""
 
@@ -2021,158 +2021,162 @@ msgid "Press the button to start getting them."
 msgstr ""
 
 #: apps/pages/tours.py:64
-msgid "When and where"
-msgstr ""
-
-#: apps/pages/tours.py:64
-msgid "The time, the place and how many places are left."
-msgstr ""
-
-#: apps/pages/tours.py:65 apps/pages/tours.py:66
-msgid "Your event"
+msgid "Press the button to stop getting them."
 msgstr ""
 
 #: apps/pages/tours.py:65
-msgid "Fill this in and publish. People can join at once."
+msgid "When and where"
+msgstr ""
+
+#: apps/pages/tours.py:65
+msgid "The time, the place and how many places are left."
+msgstr ""
+
+#: apps/pages/tours.py:66 apps/pages/tours.py:67
+msgid "Your event"
 msgstr ""
 
 #: apps/pages/tours.py:66
-msgid "Change the details. You can also cancel the event."
-msgstr ""
-
-#: apps/pages/tours.py:67 templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:49
-msgid "Who is coming"
+msgid "Fill this in and publish. People can join at once."
 msgstr ""
 
 #: apps/pages/tours.py:67
+msgid "Change the details. You can also cancel the event."
+msgstr ""
+
+#: apps/pages/tours.py:68 templates/events/attendees.html:2 templates/events/attendees.html:8 templates/events/detail.html:49
+msgid "Who is coming"
+msgstr ""
+
+#: apps/pages/tours.py:68
 msgid "Everyone who joined your event."
 msgstr ""
 
-#: apps/pages/tours.py:69
+#: apps/pages/tours.py:70
 msgid "Search by name or choose a district."
 msgstr ""
 
-#: apps/pages/tours.py:70
+#: apps/pages/tours.py:71
 msgid "Open one to see its work and its events."
 msgstr ""
 
-#: apps/pages/tours.py:72
+#: apps/pages/tours.py:73
 msgid "The organisation"
 msgstr ""
 
-#: apps/pages/tours.py:72
+#: apps/pages/tours.py:73
 msgid "Its work and its upcoming events are here."
 msgstr ""
 
-#: apps/pages/tours.py:73 apps/ratings/apps.py:8 templates/accounts/_ratings.html:2
+#: apps/pages/tours.py:74 apps/ratings/apps.py:8 templates/accounts/_ratings.html:2
 msgid "Ratings"
 msgstr ""
 
-#: apps/pages/tours.py:73
+#: apps/pages/tours.py:74
 msgid "Stars given after completed handovers."
 msgstr ""
 
-#: apps/pages/tours.py:74
+#: apps/pages/tours.py:75
 msgid "Switch between the groups of requests."
 msgstr ""
 
-#: apps/pages/tours.py:76 templates/requests/detail.html:18
+#: apps/pages/tours.py:77 templates/requests/detail.html:18
 msgid "Progress"
 msgstr ""
 
-#: apps/pages/tours.py:76
+#: apps/pages/tours.py:77
 msgid "Where this request stands, from asking to done."
 msgstr ""
 
-#: apps/pages/tours.py:77 templates/requests/detail.html:27
+#: apps/pages/tours.py:78 templates/requests/detail.html:27
 msgid "What next"
 msgstr ""
 
-#: apps/pages/tours.py:77
+#: apps/pages/tours.py:78
 msgid "The buttons you can use now."
 msgstr ""
 
-#: apps/pages/tours.py:79
+#: apps/pages/tours.py:80
 msgid "News about your requests, listings and alerts."
 msgstr ""
 
-#: apps/pages/tours.py:81
+#: apps/pages/tours.py:82
 msgid "Your name, phone, district, language and photo."
 msgstr ""
 
-#: apps/pages/tours.py:82 templates/accounts/settings.html:26
+#: apps/pages/tours.py:83 templates/accounts/settings.html:26
 msgid "Food alerts"
 msgstr ""
 
-#: apps/pages/tours.py:82
+#: apps/pages/tours.py:83
 msgid "Choose which districts and kinds you want to hear about."
 msgstr ""
 
-#: apps/pages/tours.py:83 apps/privacy/models.py:18 templates/accounts/settings.html:45
+#: apps/pages/tours.py:84 apps/privacy/models.py:18 templates/accounts/settings.html:45
 msgid "Browser notifications"
 msgstr ""
 
-#: apps/pages/tours.py:83
+#: apps/pages/tours.py:84
 msgid "Get alerts even when the site is closed."
 msgstr ""
 
-#: apps/pages/tours.py:86
+#: apps/pages/tours.py:87
 msgid "Your choices"
 msgstr ""
 
-#: apps/pages/tours.py:86
+#: apps/pages/tours.py:87
 msgid "Agree or change your mind at any time."
 msgstr ""
 
-#: apps/pages/tours.py:87 templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:47 templates/privacy/home.html:49
+#: apps/pages/tours.py:88 templates/privacy/delete.html:2 templates/privacy/delete.html:9 templates/privacy/home.html:48 templates/privacy/home.html:50
 msgid "Delete my account"
 msgstr ""
 
-#: apps/pages/tours.py:87
+#: apps/pages/tours.py:88
 msgid "Leave for good. We ask you to confirm first."
 msgstr ""
 
-#: apps/pages/tours.py:89 templates/dashboard/home.html:106 templates/feedback/home.html:9
+#: apps/pages/tours.py:90 templates/dashboard/home.html:106 templates/feedback/home.html:9
 msgid "Feedback to the admin"
 msgstr ""
 
-#: apps/pages/tours.py:89
+#: apps/pages/tours.py:90
 msgid "Say what works and what does not."
 msgstr ""
 
-#: apps/pages/tours.py:93
+#: apps/pages/tours.py:94
 msgid "This page"
 msgstr ""
 
-#: apps/pages/tours.py:93
+#: apps/pages/tours.py:94
 msgid "Fill in what is asked here. If you get stuck, use Help."
 msgstr ""
 
-#: apps/pages/tours.py:94 templates/partials/footer.html:14 templates/partials/help_button.html:2
+#: apps/pages/tours.py:95 templates/partials/footer.html:14 templates/partials/help_button.html:2
 msgid "Help"
 msgstr ""
 
-#: apps/pages/tours.py:94
+#: apps/pages/tours.py:95
 msgid "The Help button is on every page."
 msgstr ""
 
-#: apps/pages/tours.py:100 templates/events/list.html:43 templates/notifications/list.html:31 templates/requests/list.html:18
+#: apps/pages/tours.py:101 templates/events/list.html:43 templates/notifications/list.html:31 templates/requests/list.html:18
 msgid "Next"
 msgstr ""
 
-#: apps/pages/tours.py:101
+#: apps/pages/tours.py:102
 msgid "Back"
 msgstr ""
 
-#: apps/pages/tours.py:102
+#: apps/pages/tours.py:103
 msgid "Done"
 msgstr ""
 
-#: apps/pages/tours.py:103
+#: apps/pages/tours.py:104
 msgid "Skip the tour"
 msgstr ""
 
-#: apps/pages/tours.py:104
+#: apps/pages/tours.py:105
 #, python-brace-format
 msgid "Step {n} of {total}"
 msgstr ""
@@ -2511,19 +2515,19 @@ msgstr ""
 msgid "Thank you for rating."
 msgstr ""
 
-#: config/settings/base.py:191
+#: config/settings/base.py:192
 msgid "English"
 msgstr ""
 
-#: config/settings/base.py:191
+#: config/settings/base.py:192
 msgid "Sinhala"
 msgstr ""
 
-#: config/settings/base.py:191
+#: config/settings/base.py:192
 msgid "Tamil"
 msgstr ""
 
-#: config/settings/base.py:228 config/urls.py:17
+#: config/settings/base.py:229 config/urls.py:17
 msgid "Sharing Excess admin"
 msgstr ""
 
@@ -3219,6 +3223,23 @@ msgstr ""
 
 #: templates/events/list.html:63 templates/organisations/list.html:43 templates/organisations/list.html:51
 msgid "Register your NGO"
+msgstr ""
+
+#: templates/events/unsubscribe.html:2 templates/events/unsubscribe.html:7
+msgid "Stop event emails"
+msgstr ""
+
+#: templates/events/unsubscribe.html:15
+#, python-format
+msgid "Stop sending event emails to %(email)s?"
+msgstr ""
+
+#: templates/events/unsubscribe.html:16
+msgid "Unsubscribe"
+msgstr ""
+
+#: templates/events/unsubscribe.html:17
+msgid "If you did not ask for this, close this page. Nothing will change."
 msgstr ""
 
 #: templates/feedback/home.html:10
@@ -4252,11 +4273,11 @@ msgstr ""
 msgid "Listing photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
-#: templates/pages/privacy.html:29 templates/privacy/home.html:56
+#: templates/pages/privacy.html:29 templates/privacy/home.html:57
 msgid "Notifications: 180 days. Messages sent through the contact page: 1 year. Admin action log: 2 years."
 msgstr ""
 
-#: templates/pages/privacy.html:30 templates/privacy/home.html:57
+#: templates/pages/privacy.html:30 templates/privacy/home.html:58
 msgid "Your data download: 48 hours, then the file is deleted."
 msgstr ""
 
@@ -4561,26 +4582,30 @@ msgid "Available until %(until)s"
 msgstr ""
 
 #: templates/privacy/home.html:42
+msgid "For safety we ask for your password once more before we prepare your data."
+msgstr ""
+
+#: templates/privacy/home.html:43
 msgid "Prepare my data"
 msgstr ""
 
-#: templates/privacy/home.html:48
+#: templates/privacy/home.html:49
 msgid "Your personal data is removed for good. Ratings and reports stay for others' history, shown as from a deleted member."
 msgstr ""
 
-#: templates/privacy/home.html:52
+#: templates/privacy/home.html:53
 msgid "How long we keep things"
 msgstr ""
 
-#: templates/privacy/home.html:54
+#: templates/privacy/home.html:55
 msgid "Pickup addresses and phone numbers: removed 30 days after the handover is completed or the food is no longer offered."
 msgstr ""
 
-#: templates/privacy/home.html:55
+#: templates/privacy/home.html:56
 msgid "Food photos: removed 90 days after the listing expires or is closed."
 msgstr ""
 
-#: templates/privacy/home.html:59
+#: templates/privacy/home.html:60
 msgid "Read the privacy notice"
 msgstr ""
 

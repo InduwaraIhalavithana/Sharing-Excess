@@ -125,7 +125,7 @@ def test_the_confirmation_email_is_in_the_language_of_the_page(client, send, lan
 def test_an_unsubscribe_link_sent_before_this_step_still_works(client):
     EventSubscriber.objects.create(email=ADDRESS)
     token = signing.dumps(ADDRESS, salt="event-unsubscribe")  # the format in emails already sent
-    assert client.get(f"/en/events/unsubscribe/?t={token}").status_code == 302
+    assert client.post(f"/en/events/unsubscribe/?t={token}").status_code == 302
     assert not EventSubscriber.objects.exists()
 
 

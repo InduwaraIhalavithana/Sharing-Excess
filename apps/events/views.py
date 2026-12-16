@@ -205,13 +205,16 @@ def attendees(request: AuthedRequest, pk: int) -> HttpResponse:
     return render(request, "events/attendees.html", {"event": event, "signups": selectors.attendees(event)})
 
 
-@require_safe
+@require_http_methods(["GET", "HEAD", "POST"])
 def unsubscribe(request: HttpRequest) -> HttpResponse:
-    """The link at the bottom of every event email. Signed, so nobody can unsubscribe someone else."""
+    """The link at the bottom of every event email. Signed, so nobody can unsubscribe someone else. Opening it
+    changes nothing, because mail scanners and link previews open links; the button does."""
     try:
         email = signing.loads(request.GET.get("t", ""), salt="event-unsubscribe", max_age=60 * 60 * 24 * 365)
     except signing.BadSignature:
         raise Http404 from None
-    services.unsubscribe(email)
-    messages.success(request, _("You will no longer get event emails."))
-    return redirect("events:list")
+    if request.method == "POST":
+        services.unsubscribe(email)
+        messages.success(request, _("You will no longer get event emails."))
+        return redirect("events:list")
+    return render(request, "events/unsubscribe.html", {"email": email})
