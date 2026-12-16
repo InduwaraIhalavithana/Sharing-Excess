@@ -5,6 +5,8 @@ Terms follow docs/glossary.md. In the panel a database "object" is a record: ස
 # ruff: noqa: SIM905 - the month and day names read far better as one string each than as lists
 
 TR: dict[str, tuple[str, str]] = {
+    # Django 6.1 empty choice in a drop-down (the unit test for admin pages leaves no English behind)
+    "- Select an option -": ("- තෝරන්න -", "- தேர்ந்தெடுக்கவும் -"),
     # ---------- our own admin pages ----------
     "Sharing Excess admin": ("Sharing Excess පරිපාලනය", "Sharing Excess நிர்வாகம்"),
     "Admin panel": ("පරිපාලක පුවරුව", "நிர்வாகப் பலகை"),

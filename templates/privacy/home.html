@@ -39,6 +39,7 @@
           {% else %}<span class="chip chip--status-declined">{{ e.get_status_display }}</span>{% endif %}
         </p>
         {% endfor %}
+        <p class="muted text-sm">{% translate "For safety we ask for your password once more before we prepare your data." %}</p>
         <form method="post" action="{% url 'privacy:export' %}">{% csrf_token %}<button class="btn btn--ghost btn--sm" type="submit">{% translate "Prepare my data" %}</button></form>
       </div>
     </div>

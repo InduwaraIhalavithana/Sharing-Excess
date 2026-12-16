@@ -31,6 +31,16 @@ ADMIN_POLICY = (
 )
 
 
+def is_admin_path(path: str) -> bool:
+    """The admin is /admin/ or /<language>/admin/. A public path that only contains "/admin/" further in
+    (such as /en/x/admin/) is not the admin and gets the strict policy."""
+    parts = path.split("/", 3)  # ["", first, second, rest]
+    first = parts[1] if len(parts) > 1 else ""
+    if first == "admin":
+        return True
+    return first in {code for code, _name in settings.LANGUAGES} and len(parts) > 2 and parts[2] == "admin"
+
+
 class NullByteMiddleware:
     """A NUL byte in the address, the query string or a submitted form cannot be stored by PostgreSQL and used to end
     in a 500 on whichever view read it first. One check here answers 400 for all of them."""
@@ -113,7 +123,7 @@ class ContentSecurityPolicyMiddleware:
         request.csp_nonce = secrets.token_urlsafe(16)
         response = self.get_response(request)
         if "Content-Security-Policy" not in response:
-            is_admin = "/admin/" in request.path
+            is_admin = is_admin_path(request.path)
             # Live updates use a websocket to this same host only (older Safari does not count ws: as 'self').
             socket = ("wss://" if request.is_secure() else "ws://") + request.get_host()
             policy = ADMIN_POLICY if is_admin else SITE_POLICY.format(nonce=request.csp_nonce, socket=socket)

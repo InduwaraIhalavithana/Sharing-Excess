@@ -207,7 +207,8 @@ def test_subscribers_get_an_email_with_a_working_unsubscribe_link(
     assert len(mail.outbox) == 1 and "Rice drive" in mail.outbox[0].subject
     link = next(w for w in mail.outbox[0].body.split() if "unsubscribe" in w)
     path = link.replace("http://localhost:8200", "")
-    assert client.get(path).status_code == 302 and not EventSubscriber.objects.exists()
+    assert client.get(path).status_code == 200 and EventSubscriber.objects.exists()  # opening the link changes nothing
+    assert client.post(path).status_code == 302 and not EventSubscriber.objects.exists()
     assert client.get("/en/events/unsubscribe/?t=forged").status_code == 404
 
 

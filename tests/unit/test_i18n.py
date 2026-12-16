@@ -88,6 +88,7 @@ def test_every_translation_comes_from_our_dictionaries(lang):
         "privacy7b",
         "quality",
         "refresh",
+        "safety7e",
         "help",
         "allauth",
         "django",
