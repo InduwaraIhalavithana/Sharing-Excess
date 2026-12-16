@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Documented (audit 3 phase 6)
+
+- `docs/quality.md`: the 800 ms signed-in race target is recorded as not meaningful for a same-millisecond burst on a
+  shared 6-CPU machine (nothing oversold, no failures); Lighthouse re-measured after the look polish.
+
 ### Changed (audit 3 look polish)
 
 - The side panel on the sign-in and sign-up pages is filled: sample rows with line icons, three "how it works" steps
