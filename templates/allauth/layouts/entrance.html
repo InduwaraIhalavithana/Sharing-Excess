@@ -6,10 +6,16 @@
     <h2 class="text-3xl">{% translate "Good food, nearest first." %}</h2>
     <p class="on-leaf-muted">{% translate "Food and essentials, given free to the people who need them most. Nearest first, and held for you the moment you ask." %}</p>
     <ul class="ticker ticker--on-leaf">
-      <li><span>🍛</span><span>{% translate "Rice and curry, 12 portions" %}</span><span class="on-leaf-muted">1.2 km</span></li>
-      <li><span>🍞</span><span>{% translate "Fresh bread loaves" %}</span><span class="on-leaf-muted">2.1 km</span></li>
-      <li><span>🥬</span><span>{% translate "Vegetable box, 8 kg" %}</span><span class="on-leaf-muted">38 km</span></li>
+      <li><span>{% icon "soup" %}</span><span>{% translate "Rice and curry, 12 portions" %}</span><span class="on-leaf-muted">1.2 km</span></li>
+      <li><span>{% icon "croissant" %}</span><span>{% translate "Fresh bread loaves" %}</span><span class="on-leaf-muted">2.1 km</span></li>
+      <li><span>{% icon "apple" %}</span><span>{% translate "Vegetable box, 8 kg" %}</span><span class="on-leaf-muted">38 km</span></li>
     </ul>
+    <p class="auth__kicker">{% icon "handshake" %} {% translate "How it works" %}</p>
+    <ol class="auth__steps">
+      <li><i>{% icon "camera" %}</i><div><b>{% translate "Post it" %}</b><span class="on-leaf-muted">{% translate "A photo, how much, until when." %}</span></div></li>
+      <li><i>{% icon "hand-platter" %}</i><div><b>{% translate "Ask for it" %}</b><span class="on-leaf-muted">{% translate "It is held for you at once." %}</span></div></li>
+      <li><i>{% icon "heart-handshake" %}</i><div><b>{% translate "Pass it on" %}</b><span class="on-leaf-muted">{% translate "Meet, hand it over, say thanks." %}</span></div></li>
+    </ol>
     <div class="auth__map" aria-hidden="true">{% include "partials/map.svg" %}</div>
   </aside>
 </div>

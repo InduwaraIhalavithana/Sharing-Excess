@@ -5,15 +5,15 @@
 <section class="home-hero">
   <div class="wrap home-hero__grid">
     <div class="stack stack--roomy">
-      <p class="mission" data-reveal><i>{% icon "earth" %}</i> {% translate "Fighting world hunger and poverty" %}</p>
-      <h1 data-reveal>{% translate "Share food and essentials." %}<span>{% translate "Fight hunger and poverty." %}</span></h1>
-      <p class="lede" data-reveal>{% translate "Give what you can spare to the people who need it most, close to home. No money involved, ever." %}</p>
-      <div class="row" data-reveal>
+      <p class="mission" data-rise><i>{% icon "earth" %}</i> {% translate "Fighting world hunger and poverty" %}</p>
+      <h1 data-rise>{% translate "Share food and essentials." %}<span>{% translate "Fight hunger and poverty." %}</span></h1>
+      <p class="lede" data-rise>{% translate "Give what you can spare to the people who need it most, close to home. No money involved, ever." %}</p>
+      <div class="row" data-rise>
         <a class="btn btn--leaf btn--lg" href="{% url 'listings:find' %}">{% icon "search" %} {% translate "Find food and essentials" %}</a>
         <a class="btn btn--mango btn--lg" href="{% if user.is_authenticated %}{% url 'listings:post' %}{% else %}{% url 'account_signup' %}{% endif %}">{% icon "hand-heart" %} {% translate "Share something" %}</a>
       </div>
     </div>
-    <div class="art" data-reveal="zoom">
+    <div class="art" data-rise="zoom">
       {% include "partials/hero_art.html" %}
       <p class="float-badge fb1"><i>{% icon "sparkles" %}</i><span>{% blocktranslate count n=numbers.listings_now with d=numbers.districts_now %}<b class="num">{{ n }}</b> listing shared right now across {{ d }} districts{% plural %}<b class="num">{{ n }}</b> listings shared right now across {{ d }} districts{% endblocktranslate %}</span></p>
       <p class="float-badge float-badge--warm fb2"><i>{% icon "map-pin" %}</i><span>{% translate "Nearest first" %}<small>{% translate "Your district, then next door" %}</small></span></p>
@@ -35,7 +35,7 @@
   <div class="wrap stats stats--icons" data-stagger>
     <div class="stat stat--icon c-mango"><span class="stat__icon">{% icon "utensils" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.meals_shared }}">{{ numbers.meals_shared }}</span><span class="muted">{% translate "meals shared" %}</span></div></div>
     <div class="stat stat--icon c-leaf"><span class="stat__icon">{% icon "heart-handshake" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.families_helped }}">{{ numbers.families_helped }}</span><span class="muted">{% translate "families helped" %}</span></div></div>
-    <div class="stat stat--icon c-sky"><span class="stat__icon">{% icon "backpack" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.essentials_shared }}">{{ numbers.essentials_shared }}</span><span class="muted">{% translate "essentials passed on" %}</span></div></div>
+    <div class="stat stat--icon c-essential"><span class="stat__icon">{% icon "backpack" %}</span><div><span class="stat__num num" data-count-up="{{ numbers.essentials_shared }}">{{ numbers.essentials_shared }}</span><span class="muted">{% translate "essentials passed on" %}</span></div></div>
     <div class="stat stat--icon c-gold"><span class="stat__icon">{% icon "hand-coins" %}</span><div><span class="stat__num">{% translate "Rs 0" %}</span><span class="muted">{% translate "money changes hands" %}</span></div></div>
   </div>
 </section>
