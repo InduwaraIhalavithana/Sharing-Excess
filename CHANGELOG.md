@@ -5,6 +5,16 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (audit 3 look polish)
+
+- The side panel on the sign-in and sign-up pages is filled: sample rows with line icons, three "how it works" steps
+  and a larger map, instead of a few lines at the top of a tall green block.
+- Essentials use a deeper teal-green (`--essential`) instead of the blue (`--sky`): chips, tiles, the private box,
+  the essentials picture backgrounds and the workshop event dates.
+- On a phone the four home and about stat tiles sit two per row (they took about 360 px of height one per row).
+- The keyboard focus ring on a card is two rings, a dark one and the yellow one, so it shows on any picture.
+- The first screen of the home page moves in by position only: it is no longer invisible until a script runs.
+
 ### Removed (audit 3 cleanup)
 
 - The v2 importer (`manage.py import_v2`, `core.ImportedRecord` and its table), its guide, and the clickable

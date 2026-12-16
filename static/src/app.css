@@ -14,7 +14,7 @@
   --color-turmeric: var(--turmeric);
   --color-coconut: var(--coconut);
   --color-chilli: var(--chilli);
-  --color-sky: var(--sky);
+  --color-essential: var(--essential);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -55,7 +55,7 @@
   --mango-2: #E07A24;
   --coconut: #9A4509;     /* soon: under 3 hours */
   --chilli: #AD2E24;      /* urgent, errors */
-  --sky: #2A5483;         /* essentials: one calm blue */
+  --essential: #1B6B57;   /* essentials: a deeper teal-green, still the logo's family */
   --ink: #26210F;
   --muted: #524B36;
   --line: #D6C9A4;
@@ -94,7 +94,7 @@ html[lang="ta"] { --font-body: "Noto Sans", "Noto Sans Tamil", system-ui, sans-s
   --leaf: #8FCB45; --leaf-deep: #050A06; --leaf-soft: #26361D; --pistachio: #C2DE7E;
   --paddy: #0C120E; --paddy-2: #111A14; --card: #17211A; --card-2: #1E2A21;
   --turmeric: #FFD23A; --gold-ink: #FFD23A; --mango: #FF9F4A; --mango-2: #FFBE7A;
-  --coconut: #FF9A4D; --chilli: #FF7A5E; --sky: #8CB8EC;
+  --coconut: #FF9A4D; --chilli: #FF7A5E; --essential: #7FD1AE;
   --ink: #F3EEDC; --muted: #B5AE94; --line: #2E3D30;
   --primary: #FFD23A; --on-primary: #12190E; --on-leaf: #10170F;
   --hero-a: #1A2A17; --hero-b: #0F1A12; --glow: rgb(255 210 58 / .2);
@@ -107,7 +107,7 @@ html[lang="ta"] { --font-body: "Noto Sans", "Noto Sans Tamil", system-ui, sans-s
     --leaf: #8FCB45; --leaf-deep: #050A06; --leaf-soft: #26361D; --pistachio: #C2DE7E;
     --paddy: #0C120E; --paddy-2: #111A14; --card: #17211A; --card-2: #1E2A21;
     --turmeric: #FFD23A; --gold-ink: #FFD23A; --mango: #FF9F4A; --mango-2: #FFBE7A;
-    --coconut: #FF9A4D; --chilli: #FF7A5E; --sky: #8CB8EC;
+    --coconut: #FF9A4D; --chilli: #FF7A5E; --essential: #7FD1AE;
     --ink: #F3EEDC; --muted: #B5AE94; --line: #2E3D30;
     --primary: #FFD23A; --on-primary: #12190E; --on-leaf: #10170F;
     --hero-a: #1A2A17; --hero-b: #0F1A12; --glow: rgb(255 210 58 / .2);
@@ -293,7 +293,14 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 @media (min-width: 1000px) { .auth { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: stretch; } .auth > .auth__side { grid-area: 1 / 1; } .auth > .auth__card { grid-area: 1 / 2; } }
 .auth__side { border-radius: var(--r-panel); padding: var(--s6); background: var(--leaf-deep); color: #EAF3E4; display: grid; gap: var(--s4); align-content: start; position: relative; overflow: hidden; }
 :root[data-theme="dark"] .auth__side { background: #08170F; }
-.auth__side .auth__map { position: absolute; right: -40px; bottom: -140px; width: min(300px, 50%); opacity: .35; pointer-events: none; }
+.auth__side .auth__map { position: absolute; right: 16px; bottom: 16px; width: min(560px, 62%); opacity: .5; pointer-events: none; }
+.auth__side .ticker .icon, .auth__steps .icon { width: 20px; height: 20px; }
+.auth__kicker { display: flex; align-items: center; gap: 8px; margin: var(--s4) 0 0; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; font-size: var(--t-sm); color: var(--turmeric); }
+.auth__steps { display: grid; gap: var(--s3); margin: 0; padding: 0; list-style: none; max-width: 420px; position: relative; z-index: 1; }
+.auth__steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px 14px; border-radius: 18px; background: rgb(255 255 255 / .07); }
+.auth__steps i { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-style: normal; background: var(--turmeric); color: #2A1A00; }
+.auth__steps div { display: grid; gap: 2px; }
+.auth__steps b { font-weight: 750; }
 .auth__side .auth__map .district { fill: #1E4A37; stroke: #0E3B2B; stroke-width: 1.2; }
 .auth__side .auth__map .district.is-here { fill: var(--turmeric); }
 .auth__card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
@@ -409,7 +416,8 @@ input[type="range"], input[type="checkbox"] { accent-color: var(--leaf); }
 .stretched { text-decoration: none; }
 .stretched::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .stretched:focus-visible { outline: none; }
-.stretched:focus-visible::after { outline: 3px solid var(--turmeric); outline-offset: -3px; }
+/* Two rings, a dark one at the edge and the yellow one inside it: one of them shows on any photo or card colour. */
+.stretched:focus-visible::after { outline: 3px solid var(--turmeric); outline-offset: -6px; box-shadow: inset 0 0 0 3px var(--ink); }
 .food:hover { box-shadow: var(--shadow), 0 0 0 2px color-mix(in oklab, var(--leaf) 40%, transparent); }
 .chip--on-media { background: var(--card); }
 .food__dist--near { background: #0F5C40; } /* fixed in both themes: the light text keeps 7:1 on any photo colour */
@@ -510,7 +518,7 @@ meter.places { width: 100%; height: 10px; margin-top: 6px; }
 /* ---------- Phase 4: signed-in areas ---------- */
 .form-grid { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .field__label { font-weight: 650; font-size: var(--t-sm); }
-.private-box { padding: var(--s4); border-radius: var(--r-card); background: color-mix(in oklab, var(--sky) 8%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--sky) 35%, transparent); }
+.private-box { padding: var(--s4); border-radius: var(--r-card); background: color-mix(in oklab, var(--essential) 8%, var(--card)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--essential) 35%, transparent); }
 .panel--danger { box-shadow: var(--shadow), inset 0 0 0 1.5px color-mix(in oklab, var(--chilli) 35%, transparent); }
 .tips { margin: 0; padding-inline-start: 1.1em; display: grid; gap: var(--s2); color: var(--muted); }
 .linkish { background: none; border: 0; padding: 0; color: var(--leaf); font: 600 var(--t-sm)/1.4 var(--font-body); text-align: start; cursor: pointer; text-decoration: underline; }
@@ -675,9 +683,9 @@ html { overflow-x: clip; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.btn--turmeric, .btn--mango) { color: #1A1206; } }
 .btn--lg { min-height: 54px; padding: 14px 26px; font-size: 1.06rem; }
 .chip { font-weight: 700; }
-.chip--essential { background: color-mix(in oklab, var(--sky) 18%, var(--card)); color: color-mix(in oklab, var(--sky) 80%, var(--ink)); }
-.chip--essential-solid { background: var(--sky); color: #fff; }
-:root[data-theme="dark"] .chip--essential-solid { color: #0C1420; }
+.chip--essential { background: color-mix(in oklab, var(--essential) 18%, var(--card)); color: color-mix(in oklab, var(--essential) 80%, var(--ink)); }
+.chip--essential-solid { background: var(--essential); color: #fff; }
+:root[data-theme="dark"] .chip--essential-solid { color: #0C1812; }
 .kicker { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--leaf); }
 
 /* ---------- Coloured bands with a wave ---------- */
@@ -753,10 +761,16 @@ html { overflow-x: clip; }
 .stat--icon::after { content: ""; position: absolute; right: -30px; bottom: -30px; width: 110px; height: 110px; border-radius: 50%; background: var(--c, var(--leaf)); opacity: .12; }
 .stat--icon .stat__num { display: block; }
 .stat--icon .muted { display: block; font-weight: 600; font-size: var(--t-sm); }
+/* A phone shows the four tiles as two rows of two (one per row was about 360 px tall). */
+@media (max-width: 520px) {
+  .stats--icons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  .stat--icon { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 8px; padding: 14px; }
+  .stat--icon .stat__num { font-size: 1.6rem; }
+}
 .stat__icon { width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--c, var(--leaf)), color-mix(in oklab, var(--c, var(--leaf)) 60%, var(--turmeric))); }
 :root[data-theme="dark"] .stat__icon { color: #10170F; }
 .stat__icon .icon { width: 26px; height: 26px; }
-.c-leaf { --c: var(--leaf); } .c-mango { --c: var(--mango); } .c-gold { --c: var(--gold-ink); } .c-sky { --c: var(--sky); }
+.c-leaf { --c: var(--leaf); } .c-mango { --c: var(--mango); } .c-gold { --c: var(--gold-ink); } .c-essential { --c: var(--essential); }
 :root[data-theme="dark"] .c-gold { --c: var(--turmeric); }
 
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s4); }
@@ -770,7 +784,7 @@ html { overflow-x: clip; }
 .tile b { font-size: var(--t-sm); }
 .tile small { color: var(--muted); font-weight: 650; }
 .tile--cooked_meals, .tile--packaged { --c: var(--mango); } .tile--rice_grains { --c: var(--gold-ink); } .tile--bakery { --c: #9A5A22; }
-.tile--dairy_eggs { --c: #6E8F2E; } .tile--beverages { --c: #5E9A1E; } .tile--essential { --c: var(--sky); }
+.tile--dairy_eggs { --c: #6E8F2E; } .tile--beverages { --c: #5E9A1E; } .tile--essential { --c: var(--essential); }
 :root[data-theme="dark"] :is(.tile--bakery, .tile--dairy_eggs, .tile--beverages) { --c: var(--pistachio); }
 .art--small { max-width: 440px; }
 .tiles-label { display: flex; align-items: center; gap: 10px; font-weight: 800; margin: var(--s3) 0 0; }
@@ -849,7 +863,7 @@ html { overflow-x: clip; }
 .food__media--packaged { background: radial-gradient(circle at 30% 20%, #FCD9C7, #E58E62); }
 .food__media--beverages { background: radial-gradient(circle at 30% 20%, #E6F5CE, #A6D16A); }
 .food__media--other { background: radial-gradient(circle at 30% 20%, #F2E8D0, #CDB98A); }
-.food__media--clothes, .food__media--school_supplies, .food__media--household, .food__media--baby_hygiene { background: radial-gradient(circle at 30% 20%, #DCE8F6, #8FB0D8); }
+.food__media--clothes, .food__media--school_supplies, .food__media--household, .food__media--baby_hygiene { background: radial-gradient(circle at 30% 20%, #DDEFE6, #8DC4AA); }
 :root[data-theme="dark"] .food__media { filter: saturate(.9) brightness(.78); }
 .food__dist { background: var(--card); color: var(--ink); box-shadow: var(--shadow); }
 .food__dist--near { background: #2E640B; color: #fff; }
@@ -860,7 +874,7 @@ html { overflow-x: clip; }
 .event-card:hover, .org-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
 .event-card__date { background: linear-gradient(160deg, var(--mango), #8F5A00); color: #fff; }
 .event-card--food_drive .event-card__date, .event-card--distribution .event-card__date { background: linear-gradient(160deg, #3F7A0E, #7A5C00); color: #fff; }
-.event-card--workshop .event-card__date, .event-card--awareness .event-card__date { background: linear-gradient(160deg, var(--sky), #2E640B); color: #fff; }
+.event-card--workshop .event-card__date, .event-card--awareness .event-card__date { background: linear-gradient(160deg, var(--essential), #2E640B); color: #fff; }
 :root[data-theme="dark"] .event-card__date { color: #10170F; background: var(--turmeric) !important; }
 .org-card__mark { background: linear-gradient(135deg, color-mix(in oklab, var(--turmeric) 35%, var(--card)), var(--leaf-soft)); }
 .org-card { transition: transform .25s var(--ease), box-shadow .25s; }
@@ -961,6 +975,11 @@ html:is([lang="si"], [lang="ta"]) .ticker:not(.ticker--on-leaf) li > :nth-child(
 .js [data-reveal="right"] { transform: translateX(32px); }
 .js [data-reveal="zoom"] { transform: scale(.86); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
+/* The first screen moves in by position only. Hidden-until-script (opacity 0) kept the first paint waiting. */
+@keyframes rise { from { transform: translateY(22px); } to { transform: none; } }
+@keyframes rise-zoom { from { transform: scale(.9); } to { transform: none; } }
+.home-hero [data-rise] { animation: rise .6s var(--ease) both; }
+.home-hero [data-rise="zoom"] { animation-name: rise-zoom; }
 ::view-transition-old(root) { animation: 220ms ease both vt-out; }
 ::view-transition-new(root) { animation: 380ms var(--ease) both vt-in; }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
