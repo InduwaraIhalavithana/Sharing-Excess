@@ -45,10 +45,22 @@ The screenshots show demo data (`manage.py seed_demo`), not real people.
 - **Private until yes**: exact addresses and phone numbers are shown only to the two people in an accepted request.
 - **Live**: stock, new requests and notifications update without reloading (WebSockets); browser notifications and
   emails for alerts in your districts and categories.
-- **Everyone can use it**: English, Sinhala and Tamil; light and dark themes; phones to wide screens and Windows
-  scaling up to 150 %; installable as an app; a low-data mode; WCAG 2.2 AA checked by axe on every page.
+- **Everyone can use it**: English, Sinhala and Tamil; light and dark themes; phones to wide screens (checked from 390 to
+  1920 px, which covers Windows scaling of 125 % and 150 %); installable as an app; a low-data mode; WCAG 2.2 AA checked by axe on every page.
 - **Your data is yours**: download everything as a file, withdraw consents, or delete your account; old data is
   removed on a schedule ([privacy and security](docs/security.md)).
+
+## Status
+
+Finished and not hosted: it runs on your own computer with Docker. It was reviewed in three audits and every finding
+that mattered is fixed and merged (PR 101 to 105 for the last one).
+
+- 644 unit tests (96 % coverage, gate 85 %) and 189 browser tests with axe checks, run in CI on every pull request.
+- Lighthouse on a production build: accessibility, best practices and SEO 100; performance 87 to 99.
+- Load test with 200 browsers and 50 people asking for the same 10 portions: exactly 10 go out, none are oversold. The
+  signed-in race is slower than its 800 ms target on a shared laptop; why that is accepted is in
+  [Quality](docs/quality.md).
+- Going live would still need backups, alerts and HSTS (not done on purpose).
 
 ## Tech stack
 
@@ -137,10 +149,9 @@ and copy the file out.
 | [Diagrams](docs/diagrams.md) | Context, containers, data model, request states |
 | [Quality](docs/quality.md) | Accessibility, Lighthouse and load-test results |
 | [Security](docs/security.md) | Privacy rights, retention, security checks |
-| [Moving from v2](docs/import-v2.md) | Importing the old app's accounts and records |
 | [Changelog](CHANGELOG.md) | What changed, release by release |
 
-v3 is a rebuild. It replaced an earlier version built with FastAPI and React.
+v3 is a rebuild. It replaced an earlier version built with FastAPI and React (v2, no longer in the repository).
 
 ## Author
 

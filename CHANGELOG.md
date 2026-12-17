@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (final cleanup)
+
+- README: a Status section, the broken link to the removed v2 import guide is gone, and the Windows scaling claim says
+  what was checked (390 to 1920 px).
+
 ### Documented (audit 3 phase 6)
 
 - `docs/quality.md`: the 800 ms signed-in race target is recorded as not meaningful for a same-millisecond burst on a
