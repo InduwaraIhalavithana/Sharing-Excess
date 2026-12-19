@@ -100,12 +100,9 @@ def admin_urls() -> list[str]:
             urls.append(reverse(f"{name}_change", args=[obj.pk]))
     donor = User.objects.filter(role=User.Role.DONOR).first()
     urls += [
-        reverse("admin:accounts_user_add"),
-        reverse("admin:account_emailaddress_add"),
         reverse("admin:sites_site_add"),
         reverse("admin:accounts_user_history", args=[donor.pk]),
         reverse("admin:accounts_user_delete", args=[donor.pk]),
-        reverse("admin:auth_user_password_change", args=[donor.pk]),
     ]
     return urls
 
@@ -233,6 +230,21 @@ def test_email_addresses_are_listed(client, admin_user, donor):
     client.force_login(admin_user)
     assert EmailAddress.objects.filter(user=donor).exists()
     assert donor.email in client.get(reverse("admin:account_emailaddress_changelist")).content.decode()
+
+
+def test_admin_cannot_add_or_edit_accounts_or_attach_emails(client, admin_user, donor):
+    client.force_login(admin_user)
+    pw = reverse("admin:auth_user_password_change", args=[donor.pk])
+    for url in (
+        reverse("admin:accounts_user_add"),
+        reverse("admin:account_emailaddress_add"),
+        pw,
+    ):
+        assert client.get(url).status_code == 403
+    change = reverse("admin:accounts_user_change", args=[donor.pk])
+    before = User.objects.get(pk=donor.pk).role
+    assert client.post(change, {"email": donor.email, "name": "X", "role": "admin"}).status_code == 403
+    assert User.objects.get(pk=donor.pk).role == before
 
 
 def test_delete_button_puts_the_record_name_where_the_language_wants_it(client, admin_user, donor):
