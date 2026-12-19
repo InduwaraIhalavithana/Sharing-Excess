@@ -115,4 +115,15 @@ class SiteAdmin(BaseSiteAdmin, ModelAdmin):
 
 @admin.register(EmailAddress)
 class EmailAddressAdmin(BaseEmailAddressAdmin, ModelAdmin):
-    pass
+    """A read-only list: addresses are attached and confirmed by the account owner, never by the admin."""
+
+    actions = None
+
+    def has_add_permission(self, request: Any) -> bool:
+        return False
+
+    def has_change_permission(self, request: Any, obj: Any = None) -> bool:
+        return False
+
+    def has_delete_permission(self, request: Any, obj: Any = None) -> bool:
+        return False

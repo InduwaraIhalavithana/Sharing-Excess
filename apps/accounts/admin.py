@@ -3,7 +3,6 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.translation import gettext_lazy as _
 from unfold.admin import ModelAdmin
 from unfold.decorators import display
-from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
 from apps.accounts.models import User
 from apps.accounts.moderation import suspend
@@ -12,22 +11,18 @@ from apps.core.admin import person, run_for_each
 
 @admin.register(User)
 class UserAdmin(BaseUserAdmin, ModelAdmin):
-    form = UserChangeForm
-    add_form = UserCreationForm
-    change_password_form = AdminPasswordChangeForm
     ordering = ["-date_joined"]
     list_display = ["who", "role_label", "district", "state", "date_joined"]
     list_filter = ["role", "is_active", "is_suspended", "district"]
     search_fields = ["email", "name", "phone"]
     readonly_fields = ["last_login", "date_joined"]
     fieldsets = [
-        (None, {"fields": ["email", "password"]}),
+        (None, {"fields": ["email"]}),
         (_("Profile"), {"fields": ["name", "role", "district", "phone", "language"]}),
         (_("Status"), {"fields": ["is_active", "is_suspended"]}),
         (_("Dates"), {"fields": ["last_login", "date_joined"]}),
     ]
     actions = ["suspend_selected", "restore_selected"]
-    add_fieldsets = [(None, {"classes": ["wide"], "fields": ["email", "name", "password1", "password2"]})]
 
     @display(description=_("name"), header=True, ordering="email")
     def who(self, obj):
@@ -47,16 +42,21 @@ class UserAdmin(BaseUserAdmin, ModelAdmin):
             return "suspended", _("Suspended")
         return ("on", _("Active")) if obj.is_active else ("off", _("Inactive"))
 
+    # Accounts are made only by people signing up. The admin can look, suspend, restore and delete, but cannot add an
+    # account, edit one, or set a password; that also stops an admin promoting an account to admin.
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def get_readonly_fields(self, request, obj=None):
+        # Changed only by the suspend and restore actions, which clean up. A second guard in case editing returns.
+        return [*super().get_readonly_fields(request, obj), "is_active", "is_suspended"]
+
     def has_delete_permission(self, request, obj=None):
         # The admin account is protected; other accounts are removed through the privacy tools (Phase 6).
         return bool(obj and not obj.is_admin and request.user.is_superuser)
-
-    def get_readonly_fields(self, request, obj=None):
-        fields = list(super().get_readonly_fields(request, obj))
-        fields += ["is_active", "is_suspended"]  # changed only by the suspend and restore actions, which clean up
-        if obj and obj.is_admin:
-            fields += ["role"]
-        return fields
 
     @admin.action(description=_("Suspend the selected accounts"))
     def suspend_selected(self, request, queryset):
