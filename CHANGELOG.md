@@ -5,6 +5,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed (admin panel, PR 107)
+
+- The admin can no longer create or edit accounts, set passwords, change roles or attach email addresses: users and
+  email addresses are view-only. Suspend, restore, delete and NGO approval stay.
+
 ### Changed (final cleanup)
 
 - README: a Status section, the broken link to the removed v2 import guide is gone, and the Windows scaling claim says

@@ -209,6 +209,7 @@ Removed on 2026-12-12 by the owner's decision. The admin signs in like every oth
 - Priority: Must · Size: M · Phase: 2, 4
 - [ ] Django admin with the Unfold theme, brand colours and dashboard charts
 - [ ] The admin account cannot be suspended, deleted or edited from the panel; every action is in the audit log
+- [ ] The panel cannot create or edit any account, set passwords, change roles or attach emails (view-only; suspend, restore, delete and NGO approval stay)
 
 ### US-25 Settings and account
 - **As** a member **I want** to edit my profile, photo, alerts, password, language and theme **so that** the site fits me.

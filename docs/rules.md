@@ -82,6 +82,7 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | P1 | Admin actions (approve/reject NGOs, close listings, resolve reports, suspend) go through the same services and land in the audit log | `test_domain_plumbing.py::test_admin_actions_use_the_services_and_are_logged` |
 | P2 | Requests and the audit log are read-only in the panel | `test_domain_plumbing.py::test_requests_and_the_audit_log_are_read_only_in_the_admin` |
 | P3 | Every admin page opens in English, Sinhala and Tamil | `test_domain_plumbing.py::test_every_admin_page_opens_in_every_language` |
+| P4 | The admin cannot create or edit accounts, set passwords, change roles or attach emails; users and email addresses are view-only | `test_admin.py::test_admin_cannot_add_or_edit_accounts_or_attach_emails` |
 
 ## Public website (Phase 3)
 
