@@ -46,7 +46,9 @@ jobs:
       - name: Known vulnerabilities in dependencies (pip-audit)
         run: |
           uv export --frozen --no-hashes --no-dev --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
-          uvx pip-audit --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt"
+          # Temporary (2026-12-22): pillow 13.0.0 has no fixed version yet, and the app never uses ImageMath, the
+          # affected part. Remove this exception when a fixed pillow is out.
+          uvx pip-audit --disable-pip --no-deps -r "$RUNNER_TEMP/requirements.txt" --ignore-vuln CVE-2026-137940
 
   tests:
     name: Unit tests (PostGIS)

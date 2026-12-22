@@ -40,7 +40,8 @@ or every visitor will share one limit again.
   using up a limit does not block a second, and cannot get past it by forging headers.
 - **OWASP ZAP baseline** against the running Docker stack. `scripts/zap_gate.py` fails the build on any High alert
   and on any Medium alert except the accepted one below. The report is kept as the `zap-report` artifact.
-- **pip-audit** on the locked dependencies.
+- **pip-audit** on the locked dependencies. One temporary exception (2026-12-22): CVE-2026-137940 in pillow, which has
+  no fixed version yet. It affects ImageMath, which the app never uses. Remove it when a fixed pillow is out.
 - **CodeQL** (Python and JavaScript, security-extended queries) on every pull request and weekly.
 - **Dependabot** weekly for Python packages, Docker images and actions, waiting 7 days after each release.
 - **SonarCloud** (free plan, set up 2026-11-29) runs in the unit-test job using the `SONAR_TOKEN` secret, with coverage.

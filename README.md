@@ -6,6 +6,8 @@
 give food and everyday essentials (clothes, school supplies, household items, baby and hygiene items) to the people who
 need them most, nearby and free. No money changes hands.
 
+**Demo video:** [watch the walkthrough on LinkedIn](https://lnkd.in/p/gKSmPbYW)
+
 ![Sharing Excess home page](docs/screenshots/01-home.jpg)
 
 ## How it works
