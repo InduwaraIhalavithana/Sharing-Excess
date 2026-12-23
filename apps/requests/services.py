@@ -121,6 +121,8 @@ def respond(donor: User, request_id: int, *, accept: bool, reason: str = "") -> 
         if request.recipient_id == donor.pk or donor.is_admin:
             raise NotAllowed(_("Only the donor can answer this request."))
         raise NotFound(_("Request not found."))
+    if accept and request.status == S.PENDING and not is_active_member(request.recipient):
+        raise DomainError(_("This person can no longer receive food. Please decline the request."))
     _move(request, listing, S.ACCEPTED if accept else S.DECLINED, Actor.DONOR, "" if accept else reason)
     return request
 

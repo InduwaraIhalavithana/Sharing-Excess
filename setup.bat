@@ -50,10 +50,7 @@ if /i "%~1"=="/q" (
 echo.
 echo        The site has one admin account. Choose its email and password now
 echo        ^(the password is saved only in your local .env file^).
-powershell -NoProfile -ExecutionPolicy Bypass -Command ^
-  "$email = Read-Host '        Admin email';" ^
-  "do { $s = Read-Host '        Admin password (12+ characters)' -AsSecureString; $p = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)) } while ($p.Length -lt 12);" ^
-  "(Get-Content '%ROOT%.env') -replace '^ADMIN_EMAIL=.*$', ('ADMIN_EMAIL=' + $email.Trim()) -replace '^ADMIN_PASSWORD=.*$', ('ADMIN_PASSWORD=' + $p) | Set-Content -Encoding ascii '%ROOT%.env'"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%scripts\set-admin.ps1" -EnvFile "%ROOT%.env"
 if errorlevel 1 goto :fail
 :make_admin
 docker compose run --rm web python manage.py create_admin || goto :fail

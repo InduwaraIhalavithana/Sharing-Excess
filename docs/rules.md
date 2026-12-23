@@ -11,6 +11,7 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | A1 | Only recipients and admin-approved NGOs can request food; a pending NGO is told it is waiting for approval | `test_requests.py::test_approved_ngos_can_request`, `::test_pending_ngos_wait_for_approval`, `::test_donors_and_the_admin_cannot_request` |
 | A2 | Only donors post food | `test_listings.py::test_only_donors_post_food` |
 | A3 | Suspended accounts cannot act. **Changed:** suspension also deactivates the account, so the person cannot sign in | `test_community.py::test_suspending_blocks_and_restoring_unblocks`, `test_listings.py::test_suspended_donors_cannot_post`, `test_requests.py::test_suspended_recipients_cannot_request` |
+| A7 | **New:** suspending also gives back food the person asked for and nobody answered yet (the donor is told); a suspended person cannot be accepted; agreed handovers are kept | `test_december_fixes.py::test_suspending_a_recipient_gives_their_waiting_food_back`, `::test_suspending_a_recipient_keeps_an_agreed_handover`, `::test_a_donor_cannot_accept_someone_suspended_but_can_decline` |
 | A4 | The admin account cannot be suspended, deleted or have its role changed from the panel | `test_community.py::test_the_admin_account_cannot_be_suspended`, `test_accounts.py::test_the_admin_account_cannot_be_deleted_from_the_panel` |
 | A5 | The admin approves NGOs, or rejects them with a reason the NGO sees; the decision is logged | `test_community.py::test_rejecting_an_ngo_needs_a_reason_the_ngo_sees`, `::test_approving_an_ngo_lets_it_request_food_and_shows_it_in_the_directory` |
 | A6 | The NGO directory lists approved, active organisations only, without email or phone | `test_community.py::test_approving_an_ngo_lets_it_request_food_and_shows_it_in_the_directory` |
@@ -59,6 +60,8 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | R13 | Strangers are told a request does not exist (404, not 403) | `test_requests.py::test_strangers_cannot_touch_a_request`, `::test_only_the_donor_answers` |
 | R14 | Recipients see their requests, donors the requests on their food, the admin all | `test_requests.py::test_who_sees_which_requests` |
 | R15 | Each step notifies the other side, in the reader's language | `test_domain_plumbing.py::test_a_request_notifies_the_donor_then_each_step_the_other_side`, `::test_every_kind_renders_in_every_language` |
+| R16 | **New:** an accepted recipient is told of a new pickup address or time (the message never holds the address), and is reminded again for a later time | `test_december_fixes.py::test_an_accepted_recipient_hears_of_new_pickup_details`, `::test_a_later_expiry_brings_a_second_pickup_reminder` |
+| R17 | **New:** when the admin deletes a listing or event, those waiting for it are told | `test_december_fixes.py::test_deleting_a_listing_tells_those_who_asked`, `::test_deleting_an_event_tells_those_who_joined` |
 
 ## Ratings, reports, events, feedback
 
@@ -71,6 +74,7 @@ Tests are in `tests/unit/`. **New** marks a rule v3 adds; **Changed** marks a de
 | C5 | Joining respects places, once per person; not for the admin, the organiser, cancelled or past events | `test_community.py::test_joining_respects_capacity_and_is_idempotent`, `::test_who_cannot_join`, `::test_signups_are_unique` |
 | C6 | Places cannot drop below the number who joined; only the organiser edits; the admin can cancel and delete (logged) | `test_community.py::test_capacity_cannot_drop_below_who_joined`, `::test_only_the_organiser_edits_but_the_admin_can_cancel_and_delete` |
 | C7 | **New:** "Happening now" covers running events; one without an end time counts as running for 3 hours | `test_community.py::test_happening_now` |
+| C10 | **New:** those who joined are told of a new time or place and reminded again; a finished event keeps its date | `test_december_fixes.py::test_people_who_joined_hear_of_a_new_time_and_are_reminded_again`, `::test_people_who_joined_hear_of_a_new_place`, `::test_a_finished_event_keeps_its_date_but_its_words_can_be_corrected` |
 | C8 | Anyone can subscribe to event emails (one row per address) | `test_community.py::test_anyone_can_subscribe_to_event_emails` |
 | C9 | No event email goes to an address until it is confirmed: the emailed link (7 days) opens a page and its Confirm button confirms, so opening the link alone does not. One confirmation email per address an hour; the form says the same whether or not the address is listed | `test_event_email_confirm.py` |
 | C9 | Members (not the admin) send feedback up to 3,000 characters, optionally 1-5 stars and about one completed handover once; the admin replies or reopens | `test_community.py::test_members_send_feedback_and_the_admin_replies`, `::test_feedback_rules`, `::test_feedback_about_a_handover_once_and_only_when_completed` |

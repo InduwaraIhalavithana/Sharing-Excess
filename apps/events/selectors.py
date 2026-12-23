@@ -1,13 +1,10 @@
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from django.db.models import Count, F, Q, QuerySet
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
-from apps.events.models import CommunityEvent
-
-# An event without an end time counts as running for this long after it starts ("Happening now").
-DEFAULT_LENGTH = timedelta(hours=3)
+from apps.events.models import DEFAULT_LENGTH, CommunityEvent
 
 
 def upcoming(now: datetime | None = None) -> QuerySet[CommunityEvent]:

@@ -12,7 +12,7 @@ from celery import shared_task
 from django.conf import settings
 from django.core import signing
 from django.core.mail import EmailMultiAlternatives
-from django.db.models import Q, Sum
+from django.db.models import Count
 from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import timezone, translation
@@ -22,7 +22,7 @@ from apps.accounts.models import User
 from apps.core.safe_input import one_line
 from apps.events.models import CommunityEvent, EventSubscriber
 from apps.events.services import CONFIRM_DAYS, confirm_token
-from apps.listings.models import Listing, Unit
+from apps.listings.models import Listing
 from apps.listings.services import format_quantity
 from apps.notifications import alerts, live
 from apps.notifications.kinds import EMAIL_KINDS, render
@@ -109,6 +109,7 @@ def send_push(notification_id: int) -> None:
                 vapid_private_key=settings.VAPID_PRIVATE_KEY,
                 vapid_claims={"sub": settings.VAPID_SUBJECT},
                 ttl=3600,
+                timeout=10,
             )
         except WebPushException as exc:
             status = getattr(exc.response, "status_code", None)
@@ -116,6 +117,8 @@ def send_push(notification_id: int) -> None:
                 sub.delete()
             else:
                 log.warning("push failed", extra={"status": status, "subscription": sub.pk})
+        except (OSError, ValueError) as exc:  # unreachable service (requests errors are OSError) or unusable keys
+            log.warning("push failed", extra={"error": type(exc).__name__, "subscription": sub.pk})
         else:
             PushSubscription.objects.filter(pk=sub.pk).update(last_used_at=timezone.now())
 
@@ -195,10 +198,7 @@ def weekly_digest() -> int:
     rows = (
         FoodRequest.objects.filter(status=FoodRequest.Status.COMPLETED, completed_at__gte=since)
         .values("listing__donor")
-        .annotate(
-            meals=Sum("quantity", filter=Q(listing__unit__in=[Unit.PORTIONS, Unit.MEALS])),
-            kg=Sum("quantity", filter=Q(listing__unit=Unit.KG)),
-        )
+        .annotate(total=Count("pk"))
     )
     sent = 0
     for row in rows:
@@ -209,8 +209,7 @@ def weekly_digest() -> int:
         with translation.override(lang):
             context = {
                 "name": donor.name,
-                "meals": int(row["meals"] or 0),
-                "kg": int(row["kg"] or 0),
+                "total": row["total"],  # handovers, so bread and milk count as much as meals
                 "url": absolute("/dashboard/", lang),
                 "settings_url": absolute("/settings/", lang),
             }

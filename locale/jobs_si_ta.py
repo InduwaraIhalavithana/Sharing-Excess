@@ -42,14 +42,14 @@ TR: dict[str, tuple[str, str]] = {
         "Sharing Excess இல் உள்ள உங்கள் கணக்கின் காரணமாக இந்த மின்னஞ்சல் உங்களுக்கு வருகிறது.",
     ),
     "Choose which emails you get": ("ඔබට ලැබෙන ඊමේල් තෝරන්න", "நீங்கள் பெறும் மின்னஞ்சல்களைத் தேர்ந்தெடுக்கவும்"),
-    "Sharing Excess · Your week: %(meals)s meals shared": (
-        "Sharing Excess · ඔබගේ සතිය: ආහාර වේල් %(meals)sක් බෙදාගෙන ඇත",
-        "Sharing Excess · உங்கள் வாரம்: %(meals)s உணவுகள் பகிரப்பட்டன",
+    "Sharing Excess · Handovers completed: %(total)s": (
+        "Sharing Excess · සම්පූර්ණ කළ භාරදීම්: %(total)s",
+        "Sharing Excess · நிறைவுற்ற ஒப்படைப்புகள்: %(total)s",
     ),
     "Thank you, %(name)s": ("ස්තුතියි, %(name)s", "நன்றி, %(name)s"),
-    "Last week you shared %(meals)s meals and %(kg)s kg of food with people nearby.": (
-        "පසුගිය සතියේ ඔබ අසල සිටින අය සමඟ ආහාර වේල් %(meals)sක් සහ ආහාර කි.ග්‍රෑ. %(kg)sක් බෙදාගත්තා.",
-        "கடந்த வாரம் அருகிலுள்ளவர்களுடன் %(meals)s உணவுகளையும் %(kg)s கிலோ உணவையும் பகிர்ந்தீர்கள்.",
+    "Handovers completed last week: %(total)s. Thank you for sharing with people nearby.": (
+        "පසුගිය සතියේ සම්පූර්ණ කළ භාරදීම්: %(total)s. අසල සිටින අය සමඟ බෙදාගැනීම ගැන ඔබට ස්තුතියි.",
+        "கடந்த வாரம் நிறைவுற்ற ஒப்படைப்புகள்: %(total)s. அருகிலுள்ளவர்களுடன் பகிர்ந்ததற்கு நன்றி.",
     ),
     "Open your dashboard": ("ඔබගේ උපකරණ පුවරුව විවෘත කරන්න", "உங்கள் கட்டுப்பாட்டுப் பலகையைத் திறக்கவும்"),
     "Photos (optional)": ("ඡායාරූප (අත්‍යවශ්‍ය නොවේ)", "புகைப்படங்கள் (விருப்பத்தேர்வு)"),
@@ -65,6 +65,35 @@ TR: dict[str, tuple[str, str]] = {
     "browser subscription": ("බ්‍රවුසර දායකත්වය", "உலாவிச் சந்தா"),
     "browser subscriptions": ("බ්‍රවුසර දායකත්ව", "உலாவிச் சந்தாக்கள்"),
 }
+
+# Changes and removals that people waiting on food or an event are told about.
+TR.update(
+    {
+        "An event you joined has changed": ("ඔබ එක්වූ වැඩසටහනක් වෙනස් වී ඇත", "நீங்கள் இணைந்த நிகழ்வு மாற்றப்பட்டுள்ளது"),
+        "%(event)s. Check the new time and place.": (
+            "%(event)s. නව වේලාව සහ ස්ථානය බලන්න.",
+            "%(event)s. புதிய நேரத்தையும் இடத்தையும் பாருங்கள்.",
+        ),
+        "The pickup details changed": ("ලබා ගැනීමේ විස්තර වෙනස් වී ඇත", "எடுத்தல் விவரங்கள் மாற்றப்பட்டுள்ளன"),
+        "%(food)s. Open your request to see the new address and time.": (
+            "%(food)s. නව ලිපිනය සහ වේලාව බැලීමට ඔබගේ ඉල්ලීම විවෘත කරන්න.",
+            "%(food)s. புதிய முகவரியையும் நேரத்தையும் பார்க்க உங்கள் கோரிக்கையைத் திறக்கவும்.",
+        ),
+        "Food you asked for was removed": ("ඔබ ඉල්ලූ ආහාර ඉවත් කර ඇත", "நீங்கள் கோரிய உணவு அகற்றப்பட்டது"),
+        "The admin removed %(food)s, so your request has ended.": (
+            "පරිපාලක %(food)s ඉවත් කළ බැවින් ඔබගේ ඉල්ලීම අවසන් විය.",
+            "நிர்வாகி %(food)s ஐ அகற்றியதால் உங்கள் கோரிக்கை முடிவடைந்தது.",
+        ),
+        "This person can no longer receive food. Please decline the request.": (
+            "මෙම පුද්ගලයාට තවදුරටත් ආහාර ලබාගත නොහැක. කරුණාකර ඉල්ලීම ප්‍රතික්ෂේප කරන්න.",
+            "இந்த நபரால் இனி உணவைப் பெற முடியாது. கோரிக்கையை நிராகரிக்கவும்.",
+        ),
+        "This event has already taken place, so its date cannot be changed.": (
+            "මෙම වැඩසටහන දැනටමත් පවත්වා ඇති බැවින් එහි දිනය වෙනස් කළ නොහැක.",
+            "இந்த நிகழ்வு ஏற்கனவே நடந்துவிட்டதால் அதன் தேதியை மாற்ற முடியாது.",
+        ),
+    }
+)
 
 # Confirming an address for event emails.
 TR.update(

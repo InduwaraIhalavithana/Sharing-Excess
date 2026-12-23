@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from django.conf import settings
 from django.contrib.gis.db import models
@@ -7,6 +7,8 @@ from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 MAX_EVENT_IMAGES = 3
+# An event without an end time counts as running for this long after it starts ("Happening now").
+DEFAULT_LENGTH = timedelta(hours=3)
 
 
 class CommunityEvent(models.Model):
@@ -63,6 +65,10 @@ class CommunityEvent(models.Model):
 
     def has_ended(self, now: datetime | None = None) -> bool:
         return (self.ends_at or self.starts_at) < (now or timezone.now())
+
+    def is_over(self) -> bool:
+        """Like has_ended, but an event without an end time is still running for a while after it starts."""
+        return (self.ends_at or self.starts_at + DEFAULT_LENGTH) < timezone.now()
 
 
 class EventImage(models.Model):

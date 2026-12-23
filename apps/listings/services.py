@@ -220,6 +220,11 @@ def _check_changes(changes: dict[str, Any]) -> None:
         raise DomainError(_("Choose pickup, delivery or both."))
 
 
+def _minute(value: datetime) -> datetime:
+    """Forms send times to the minute, so a saved value with seconds is not a change."""
+    return value.replace(second=0, microsecond=0)
+
+
 @transaction.atomic
 def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
     listing = StockService.lock(listing_id)
@@ -227,6 +232,7 @@ def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
         raise NotAllowed(_("You can only change your own listings."))
     if listing.status == Listing.Status.CLOSED:
         raise DomainError(_("This listing is closed."))
+    address, expiry = listing.pickup_address, _minute(listing.expires_at)
     if "quantity_total" in changes:
         _change_total(listing, changes.pop("quantity_total"))
     _check_changes(changes)
@@ -235,6 +241,11 @@ def update_listing(donor: User, listing_id: int, **changes: Any) -> Listing:
     StockService.refresh_status(listing)
     listing.save()
     emit("stock_changed", listing_id=listing.pk)
+    new_expiry = _minute(listing.expires_at)
+    if new_expiry > expiry:  # a later time deserves its own reminder
+        listing.requests.filter(status="accepted").update(pickup_reminded_at=None)  # type: ignore[attr-defined]
+    if listing.pickup_address != address or new_expiry != expiry:
+        emit("pickup_changed", listing_id=listing.pk)
     return listing
 
 
@@ -245,6 +256,8 @@ def delete_listing(actor: User, listing_id: int) -> None:
     listing = StockService.lock(listing_id)
     if actor.is_admin:
         audit(actor, "listing.delete", listing)
+        asked = listing.requests.filter(status__in=["pending", "accepted"])  # type: ignore[attr-defined]
+        emit("listing_deleted", food=listing.title, people=list(asked.values_list("recipient_id", flat=True)))
     elif listing.donor_id != actor.pk:
         raise NotAllowed(_("You can only change your own listings."))
     elif listing.requests.exists():  # type: ignore[attr-defined]

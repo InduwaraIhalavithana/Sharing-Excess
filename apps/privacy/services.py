@@ -286,20 +286,30 @@ def remove_export_file(export: DataExport) -> None:
 
 ERASED_NAME = "Deleted member"
 ERASED_EVENT = "Event removed"
-EVENT_KINDS = ("event_cancelled", "event_reminder", "event_starting")
-WHO_KINDS = ("request_created", "request_cancelled", "request_collected", "request_completed")
+EVENT_KINDS = ("event_cancelled", "event_changed", "event_reminder", "event_starting")
+WHO_KINDS = ("request_created", "request_cancelled", "request_collected", "request_completed", "answer_reminder")
+
+
+def _names_them(note: Any, request_id: int, names: set[str]) -> bool:
+    """Whether this row, sent to the other party of that request, names the person who is leaving."""
+    if "request_id" in note.params:
+        return note.params["request_id"] == request_id
+    # Rows written before they carried the request: a reminder's link has it, the others only have the name.
+    if note.kind == "answer_reminder":
+        return note.link == f"/requests/{request_id}/"
+    return note.params.get("who") in names
 
 
 def _forget_name_in_notifications(user: User, names: set[str]) -> None:
     """Other people's notifications name this person ("<who> requested your food") for 180 days. Only the
-    other party of one of their requests is touched, and only where the name is this person's."""
+    other party of one of their requests is touched, and only in the rows about that request."""
     from apps.notifications.models import Notification
     from apps.requests.models import FoodRequest
 
     for request in FoodRequest.objects.filter(Q(recipient=user) | Q(listing__donor=user)).select_related("listing"):
         other_id = request.listing.donor_id if request.recipient_id == user.pk else request.recipient_id
         for note in Notification.objects.filter(user_id=other_id, kind__in=WHO_KINDS):
-            if note.params.get("who") in names and note.params.get("food") == request.listing.title:
+            if _names_them(note, request.pk, names):
                 note.params = {**note.params, "who": ERASED_NAME}
                 note.save(update_fields=["params"])
 
@@ -339,6 +349,26 @@ def _end_handovers(user: User) -> None:
         change_status(user, request.pk, S.CANCELLED, reason)
     for event in CommunityEvent.objects.filter(owner=user, status=CommunityEvent.Status.PUBLISHED):
         cancel_event(user, event.pk)
+
+
+def _forget_reasons(user: User) -> None:
+    """A reason for declining or cancelling is typed text, and the recipient's notification repeats it. This runs
+    before the open handovers are ended, so the reason those are given stays."""
+    from apps.notifications.models import Notification
+    from apps.requests.models import FoodRequest
+
+    S = FoodRequest.Status
+    theirs = FoodRequest.objects.filter(
+        Q(listing__donor=user, status__in=[S.DECLINED, S.CANCELLED]) | Q(recipient=user, status=S.CANCELLED)
+    ).exclude(decline_reason="")
+    for request in theirs:
+        for note in Notification.objects.filter(user_id=request.recipient_id, kind="request_declined"):
+            # Rows written before they carried the request can only be matched by the words themselves.
+            about_this = note.params.get("request_id", request.pk) == request.pk
+            if about_this and note.params.get("reason") == request.decline_reason:
+                note.params = {**note.params, "reason": ""}
+                note.save(update_fields=["params"])
+    theirs.update(decline_reason="")
 
 
 def _wipe_own_words(user: User) -> None:
@@ -430,6 +460,7 @@ def erase_account(user: User) -> None:
     if user.is_admin or user.is_staff:
         raise NotAllowed(_("The admin account cannot be deleted here."))
     names, event_titles, attendees, addresses = _read_before_erasing(user)
+    _forget_reasons(user)
     _end_handovers(user)
     _wipe_own_words(user)
     _forget_events_in_notifications(attendees, event_titles)
