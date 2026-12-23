@@ -47,6 +47,7 @@ def _plain(value):
     text = json.dumps(value, ensure_ascii=False, sort_keys=True)
     text = re.sub(r"\d{4}-\d\d-\d\dT[\d:.]+(\+\d\d:\d\d)?", "<time>", text)
     text = re.sub(r'"record_number": "?\d+"?', '"record_number": "<n>"', text)
+    text = re.sub(r'("request_id"[:,] )\d+', r'\1"<n>"', text)
     return json.loads(text)
 
 

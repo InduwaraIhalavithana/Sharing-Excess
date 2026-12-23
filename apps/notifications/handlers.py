@@ -2,6 +2,7 @@
 
 from typing import Any
 
+from apps.accounts.models import User
 from apps.core.events import subscribe
 from apps.events.models import EventSignup
 from apps.feedback.models import Feedback
@@ -22,7 +23,9 @@ def display_name(user: Any) -> str:
 
 def _request_params(request: FoodRequest) -> dict[str, Any]:
     listing = request.listing
-    return {"food": listing.title, "qty": format_quantity(request.quantity), "unit": listing.unit}
+    # The request's number lets account deletion find these rows later, whatever the title or name is by then.
+    qty = format_quantity(request.quantity)
+    return {"food": listing.title, "qty": qty, "unit": listing.unit, "request_id": request.pk}
 
 
 def _load(request_id: int) -> FoodRequest:
@@ -85,6 +88,32 @@ def on_ngo_decision(profile_id: int, **_: Any) -> None:
 def on_event_cancelled(event_id: int, **_: Any) -> None:
     for signup in EventSignup.objects.filter(event_id=event_id).select_related("event", "user"):
         notify(signup.user, "event_cancelled", "", event=signup.event.title)
+
+
+@subscribe("event_changed")
+def on_event_changed(event_id: int, **_: Any) -> None:
+    for signup in EventSignup.objects.filter(event_id=event_id).select_related("event", "user"):
+        notify(signup.user, "event_changed", f"/events/{event_id}/", event=signup.event.title)
+
+
+# A deleted record is gone by the time these run, so the event carries what the message needs.
+@subscribe("event_deleted")
+def on_event_deleted(title: str, people: list[int], **_: Any) -> None:
+    for user in User.objects.filter(pk__in=people):
+        notify(user, "event_cancelled", "", event=title)
+
+
+@subscribe("listing_deleted")
+def on_listing_deleted(food: str, people: list[int], **_: Any) -> None:
+    for user in User.objects.filter(pk__in=people):
+        notify(user, "food_removed", "", food=food)
+
+
+@subscribe("pickup_changed")
+def on_pickup_changed(listing_id: int, **_: Any) -> None:
+    accepted = FoodRequest.objects.filter(listing_id=listing_id, status=FoodRequest.Status.ACCEPTED)
+    for request in accepted.select_related("listing", "recipient"):
+        notify(request.recipient, "pickup_changed", f"/requests/{request.pk}/", food=request.listing.title)
 
 
 @subscribe("rating_received")

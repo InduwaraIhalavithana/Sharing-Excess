@@ -1,1 +1,1 @@
-{% blocktranslate %}Sharing Excess · Your week: {{ meals }} meals shared{% endblocktranslate %}
+{% blocktranslate %}Sharing Excess · Handovers completed: {{ total }}{% endblocktranslate %}

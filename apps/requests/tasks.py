@@ -44,6 +44,7 @@ def answer_reminders() -> int:
                 qty=format_quantity(request.quantity),
                 unit=request.listing.unit,
                 food=request.listing.title,
+                request_id=request.pk,
             )
         sent += 1
     return sent

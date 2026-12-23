@@ -5,6 +5,26 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed (dependency and bug check, 2026-12-22)
+
+- Deleting an account now removes the name from other people's notifications even after a title or name change, and
+  from the two-hour "waiting for your answer" reminder. Reasons typed for declining or cancelling are removed too.
+- Suspending an account gives back the food it had asked for and nobody had answered; a donor cannot accept a
+  suspended person.
+- People who joined an event are told of a new time or place and are reminded again. A finished event's date can no
+  longer be changed.
+- An accepted recipient is told of a new pickup address or time, and gets a new pickup reminder for a later time.
+- When the admin deletes a listing or an event, the people who had asked or joined are told.
+- `setup.bat` saves the admin password exactly as typed (`$`, `#`, quotes and non-English letters were changed). A
+  single quote, or a backslash at the end, is refused with a message.
+- Photo uploads accept JPEG, PNG and WebP only; a NUL byte in push keys is refused; one unreachable browser no longer
+  stops notifications to the others.
+- The weekly email counts completed handovers, so bread, milk and grams are no longer shown as "0 meals and 0 kg".
+
+### Changed (dependencies)
+
+- nginx 1.31 (1.29 is end of life), CodeQL Action v4, sentry-sdk 3.1.0, ruff 0.17.7, hypothesis 6.173.3.
+
 ### Changed (admin panel, PR 107)
 
 - The admin can no longer create or edit accounts, set passwords, change roles or attach email addresses: users and

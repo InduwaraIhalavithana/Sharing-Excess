@@ -12,6 +12,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 from apps.core.errors import DomainError
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+FORMATS = ("JPEG", "PNG", "WEBP")  # a phone's multi-picture JPEG opens as JPEG too
 Image.MAX_IMAGE_PIXELS = 40_000_000  # refuse "decompression bombs"
 
 
@@ -20,7 +21,7 @@ def to_webp(upload: UploadedFile, max_side: int, quality: int = 80) -> ContentFi
         raise DomainError(_("Each photo must be under 10 MB."))
     try:
         upload.seek(0)
-        with Image.open(upload) as source:
+        with Image.open(upload, formats=FORMATS) as source:
             source.load()
             image = ImageOps.exif_transpose(source)  # keep the right way up, then drop all metadata
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError):

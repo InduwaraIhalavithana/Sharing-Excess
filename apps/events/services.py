@@ -59,6 +59,11 @@ def _validate(data: EventInput, *, going: int = 0, start_changed: bool = True) -
             )
 
 
+def _minute(value: datetime | None) -> datetime | None:
+    """Forms send times to the minute, so a saved value with seconds is not a change."""
+    return value.replace(second=0, microsecond=0) if value else None
+
+
 def _own(user: User, event_id: int, *, lock: bool = False) -> CommunityEvent:
     qs = CommunityEvent.objects.select_for_update() if lock else CommunityEvent.objects
     event = qs.filter(pk=event_id).first()
@@ -95,12 +100,22 @@ def update_event(user: User, event_id: int, data: EventInput) -> CommunityEvent:
     event = _own(user, event_id, lock=True)
     if event.owner_id != user.pk:
         raise NotAllowed(_("You can only change your own events."))
-    _validate(data, going=event.signups.count(), start_changed=data.starts_at != event.starts_at)  # type: ignore[attr-defined]
+    ended = event.is_over()
+    new_start = _minute(data.starts_at) != _minute(event.starts_at)
+    new_end = _minute(data.ends_at) != _minute(event.ends_at)
+    new_place = data.location.strip() != event.location or data.district != event.district
+    if ended and (new_start or new_end):
+        raise DomainError(_("This event has already taken place, so its date cannot be changed."))
+    _validate(data, going=event.signups.count(), start_changed=new_start)  # type: ignore[attr-defined]
     for name in ("title", "description", "location", "contact_phone", "contact_email"):
         setattr(event, name, getattr(data, name).strip())
     event.type, event.district = data.type, data.district
     event.starts_at, event.ends_at, event.capacity = data.starts_at, data.ends_at, data.capacity
     event.save()
+    if new_start:  # the reminders were for the old time
+        event.signups.update(reminded_hour_at=None, reminded_start_at=None)  # type: ignore[attr-defined]
+    if (new_start or new_place) and not ended and event.status == CommunityEvent.Status.PUBLISHED:
+        emit("event_changed", event_id=event.pk)
     return event
 
 
@@ -123,6 +138,9 @@ def delete_event(user: User, event_id: int) -> None:
     event = _own(user, event_id, lock=True)
     if user.is_admin and event.owner_id != user.pk:
         audit(user, "event.delete", event)
+    if event.status == CommunityEvent.Status.PUBLISHED and not event.is_over():
+        going = list(event.signups.values_list("user_id", flat=True))  # type: ignore[attr-defined]
+        emit("event_deleted", title=event.title, people=going)
     for image in event.images.all():  # type: ignore[attr-defined]
         image.image.delete(save=False)
     event.delete()

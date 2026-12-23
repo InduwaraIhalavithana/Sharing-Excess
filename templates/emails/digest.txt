@@ -1,6 +1,6 @@
 {% autoescape off %}{% blocktranslate with name=name %}Thank you, {{ name }}{% endblocktranslate %}
 
-{% blocktranslate %}Last week you shared {{ meals }} meals and {{ kg }} kg of food with people nearby.{% endblocktranslate %}
+{% blocktranslate %}Handovers completed last week: {{ total }}. Thank you for sharing with people nearby.{% endblocktranslate %}
 
 {{ url }}
 

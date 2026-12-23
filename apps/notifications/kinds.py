@@ -48,6 +48,15 @@ KINDS: dict[str, tuple[Promise, Promise]] = {
     "ngo_approved": (_("Your organisation is approved"), _("You can now request food and publish events.")),
     "ngo_rejected": (_("Your organisation was not approved"), _("Reason: %(reason)s")),
     "event_cancelled": (_("An event you joined was cancelled"), _("%(event)s")),
+    "event_changed": (_("An event you joined has changed"), _("%(event)s. Check the new time and place.")),
+    "pickup_changed": (
+        _("The pickup details changed"),
+        _("%(food)s. Open your request to see the new address and time."),
+    ),
+    "food_removed": (
+        _("Food you asked for was removed"),
+        _("The admin removed %(food)s, so your request has ended."),
+    ),
     "rating_received": (_("You received a rating"), _("%(stars)s stars for %(food)s.")),
     "feedback_replied": (_("The admin replied to your feedback"), _("Open it to read the reply.")),
     "food_alert": (
@@ -88,6 +97,9 @@ EMAIL_KINDS = frozenset(
         "ngo_approved",
         "ngo_rejected",
         "event_cancelled",
+        "event_changed",
+        "pickup_changed",
+        "food_removed",
         "feedback_replied",
         "food_alert",
         "answer_reminder",

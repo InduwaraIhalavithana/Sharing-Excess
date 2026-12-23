@@ -329,7 +329,7 @@ def test_weekly_digest(make_listing, recipient):
     change_status(listing.donor, request.pk, S.COMPLETED)
     mail.outbox.clear()
     assert weekly_digest() == 1
-    assert "4 meals" in mail.outbox[0].subject and mail.outbox[0].to == [listing.donor.email]
+    assert "Handovers completed: 1" in mail.outbox[0].subject and mail.outbox[0].to == [listing.donor.email]
 
 
 def test_beat_schedule_names_real_tasks():
