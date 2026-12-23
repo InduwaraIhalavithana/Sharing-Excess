@@ -57,7 +57,7 @@ The screenshots show demo data (`manage.py seed_demo`), not real people.
 Finished and not hosted: it runs on your own computer with Docker. It was reviewed in three audits and every finding
 that mattered is fixed and merged (PR 101 to 105 for the last one).
 
-- 652 unit tests (96 % coverage, gate 85 %) and 189 browser tests with axe checks, run in CI on every pull request.
+- 698 unit tests (96 % coverage, gate 85 %) and 189 browser tests with axe checks, run in CI on every pull request.
 - Lighthouse on a production build: accessibility, best practices and SEO 100; performance 87 to 99.
 - Load test with 200 browsers and 50 people asking for the same 10 portions: exactly 10 go out, none are oversold. The
   signed-in race is slower than its 800 ms target on a shared laptop; why that is accepted is in
