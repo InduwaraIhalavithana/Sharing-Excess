@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 07:32+0530\n"
+"POT-Creation-Date: 2026-12-30 23:07+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -42,7 +42,7 @@ msgstr "නම"
 msgid "role"
 msgstr "භූමිකාව"
 
-#: apps/accounts/admin.py:39 apps/events/admin.py:31 apps/events/models.py:43 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:138 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:30
+#: apps/accounts/admin.py:39 apps/events/admin.py:31 apps/events/models.py:45 apps/feedback/admin.py:18 apps/feedback/models.py:29 apps/listings/admin.py:51 apps/listings/models.py:138 apps/organisations/admin.py:29 apps/organisations/models.py:19 apps/reports/admin.py:18 apps/reports/models.py:31 apps/requests/admin.py:18 apps/requests/models.py:30
 msgid "status"
 msgstr "තත්ත්වය"
 
@@ -134,11 +134,11 @@ msgstr "රාජ්‍ය නොවන සංවිධානය"
 msgid "Admin"
 msgstr "පරිපාලක"
 
-#: apps/accounts/models.py:35 apps/events/models.py:103 apps/pages/models.py:9
+#: apps/accounts/models.py:35 apps/events/models.py:109 apps/pages/models.py:9
 msgid "email address"
 msgstr "ඊමේල් ලිපිනය"
 
-#: apps/accounts/models.py:39 apps/events/models.py:34 apps/geo/models.py:19 apps/listings/models.py:125
+#: apps/accounts/models.py:39 apps/events/models.py:36 apps/geo/models.py:19 apps/listings/models.py:125
 msgid "district"
 msgstr "දිස්ත්‍රික්කය"
 
@@ -154,7 +154,7 @@ msgstr "භාෂාව"
 msgid "suspended"
 msgstr "අත්හිටුවා ඇත"
 
-#: apps/accounts/models.py:44 apps/events/models.py:70 apps/feedback/models.py:27 apps/listings/models.py:207
+#: apps/accounts/models.py:44 apps/events/models.py:76 apps/feedback/models.py:27 apps/listings/models.py:207
 msgid "photo"
 msgstr "ඡායාරූපය"
 
@@ -186,7 +186,7 @@ msgstr "පරිශීලකයා"
 msgid "users"
 msgstr "පරිශීලකයින්"
 
-#: apps/accounts/moderation.py:23
+#: apps/accounts/moderation.py:24
 msgid "The account was suspended."
 msgstr "ගිණුම අත්හිටුවා ඇත."
 
@@ -605,135 +605,135 @@ msgstr "ඡායාරූප (අත්‍යවශ්‍ය නොවේ)"
 msgid "Up to 3. They are made smaller and location data is removed."
 msgstr "3ක් දක්වා. ඒවා කුඩා කර ස්ථාන දත්ත ඉවත් කෙරේ."
 
-#: apps/events/models.py:16
+#: apps/events/models.py:18
 msgid "Food drive"
 msgstr "ආහාර එකතු කිරීමේ වැඩසටහන"
 
-#: apps/events/models.py:17
+#: apps/events/models.py:19
 msgid "Volunteering"
 msgstr "ස්වේච්ඡා සේවය"
 
-#: apps/events/models.py:18
+#: apps/events/models.py:20
 msgid "Food distribution"
 msgstr "ආහාර බෙදාදීම"
 
-#: apps/events/models.py:19
+#: apps/events/models.py:21
 msgid "Awareness"
 msgstr "දැනුවත් කිරීම"
 
-#: apps/events/models.py:20
+#: apps/events/models.py:22
 msgid "Workshop"
 msgstr "වැඩමුළුව"
 
-#: apps/events/models.py:21 apps/listings/models.py:30 apps/listings/models.py:42
+#: apps/events/models.py:23 apps/listings/models.py:30 apps/listings/models.py:42
 msgid "Other"
 msgstr "වෙනත්"
 
-#: apps/events/models.py:24
+#: apps/events/models.py:26
 msgid "Published"
 msgstr "පළ කර ඇත"
 
-#: apps/events/models.py:25 apps/requests/models.py:16 templates/events/detail.html:21
+#: apps/events/models.py:27 apps/requests/models.py:16 templates/events/detail.html:21
 msgid "Cancelled"
 msgstr "අවලංගු කළ"
 
-#: apps/events/models.py:28
+#: apps/events/models.py:30
 msgid "organiser"
 msgstr "සංවිධායකයා"
 
-#: apps/events/models.py:30
+#: apps/events/models.py:32
 msgid "title"
 msgstr "මාතෘකාව"
 
-#: apps/events/models.py:31 apps/listings/models.py:119
+#: apps/events/models.py:33 apps/listings/models.py:119
 msgid "description"
 msgstr "විස්තරය"
 
-#: apps/events/models.py:32
+#: apps/events/models.py:34
 msgid "type"
 msgstr "වර්ගය"
 
-#: apps/events/models.py:36
+#: apps/events/models.py:38
 msgid "place"
 msgstr "ස්ථානය"
 
-#: apps/events/models.py:38
+#: apps/events/models.py:40
 msgid "starts"
 msgstr "ආරම්භය"
 
-#: apps/events/models.py:39
+#: apps/events/models.py:41
 msgid "ends"
 msgstr "අවසානය"
 
-#: apps/events/models.py:40
+#: apps/events/models.py:42
 msgid "places"
 msgstr "ඉඩ ප්‍රමාණය"
 
-#: apps/events/models.py:41 apps/listings/models.py:131
+#: apps/events/models.py:43 apps/listings/models.py:131
 msgid "contact phone"
 msgstr "සම්බන්ධතා දුරකථනය"
 
-#: apps/events/models.py:42
+#: apps/events/models.py:44
 msgid "contact email"
 msgstr "සම්බන්ධතා ඊමේල්"
 
-#: apps/events/models.py:44 apps/events/models.py:104 apps/notifications/models.py:17 apps/organisations/models.py:22 apps/ratings/models.py:21
+#: apps/events/models.py:46 apps/events/models.py:110 apps/notifications/models.py:17 apps/organisations/models.py:22 apps/ratings/models.py:21
 msgid "created"
 msgstr "සෑදූ දිනය"
 
-#: apps/events/models.py:45 apps/listings/models.py:140 apps/requests/models.py:39
+#: apps/events/models.py:47 apps/listings/models.py:140 apps/requests/models.py:39
 msgid "last changed"
 msgstr "අවසන් වෙනස"
 
-#: apps/events/models.py:49
+#: apps/events/models.py:51
 msgid "event"
 msgstr "වැඩසටහන"
 
-#: apps/events/models.py:50
+#: apps/events/models.py:52
 msgid "events"
 msgstr "වැඩසටහන්"
 
-#: apps/events/models.py:71 apps/listings/models.py:209
+#: apps/events/models.py:77 apps/listings/models.py:209
 msgid "order"
 msgstr "පිළිවෙළ"
 
-#: apps/events/models.py:75
+#: apps/events/models.py:81
 msgid "event photo"
 msgstr "වැඩසටහන් ඡායාරූපය"
 
-#: apps/events/models.py:76
+#: apps/events/models.py:82
 msgid "event photos"
 msgstr "වැඩසටහන් ඡායාරූප"
 
-#: apps/events/models.py:85 apps/notifications/models.py:11
+#: apps/events/models.py:91 apps/notifications/models.py:11
 msgid "person"
 msgstr "පුද්ගලයා"
 
-#: apps/events/models.py:87
+#: apps/events/models.py:93
 msgid "signed up"
 msgstr "එක්වූ වේලාව"
 
-#: apps/events/models.py:92
+#: apps/events/models.py:98
 msgid "event sign-up"
 msgstr "වැඩසටහනට එක්වීම"
 
-#: apps/events/models.py:93
+#: apps/events/models.py:99
 msgid "event sign-ups"
 msgstr "වැඩසටහන්වලට එක්වීම්"
 
-#: apps/events/models.py:105
+#: apps/events/models.py:111
 msgid "confirmation sent"
 msgstr "තහවුරු කිරීමේ ඊමේල් යැවූ දිනය"
 
-#: apps/events/models.py:107
+#: apps/events/models.py:113
 msgid "confirmed"
 msgstr "තහවුරු කළ දිනය"
 
-#: apps/events/models.py:110
+#: apps/events/models.py:116
 msgid "event email subscriber"
 msgstr "වැඩසටහන් ඊමේල් ග්‍රාහකයා"
 
-#: apps/events/models.py:111
+#: apps/events/models.py:117
 msgid "event email subscribers"
 msgstr "වැඩසටහන් ඊමේල් ග්‍රාහකයින්"
 
@@ -779,7 +779,6 @@ msgid "You can only change your own events."
 msgstr "ඔබට වෙනස් කළ හැක්කේ ඔබගේම වැඩසටහන් පමණි."
 
 #: apps/events/services.py:108
-#| msgid "This event has already taken place."
 msgid "This event has already taken place, so its date cannot be changed."
 msgstr "මෙම වැඩසටහන දැනටමත් පවත්වා ඇති බැවින් එහි දිනය වෙනස් කළ නොහැක."
 
@@ -1527,7 +1526,6 @@ msgid "%(event)s"
 msgstr "%(event)s"
 
 #: apps/notifications/kinds.py:51
-#| msgid "An event you joined was cancelled"
 msgid "An event you joined has changed"
 msgstr "ඔබ එක්වූ වැඩසටහනක් වෙනස් වී ඇත"
 
@@ -2294,7 +2292,7 @@ msgstr "එය මෙහිදී ඔබට එකඟ විය හැකි ද
 msgid "The other person deleted their account."
 msgstr "අනෙක් පුද්ගලයා තම ගිණුම මකා දැමීය."
 
-#: apps/privacy/services.py:459
+#: apps/privacy/services.py:461
 msgid "The admin account cannot be deleted here."
 msgstr "පරිපාලක ගිණුම මෙහිදී මැකිය නොහැක."
 
@@ -3059,7 +3057,6 @@ msgstr "ඔබට ලැබෙන ඊමේල් තෝරන්න"
 
 #: templates/emails/digest_subject.txt:1
 #, python-format
-#| msgid "Sharing Excess · Your week: %(meals)s meals shared"
 msgid "Sharing Excess · Handovers completed: %(total)s"
 msgstr "Sharing Excess · සම්පූර්ණ කළ භාරදීම්: %(total)s"
 
@@ -5421,6 +5418,10 @@ msgstr "මුරපදය වෙනස් කළා."
 #: allauth
 msgid "Password successfully set."
 msgstr "මුරපදය සැකසුවා."
+
+#: allauth
+msgid "This step has expired. Please start again."
+msgstr "මෙම පියවර කල් ඉකුත් වී ඇත. නැවත ආරම්භ කරන්න."
 
 #: allauth
 msgid "Primary email address set."

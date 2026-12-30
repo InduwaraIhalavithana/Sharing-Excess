@@ -19,7 +19,7 @@ class NgoProfileAdmin(ModelAdmin):
     readonly_fields = ["user", "status", "reviewed_at", "created_at"]
     fields = ["org_name", "description", "user", "status", "reject_reason", "reviewed_at", "created_at"]
     actions = ["approve_selected", "reject_selected"]
-    actions_submit_line = ["approve_one", "reject_one"]
+    actions_submit_line = ["approve_one", "reject_one"]  # type: ignore[assignment]  # unfold hints an empty tuple
 
     @display(description=_("organisation name"), header=True, ordering="org_name")
     def who(self, obj: NgoProfile) -> list[str]:

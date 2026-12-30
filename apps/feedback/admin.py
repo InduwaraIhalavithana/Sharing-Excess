@@ -31,7 +31,7 @@ class FeedbackAdmin(ModelAdmin):
     def has_add_permission(self, request: Any) -> bool:
         return False
 
-    def save_model(self, request: Any, obj: Feedback, form: Any, change: bool) -> None:
+    def save_model(self, request: Any, obj: Any, form: Any, change: bool) -> None:
         # Writing a reply answers the feedback through the service (logged, and the author is notified).
         if change and "admin_reply" in form.changed_data and obj.admin_reply.strip():
             reply(request.user, obj.pk, obj.admin_reply)

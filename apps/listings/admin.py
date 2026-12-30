@@ -13,7 +13,7 @@ from apps.listings.services import delete_listing
 from apps.requests.services import close_listing
 
 
-class ListingImageInline(NamedFields, TabularInline):
+class ListingImageInline(NamedFields, TabularInline):  # type: ignore[misc]  # unfold and Django hint formfield_overrides differently
     model = ListingImage
     extra = 0
     exclude = ["thumbnail"]
@@ -23,7 +23,7 @@ class ListingImageInline(NamedFields, TabularInline):
 class ListingAdmin(NamedFields, ModelAdmin):
     list_display = ["what", "district", "category", "stock", "status_label", "expires_at"]
     list_select_related = ["donor", "district"]
-    list_before_template = "admin_se/status_chips.html"
+    list_before_template = "admin_se/status_chips.html"  # type: ignore[assignment]  # unfold hints None only
     list_filter = ["status", "category", "district"]
     search_fields = ["title", "donor__email", "donor__name", "area"]
     date_hierarchy = "created_at"
