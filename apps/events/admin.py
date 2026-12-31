@@ -10,7 +10,7 @@ from apps.events.models import CommunityEvent, EventImage, EventSignup, EventSub
 from apps.events.services import cancel_event, delete_event
 
 
-class EventImageInline(NamedFields, TabularInline):
+class EventImageInline(NamedFields, TabularInline):  # type: ignore[misc]  # unfold and Django hint formfield_overrides differently
     model = EventImage
     extra = 0
 
