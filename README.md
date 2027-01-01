@@ -162,4 +162,4 @@ Designed and built by **Induwara Ihalavithana** in Sri Lanka.
 
 ## Licence
 
-[MIT](LICENSE). Icons: [Lucide](https://lucide.dev) (ISC).
+Copyright (c) 2026 Induwara Ihalavithana. All rights reserved. Icons: [Lucide](https://lucide.dev) (ISC).
