@@ -1,8 +1,6 @@
 # Sharing Excess v3 documentation
 
-Sharing Excess fights hunger and poverty in Sri Lanka: food and everyday essentials, given free to the people who need
-them most, nearest first. v3 is a rebuild on Django, PostgreSQL/PostGIS, HTMX, Celery and Channels, replacing an earlier
-version (v2, FastAPI + React).
+Food and everyday essentials, given free, nearest first. Built with Django, PostgreSQL/PostGIS, HTMX, Celery and Channels.
 
 These pages are also a website: `pip install -r docs/requirements-docs.txt`, then `mkdocs serve` (or `mkdocs build`).
 
